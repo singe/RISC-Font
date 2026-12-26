@@ -78,8 +78,11 @@ parser.add_argument('--manifest',type=Path,help='ROM manifest with executable ra
 parser.add_argument('--text-size',type=int)
 parser.add_argument('--budget',type=int,default=4096)
 parser.add_argument('--no-cache',action='store_true',help='benchmark runtime decode without lazy cache')
-parser.add_argument('--output',default='RISC-Font-v10.ttf')
+parser.add_argument('--output')
+parser.add_argument('--editor', action='store_true', help='build standalone v1.1 editor font')
 args=parser.parse_args()
+if not args.output:
+    args.output = 'editor/RISC-Font-v1.1.ttf' if args.editor else 'RISC-Font-v10.ttf'
 GUEST=Path(args.guest).read_bytes(); BUDGET=args.budget
 assert 0<len(GUEST)<=EXT_END and (len(GUEST)<ROM_END or len(GUEST)>EXT_BASE) and 1<=BUDGET<=8192
 manifest=args.manifest
@@ -479,6 +482,9 @@ g.ws(CLEARPTR,MEM+RAM_START);g.loop((RAM_END-RAM_START)//64,CLEAR64)
 # Axes have range 0..16384, so packed coordinate is literally the 14-bit integer.
 g.ws(CLEARPTR,MEM+PAYLOAD);g.loop((4+GROUPS*7+63)//64,CLEAR64)
 g.ws(CACHE_PTR,CACHE);g.loop(EXEC_MAX//64,CLEAR_CACHE)
+if args.editor:
+    # Save the common VM reset prefix before the v1.0 axis transport.
+    editor_reset = g.code.copy()
 g.code.append(0x91)
 # Checkpoint input follows the payload coordinates. Mode and length are
 # popped first. The snapshot is copied directly into a bounded RAM region.
@@ -503,6 +509,8 @@ for i in reversed(range(MAX_INPUT//2)):
     g.ws(T1,read(T0).q(128))
     g.ws(MEM+INPUT+2*i,read(T1));g.ws(MEM+INPUT+2*i+1,read(T0)-read(T1).mul(128))
 g.ws(MEM+INPUT+MAX_INPUT,0)
+if args.editor:
+    editor_entry = len(g.code)
 for _ in range(BUDGET//128):g.call(BLOCK)
 if BUDGET%128:g.iff(read(STOP).eq(0),lambda:g.loop(BUDGET%128,STEP))
 
@@ -517,6 +525,8 @@ def diagnostic():
         g.ws(T0,read(T2).q(d).mod(16))
         g.iff(read(T0).lt(10),lambda i=i:g.ws(OUT+6+i,read(T0)+48),lambda i=i:g.ws(OUT+6+i,read(T0)+55))
 g.iff(read(STATUS).ne(1),diagnostic)
+if args.editor:
+    editor_execute = g.code[editor_entry:]
 g.code.append(0x00) # SVTCA[y]; hint movement along vertical axis is supported.
 g.put(0,'SCANCTRL');g.put(PIX,'MPPEM',327680,'MUL',64000,'DIV','WS');g.ws(CELL,0);g.ws(POINT,0);g.loop(NOUT,PAINTCELL)
 # Two exact-coordinate commit markers, then one y-coordinate per opaque byte.
@@ -569,6 +579,10 @@ for c in range(32,127):
         for col in range(5):
             if mask&(1<<(4-col)):rect(pen,20+col*100,30+(6-r)*100)
     n=f'uni{c:04X}';glyphs[n]=pen.glyph();metrics[n]=(600,20);cmap[c]=n
+if args.editor:
+    from editor_font import build_editor
+    build_editor(args.output, globals(), editor_reset, editor_execute)
+    raise SystemExit
 fb=FontBuilder(1000,isTTF=True)
 fb.setupGlyphOrder(list(glyphs));fb.setupCharacterMap(cmap);fb.setupGlyf(glyphs)
 fb.setupHorizontalMetrics(metrics);fb.setupHorizontalHeader(ascent=3300,descent=-200)

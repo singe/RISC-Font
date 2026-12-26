@@ -1,3 +1,5 @@
+**Track A v1.1** — [standalone editor font and testing instructions](editor/README.md). The main terminal below remains v1.0.
+
 # RISC.ttf v1.0 — a scriptable RISC-V shell in a TrueType font
 
 A genuine runtime-programmable RV32I emulator, freestanding C shell, bounded
