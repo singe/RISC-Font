@@ -1,119 +1,168 @@
-# RISC.ttf — executable RISC-V code inside a TrueType font
+# RISC.ttf v0.2 — a compiled RISC-V shell inside a font
 
-## Result
+This release advances the v0.1 feasibility experiment to a freestanding C command shell executing in a TrueType instruction interpreter. All shell parsing, arithmetic, variable/file state and UART output are guest code running inside the font. The host supplies a transcript and rasterizes one screen glyph. It does not implement the shell.
 
-This is a successfully tested feasibility proof, not a production font or a complete RISC-V system.
+## Quick start (macOS or Linux)
 
-A conventional TrueType variable font contains a small RV32I-subset fetch/decode/execute loop, a replaceable guest program, a virtual byte-addressed ROM/input area, a virtual UART, and an eight-character bitmap display. The emulator, command parser and computation run in TrueType hinting bytecode executed by FreeType. The host renderer only passes input via variable-font axes and asks FreeType to render the glyph "A". No WebAssembly, host shell execution, external service or custom shaping engine is required for computation.
-
-The built-in 308-byte guest is a miniature command monitor that implements `sum N` (sum the integers 1 through N, where N is 0–9), `echo X` (up to three ASCII characters), and error handling. Glyph styling maps ASCII lowercase to uppercase for the visible 5×7 bitmap. It is not a POSIX shell or a full RV32I implementation.
-
-## Quick start (macOS / Linux)
-
-Do not install the experimental font globally. Work from the extracted directory.
-
-On macOS, install FreeType if needed:
+Do **not** install this experimental font system-wide. Extract the archive, enter this directory, and install FreeType if not already present. On macOS, for example:
 
     brew install freetype
 
-Create a local virtual environment and install the two Python dependencies:
-
     python3 -m venv .venv
     source .venv/bin/activate
-    pip install fonttools pillow
+    pip install -r requirements.txt
 
-The runner finds the system FreeType library, with common Homebrew paths as fallbacks. If not found, set `FT_LIBRARY` to the absolute dylib/so path.
+The renderer locates the system FreeType library, including common Homebrew paths; set FT_LIBRARY to an absolute dylib/so path if needed.
 
-Render and print the result as a pixel grid:
+### Interactive terminal
 
-    python render.py 'sum 7'
-    open render-output.png  # macOS
+    python terminal.py
 
-Other examples:
+Example interaction (the screen is reconstructed on every render):
 
-    python render.py 'sum 9'
-    python render.py 'echo HI'
-    python render.py 'bad'
+    risc> set x 7
+    risc> get x
+    7
+    risc> write a HI
+    risc> cat a
+    7
+    HI
 
-The result is drawn to `render-output.png` (or choose `--out filename.png`). The separate compiler-generated guest takes two ASCII digits:
+The output screen shows the accumulated session output. Use :reset to clear the host transcript, or :quit to leave. The frontend's only state is the ASCII transcript; it obtains output by decoding the actual hinted 5×7 contours, not by interpreting the commands.
 
-    python render.py '45' --font llvm-guest.ttf
+### Render a transcript directly
 
-It should render 9. This code was compiled independently by LLVM's RISC-V backend from LLVM IR, not hand-assembled by the POC guest assembler.
+    python render.py 'set x 7;get x;write a HI;cat a'
+    open render-output.png   # macOS
 
-## Optional browser demonstration (not verified)
+Other useful examples:
 
-Run a local HTTP server and visit the demo page:
+    python render.py 'write a HELLO;write b WORLD;ls;cat a;cat b'
+    python render.py 'echo HELLO;sum 9;help'
+
+The output image comes directly from FreeType rasterization of the U+E000 screen glyph, with no host-rendered replacement text. The CLI prints the pixel grid as an additional diagnostic. The 5×7 display substitutes uppercase forms for lowercase ASCII, but guest comparison and storage preserve the actual input bytes.
+
+### Browser demonstration (experimental and untested)
 
     python -m http.server 8000
 
-Open http://localhost:8000/demo.html. The browser's TrueType engine must execute the font's hinting code, including GETVARIATION. The JavaScript only transports up to eight input bytes into variation coordinates; it does not parse or execute commands or calculate output. If the browser displays solid blocks or a plain A, use the verified FreeType runner instead. Chromium was unavailable in the test workspace, and Apple's CoreText/DirectWrite have not been tested.
+Open http://localhost:8000/demo.html. The JavaScript only packs input bytes into 32 variable-font axes. It has no shell parser or CPU. Browser/font-engine compatibility has not been verified; use the FreeType terminal above for the tested path. If the screen is blank, solid dots, or a missing glyph, the browser does not execute these hints as needed.
 
-## Build / verify
+## Shell command set
+
+A semicolon or newline separates commands. Names and command words are case-sensitive.
+
+| Guest command | Operation |
+|---|---|
+| echo <text> | Print text |
+| sum <0..9> | Sum integers 1 through N |
+| set <name> <value> | Create/update a shell variable |
+| get <name> | Print a variable |
+| write <name> <text> | Create/update a RAM-backed file |
+| cat <name> | Print a file |
+| ls | List filenames |
+| rm <name> | Delete a file |
+| help | List commands |
+
+The virtual shell has two variable slots and two file slots; each name has at most 7 ASCII bytes and each value at most 23. These are real C structs in emulated writable RAM, not host files. There is no external filesystem access, networking, process creation, or host syscall forwarding.
+
+The transcript fits 64 ASCII bytes. Execution begins from a freshly initialized virtual machine each time. This is intentionally stateless between glyph renders, so a transcript can be replayed reliably in a caching font engine. Screen size is 32 columns × 4 rows (128 visible characters), clipped when full; output does not scroll. The shell is not POSIX-compatible.
+
+## What's new vs v0.1
+
+- Actual Clang-compiled freestanding C guest, linked from shell.c and startup.S. It is 1,543 bytes (1,468 bytes of executable code and 75 bytes of read-only data). All shell functions run as standard RV32I instructions.
+- 4 KiB immutable program ROM and 8 KiB mutable byte-addressed private guest RAM. The stack, globals, BSS and RAM-backed files work normally.
+- 32-bit registers represented by two 16-bit limbs to avoid relying on host integer overflow. Register and immediate add/subtract, comparisons, bitwise ops, shifts, load/store widths, branches, upper-immediate instructions, JAL, JALR, single-hart FENCE and EBREAK are implemented and tested. ECALL and unsupported instructions trap; no privileged features or extensions, no formal architectural certification.
+- ROM instruction predecode: the builder mechanically converts each instruction's opcode and fields into an immutable record. The font still executes all instructions, resolves all branches at runtime, reads/writes guest RAM and updates 32-bit register state. Predecode is a legitimate ROM-emulator optimization, not execution ahead of time. This also means writable executable memory / dynamic program loading is not implemented in v0.2.
+- 64 input bytes packed two 7-bit ASCII characters per F2DOT14 normalized axis.
+- 32 × 4 framebuffer. Four real row components compose the screen glyph; parent TrueType instructions collapse unlit pixel contours. This is standard TrueType composite-glyph construction, avoiding the maximum simple-outline contour count.
+- Bounded execution: maximum 4,096 guest steps in the shipped font. Exceeding the budget draws LIMIT; invalid guest operations draw FAULT. The font's guest budget does not override FreeType's own protection.
+
+## Guest virtual address map
+
+| Address | Device |
+|---|---|
+| 0x0000..0x0fff | 4 KiB read-only program ROM |
+| 0x1000..0x2fff | 8 KiB RAM, cleared each render |
+| 0x4000..0x4040 | 64-byte input and NUL |
+| 0x4100 | Write-only virtual UART |
+
+Loads/stores check full 32-bit calculated address, widths and alignment before reading or writing a mapped region. No guest pointer can access the host OS. The virtual UART accepts SB only; LF advances to the next row. The glyph's writable CPU state is reset on every render. ROM/predecode/bitmap tables are initialized in prep.
+
+The font uses stock standard TrueType instructions in fpgm, prep and glyf. No custom table or WASM. The renderer uses GETVARIATION; compatibility with engines lacking that instruction is intentionally not claimed. The actual C bytecode is not embedded as executable host machine code.
+
+## Build and tests
+
+### Font build (precompiled guest included)
 
     python build_font.py
     python verify.py
 
-The second command requires a native C compiler available as `gcc` (Apple Clang's gcc alias can be used). It builds the bundled original mini-rv32ima C reference engine, executes identical guest binaries, and compares the expected pixel grid with the actual hinted outline loaded in FreeType's pedantic mode. The font renderer never calls the reference emulator.
+verify.py uses a native C compiler (defaults to gcc, overridable via HOST_CC). It compiles the included upstream mini-rv32ima reference harness to compare actual font-rendered pixel geometry with the output of running the same RISC-V binaries natively in the reference emulator. It also validates independently specified shell outputs and destructive controls such as disabling hinting. The production renderer does not invoke this native reference.
 
-Optional independent compiler validation (requires libLLVM with RISC-V support; tested with libLLVM 19):
+### Recompile the guest C source
 
-    python verify.py --llvm
+Install Clang/LLVM with RISC-V target support and ld.lld. The release build was tested with Debian Clang and LLD 19.1.7. If tools aren't on PATH, specify their full paths:
 
-Set LLVM_LIBRARY if autodetection fails. The optional script accepts LLVM IR, uses LLVM's target machine C API to emit an ELF32 RISC-V object, extracts its relocation-free .text section, and loads the resulting binary into an otherwise identical font emulator.
+    RV_CLANG=/path/to/clang RV_LLD=/path/to/ld.lld ./build_guest.sh
+    python build_font.py
+    python verify.py
 
-Rebuild with a different, compatible freestanding flat guest:
+The linker script places initialized code/rodata in ROM and BSS in RAM; the startup assembly sets the guest stack pointer and calls the C shell. No libc or RISC-V M extension is required. The zip includes shell.elf, its flattened binary, and source.
 
-    python build_font.py --guest-bin new-guest.bin --output new-font.ttf
-    python render.py 'input' --font new-font.ttf
+### ISA tests
 
-The initial guest needs 10 RV32I instructions. The emulator supports ADDI, ADD, SUB, LBU, SB (UART only), BEQ, BNE, BLT, BGE, and EBREAK (halt). Unsupported instructions and invalid addresses trap. It implements small signed operands for this experiment, not all 32-bit overflow/bitwise semantics. New guests must obey the POC subset and memory map. A complete RV32I emulator is future work.
+    RV_CLANG=/path/to/clang RV_LLD=/path/to/ld.lld python isa_tests.py
 
-## Architecture
+This independently generates five assembly test binaries, links each, builds a font with exactly that guest, tests the code against known expected register/memory results, and compares its PASS pixel output with native mini-rv32ima. 168 focused checks passed. This is not the official RISC-V architectural test suite nor per-instruction register equivalence for every possible bit pattern. The checks cover wraparound, positive/negative comparisons, edge shifts, random bitwise values, immediate operations, signed/unsigned loads, byte/halfword/word stores, branches, x0, and procedure calls.
 
-- `fpgm` defines the CPU's step function: fetches the four bytes at the guest PC, decodes opcode/register/immediates, executes the implemented operation, and commits the result. It is approximately 1.1 KB of TrueType machine code.
-- `glyf` contains a screen glyph with 280 preallocated rectangular pixel contours. Its bytecode resets scratch state, initializes the guest binary and bitmap table, reads 8 variable axes using GETVARIATION, calls the step function with a fixed count of 128 guest instructions, and paints the UART output by collapsing unlit contours along the Y axis. There is no cross-glyph state.
-- 32 virtual registers plus PC and scratch values live in the font's TrueType storage area.
-- ROM and input are separate from host memory: guest address 0..511 holds the program; address 512..519 is the input; 520 is NUL. Loads are bounded below UART address 768, stores are permitted only at address 768 (virtual output).
-- The host is not the CPU: render.py loads a face and sets variation coordinates, calls FT_Load_Char and reads the glyph's resulting geometry. demo.html sets CSS font variation axes and relies on the browser's font engine to render.
-- No hidden or custom OpenType tables: the font uses normal fpgm, prep, glyf, fvar, gvar etc.
+### Alternative guests
 
-## Verification
+A different compatible flat, read-only program may be supplied:
 
-FreeType 2.13.3, Linux, pedantic mode (font errors are not silently ignored):
+    python build_font.py --guest program.bin --elf program.elf --output test.ttf
 
-- All 19 command cases matched native mini-rv32ima reference output at the pixel level.
-- A replacement 48-byte guest emitted RV32I without changing CPU logic. The existing CPU executed a different binary and the renderer drew its output.
-- The 24-byte LLVM-generated guest ran three different inputs and matched mini-rv32ima.
-- An infinite branch loop displayed TRAP rather than running unbounded (128 guest instructions maximum).
-- With hinting disabled the screen is entirely lit: 280/280 cells. This control proves the visible message is not a static stored outline.
-- 30 consecutive runs with fresh FreeType faces tested deterministic replay. Measured times are per-glyph load, not process or page load. See results.json.
-- Full table decompilation and checksums were verified with FontTools. This is not a CVE assessment or an exhaustive fuzzing exercise.
+If there is no corresponding ELF, pass --text-size with the number of executable bytes (a multiple of four). ROM must fit 4 KiB. Do not run arbitrary unreviewed programs/font files on an important workstation.
 
-Pillow's linked FreeType 2.14.3 also rendered `SUM=28` for the sum 7 input.
+## Verified measurements
+
+Linux, system FreeType 2.13.3 using FT_LOAD_PEDANTIC. See results.json and isa-results.json for exact run data.
+
+- 33 command/transcript tests, all matched expected output and the native C oracle at the pixel level.
+- 168 architectural checks across five separately compiled assembly guests, all passed in the font and reference emulator.
+- 20 repeated renders; median 3.168 ms for write/cat replay, maximum 4.111 ms.
+- 7 repeated/changed inputs on the same FreeType face including replay and reset checks: all passed, no old guest RAM leaked across renders.
+- Median 2.447 ms across 33 shell tests. The largest shell test executed 2,271 guest instructions. Actual timings are glyph load measurements, not process launch/browser page load.
+- 4,480/4,480 dots lit with hinting disabled; the visible shell output only exists when instructions run.
+- Illegal instruction and invalid negative PC faulted. Infinite branch loop printed LIMIT up to 4,096-step budget. FreeType rejected 8,192-step test with native execution-limit error 0x8b. We retain the default 4,096 and do not modify native engine limits.
+
+Infinite-loop benchmark (five renders per successful budget, full input initialization and screen rendering included):
+
+| Guest budget | Median glyph load | Result |
+|---:|---:|---|
+| 128 | 1.956 ms | bounded LIMIT |
+| 512 | 2.297 ms | bounded LIMIT |
+| 1024 | 2.776 ms | bounded LIMIT |
+| 2048 | 4.023 ms | bounded LIMIT |
+| 4096 | 6.322 ms | bounded LIMIT |
+| 8192 | not recorded | FreeType execution limit |
+
+Budget ceilings depend on guest instruction mix and engine configuration, not only on the nominal guest instruction count.
 
 ## Limitations and next steps
 
-- There is no arbitrary persistent shell session, filesystem, ELF loader, guest RAM write, general 32-bit arithmetic or full ISA conformance yet.
-- Input is transported through eight variation axes (one byte each). No portable GSUB → hint-VM dynamic text bridge was established.
-- Font hinting isn't guaranteed on every platform and FreeType can suppress horizontal hinting movements. Y-axis geometry worked in the tested interpreter. GETVARIATION is not available in all engines; this experimental font does not provide a fallback IDEF.
-- The test intentionally runs a bounded subset. No host file access, socket I/O, native system calls or actual operating-system instructions are exposed by the guest.
-- Next: implement lossless 32-bit arithmetic using limbs, full RV32I decoding and read/write RAM, differential per-instruction tests, more I/O buffer capacity, a freestanding C guest shell and deterministic replay of longer command transcripts.
+- Linux FreeType tested, not CoreText, DirectWrite, or browser engines. No fallback IDEF for unsupported GETVARIATION. This is an experimental font, not a general font conformance or vulnerability assessment.
+- This is a bare-metal single-process shell with finite RAM, a read-only predecoded ROM and tiny files/variables, not Linux or a POSIX shell. No executable loader, dynamic code, pipes, environment expansion or actual kernel yet.
+- 4,096 guest-step budget and 64-byte input are intentionally conservative. Some long or computationally heavy transcripts may display LIMIT. The result is clipped to four display rows.
+- Next: compact native instruction decode or invalidation of predecoded code for writable code, load/execute separate programs, a more realistic RAM filesystem, bounded paging of transcript/output, and broader tests on native font engines. A pure GSUB→hinting text input bridge remains open.
 
-## Project files
+## Files
 
-- RISC-Font-PoC.ttf: built main font.
-- build_font.py: generator and TrueType bytecode emitter; hand-translated core, not a general C compiler.
-- guest.py, guest.bin, guest.disasm.txt: original assembler/guest and raw RISC-V code.
-- bits.py: original simple 5×7 pixel patterns.
-- render.py: verified FreeType-only rendering host.
-- verify.py, reference.c, mini-rv32ima.h, LICENSE-mini-rv32ima: native reference tests.
-- llvm_guest.py, llvm-guest.ll, llvm-guest.o, llvm-guest.bin, llvm-guest.ttf: independent LLVM sample.
-- demo.html: browser demonstration, not tested.
-- results.json, test-log.txt, execution-evidence.png, SHA256SUMS: measured results and visual evidence.
+- RISC-Font-v02.ttf: ready-built font.
+- shell.c / startup.S / link.ld / build_guest.sh / shell.elf / shell.bin: compiled shell and reproducible build.
+- build_font.py / ttasm.py / bits.py: font and CPU code generator.
+- render.py / terminal.py / demo.html: FreeType and optional browser frontends.
+- verify.py / isa_tests.py / reference.c / mini-rv32ima.h: regression and native reference testing.
+- results.json / isa-results.json / test-log.txt / isa-test-log.txt / execution-evidence.png / SHA256SUMS: execution and measurement evidence.
 
-## Attribution
-
-The included reference header is Charles Lohr's mini-rv32ima, https://github.com/cnlohr/mini-rv32ima, MIT/BSD/CC0 terms per the header; the upstream MIT license file is provided. The font emulator is an independently generated, limited architecture port, not a literal translation of all of mini-rv32ima. The upstream emulator is used as a native comparator; its C code is not embedded in the font.
-
-Related prior projects: Shellvetica (https://eieio.games/shellvetica/) and TTF-DOOM (https://github.com/4RH1T3CT0R7/ttf-doom). This project does not reuse their font data. No claim of first publication or novel patentability is made.
+The original mini-rv32ima reference header by Charles Lohr (https://github.com/cnlohr/mini-rv32ima) is redistributed with its upstream MIT license; its C code is not in the font. The font's CPU instruction implementation is a custom TrueType implementation which uses mini-rv32ima as an independent native reference. Inspired by Shellvetica and TTF-DOOM. No third-party font artwork was copied.

@@ -1,211 +1,296 @@
-"""RISC.ttf experimental font: genuine RV32I-subset fetch/decode/execute in TT bytecode."""
+"""RISC.ttf v0.2: compiler-generated RV32I guest, stock TT interpreter.
+
+Immutable instructions are mechanically predecoded at font-build time. The guest
+binary remains mapped as ROM for reads. At render time the VM alone branches,
+updates registers and memory, and operates the virtual UART. No shell parsing,
+guest execution, or output computation happens in the font builder or renderer.
+"""
+import argparse,struct
 from pathlib import Path
-import argparse
+from collections import Counter
 from fontTools.fontBuilder import FontBuilder
 from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.ttLib import newTable
-from fontTools.ttLib.tables.ttProgram import Program, opcodeDict
-from guest import assemble
+from ttasm import *
 from bits import rows
 
-# Storage slots: 0..31 registers, 32..63 scratch, 64..71 output,
-# 128..895 guest byte memory, 1024..1919 bitmap data.
-RAM=128; INPUT=512; UART=768; OUT=64; NOUT=8; BITMAP=1024
-PC=32; STOP=33; OCOUNT=34; NEXT=35; B0=36; B1=37; B2=38; B3=39
-OP=40; RD=41; F3=42; R1=43; R2=44; F7=45; IMM=46; V=47; A=48; B=49
-ADDR=50; ROW=51; STATUS=52; CYCLES=53
-RUN_LIMIT=128
-# The CPU intentionally implements a small subset of RV32I for small operands.
-# Data/addresses are bounded by the guest memory map. Unknown/malformed
-# instructions and out-of-range accesses set STOP=1, STATUS=2.
-parser=argparse.ArgumentParser()
-parser.add_argument('--guest-bin',type=Path,help='Alternative preassembled RV32I-subset binary')
-parser.add_argument('--output',type=Path,default=Path('RISC-Font-PoC.ttf'))
-args=parser.parse_args()
-GUEST,LISTING=assemble()
-if args.guest_bin:
-    GUEST=args.guest_bin.read_bytes()
-    if not 0<len(GUEST)<512 or len(GUEST)%4:
-        parser.error('guest must have 1..127 aligned instructions (4 bytes each)')
+COLS,ROWS=32,4
+NOUT=COLS*ROWS
+MAX_INPUT=64
+ROM_END=0x1000; RAM_START=0x1000; RAM_END=0x3000
+INPUT=0x4000; UART=0x4100
+MEM=256; DECODE=17000; STRIDE=7; BITMAP=24200; LUT=25200
+OUT=128
+# Two 16-bit limbs per 32-bit register. 0..31 low, 32..63 high.
+PC,STOP,STATUS,CYCLES,NEXT,PTR,RD,R1,R2,IL,IH,OFF,AL,AH,BL,BH,VL,VH,ADR,ADH,T0,T1,T2,MODE,BITBASE,BITA,BITB,BITRES,BITMUL,CURSOR,CELL,ROWIDX,PIX,POINT,CHAR,ROWVAL,CLEARPTR,SHIFT=range(64,102)
+SLOT_MAX=26000
+STEP=1; BLOCK=2; CLEAR64=3; PIXEL=4; PAINTCELL=5; BITS=6; SH_ONE=7
+OP_NAMES='ILLEGAL ADD SUB SLL SLT SLTU XOR SRL SRA OR AND LUI AUIPC JAL JALR BEQ BNE BLT BGE BLTU BGEU LB LH LW LBU LHU SB SH SW FENCE EBREAK'.split()
+OPS={name:16+i for i,name in enumerate(OP_NAMES)}
+F3_ALU={0:'ADD',1:'SLL',2:'SLT',3:'SLTU',4:'XOR',5:'SRL',6:'OR',7:'AND'}
 
-codes={v[0]:k for k,v in opcodeDict.items() if v[1]==0}
-class Expr:
-    def __init__(self,code): self.code=code
-    def bin(self,b,op): return Expr(self.code+ex(b).code+[codes[op]])
-    def __add__(self,b): return self.bin(b,'ADD')
-    def __radd__(self,b): return ex(b)+self
-    def __sub__(self,b): return self.bin(b,'SUB')
-    def __rsub__(self,b): return ex(b)-self
-    def eq(self,b): return self.bin(b,'EQ')
-    def ne(self,b): return self.bin(b,'NEQ')
-    def lt(self,b): return self.bin(b,'LT')
-    def ge(self,b): return self.bin(b,'GTEQ')
-    def and_(self,b): return self.bin(b,'AND')
-    def or_(self,b): return self.bin(b,'OR')
-    def not_(self): return Expr(self.code+[codes['NOT']])
-    def mul(self,n): return self.bin(n*64,'MUL')
-    def q(self,n):
-        # Exact for nonnegative 8-bit values and power-of-two n<=64.
-        # DIV gives F26.6 quotient; FLOOR clears low 6 bits then second
-        # division restores an integer.
-        if n==128:return self.ge(128)
-        return Expr(self.code+push(n)+[codes['DIV'],codes['FLOOR']]+push(4096)+[codes['DIV']])
-    def mod(self,n): return self-self.q(n).mul(n)
-def push(n):
-    if 0<=n<=255:return [0xb0,n]
-    if -32768<=n<=32767:return [0xb8,(n>>8)&255,n&255]
-    assert n>=0
-    h,l=divmod(n,256)
-    return push(h)+push(16384)+[codes['MUL']]+push(l)+[codes['ADD']]
-def ex(n): return n if isinstance(n,Expr) else Expr(push(n))
-def read(n): return Expr(ex(n).code+[codes['RS']])
-class Emitter:
-    def __init__(self):self.code=[]
-    def put(self,*items):
-        for a in items:
-            if isinstance(a,str):self.code.append(codes[a])
-            elif isinstance(a,Expr):self.code.extend(a.code)
-            else:self.code.extend(push(a))
-    def ws(self,n,v): self.put(ex(n),ex(v),'WS')
-    def iff(self,cond,yes,no=None):
-        self.put(cond,'IF'); yes()
-        if no is not None:self.put('ELSE');no()
-        self.put('EIF')
-    def cases(self,cond,items,default):
-        if not items:default(); return
-        a,body=items[0]
-        self.iff(cond.eq(a),body,lambda:self.cases(cond,items[1:],default))
-    def call(self,f): self.put(f,'CALL')
-    def fdef(self,n,body): self.put(n,'FDEF');body();self.put('ENDF')
-    def program(self):
-        p=Program();p.fromBytecode(self.code);return p
+def sx(v,b):return v-(1<<b) if v&(1<<(b-1)) else v
+def decode(w):
+    op=w&127;rd=(w>>7)&31;f3=(w>>12)&7;r1=(w>>15)&31;r2=(w>>20)&31;f7=w>>25
+    name='ILLEGAL';imm=0;isimm=0
+    if op in (0x13,0x33):
+        name=F3_ALU[f3]
+        if op==0x13:
+            isimm=1;imm=sx(w>>20,12)
+            if f3 in (1,5):
+                imm=r2
+                if f7==32 and f3==5:name='SRA'
+                elif f7!=0:name='ILLEGAL'
+        else:
+            if f3==0 and f7==32:name='SUB'
+            elif f3==5 and f7==32:name='SRA'
+            elif f7!=0:name='ILLEGAL'
+    elif op==0x37:name='LUI';imm=w&0xfffff000
+    elif op==0x17:name='AUIPC';imm=w&0xfffff000
+    elif op==0x6f:name='JAL';imm=sx(((w>>31)<<20)|(((w>>21)&1023)<<1)|(((w>>20)&1)<<11)|(w&0xff000),21)
+    elif op==0x67 and f3==0:name='JALR';imm=sx(w>>20,12)
+    elif op==0x63:
+        name={0:'BEQ',1:'BNE',4:'BLT',5:'BGE',6:'BLTU',7:'BGEU'}.get(f3,'ILLEGAL')
+        imm=sx(((w>>31)<<12)|(((w>>25)&63)<<5)|(((w>>8)&15)<<1)|(((w>>7)&1)<<11),13)
+    elif op==3:name={0:'LB',1:'LH',2:'LW',4:'LBU',5:'LHU'}.get(f3,'ILLEGAL');imm=sx(w>>20,12)
+    elif op==35:name={0:'SB',1:'SH',2:'SW'}.get(f3,'ILLEGAL');imm=sx(((w>>25)<<5)|rd,12)
+    elif op==0x0f and f3==0:name='FENCE'
+    elif w==0x00100073:name='EBREAK'
+    # Record: dispatch function, rd, rs1, rs2, two immediate limbs, operand mode.
+    return name,(OPS[name],rd,r1,r2,imm&65535,(imm>>16)&65535,isimm)
+def elf_text_size(path):
+    b=Path(path).read_bytes();assert b[:6]==b'\x7fELF\x01\x01'
+    off=struct.unpack_from('<I',b,32)[0];sz,n,ns=struct.unpack_from('<3H',b,46)
+    sec=[struct.unpack_from('<10I',b,off+i*sz) for i in range(n)]
+    s=sec[ns];names=b[s[4]:s[4]+s[5]]
+    return next(s[5] for s in sec if names[s[0]:].split(b'\0',1)[0]==b'.text')
+parser=argparse.ArgumentParser()
+parser.add_argument('--guest',default='shell.bin');parser.add_argument('--elf',default='shell.elf')
+parser.add_argument('--text-size',type=int)
+parser.add_argument('--budget',type=int,default=4096)
+parser.add_argument('--output',default='RISC-Font-v02.ttf')
+args=parser.parse_args()
+GUEST=Path(args.guest).read_bytes(); TEXT=args.text_size or elf_text_size(args.elf); BUDGET=args.budget
+assert 0<TEXT<=len(GUEST)<ROM_END and TEXT%4==0 and 1<=BUDGET<=8192
+decoded=[decode(struct.unpack_from('<I',GUEST,i)[0]) for i in range(0,TEXT,4)]
+print('ROM',len(GUEST),'text',TEXT,'opcodes',dict(Counter(x[0] for x in decoded)))
 
 e=Emitter()
 def stop(code=2):e.ws(STOP,1);e.ws(STATUS,code)
-def writeback():
-    e.iff(read(RD).ne(0),lambda:e.ws(read(RD),read(V)))
-def sext(slot,threshold,mod):
-    e.iff(read(slot).ge(threshold),lambda:e.ws(slot,read(slot)-mod))
-def iimm():e.ws(IMM,read(B2).q(16)+read(B3).mul(16));sext(IMM,2048,4096)
-def addi():
+def wb():
+    e.iff(read(RD).ne(0),lambda:(e.ws(read(RD),read(VL)),e.ws(32+read(RD),read(VH))))
+def norm_add(lo,hi):
+    def carry():e.ws(lo,read(lo)-65536);e.ws(hi,read(hi)+1)
+    e.iff(read(lo).ge(65536),carry)
+    e.iff(read(hi).ge(65536),lambda:e.ws(hi,read(hi)-65536))
+def norm_sub(lo,hi):
+    def borrow():e.ws(lo,read(lo)+65536);e.ws(hi,read(hi)-1)
+    e.iff(read(lo).lt(0),borrow)
+    e.iff(read(hi).lt(0),lambda:e.ws(hi,read(hi)+65536))
+def add():e.ws(VL,read(AL)+read(BL));e.ws(VH,read(AH)+read(BH));norm_add(VL,VH);wb()
+def sub():e.ws(VL,read(AL)-read(BL));e.ws(VH,read(AH)-read(BH));norm_sub(VL,VH);wb()
+def ult():return read(AH).lt(read(BH)).or_(read(AH).eq(read(BH)).and_(read(AL).lt(read(BL))))
+def slt():
+    # For same sign, unsigned comparison is sufficient; differing signs need signed ordering.
+    return read(AH).ge(32768).and_(read(BH).lt(32768)).or_(read(AH).ge(32768).eq(read(BH).ge(32768)).and_(ult()))
+def equal():return read(AL).eq(read(BL)).and_(read(AH).eq(read(BH)))
+def cmp(cond):e.ws(VL,cond());e.ws(VH,0);wb()
+def bit_chunk():
+    # nibble lookup; update coefficient exactly as an integer
+    e.ws(T0,read(BITA).mod(16).mul(16)+read(BITB).mod(16))
+    # BITMUL is 1, 16, 256, 4096; TT MUL divides by 64.
+    e.ws(BITRES,read(BITRES)+read(read(BITBASE)+read(T0)).bin(read(BITMUL).mul(64),'MUL'))
+    e.ws(BITA,read(BITA).q(16));e.ws(BITB,read(BITB).q(16));e.ws(BITMUL,read(BITMUL).mul(16))
+def bitop(idx):
+    e.ws(BITBASE,LUT+idx*256)
+    for a,b,v in [(AL,BL,VL),(AH,BH,VH)]:
+        e.ws(BITA,read(a));e.ws(BITB,read(b));e.ws(BITRES,0);e.ws(BITMUL,1)
+        for _ in range(4):e.call(BITS)
+        e.ws(v,read(BITRES))
+    wb()
+def shift_one():
+    def left():
+        e.ws(VL,read(VL).mul(2));e.ws(VH,read(VH).mul(2));norm_add(VL,VH)
+    def right():
+        e.ws(T0,read(VH).mod(2));e.ws(T1,read(VH).ge(32768))
+        e.ws(VL,read(VL).q(2)+read(T0).mul(32768));e.ws(VH,read(VH).q(2))
+        e.iff(read(MODE).eq(2).and_(read(T1)),lambda:e.ws(VH,read(VH)+32768))
+    e.iff(read(MODE).eq(0),left,right)
+def shift(mode):
+    e.ws(VL,read(AL));e.ws(VH,read(AH));e.ws(MODE,mode);e.ws(SHIFT,read(BL).mod(32))
+    e.iff(read(SHIFT).ne(0),lambda:e.loop(read(SHIFT),SH_ONE));wb()
+def lui():e.ws(VL,read(IL));e.ws(VH,read(IH));wb()
+def auipc():e.ws(VL,read(IL)+read(PC));e.ws(VH,read(IH));norm_add(VL,VH);wb()
+def address():
+    e.ws(ADR,read(AL)+read(IL));e.ws(ADH,read(AH)+read(IH));norm_add(ADR,ADH)
+def signed_off():
+    e.ws(OFF,read(IL));e.iff(read(IH).eq(65535),lambda:e.ws(OFF,read(OFF)-65536))
+def link():
+    e.ws(VL,read(PC)+4);e.ws(VH,0);wb()
+def jal():
+    # JAL offsets used in this ROM fit within signed 16-bit. Reject others
+    # explicitly rather than truncating a 21-bit offset.
+    e.iff(read(IH).eq(0).or_(read(IH).eq(65535)),lambda:(signed_off(),e.ws(NEXT,read(PC)+read(OFF)),link()),stop)
+def jalr():
+    address()
+    e.iff(read(ADH).eq(0),lambda:(e.ws(NEXT,read(ADR)-read(ADR).mod(2)),link()),stop)
+def branch(cond):
+    def take():signed_off();e.ws(NEXT,read(PC)+read(OFF))
+    e.iff(cond(),take)
+def loadop(n,signed=False):
+    address()
+    valid=(read(ADH).eq(0).and_(
+        read(ADR).lt(ROM_END-n+1).or_(read(ADR).ge(RAM_START).and_(read(ADR).lt(RAM_END-n+1))).or_(read(ADR).ge(INPUT).and_(read(ADR).lt(INPUT+MAX_INPUT+2-n)))))
+    if n>1:valid=valid.and_(read(ADR).mod(n).eq(0))
     def body():
-        iimm();e.ws(V,read(A)+read(IMM));writeback()
-    e.iff(read(F3).eq(0),body,stop)
-def load():
-    def ok():
-        iimm();e.ws(ADDR,read(A)+read(IMM))
-        # Only the virtual guest byte-memory region is accessible.
-        e.iff(read(ADDR).ge(0).and_(read(ADDR).lt(UART)),
-              lambda:(e.ws(V,read(RAM+read(ADDR))),writeback()),stop)
-    e.iff(read(F3).eq(4),ok,stop)
-def store():
-    def ok():
-        e.ws(IMM,read(RD)+read(F7).mul(32));sext(IMM,2048,4096)
-        e.ws(ADDR,read(A)+read(IMM))
-        def output():
-            e.iff(read(OCOUNT).lt(NOUT).and_(read(B).ge(0)).and_(read(B).lt(128)),
-                  lambda:(e.ws(OUT+read(OCOUNT),read(B)),e.ws(OCOUNT,read(OCOUNT)+1)),stop)
-        # The initial POC has read-only guest code+input, with UART as sole write device.
-        e.iff(read(ADDR).eq(UART),output,stop)
-    e.iff(read(F3).eq(0),ok,stop)
-def alu():
-    def doadd(): e.ws(V,read(A)+read(B));writeback()
-    def dosub(): e.ws(V,read(A)-read(B));writeback()
-    e.iff(read(F3).eq(0),
-          lambda:e.cases(read(F7),[(0,doadd),(32,dosub)],stop),stop)
-def branch():
-    e.ws(IMM,read(B1).mod(16).mul(2)+read(B0).q(128).mul(2048)+read(B3).mod(128).q(2).mul(32)+read(B3).q(128).mul(4096))
-    sext(IMM,4096,8192)
-    def taken():e.ws(NEXT,read(PC)+read(IMM))
-    e.cases(read(F3),[(0,lambda:e.iff(read(A).eq(read(B)),taken)),
-                       (1,lambda:e.iff(read(A).ne(read(B)),taken)),
-                       (4,lambda:e.iff(read(A).lt(read(B)),taken)),
-                       (5,lambda:e.iff(read(A).ge(read(B)),taken))],stop)
-def system():
-    e.iff(read(B0).eq(0x73).and_(read(B1).eq(0)).and_(read(B2).eq(0x10)).and_(read(B3).eq(0)),lambda:stop(1),stop)
+        e.ws(VL,read(MEM+read(ADR)));e.ws(VH,0)
+        if n>=2:e.ws(VL,read(VL)+read(MEM+read(ADR)+1).mul(256))
+        if n==4:e.ws(VH,read(MEM+read(ADR)+2)+read(MEM+read(ADR)+3).mul(256))
+        if signed and n==1:e.iff(read(VL).ge(128),lambda:(e.ws(VL,read(VL)+65280),e.ws(VH,65535)))
+        if signed and n==2:e.iff(read(VL).ge(32768),lambda:e.ws(VH,65535))
+        wb()
+    e.iff(valid,body,stop)
+def uart():
+    # newline advances to the beginning of the next row. Outside the display
+    # the VM continues (screen output is clipped, not executed by host).
+    e.ws(T0,read(BL).mod(256))
+    def nl():e.ws(CURSOR,read(CURSOR).q(COLS).mul(COLS)+COLS)
+    def char():
+        e.iff(read(CURSOR).lt(NOUT),lambda:(e.ws(OUT+read(CURSOR),read(T0)),e.ws(CURSOR,read(CURSOR)+1)))
+    e.iff(read(T0).eq(10),nl,char)
+def storeop(n):
+    address()
+    valid=read(ADH).eq(0).and_(read(ADR).ge(RAM_START)).and_(read(ADR).lt(RAM_END-n+1))
+    if n>1:valid=valid.and_(read(ADR).mod(n).eq(0))
+    def body():
+        e.ws(MEM+read(ADR),read(BL).mod(256))
+        if n>=2:e.ws(MEM+read(ADR)+1,read(BL).q(256))
+        if n==4:
+            e.ws(MEM+read(ADR)+2,read(BH).mod(256));e.ws(MEM+read(ADR)+3,read(BH).q(256))
+    def notram():
+        if n==1:e.iff(read(ADH).eq(0).and_(read(ADR).eq(UART)),uart,stop)
+        else:stop()
+    e.iff(valid,body,notram)
 def step():
-    def active():
-        def valid():
-            e.ws(CYCLES,read(CYCLES)+1)
-            for i,b in enumerate([B0,B1,B2,B3]): e.ws(b,read(RAM+read(PC)+i))
-            e.ws(OP,read(B0).mod(128))
-            e.ws(RD,read(B0).q(128)+read(B1).mod(16).mul(2))
-            e.ws(F3,read(B1).q(16).mod(8))
-            e.ws(R1,read(B1).q(128)+read(B2).mod(16).mul(2))
-            e.ws(R2,read(B2).q(16)+read(B3).mod(2).mul(16))
-            e.ws(F7,read(B3).q(2))
-            e.ws(A,read(read(R1)));e.ws(B,read(read(R2)))
-            e.ws(NEXT,read(PC)+4)
-            e.cases(read(OP),[(0x13,addi),(0x03,load),(0x23,store),(0x33,alu),(0x63,branch),(0x73,system)],stop)
-            e.ws(PC,read(NEXT))
-        e.iff(read(PC).ge(0).and_(read(PC).lt(len(GUEST))).and_(read(PC).mod(4).eq(0)),valid,stop)
-    e.iff(read(STOP).eq(0),active)
-e.fdef(0,step)
-fpgm=e.program()
-# Glyph program: reset state deterministically, load program and glyph variations.
-g=Emitter()
-for slot in list(range(54))+list(range(OUT,OUT+NOUT)):
-    g.ws(slot,0)
-for i,b in enumerate(GUEST):g.ws(RAM+i,b)
-# Bit rows, initialized once per glyph so no cross-glyph state is required.
-for c in range(128):
-    for row,n in enumerate(rows(c)):g.ws(BITMAP+c*7+row,n)
-# GETVARIATION pushes normalized F2DOT14 coords from each axis (0..16384),
-# each char axis is configured 0..128. Encoding n therefore yields n*128.
-g.code.append(0x91)
-for i in reversed(range(8)):
-    # top is next axis coord; divide by 128 exactly (divisor=128*64).
-    g.put(8192,'DIV',RAM+INPUT+i,'SWAP','WS')
-g.ws(RAM+INPUT+8,0)
-def default_input():
-    for i,b in enumerate(b'sum 5\0'):g.ws(RAM+INPUT+i,b)
-g.iff(read(RAM+INPUT).eq(0),default_input)
-# Budgeted LOOPCALL: count, function number. Guest never controls the budget.
-g.put(RUN_LIMIT,0,'LOOPCALL')
-# Render explicit trap/budget indication, rather than claiming partial output valid.
-def error_display():
-    for i,c in enumerate(b'TRAP'):g.ws(OUT+i,c)
-    for i in range(4,NOUT):g.ws(OUT+i,0)
-g.iff(read(STATUS).ne(1),error_display)
-
-# Eight 5x7 bitmap cells of preallocated rectangles. TT instructions collapse
-# rectangles corresponding to zero bits; actual pixel pattern is guest output.
-g.code.append(0x00) # SVTCA[y]
-g.put(0,'SCANCTRL')
-pen=TTGlyphPen(None)
-p=0
-for char in range(NOUT):
+    def valid():
+        e.ws(CYCLES,read(CYCLES)+1)
+        e.ws(PTR,DECODE+read(PC).q(4).mul(STRIDE))
+        for i,s in [(1,RD),(2,R1),(3,R2),(4,IL),(5,IH),(6,MODE)]:e.ws(s,read(read(PTR)+i))
+        e.ws(AL,read(read(R1)));e.ws(AH,read(32+read(R1)))
+        def imm():e.ws(BL,read(IL));e.ws(BH,read(IH))
+        def reg():e.ws(BL,read(read(R2)));e.ws(BH,read(32+read(R2)))
+        e.iff(read(MODE).eq(1),imm,reg)
+        e.ws(NEXT,read(PC)+4)
+        e.call(read(read(PTR))) # dispatch only to statically decoded opcode handler
+        e.ws(PC,read(NEXT))
+    e.iff(read(STOP).eq(0),lambda:e.iff(read(PC).ge(0).and_(read(PC).lt(TEXT)).and_(read(PC).mod(4).eq(0)),valid,stop))
+def block():e.iff(read(STOP).eq(0),lambda:e.loop(128,STEP))
+def clear64():
+    for i in range(64):e.ws(read(CLEARPTR)+i,0)
+    e.ws(CLEARPTR,read(CLEARPTR)+64)
+def pixel():
+    def hide():
+        e.put(read(POINT)+2,read(POINT),Expr([0x46]),'SCFS')
+        e.put(read(POINT)+3,read(POINT),Expr([0x46]),'SCFS')
+    e.iff(read(ROWVAL).ge(16),lambda:e.ws(ROWVAL,read(ROWVAL)-16),hide)
+    e.ws(ROWVAL,read(ROWVAL).mul(2));e.ws(POINT,read(POINT)+4)
+def paintcell():
+    e.ws(CHAR,read(OUT+read(CELL)))
+    e.iff(read(CHAR).ge(128),lambda:e.ws(CHAR,ord('?')))
     for row in range(7):
-        g.ws(ROW,read(BITMAP+read(OUT+char).mul(7)+row))
+        e.ws(ROWVAL,read(BITMAP+read(CHAR).mul(7)+row))
+        for col in range(5):e.call(PIXEL)
+    e.ws(CELL,read(CELL)+1)
+
+for n,func in [(STEP,step),(BLOCK,block),(CLEAR64,clear64),(PIXEL,pixel),(PAINTCELL,paintcell),(BITS,bit_chunk),(SH_ONE,shift_one)]:
+    e.fdef(n,func)
+funcs={'ILLEGAL':stop,'ADD':add,'SUB':sub,'SLL':lambda:shift(0),'SLT':lambda:cmp(slt),'SLTU':lambda:cmp(ult),'XOR':lambda:bitop(1),
+'SRL':lambda:shift(1),'SRA':lambda:shift(2),'OR':lambda:bitop(2),'AND':lambda:bitop(0),'LUI':lui,'AUIPC':auipc,'JAL':jal,'JALR':jalr,
+'BEQ':lambda:branch(equal),'BNE':lambda:branch(lambda:equal().not_()),'BLT':lambda:branch(slt),'BGE':lambda:branch(lambda:slt().not_()),
+'BLTU':lambda:branch(ult),'BGEU':lambda:branch(lambda:ult().not_()),'LB':lambda:loadop(1,True),'LH':lambda:loadop(2,True),
+'LW':lambda:loadop(4),'LBU':lambda:loadop(1),'LHU':lambda:loadop(2),'SB':lambda:storeop(1),'SH':lambda:storeop(2),
+'SW':lambda:storeop(4),'FENCE':lambda:None,'EBREAK':lambda:stop(1)}
+for op,n in OPS.items():e.fdef(n,funcs[op])
+
+# Prep installs only immutable ROM/cache/tables. Glyph resets all writable state.
+prep=Emitter()
+for i,b in enumerate(GUEST):prep.ws(MEM+i,b)
+for i,(_,rec) in enumerate(decoded):
+    for j,x in enumerate(rec):prep.ws(DECODE+i*STRIDE+j,x)
+for c in range(128):
+    for r,x in enumerate(rows(c)):prep.ws(BITMAP+c*7+r,x)
+for j,fn in enumerate([lambda a,b:a&b,lambda a,b:a^b,lambda a,b:a|b]):
+    for a in range(16):
+        for b in range(16):prep.ws(LUT+j*256+a*16+b,fn(a,b))
+
+g=Emitter()
+for i in range(128+NOUT):g.ws(i,0)
+g.ws(CLEARPTR,MEM+RAM_START);g.loop((RAM_END-RAM_START)//64,CLEAR64)
+# 32 normalized F2DOT14 coordinates, each containing two seven-bit ASCII bytes.
+# Axes have range 0..16384, so packed coordinate is literally the 14-bit integer.
+g.code.append(0x91)
+for i in reversed(range(MAX_INPUT//2)):
+    g.put(T0,'SWAP','WS')
+    g.ws(T1,read(T0).q(128))
+    g.ws(MEM+INPUT+2*i,read(T1));g.ws(MEM+INPUT+2*i+1,read(T0)-read(T1).mul(128))
+g.ws(MEM+INPUT+MAX_INPUT,0)
+for _ in range(BUDGET//128):g.call(BLOCK)
+if BUDGET%128:g.iff(read(STOP).eq(0),lambda:g.loop(BUDGET%128,STEP))
+
+# Display clear diagnostic on fault/timeout; include PC as four hex digits.
+def diagnostic():
+    for i in range(NOUT):g.ws(OUT+i,0)
+    def prefix(s):
+        for i,c in enumerate(s.encode()):g.ws(OUT+i,c)
+    g.iff(read(STATUS).eq(2),lambda:prefix('FAULT '),lambda:prefix('LIMIT '))
+    g.ws(T2,read(PC));g.iff(read(T2).lt(0),lambda:g.ws(T2,read(T2)+65536))
+    for i,d in enumerate([4096,256,16,1]):
+        g.ws(T0,read(T2).q(d).mod(16))
+        g.iff(read(T0).lt(10),lambda i=i:g.ws(OUT+6+i,read(T0)+48),lambda i=i:g.ws(OUT+6+i,read(T0)+55))
+g.iff(read(STATUS).ne(1),diagnostic)
+g.code.append(0x00) # SVTCA[y]; hint movement along vertical axis is supported.
+g.put(0,'SCANCTRL');g.ws(CELL,0);g.ws(POINT,0);g.loop(NOUT,PAINTCELL)
+
+def rect(p,x,y,w=80,h=80):
+    p.moveTo((x,y));p.lineTo((x+w,y));p.lineTo((x+w,y+h));p.lineTo((x,y+h));p.closePath()
+def make_row():
+    p=TTGlyphPen(None)
+    for i in range(COLS):
+        for row in range(7):
+            for col in range(5):
+                x=20+(i*6+col)*100;y=30+(6-row)*100
+                rect(p,x,y)
+    return p.glyph()
+rowglyph=make_row()
+def make_screen():
+    # Composite of four genuine row outlines. FreeType limits a simple outline
+    # to <4095 contours; separate components are the ordinary TrueType way to
+    # assemble repeated artwork. Parent instructions apply to all row points.
+    p=TTGlyphPen({'row':rowglyph})
+    for i in range(ROWS):p.addComponent('row',(1,0,0,1,0,(ROWS-1-i)*800))
+    glyph=p.glyph();glyph.program=g.program();return glyph
+# Real printable ASCII glyphs provide a normal bitmap font alphabet alongside
+# the dedicated PUA screen glyph, not placeholder glyphs.
+glyphs={'.notdef':TTGlyphPen(None).glyph(),'row':rowglyph,'screen':make_screen()}
+cmap={0xe000:'screen'}
+metrics={'.notdef':(600,0),'row':(COLS*600+20,20),'screen':(COLS*600+20,20)}
+for c in range(32,127):
+    pen=TTGlyphPen(None)
+    for r,mask in enumerate(rows(c)):
         for col in range(5):
-            x=20+(char*6+col)*100;y=30+(6-row)*100
-            pen.moveTo((x,y));pen.lineTo((x+80,y));pen.lineTo((x+80,y+80));pen.lineTo((x,y+80));pen.closePath()
-            def hide(p=p):
-                # Read bottom edge current coordinate; set top points to it.
-                # Set entire contour to zero area. (Y movement works in FreeType v40.)
-                g.put(p+3, p, Expr([0x46]), 'SCFS')
-                g.put(p+2, p, Expr([0x46]), 'SCFS')
-            g.iff(read(ROW).q(2**(4-col)).mod(2).eq(0),hide)
-            p+=4
-glyph=pen.glyph();glyph.program=g.program()
-blank=TTGlyphPen(None).glyph()
+            if mask&(1<<(4-col)):rect(pen,20+col*100,30+(6-r)*100)
+    n=f'uni{c:04X}';glyphs[n]=pen.glyph();metrics[n]=(600,20);cmap[c]=n
 fb=FontBuilder(1000,isTTF=True)
-fb.setupGlyphOrder(['.notdef','screen'])
-fb.setupCharacterMap({ord('A'):'screen'})
-fb.setupGlyf({'.notdef':blank,'screen':glyph})
-fb.setupHorizontalMetrics({'.notdef':(500,0),'screen':(4820,20)})
-fb.setupHorizontalHeader(ascent=800,descent=-200)
-fb.setupNameTable({'familyName':'RISC Font PoC','styleName':'Regular','uniqueFontIdentifier':'RISCFontPOC-0.1','fullName':'RISC Font PoC','psName':'RISCFontPOC'})
-fb.setupOS2(sTypoAscender=800,sTypoDescender=-200,usWinAscent=800,usWinDescent=200)
-fb.setupPost()
-fb.setupMaxp()
-fb.setupFvar([(f'C{i:03}',0,0,128,f'Input byte {i}') for i in range(8)],[])
+fb.setupGlyphOrder(list(glyphs));fb.setupCharacterMap(cmap);fb.setupGlyf(glyphs)
+fb.setupHorizontalMetrics(metrics);fb.setupHorizontalHeader(ascent=3300,descent=-200)
+fb.setupNameTable({'familyName':'RISC Font v02','styleName':'Regular','uniqueFontIdentifier':'RISCFont-v02','fullName':'RISC Font v02','psName':'RISCFont-v02'})
+fb.setupOS2(sTypoAscender=3300,sTypoDescender=-200,usWinAscent=3300,usWinDescent=200)
+fb.setupPost();fb.setupMaxp()
+fb.setupFvar([(f'C{i:03}',0,0,16384,f'Input pair {i}') for i in range(MAX_INPUT//2)],[])
 fb.setupGvar({})
-t=newTable('fpgm');t.program=fpgm;fb.font['fpgm']=t
-# PREP initializes nothing; the glyph fully resets on each evaluation.
-t=newTable('prep');t.program=Program();t.program.fromBytecode([]);fb.font['prep']=t
-maxp=fb.font['maxp'];maxp.maxStorage=1920;maxp.maxFunctionDefs=1;maxp.maxStackElements=128;maxp.maxZones=2;maxp.maxTwilightPoints=0;maxp.maxInstructionDefs=0;maxp.maxSizeOfInstructions=len(g.code)
+for tag,em in [('fpgm',e),('prep',prep)]:
+    t=newTable(tag);t.program=em.program();fb.font[tag]=t
+maxp=fb.font['maxp'];maxp.maxStorage=SLOT_MAX;maxp.maxFunctionDefs=max(OPS.values())+1
+maxp.maxStackElements=256;maxp.maxZones=2;maxp.maxTwilightPoints=0;maxp.maxInstructionDefs=0;maxp.maxSizeOfInstructions=len(g.code)
 fb.save(args.output)
-if not args.guest_bin:
-    Path('guest.bin').write_bytes(GUEST);Path('guest.disasm.txt').write_text(LISTING)
-print('fpgm bytecode',len(e.code),'glyph bytecode',len(g.code),'font',args.output.stat().st_size)
+print('bytecode fpgm/prep/glyph',len(e.code),len(prep.code),len(g.code),'file',Path(args.output).stat().st_size,'budget',BUDGET)

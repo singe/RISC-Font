@@ -1,57 +1,94 @@
-"""Compare the actual font-rendered pixels with mini-rv32ima native reference output."""
-import json, subprocess, sys, tempfile, struct, statistics
+"""Verify stock FreeType's rendered pixel geometry against native mini-rv32ima."""
+import json, subprocess, sys, tempfile, struct, statistics, os, shutil
 from pathlib import Path
-from bits import rows
-from render import run
+from bits import rows,PAT
+from render import run,Session
 ROOT=Path(__file__).resolve().parent
+COLS,ROWS=32,4
+def screen_bytes(out):
+    cursor=0; screen=bytearray(COLS*ROWS)
+    for c in out:
+        if c==10:cursor=(cursor//COLS+1)*COLS
+        elif cursor<len(screen):screen[cursor]=c;cursor+=1
+    return screen
 def expected_pixels(out):
-    return [bool(r & (1<<(4-col))) for c in out.ljust(8,b'\0') for r in rows(c) for col in range(5)]
-def native(c, guest='guest.bin'):
+    return [bool(r&(1<<(4-col))) for c in screen_bytes(out) for r in rows(c if c<128 else ord('?')) for col in range(5)]
+def visible(lit):
+    inv={tuple(bool(r&(1<<(4-k))) for r in rows(i) for k in range(5)):chr(i).upper() for i in map(ord,PAT)}
+    return [''.join(inv.get(tuple(lit[(row*COLS+x)*35:(row*COLS+x+1)*35]),'?') for x in range(COLS)).rstrip() for row in range(ROWS)]
+def native(c,guest='shell.bin'):
     p=subprocess.run([str(ROOT/'reference'),c,str(guest)],capture_output=True,check=True)
     return p.stdout,int(p.stderr.decode().strip().split('=')[-1])
-def trial(command,font='RISC-Font-PoC.ttf',guest='guest.bin'):
-    expected,steps=native(command,guest)
+def trial(command,font='RISC-Font-v02.ttf',guest='shell.bin',expected=None):
+    out,steps=native(command,guest)
+    if expected is not None:assert out==expected,(command,out,expected)
     im,lit,ms,ft=run(command,font=font)
-    assert lit==expected_pixels(expected),(command,expected,lit)
-    return dict(command=command,reference=expected.decode(),guest_steps=steps,render_ms=round(ms,3),freetype=ft)
+    assert lit==expected_pixels(out),(command,out,visible(lit))
+    return dict(command=command,reference=out.decode(),guest_steps=steps,render_ms=round(ms,3),freetype=ft)
+cases=[
+('',b''),('echo HI',b'HI\n'),('echo Hello World!',b'Hello World!\n'),
+('echo ABC;echo DEF',b'ABC\nDEF\n'),('echo ONE\necho TWO',b'ONE\nTWO\n'),
+*[(f'sum {n}',f'{n*(n+1)//2}\n'.encode()) for n in range(10)],
+('sum 10',b'ERR\n'),('sum x',b'ERR\n'),
+('set x 7;get x;write a HI;cat a',b'7\nHI\n'),
+('set x abc;set y xyz;get x;get y',b'abc\nxyz\n'),
+('set x A;set x B;get x',b'B\n'),('set x A;get x;get y',b'A\nERR\n'),
+('get x',b'ERR\n'),
+('write a HELLO;write b WORLD;ls;cat a;cat b',b'a b\nHELLO\nWORLD\n'),
+('write a.txt DATA;ls;cat a.txt',b'a.txt\nDATA\n'),
+('write a HI;rm a;cat a',b'ERR\n'),
+('write a HI;write a NEW;cat a',b'NEW\n'),
+('write a HI;rm a;write b BYE;ls;cat b',b'b\nBYE\n'),
+('cat missing',b'ERR\n'),('bogus',b'ERR\n'),
+('help',b'ECHO SUM SET GET WRITE CAT LS RM\n'),
+('echo '+'A'*59,b'A'*59+b'\n'),
+('set toolongname YES;get x',b'ERR\nERR\n'),
+('write a '+('Q'*24),b'ERR\n'),
+]
+def build(guest,text_size,budget,font):
+    subprocess.run([sys.executable,'build_font.py','--guest',str(guest),'--text-size',str(text_size),'--budget',str(budget),'--output',str(font)],check=True,stdout=subprocess.DEVNULL)
+def benchmark():
+    stats=[]
+    with tempfile.TemporaryDirectory() as d:
+        p=Path(d);b=p/'loop.bin';b.write_bytes(struct.pack('<I',0x00000063)) # BEQ x0,x0,0
+        for budget in [128,512,1024,2048,4096,8192]:
+            f=p/'loop.ttf';build(b,4,budget,f)
+            try:
+                times=[]
+                for _ in range(5):
+                    _,lit,ms,_=run('',font=f)
+                    shown=visible(lit)[0]
+                    assert shown=='LIMIT 0000',shown
+                    times.append(ms)
+                stats.append(dict(budget=budget,median_ms=round(statistics.median(times),3),min_ms=round(min(times),3),max_ms=round(max(times),3),result='bounded LIMIT'))
+            except RuntimeError as e:stats.append(dict(budget=budget,result=str(e)))
+        # Illegal opcode and a branch to before ROM must trap rather than execute.
+        for name,word in [('illegal',0xffffffff),('negative_pc',0xffdff06f)]:
+            b.write_bytes(struct.pack('<I',word));f=p/'bad.ttf';build(b,4,128,f)
+            _,lit,_,_=run('',font=f)
+            assert visible(lit)[0].startswith('FAULT'),(name,visible(lit))
+    return stats
 if __name__=='__main__':
-    import argparse
-    parser=argparse.ArgumentParser()
-    parser.add_argument('--llvm',action='store_true',help='also compile and test independent LLVM guest')
-    args=parser.parse_args()
-    subprocess.run(['gcc','-O2','-Wall','reference.c','-o','reference'],check=True)
+    subprocess.run([os.getenv('HOST_CC','gcc'),'-O2','-Wall','reference.c','-o','reference'],check=True)
     subprocess.run([sys.executable,'build_font.py'],check=True)
-    inputs=[f'sum {i}' for i in range(10)]+['echo HI','echo Z','echo ABC','echo ','bad','sum x','sum 10','sum 5x','']
-    report=[trial(x) for x in inputs]
-    for r in report:print(r)
-    # A replacement guest using identical CPU and output device but new machine code.
-    # x20=768; x10=ASCII; SB x10,0(x20); EBREAK. No font emulator changes.
-    with tempfile.TemporaryDirectory() as t:
-        p=Path(t); w=[(768<<20)|(20<<7)|0x13]
-        for c in b'RV32I':
-            w += [(c<<20)|(10<<7)|0x13,(10<<20)|(20<<15)|0x23]
-        w += [0x00100073]
-        (p/'alt.bin').write_bytes(struct.pack('<%dI'%len(w),*w))
-        subprocess.run([sys.executable,'build_font.py','--guest-bin',str(p/'alt.bin'),'--output',str(p/'alt.ttf')],check=True)
-        alternate=trial('sum 7',p/'alt.ttf',p/'alt.bin')
-        print('Replacement guest:',alternate)
-        # Infinite valid branch instruction; no external I/O. Budget must terminate.
-        (p/'loop.bin').write_bytes(struct.pack('<I',0x00000063))
-        subprocess.run([sys.executable,'build_font.py','--guest-bin',str(p/'loop.bin'),'--output',str(p/'loop.ttf')],check=True)
-        _,lit,loop_ms,_=run('sum 7',font=p/'loop.ttf')
-        assert lit==expected_pixels(b'TRAP'), 'budget termination did not render TRAP'
-        print('Infinite loop bounded: TRAP',loop_ms)
-    # If hinting is disabled, the entire geometric framebuffer is visible; the
-    # output cannot be inferred from its original outline.
-    _,raw,_,_=run('sum 7',hint=False)
-    assert len(raw)==280 and all(raw)
-    # Endpoint repeats with fresh faces check deterministic input replay.
-    repeats=[trial('sum 9')['render_ms'] for _ in range(30)]
-    results=dict(tests=report,replacement_guest=alternate,budget_test='TRAP',budget_ms=round(loop_ms,3),unhinted_pixels=sum(raw),median_render_ms=round(statistics.median(repeats),3),max_render_ms=max(repeats))
-    if args.llvm:
-        subprocess.run([sys.executable,'llvm_guest.py'],check=True)
-        subprocess.run([sys.executable,'build_font.py','--guest-bin','llvm-guest.bin','--output','llvm-guest.ttf'],check=True)
-        results['llvm_compiled_guest']=[trial(c,'llvm-guest.ttf','llvm-guest.bin') for c in ['12','45','03']]
-        for r in results['llvm_compiled_guest']:print('LLVM guest:',r)
-    Path('results.json').write_text(json.dumps(results,indent=2)+'\n')
-    print('PASS',len(report),'command tests; replacement guest; bounded loop; unhinted control; 30 repeat tests')
+    report=[]
+    for c,expected in cases:
+        try:
+            r=trial(c,expected=expected);report.append(r);print(r)
+        except (AssertionError,RuntimeError) as e:
+            print('FAIL',str(e));raise
+    _,raw,_,_=run('echo HI',hint=False);assert len(raw)==4480 and all(raw)
+    repeats=[trial('write a HI;cat a')['render_ms'] for _ in range(20)]
+    limits=benchmark()
+    same_face=[]
+    with Session() as f:
+        for c,out in [('write a HI;cat a',b'HI\n'),('cat a',b'ERR\n'),('write a HI;cat a',b'HI\n'),('set x 8;get x',b'8\n'),('get x',b'ERR\n'),('set x 8;get x',b'8\n'),('set x 8;get x',b'8\n')]:
+            _,lit,ms,_=f.draw(c);assert lit==expected_pixels(out),(c,visible(lit))
+            same_face.append(dict(command=c,expected=out.decode(),render_ms=round(ms,3)))
+
+    result=dict(shell_tests=report,unhinted_pixels=sum(raw),repeat_count=len(repeats),
+                median_repeat_ms=round(statistics.median(repeats),3),max_repeat_ms=max(repeats),
+                budgets=limits,same_face_replay=same_face)
+    print('Budget tests:',limits)
+    Path('results.json').write_text(json.dumps(result,indent=2)+'\n')
+    print('PASS',len(report),'commands, 20 repeats, unhinted control, budget and fault probes')

@@ -33,39 +33,53 @@ render=fn('FT_Render_Glyph',C.c_int,P,C.c_int);done=fn('FT_Done_Face',C.c_int,P)
 version=fn('FT_Library_Version',None,P,C.POINTER(C.c_int),C.POINTER(C.c_int),C.POINTER(C.c_int))
 def check(code):
  if code:raise RuntimeError(f'FreeType error {code:#x}')
-def run(command,font='RISC-Font-PoC.ttf',hint=True,px=100):
- assert len(command.encode('ascii'))<=8 and '\x00' not in command
- lib=P();check(init(C.byref(lib)));face=P()
- try:
-  check(newface(lib,str(Path(font)).encode(),0,C.byref(face)))
-  vs=[C.c_int() for _ in range(3)];version(lib,*map(C.byref,vs))
-  check(size(face,0,px));raw=command.encode('ascii').ljust(8,b'\0')
-  coords=(C.c_long*8)(*[b*65536 for b in raw]);check(var(face,8,coords))
-  t=time.perf_counter();check(load(face,65,128 | (0 if hint else 2)));ms=(time.perf_counter()-t)*1000
-  rec=C.cast(face,C.POINTER(FaceRec)).contents
+class Session:
+ """A real FreeType face, reused to test deterministic transcript rendering."""
+ def __init__(self,font='RISC-Font-v02.ttf',px=40):
+  self.lib=P();self.face=P();check(init(C.byref(self.lib)))
+  try:
+   check(newface(self.lib,str(Path(font)).encode(),0,C.byref(self.face)))
+   check(size(self.face,0,px))
+   vs=[C.c_int() for _ in range(3)];version(self.lib,*map(C.byref,vs))
+   self.version='.'.join(str(x.value) for x in vs)
+  except Exception:
+   self.close();raise
+ def close(self):
+  if self.face:done(self.face);self.face=P()
+  if self.lib:donelib(self.lib);self.lib=P()
+ def __enter__(self):return self
+ def __exit__(self,*args):self.close()
+ def draw(self,command,hint=True):
+  raw=command.encode('ascii')
+  if len(raw)>64 or b"\0" in raw:raise ValueError('transcript must be at most 64 ASCII bytes and contain no NUL')
+  raw=raw.ljust(64,b'\0')
+  coords=(C.c_long*32)(*[(raw[i]*128+raw[i+1])*65536 for i in range(0,64,2)])
+  check(var(self.face,32,coords))
+  t=time.perf_counter();check(load(self.face,0xe000,128 | (0 if hint else 2)));ms=(time.perf_counter()-t)*1000
+  rec=C.cast(self.face,C.POINTER(FaceRec)).contents
   slot=C.cast(rec.glyph,C.POINTER(Slot)).contents
-  points=slot.outline.points; n=slot.outline.n_points
+  points=slot.outline.points;n=slot.outline.n_points
   # Read outline geometry, not CPU state. A lit pixel has nonzero y span.
+  if n!=17920:raise RuntimeError(f'Expected a 17920-point screen glyph; got {n}')
   lit=[max(points[i+j].y for j in range(4))>min(points[i+j].y for j in range(4)) for i in range(0,n,4)]
   check(render(rec.glyph,0));bm=slot.bitmap
-  # Copy bitmap before releasing FreeType structures.
   rawpixels=b''.join(C.string_at(C.addressof(bm.buffer.contents)+i*bm.pitch,bm.width) for i in range(bm.rows))
   im=Image.frombytes('L',(bm.width,bm.rows),rawpixels)
-  # White pixels on black, as a terminal display.
-  return im,lit,ms,'.'.join(str(x.value) for x in vs)
- finally:
-  if face:done(face)
-  donelib(lib)
+  return im,lit,ms,self.version
+
+def run(command,font='RISC-Font-v02.ttf',hint=True,px=40):
+ with Session(font,px) as session:return session.draw(command,hint)
 if __name__=='__main__':
  import argparse
  parser=argparse.ArgumentParser()
- parser.add_argument('command',nargs='?',default='sum 7')
- parser.add_argument('--font',default='RISC-Font-PoC.ttf')
+ parser.add_argument('command',nargs='?',default='set x 7;get x;write a HI;cat a')
+ parser.add_argument('--font',default='RISC-Font-v02.ttf')
  parser.add_argument('--out',default='render-output.png')
  parser.add_argument('--no-hint',action='store_true')
  args=parser.parse_args()
  im,lit,ms,ver=run(args.command,font=args.font,hint=not args.no_hint)
  print(f'FreeType {ver} | {ms:.2f}ms | {sum(lit)}/{len(lit)} lit pixels')
- for r in range(7):
-  print(' '.join(''.join('#' if lit[c*35+r*5+x] else '.' for x in range(5)) for c in range(8)))
+ for y in range(4):
+  for r in range(7):
+   print(' '.join(''.join('#' if lit[(y*32+c)*35+r*5+x] else '.' for x in range(5)) for c in range(32)))
  im.save(args.out)
