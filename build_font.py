@@ -17,19 +17,21 @@ from bits import rows
 COLS,ROWS=32,4
 NOUT=COLS*ROWS
 MAX_INPUT=128
-ROM_END=0x2300; RAM_START=0x2300; RAM_END=0x3c00
-INPUT=0x4000; PAYLOAD=0x4200; UART=0x4800; GATE=0x4804; DMA=0x4808; COMMIT=0x480c; STATE_FLAG=0x4100
+ROM_END=0x2800; RAM_START=0x2800; RAM_END=0x5000
+INPUT=0x5400; PAYLOAD=0x5600; UART=0x5c00; GATE=0x5c04; DMA=0x5c08; COMMIT=0x5c0c; ACTIVATE=0x5c10; STATE_FLAG=0x5500
 EXEC_BASE=0x2800; EXEC_MAX=1024; PAYLOAD_MAX=16+EXEC_MAX; GROUPS=(PAYLOAD_MAX+6)//7; DYN_BUDGET=1536
-STATE_BASE=0x2300; STATE_SIZE=0x900; STATE_GROUPS=(STATE_SIZE+6)//7
+STATE_BASE=0x2c00; STATE_SIZE=0x1580; LEGACY_SIZE=0x900; STATE_GROUPS=(STATE_SIZE+6)//7
+LEGACY_BANK=0x3100; NAMED_BANKS=0x3580; CATALOGUE_END=0x4180
 SCREEN_POINTS=NOUT*35*4
-MEM=256; DECODE=19000; STRIDE=7; BITMAP=35000; LUT=36000; MAP=36800; CACHE=37000
+MEM=256; DECODE=24000; STRIDE=8; BITMAP=44500; LUT=45500; MAP=46300; CACHE=46400
 OUT=128
 # Two 16-bit limbs per 32-bit register. 0..31 low, 32..63 high.
 PC,STOP,STATUS,CYCLES,NEXT,PTR,RD,R1,R2,IL,IH,OFF,AL,AH,BL,BH,VL,VH,ADR,ADH,T0,T1,T2,MODE,BITBASE,BITA,BITB,BITRES,BITMUL,CURSOR,CELL,ROWIDX,PIX,POINT,CHAR,ROWVAL,CLEARPTR,SHIFT=range(64,102)
 OPID,D0,D1,D2,D3,F3,F7,OPCODE,EXEC_LEN,DYN_COUNT=range(102,112)
 DYNAMIC_LEN,PACK_PTR,COPY_PTR,CACHE_PTR,CACHE_MISS=range(112,117)
 PACK_BASE,PACK_MAX,STATE_MODE,COMMITTED,EXPORT_PTR=range(117,122)
-SLOT_MAX=39000
+COPY_SRC,COPY_DST,BANK_PTR=range(122,125)
+SLOT_MAX=48500
 STEP=1; BLOCK=2; CLEAR64=3; PIXEL=4; PAINTCELL=5; BITS=6; SH_ONE=7; DYNDECODE=8; UNPACK=9; COPY4=10; CLEAR_CACHE=11; EXPORT16=12
 OP_NAMES='ILLEGAL ADD SUB SLL SLT SLTU XOR SRL SRA OR AND LUI AUIPC JAL JALR BEQ BNE BLT BGE BLTU BGEU LB LH LW LBU LHU SB SH SW FENCE EBREAK'.split()
 OPS={name:16+i for i,name in enumerate(OP_NAMES)}
@@ -74,9 +76,9 @@ parser=argparse.ArgumentParser()
 parser.add_argument('--guest',default='rom.bin');parser.add_argument('--elf',default='shell.elf')
 parser.add_argument('--manifest',type=Path,help='ROM manifest with executable ranges (default rom-manifest.json for shipped ROM)')
 parser.add_argument('--text-size',type=int)
-parser.add_argument('--budget',type=int,default=3584)
+parser.add_argument('--budget',type=int,default=4096)
 parser.add_argument('--no-cache',action='store_true',help='benchmark runtime decode without lazy cache')
-parser.add_argument('--output',default='RISC-Font-v07.ttf')
+parser.add_argument('--output',default='RISC-Font-v08.ttf')
 args=parser.parse_args()
 GUEST=Path(args.guest).read_bytes(); BUDGET=args.budget
 assert 0<len(GUEST)<ROM_END and 1<=BUDGET<=8192
@@ -98,8 +100,11 @@ assert 0 in decoded
 print('ROM',len(GUEST),'text',4*len(decoded),'regions',regions,'opcodes',dict(Counter(x[0] for x in decoded.values())))
 
 e=Emitter()
+def field(i):return read(read(PTR)+i)
+def operand(i):return read(field(i))
 def stop(code=2):e.ws(STOP,1);e.ws(STATUS,code)
 def wb():
+    e.ws(RD,field(1))
     e.iff(read(RD).ne(0),lambda:(e.ws(read(RD),read(VL)),e.ws(32+read(RD),read(VH))))
 def norm_add(lo,hi):
     def carry():e.ws(lo,read(lo)-65536);e.ws(hi,read(hi)+1)
@@ -131,41 +136,57 @@ def bitop(idx):
         e.ws(v,read(BITRES))
     wb()
 def shift_one():
-    def left():
-        e.ws(VL,read(VL).mul(2));e.ws(VH,read(VH).mul(2));norm_add(VL,VH)
-    def right():
-        e.ws(T0,read(VH).mod(2));e.ws(T1,read(VH).ge(32768))
-        e.ws(VL,read(VL).q(2)+read(T0).mul(32768));e.ws(VH,read(VH).q(2))
-        e.iff(read(MODE).eq(2).and_(read(T1)),lambda:e.ws(VH,read(VH)+32768))
-    e.iff(read(MODE).eq(0),left,right)
+    pass # retained FDEF number; direct shift below uses no per-bit loop
+POW2=46340
 def shift(mode):
-    e.ws(VL,read(AL));e.ws(VH,read(AH));e.ws(MODE,mode);e.ws(SHIFT,read(BL).mod(32))
-    e.iff(read(SHIFT).ne(0),lambda:e.loop(read(SHIFT),SH_ONE));wb()
-def lui():e.ws(VL,read(IL));e.ws(VH,read(IH));wb()
-def auipc():e.ws(VL,read(IL)+read(PC));e.ws(VH,read(IH));norm_add(VL,VH);wb()
+    e.ws(SHIFT,read(BL).mod(32));e.ws(VL,read(AL));e.ws(VH,read(AH))
+    def run():
+        e.ws(T0,read(SHIFT).mod(16));e.ws(T1,read(POW2+read(T0)));e.ws(T2,read(POW2+16-read(T0)))
+        def div(x,p):return read(x).bin(read(p).mul(64),'DIV')
+        def mul(x,p):return read(x).bin(read(p).mul(64),'MUL')
+        def mod(x,p):return read(x)-div(x,p).bin(read(p).mul(64),'MUL')
+        if mode==0:
+            def wide():
+                e.ws(VH,mul(AL,T1).mod(65536));e.ws(VL,0)
+            def narrow():
+                e.ws(VH,(mul(AH,T1)+div(AL,T2)).mod(65536));e.ws(VL,mul(AL,T1).mod(65536))
+            e.iff(read(SHIFT).ge(16),wide,narrow)
+        else:
+            def sign_fill(dst):
+                if mode==2:e.iff(read(AH).ge(32768),lambda:e.ws(dst,read(dst)+65536-read(T2)))
+            def wide():
+                e.ws(VL,div(AH,T1));sign_fill(VL);e.ws(VH,0)
+                if mode==2:e.iff(read(AH).ge(32768),lambda:e.ws(VH,65535))
+            def narrow():
+                e.ws(VL,div(AL,T1)+mod(AH,T1).bin(read(T2).mul(64),'MUL'));e.ws(VH,div(AH,T1));sign_fill(VH)
+            e.iff(read(SHIFT).ge(16),wide,narrow)
+    e.iff(read(SHIFT).ne(0),run);wb()
+def lui():e.ws(VL,field(6));e.ws(VH,field(7));wb()
+def auipc():e.ws(VL,field(6)+read(PC));e.ws(VH,field(7));norm_add(VL,VH);wb()
 def address():
-    e.ws(ADR,read(AL)+read(IL));e.ws(ADH,read(AH)+read(IH));norm_add(ADR,ADH)
+    e.ws(ADR,read(AL)+field(6));e.ws(ADH,read(AH)+field(7));norm_add(ADR,ADH)
 def signed_off():
-    e.ws(OFF,read(IL));e.iff(read(IH).eq(65535),lambda:e.ws(OFF,read(OFF)-65536))
+    e.ws(OFF,field(6));e.iff(field(7).eq(65535),lambda:e.ws(OFF,read(OFF)-65536))
 def link():
     e.ws(VL,read(PC)+4);e.ws(VH,0);wb()
+def check_target():e.iff(read(NEXT).mod(4).ne(0),stop)
 def jal():
     # JAL offsets used in this ROM fit within signed 16-bit. Reject others
     # explicitly rather than truncating a 21-bit offset.
-    e.iff(read(IH).eq(0).or_(read(IH).eq(65535)),lambda:(signed_off(),e.ws(NEXT,read(PC)+read(OFF)),link()),stop)
+    e.iff(field(7).eq(0).or_(field(7).eq(65535)),lambda:(signed_off(),e.ws(NEXT,read(PC)+read(OFF)),link(),check_target()),stop)
 def jalr():
     address()
-    e.iff(read(ADH).eq(0),lambda:(e.ws(NEXT,read(ADR)-read(ADR).mod(2)),link()),stop)
+    e.iff(read(ADH).eq(0),lambda:(e.ws(NEXT,read(ADR)-read(ADR).mod(2)),link(),check_target()),stop)
 def branch(cond):
-    def take():signed_off();e.ws(NEXT,read(PC)+read(OFF))
+    def take():signed_off();e.ws(NEXT,read(PC)+read(OFF));check_target()
     e.iff(cond(),take)
 def loadop(n,signed=False):
     address()
     # Contiguous read-only ROM and writable RAM; all multi-byte accesses
     # are aligned, so none can straddle the aligned ROM/RAM boundary.
-    regions=read(ADR).lt(RAM_END-n+1).or_(read(ADR).ge(INPUT).and_(read(ADR).lt(INPUT+MAX_INPUT+2-n))).or_(read(ADR).ge(PAYLOAD).and_(read(ADR).lt(PAYLOAD+4+PAYLOAD_MAX-n+1)))
+    regions=read(ADR).ge(INPUT).and_(read(ADR).lt(INPUT+MAX_INPUT+2-n)).or_(read(ADR).ge(PAYLOAD).and_(read(ADR).lt(PAYLOAD+4+PAYLOAD_MAX-n+1)))
     if n==1:regions=regions.or_(read(ADR).eq(STATE_FLAG))
-    valid=read(ADH).eq(0).and_(regions)
+    valid=read(ADH).eq(0)
     if n>1:valid=valid.and_(read(ADR).mod(n).eq(0))
     def body():
         e.ws(VL,read(MEM+read(ADR)));e.ws(VH,0)
@@ -174,7 +195,7 @@ def loadop(n,signed=False):
         if signed and n==1:e.iff(read(VL).ge(128),lambda:(e.ws(VL,read(VL)+65280),e.ws(VH,65535)))
         if signed and n==2:e.iff(read(VL).ge(32768),lambda:e.ws(VH,65535))
         wb()
-    e.iff(valid,body,stop)
+    e.iff(valid,lambda:e.iff(read(ADR).lt(RAM_END-n+1),body,lambda:e.iff(regions,body,stop)),stop)
 def uart():
     # newline advances to the beginning of the next row. Outside the display
     # the VM continues (screen output is clipped, not executed by host).
@@ -185,11 +206,12 @@ def uart():
     e.iff(read(T0).eq(10),nl,char)
 def storeop(n):
     address()
-    valid=read(ADH).eq(0).and_(read(ADR).ge(RAM_START)).and_(read(ADR).lt(RAM_END-n+1))
-    # The entire payload window is writable while unsealed, read-only while
-    # executable. This is a bounded guest mechanism, not process isolation.
+    aligned=read(ADH).eq(0)
+    if n>1:aligned=aligned.and_(read(ADR).mod(n).eq(0))
+    valid=read(ADR).ge(RAM_START).and_(read(ADR).lt(RAM_END-n+1))
     valid=valid.and_(read(EXEC_LEN).eq(0).or_(read(ADR).lt(EXEC_BASE-n+1)).or_(read(ADR).ge(EXEC_BASE+EXEC_MAX)))
-    if n>1:valid=valid.and_(read(ADR).mod(n).eq(0))
+    # Dynamic applications cannot modify installed image banks or metadata.
+    valid=valid.and_(read(PC).lt(ROM_END).or_(read(ADR).lt(LEGACY_BANK-n+1)).or_(read(ADR).ge(CATALOGUE_END)))
     def body():
         e.ws(MEM+read(ADR),read(BL).mod(256))
         if n>=2:e.ws(MEM+read(ADR)+1,read(BL).q(256))
@@ -201,23 +223,30 @@ def storeop(n):
             def gate():
                 def seal():
                     e.ws(EXEC_LEN,read(BL))
-                    # Invalidate all mutable decode records at every gate change.
-                    e.ws(CACHE_PTR,CACHE);e.loop(EXEC_MAX//64,CLEAR_CACHE)
+                    # No instruction fetch while open; invalidate the lazy
+                    # decoder when sealing the next overlay, before fetch.
+                    e.iff(read(BL).ne(0),lambda:(e.ws(CACHE_PTR,CACHE),e.loop(EXEC_MAX//64,CLEAR_CACHE)))
                 e.iff(read(BH).eq(0).and_(read(BL).lt(EXEC_MAX+1)).and_(read(BL).mod(4).eq(0)),seal,stop)
-            def dma():
+            def transfer(install):
                 def copy():
+                    # Slot zero is the legacy image. Slots 1–3 are named banks.
+                    e.ws(BANK_PTR,MEM+LEGACY_BANK)
+                    e.iff(read(BH).ne(0),lambda:e.ws(BANK_PTR,MEM+NAMED_BANKS+(read(BH)-1).mul(1024)))
+                    if install:
+                        e.ws(COPY_SRC,MEM+PAYLOAD+20);e.ws(COPY_DST,read(BANK_PTR))
+                    else:
+                        e.ws(COPY_SRC,read(BANK_PTR));e.ws(COPY_DST,MEM+EXEC_BASE)
                     e.ws(COPY_PTR,0);e.loop(read(BL).q(4),COPY4)
-                # Only ROM code may transfer, only to the open fixed window,
-                # and only the exact bytes declared by the transport length.
-                count=read(MEM+PAYLOAD)+read(MEM+PAYLOAD+1).mul(256)
-                e.iff(read(EXEC_LEN).eq(0).and_(read(BH).eq(0)).and_(read(BL).ge(4))
-                      .and_(read(BL).lt(EXEC_MAX+1)).and_(read(BL).mod(4).eq(0))
-                      .and_(count.eq(read(BL)+16)),copy,stop)
+                valid=read(EXEC_LEN).eq(0).and_(read(BH).lt(4)).and_(read(BL).ge(4)).and_(read(BL).lt(EXEC_MAX+1)).and_(read(BL).mod(4).eq(0))
+                if install:
+                    count=read(MEM+PAYLOAD)+read(MEM+PAYLOAD+1).mul(256)
+                    valid=valid.and_(count.eq(read(BL)+16))
+                e.iff(valid,copy,stop)
             def control():
-                e.cases(read(ADR),[(GATE,gate),(DMA,dma),(COMMIT,lambda:e.iff(read(BH).eq(0).and_(read(BL).eq(1)),lambda:e.ws(COMMITTED,1),stop))],stop)
+                e.cases(read(ADR),[(GATE,gate),(DMA,lambda:transfer(True)),(ACTIVATE,lambda:transfer(False)),(COMMIT,lambda:e.iff(read(BH).eq(0).and_(read(BL).eq(1)),lambda:e.ws(COMMITTED,1),stop))],stop)
             e.iff(read(ADH).eq(0).and_(read(PC).lt(ROM_END)),control,stop)
         else:stop()
-    e.iff(valid,body,notram)
+    e.iff(aligned,lambda:e.iff(read(ADR).ge(CATALOGUE_END).and_(read(ADR).lt(RAM_END-n+1)),body,lambda:e.iff(valid,body,notram)),stop)
 # Runtime decoder. Fetch four *guest RAM bytes*, extract instruction fields
 # with standard TT integer arithmetic, and dispatch only fixed FDEF handlers.
 # Lazy cache records are populated only by this TT decoder, never by the host.
@@ -273,38 +302,34 @@ def dyn_decode():
       (3,loads),(35,stores),(15,fence),(0x73,system)],lambda:None)
 
 def execute():
-    e.ws(CYCLES,read(CYCLES)+1)
-    e.ws(AL,read(read(R1)));e.ws(AH,read(32+read(R1)))
-    def imm():e.ws(BL,read(IL));e.ws(BH,read(IH))
-    def reg():e.ws(BL,read(read(R2)));e.ws(BH,read(32+read(R2)))
-    e.iff(read(MODE).eq(1),imm,reg)
-    e.ws(NEXT,read(PC)+4)
-    e.call(read(OPID))
-    e.ws(PC,read(NEXT))
-
+    for slot,i in ((AL,2),(AH,3),(BL,4),(BH,5)):e.ws(slot,operand(i))
+    e.ws(NEXT,read(PC)+4);e.call(read(OPID));e.ws(PC,read(NEXT))
 def step():
-    def rom():
-        e.ws(PTR,DECODE+read(PC).q(4).mul(STRIDE))
-        e.ws(OPID,read(read(PTR)))
-        for i,s in [(1,RD),(2,R1),(3,R2),(4,IL),(5,IH),(6,MODE)]:e.ws(s,read(read(PTR)+i))
+    def rom():e.ws(PTR,DECODE+read(PC).mul(2))
     def ram():
         def fetch():
             def decode_cached():
                 e.ws(DYN_COUNT,read(DYN_COUNT)+1)
-                if args.no_cache:e.call(DYNDECODE);return
-                e.ws(PTR,CACHE+(read(PC)-EXEC_BASE).q(4).mul(STRIDE))
+                e.ws(PTR,CACHE+(read(PC)-EXEC_BASE).mul(2))
                 def miss():
-                    e.call(DYNDECODE);e.ws(CACHE_MISS,read(CACHE_MISS)+1)
-                    for i,s in enumerate((OPID,RD,R1,R2,IL,IH,MODE)):e.ws(read(PTR)+i,read(s))
-                def hit():
-                    for i,s in enumerate((OPID,RD,R1,R2,IL,IH,MODE)):e.ws(s,read(read(PTR)+i))
-                e.iff(read(read(PTR)).eq(0),miss,hit)
+                    e.call(DYNDECODE)
+                    for i,v in enumerate((read(OPID),read(RD),read(R1),32+read(R1))):e.ws(read(PTR)+i,v)
+                    def imm():
+                        e.ws(read(PTR)+4,read(PTR)+6);e.ws(read(PTR)+5,read(PTR)+7)
+                    def reg():
+                        e.ws(read(PTR)+4,read(R2));e.ws(read(PTR)+5,32+read(R2))
+                    e.iff(read(MODE).eq(1),imm,reg)
+                    e.ws(read(PTR)+6,read(IL));e.ws(read(PTR)+7,read(IH))
+                if args.no_cache:miss()
+                else:e.iff(field(0).eq(0),miss)
             e.iff(read(DYN_COUNT).lt(DYN_BUDGET),decode_cached,lambda:stop(3))
         e.iff(read(PC).ge(EXEC_BASE).and_((read(PC)+4).lt(EXEC_BASE+read(EXEC_LEN)+1)),fetch,stop)
     def aligned():
         e.iff(read(PC).lt(ROM_END),rom,ram)
-        e.iff(read(STOP).eq(0),lambda:e.iff(read(OPID).ge(min(OPS.values())).and_(read(OPID).lt(max(OPS.values())+1)),execute,stop))
-    e.iff(read(STOP).eq(0),lambda:e.iff(read(PC).ge(0).and_(read(PC).mod(4).eq(0)),aligned,stop))
+        def decoded():
+            e.ws(OPID,field(0));e.iff(read(OPID).ge(min(OPS.values())).and_(read(OPID).lt(max(OPS.values())+1)),execute,stop)
+        e.iff(read(STOP).eq(0),decoded)
+    e.iff(read(STOP).eq(0),lambda:e.iff(read(PC).ge(0),aligned,stop))
 def block():e.iff(read(STOP).eq(0),lambda:e.loop(128,STEP))
 def clear64():
     for i in range(64):e.ws(read(CLEARPTR)+i,0)
@@ -313,8 +338,8 @@ def clear_cache():
     for i in range(16):e.ws(read(CACHE_PTR)+i*STRIDE,0)
     e.ws(CACHE_PTR,read(CACHE_PTR)+16*STRIDE)
 def copy4():
-    for i in range(4):e.ws(MEM+EXEC_BASE+read(COPY_PTR)+i,read(MEM+PAYLOAD+20+read(COPY_PTR)+i))
-    e.ws(COPY_PTR,read(COPY_PTR)+4)
+    for i in range(4):e.ws(read(COPY_DST)+i,read(read(COPY_SRC)+i))
+    e.ws(COPY_DST,read(COPY_DST)+4);e.ws(COPY_SRC,read(COPY_SRC)+4)
 def unpack():
     # Four 14-bit coordinates -> seven arbitrary bytes (little-endian).
     def used():
@@ -335,21 +360,28 @@ def unpack():
     e.iff(read(PACK_PTR).lt(read(DYNAMIC_LEN)),used,lambda:e.put('POP','POP','POP','POP'))
     e.ws(PACK_PTR,read(PACK_PTR)-7)
 def export16():
+    # The state contours start flat at y=0. Only nonzero bytes need movement.
     for i in range(16):
-        e.put(SCREEN_POINTS+2+read(EXPORT_PTR)+i,read(MEM+STATE_BASE+read(EXPORT_PTR)+i),'SCFS')
+        e.ws(T0,read(MEM+STATE_BASE+read(EXPORT_PTR)+i))
+        e.iff(read(T0).ne(0),lambda i=i:e.put(SCREEN_POINTS+2+read(EXPORT_PTR)+i,read(T0),'SCFS'))
     e.ws(EXPORT_PTR,read(EXPORT_PTR)+16)
 def pixel():
-    def hide():
-        e.put(read(POINT)+2,read(POINT),Expr([0x46]),'SCFS')
-        e.put(read(POINT)+3,read(POINT),Expr([0x46]),'SCFS')
-    e.iff(read(ROWVAL).ge(16),lambda:e.ws(ROWVAL,read(ROWVAL)-16),hide)
+    def light():
+        e.ws(ROWVAL,read(ROWVAL)-16)
+        for i in (2,3):e.put(read(POINT)+i,read(POINT),Expr([0x46]),read(PIX),'ADD','SCFS')
+    e.iff(read(ROWVAL).ge(16),light)
     e.ws(ROWVAL,read(ROWVAL).mul(2));e.ws(POINT,read(POINT)+4)
 def paintcell():
     e.ws(CHAR,read(OUT+read(CELL)))
     e.iff(read(CHAR).ge(128),lambda:e.ws(CHAR,ord('?')))
-    for row in range(7):
-        e.ws(ROWVAL,read(BITMAP+read(CHAR).mul(7)+row))
-        for col in range(5):e.call(PIXEL)
+    def paint():
+        for row in range(7):
+            e.ws(ROWVAL,read(BITMAP+read(CHAR).mul(7)+row))
+            def dots():
+                for col in range(5):e.call(PIXEL)
+            e.iff(read(ROWVAL).ne(0),dots,lambda:e.ws(POINT,read(POINT)+20))
+    # Blank points are already collapsed. Do no per-dot work for empty cells.
+    e.iff(read(CHAR).ne(0).and_(read(CHAR).ne(32)),paint,lambda:e.ws(POINT,read(POINT)+140))
     e.ws(CELL,read(CELL)+1)
 
 for n,func in [(STEP,step),(BLOCK,block),(CLEAR64,clear64),(PIXEL,pixel),(PAINTCELL,paintcell),(BITS,bit_chunk),(SH_ONE,shift_one),(DYNDECODE,dyn_decode),(UNPACK,unpack),(COPY4,copy4),(CLEAR_CACHE,clear_cache),(EXPORT16,export16)]:
@@ -368,7 +400,9 @@ for i,b in enumerate(GUEST):prep.ws(MEM+i,b)
 for addr in range(0,ROM_END,4):
     slot=DECODE+(addr//4)*STRIDE
     if addr in decoded:
-        for j,x in enumerate(decoded[addr][1]):prep.ws(slot+j,x)
+        op,rd,r1,r2,il,ih,mode=decoded[addr][1]
+        rec=(op,rd,r1,32+r1,slot+6 if mode else r2,slot+7 if mode else 32+r2,il,ih)
+        for j,x in enumerate(rec):prep.ws(slot+j,x)
     else:prep.ws(slot,0) # non-executable, including data and unused ROM
 for c in range(128):
     for r,x in enumerate(rows(c)):prep.ws(BITMAP+c*7+r,x)
@@ -376,6 +410,7 @@ for j,fn in enumerate([lambda a,b:a&b,lambda a,b:a^b,lambda a,b:a|b]):
     for a in range(16):
         for b in range(16):prep.ws(LUT+j*256+a*16+b,fn(a,b))
 
+for i in range(17):prep.ws(POW2+i,1<<i)
 maps=[F3_ALU,{0:'BEQ',1:'BNE',4:'BLT',5:'BGE',6:'BLTU',7:'BGEU'},
       {0:'LB',1:'LH',2:'LW',4:'LBU',5:'LHU'},{0:'SB',1:'SH',2:'SW'}]
 for i,m in enumerate(maps):
@@ -394,10 +429,10 @@ g.put(T0,'SWAP','WS');g.ws(STATE_MODE,read(T0).eq(1))
 g.put(T0,'SWAP','WS');g.ws(DYNAMIC_LEN,0);g.ws(MEM+STATE_FLAG,0)
 def state_input():
     def present():
-        g.iff(read(T0).eq(STATE_SIZE),lambda:(g.ws(DYNAMIC_LEN,STATE_SIZE),g.ws(MEM+STATE_FLAG,1)),lambda:g.ws(MEM+STATE_FLAG,2))
+        g.iff(read(T0).eq(STATE_SIZE),lambda:(g.ws(DYNAMIC_LEN,STATE_SIZE),g.ws(MEM+STATE_FLAG,1)),lambda:g.iff(read(T0).eq(LEGACY_SIZE),lambda:(g.ws(DYNAMIC_LEN,LEGACY_SIZE),g.ws(MEM+STATE_FLAG,3)),lambda:g.ws(MEM+STATE_FLAG,2)))
     g.iff(read(T0).ne(0),present)
 g.iff(read(STATE_MODE).eq(1),state_input)
-g.ws(PACK_BASE,MEM+STATE_BASE);g.ws(PACK_MAX,STATE_SIZE)
+g.ws(PACK_BASE,MEM+STATE_BASE);g.ws(PACK_MAX,read(DYNAMIC_LEN))
 g.ws(PACK_PTR,(STATE_GROUPS-1)*7);g.loop(STATE_GROUPS,UNPACK)
 # Payload length, then packed binary groups.
 g.put(T0,'SWAP','WS')
@@ -426,7 +461,7 @@ def diagnostic():
         g.iff(read(T0).lt(10),lambda i=i:g.ws(OUT+6+i,read(T0)+48),lambda i=i:g.ws(OUT+6+i,read(T0)+55))
 g.iff(read(STATUS).ne(1),diagnostic)
 g.code.append(0x00) # SVTCA[y]; hint movement along vertical axis is supported.
-g.put(0,'SCANCTRL');g.ws(CELL,0);g.ws(POINT,0);g.loop(NOUT,PAINTCELL)
+g.put(0,'SCANCTRL');g.put(PIX,'MPPEM',327680,'MUL',64000,'DIV','WS');g.ws(CELL,0);g.ws(POINT,0);g.loop(NOUT,PAINTCELL)
 # Two exact-coordinate commit markers, then one y-coordinate per opaque byte.
 # Checkpoint contours are vertical zero-area lines, not visible screen pixels.
 def export_state():
@@ -445,12 +480,18 @@ def make_row():
                 rect(p,x,y)
     return p.glyph()
 rowglyph=make_row()
+# Retain four points per contour, but begin with zero vertical extent.
+# Hinting lights only required dots, instead of erasing all 4,480 dots.
+for i in range(0,len(rowglyph.coordinates),4):
+    y=rowglyph.coordinates[i][1]
+    for j in (2,3):rowglyph.coordinates[i+j]=(rowglyph.coordinates[i+j][0],y)
 def make_state():
     p=TTGlyphPen(None)
     for i in range((STATE_SIZE+2)//2):
         p.moveTo((0,0));p.lineTo((0,10));p.closePath()
     return p.glyph()
 stateglyph=make_state()
+for i,(x,y) in enumerate(stateglyph.coordinates):stateglyph.coordinates[i]=(x,0)
 def make_screen():
     # Composite of four genuine row outlines. FreeType limits a simple outline
     # to <4095 contours; separate components are the ordinary TrueType way to
@@ -473,10 +514,10 @@ for c in range(32,127):
 fb=FontBuilder(1000,isTTF=True)
 fb.setupGlyphOrder(list(glyphs));fb.setupCharacterMap(cmap);fb.setupGlyf(glyphs)
 fb.setupHorizontalMetrics(metrics);fb.setupHorizontalHeader(ascent=3300,descent=-200)
-fb.setupNameTable({'familyName':'RISC Font v07','styleName':'Regular','uniqueFontIdentifier':'RISCFont-v07','fullName':'RISC Font v07','psName':'RISCFont-v07'})
+fb.setupNameTable({'familyName':'RISC Font v08','styleName':'Regular','uniqueFontIdentifier':'RISCFont-v08','fullName':'RISC Font v08','psName':'RISCFont-v08'})
 fb.setupOS2(sTypoAscender=3300,sTypoDescender=-200,usWinAscent=3300,usWinDescent=200)
 fb.setupPost();fb.setupMaxp()
-fb.setupFvar([(f'C{i:03}',0,0,16384,f'Input pair {i}') for i in range(MAX_INPUT//2)]+[(f'B{i:03}',0,0,16384,f'Packed payload part {i}') for i in range(GROUPS*4)]+[('PLEN',0,0,16384,'Payload length')]+[(f'S{i:03X}',0,0,16384,f'S{i:03X}') for i in range(STATE_GROUPS*4)]+[('SLEN',0,0,16384,'Checkpoint length'),('SENA',0,0,16384,'Checkpoint enable')],[])
+fb.setupFvar([(f'C{i:03}',0,0,16384,'Input pair') for i in range(MAX_INPUT//2)]+[(f'B{i:03}',0,0,16384,'Packed payload') for i in range(GROUPS*4)]+[('PLEN',0,0,16384,'Payload length')]+[(f'S{i:03X}',0,0,16384,'Checkpoint data') for i in range(STATE_GROUPS*4)]+[('SLEN',0,0,16384,'Checkpoint length'),('SENA',0,0,16384,'Checkpoint enable')],[])
 fb.setupGvar({})
 for tag,em in [('fpgm',e),('prep',prep)]:
     t=newTable(tag);t.program=em.program();fb.font[tag]=t

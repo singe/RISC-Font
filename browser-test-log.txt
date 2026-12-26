@@ -1,0 +1,8 @@
+FreeType 2.13.3 / WASM FreeType raster · 39.6 ms · 179 / 4,480 lit dots
+Named demo: FreeType raster · 16.5 ms · 36 / 4,480 lit dots Checkpoint: 5,504 B 0 / 1040 B
+Export/import/re-run: PASS
+warning OTS parsing error: prep: Table length 274032 > 120K
+prep: Failed to parse table
+Native test: Rejected / unavailable: Invalid font data in ArrayBuffer.
+Legacy checkpoint import render: FreeType raster · 12.1 ms · 53 / 4,480 lit dots
+Browser: PASS

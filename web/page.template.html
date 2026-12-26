@@ -1,0 +1,1007 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>RISC.ttf v0.8 — Terminal</title>
+<style>
+:root{--bg:#0d1110;--panel:#151c19;--screen:#07110c;--line:#2b3932;--ink:#e2e9e4;--dim:#a4b0a8;--green:#94f4ab;--warn:#f0bd77;--mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}button,input,textarea,select{font:inherit;color:inherit}button,input,textarea,select{border-radius:7px;border:1px solid var(--line);background:#0e1511}button{cursor:pointer;padding:8px 12px;font-size:13px;font-weight:600;white-space:nowrap}button:hover:not(:disabled){border-color:var(--green);color:var(--green)}button:disabled{opacity:.45;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--green);outline-offset:2px}.primary{background:var(--green);color:#0a2010;border-color:var(--green)}.primary:hover:not(:disabled){background:#c3ffce;color:#0a2010}a{color:var(--green)}main{max-width:1020px;margin:0 auto;padding:36px 22px 44px}header{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;margin-bottom:24px}.eyebrow{font:12px var(--mono);color:var(--green);letter-spacing:.08em}h1{font:700 clamp(32px,5vw,49px)/1.12 var(--mono);margin:8px 0 8px;letter-spacing:-.06em}h1 span{color:var(--dim);font-size:.46em;letter-spacing:0;font-weight:400}header p{color:var(--dim);margin:0;max-width:575px}.engine-badge{display:flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid var(--line);border-radius:20px;color:var(--dim);font:12px var(--mono);white-space:nowrap}.indicator{width:7px;height:7px;border-radius:50%;background:var(--warn)}.ready .indicator{background:var(--green);box-shadow:0 0 9px #94f4ab70}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:16px}.panel-bar{padding:10px 15px;display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--line)}.panel-bar h2{font-size:14px;margin:0;font-weight:650}.meta{font:11px var(--mono);color:var(--dim)}.toolbar{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.stage{background:var(--screen);padding:20px 20px 12px;min-height:180px;display:flex;flex-direction:column;justify-content:center}.canvas-shell{border:1px solid #1b3324;border-radius:7px;padding:12px;min-height:145px;display:flex;align-items:center}.canvas-shell canvas{display:block;width:100%;max-width:765px;height:auto;margin:auto;image-rendering:pixelated}.stage-info{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:9px;font:11px var(--mono);color:var(--dim)}.stage-info .committed{color:var(--green)}.command-box{padding:15px}.command-row{display:flex;align-items:stretch;gap:9px}.prompt{background:#0d1410;border:1px solid var(--line);border-radius:7px;display:flex;flex:1;align-items:center;padding:2px 10px;min-width:0}.prompt span{color:var(--green);font:700 18px var(--mono);padding:8px}.prompt input{font:15px var(--mono);width:100%;min-width:0;background:transparent;border:none;padding:11px 2px;outline:none}.prompt:focus-within{border-color:var(--green)}.command-row .primary{min-width:90px}.subline{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:7px}.subline small{color:var(--dim);font-size:12px}.status{min-height:20px;color:var(--dim);font-size:12px;margin-top:8px}.status.error{color:var(--warn)}.grid{display:grid;grid-template-columns:1.25fr 1fr;gap:16px}.body{padding:15px}.body p{color:var(--dim);font-size:13px;margin:0 0 10px}.label{font-size:12px;color:var(--dim);display:block;margin-bottom:5px}.controls{display:flex;flex-wrap:wrap;align-items:center;gap:7px}select{padding:8px 10px;min-width:0;max-width:100%;flex:1}.file-label{cursor:pointer;display:inline-flex;align-items:center;padding:8px 12px;font-size:13px;font-weight:600;border:1px solid var(--line);background:#0e1511;border-radius:7px}.file-label:hover{border-color:var(--green);color:var(--green)}.visually-hidden{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.file-label:focus-within{outline:2px solid var(--green);outline-offset:2px}.examples{display:grid;gap:7px}.example{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;white-space:normal}.example span{font-family:var(--mono);font-weight:400;color:var(--green);font-size:12px;overflow-wrap:anywhere}.example small{color:var(--dim);font-size:11px;text-align:right}.example:disabled{color:var(--dim)}.section-title{font-size:13px;font-weight:650;margin:13px 0 6px}.divider{border-top:1px solid var(--line);margin:13px 0}.history{max-height:450px;overflow:auto;padding:0 15px}.history:empty:before{content:"No commands yet.";display:block;color:var(--dim);padding:12px 0;font-size:13px}.entry{display:grid;grid-template-columns:1fr auto;gap:5px 12px;padding:10px 0;border-bottom:1px solid var(--line);align-items:center}.entry:last-child{border:0}.entry .cmd{font:13px var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}.entry .cmd::before{content:"$ ";color:var(--green)}.entry .raster{grid-column:1/-1;max-width:460px;width:100%;height:auto;background:var(--screen);image-rendering:pixelated;display:block}.entry .blank{grid-column:1/-1;font-size:12px;color:var(--dim)}.entry .rerun{font:11px var(--mono);padding:4px 7px}.entry .stamp{grid-column:1/-1;color:var(--dim);font:10px var(--mono)}
+details.panel>summary{cursor:pointer;padding:13px 15px;font-weight:600;font-size:14px}details[open]>summary{border-bottom:1px solid var(--line)}details .body{font-size:13px}.native-input{width:100%;padding:10px;min-height:75px;resize:vertical;font:13px var(--mono)}.native-scroll{overflow:auto;margin:10px 0;background:var(--screen);min-height:145px;border:1px solid var(--line);border-radius:7px;padding:10px}#nativeglyph{font-family:RiscNative,monospace;font-size:40px;line-height:3.55;white-space:nowrap;color:var(--green);min-width:765px}.notice{border-left:2px solid var(--warn);padding-left:10px;color:var(--dim);margin:12px 0;font-size:13px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:11px/1.5 var(--mono);color:var(--dim);max-height:350px;overflow:auto}code{font-family:var(--mono)}footer{font-size:12px;color:var(--dim);text-align:center;margin-top:22px}#controlView{display:none;margin-top:10px}#controlView canvas{width:100%;max-width:765px;height:auto;image-rendering:pixelated;background:var(--screen);border:1px solid var(--line)}.tip{color:var(--dim);font-size:12px;margin-top:8px}#bootError{display:none;color:var(--warn);padding:12px 15px}
+@media(max-width:700px){main{padding:22px 12px 36px}.grid{grid-template-columns:1fr;gap:0}header{display:block}.engine-badge{display:inline-flex;margin-top:13px}.stage{padding:12px 10px}.canvas-shell{min-height:100px;padding:6px}.panel-bar{flex-wrap:wrap}.command-box{padding:12px}.prompt input{font-size:14px}.command-row .primary{min-width:68px}.subline small{font-size:11px}.entry .raster{max-width:100%}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div><div class="eyebrow">RV32I / TRUEType</div><h1>RISC.ttf <span>v0.8</span></h1><p>A persistent RISC-V shell inside a font. Every command executes in its TrueType bytecode, not in JavaScript.</p></div>
+ <div class="engine-badge" id="engineBadge"><span class="indicator"></span><span id="engineStatus">JavaScript not started</span></div>
+</header>
+<noscript><div class="notice">This page requires JavaScript and WebAssembly for local font rendering.</div></noscript>
+<section class="panel" aria-label="Font terminal">
+ <div class="panel-bar"><h2>Terminal</h2><div class="toolbar"><span class="meta">32 × 4 glyph</span><button id="viewToggle" disabled>Pixel view</button><button id="reset" disabled>Reset session</button></div></div>
+ <div id="bootError" style="display:block" role="status" aria-live="polite">JavaScript has not started. If this message stays visible, the HTML is probably open in a file or attachment preview that blocks scripts. Download it and open it in a real browser; on iPhone/iPad, serve it over HTTP and open the address in Safari. This is not a FreeType loading delay.</div>
+ <div class="stage">
+  <div class="canvas-shell"><canvas id="screen" width="765" height="125" role="img" aria-label="Most recent TrueType glyph output"></canvas></div>
+  <div class="stage-info"><span id="renderStats">JavaScript not started</span><span id="stateStats">No checkpoint</span></div>
+  <div id="controlView"><div class="meta">Same font, same axes, hinting disabled — no guest execution or state commit</div><canvas id="controlCanvas" aria-label="Unhinted control raster"></canvas></div>
+ </div>
+ <div class="command-box">
+  <form id="commandForm"><div class="command-row"><label class="prompt" for="command"><span aria-hidden="true">$</span><input id="command" type="text" placeholder="echo HELLO" maxlength="128" autocomplete="off" autocapitalize="off" spellcheck="false" disabled aria-label="Guest shell command"></label><button class="primary" id="run" type="submit" disabled>Run ↵</button></div></form>
+  <div class="subline"><small>Enter to run · ↑ / ↓ command history</small><small id="inputCount">0 / 128 bytes</small></div>
+  <div role="status" aria-live="polite" id="message" class="status"></div>
+ </div>
+</section>
+<div class="grid">
+ <section class="panel"><div class="panel-bar"><h2>Try commands</h2></div><div class="body">
+  <div class="examples">
+   <button class="example" data-command="echo HELLO" disabled><span>echo HELLO</span><small>Print text</small></button>
+   <button class="example" data-command="run fib 8" disabled><span>run fib 8</span><small>ROM application</small></button>
+   <button class="example" data-command="programs" disabled><span>programs</span><small>List ROM and named apps</small></button>
+   <button class="example" data-command="ls" disabled><span>ls</span><small>Guest files</small></button>
+   <button class="example" data-command="help" disabled><span>help</span><small>Shell commands</small></button>
+  </div>
+  <div class="section-title">Persistent files and pipelines</div>
+  <p>Run the demo to create guest files demo and out (overwriting any files with those names), then exercise append, pipes and redirection.</p>
+  <button id="pipelineDemo" disabled>Run built-in pipeline demo</button>
+  <div class="section-title">Three installed executables</div>
+  <p>Install rcat, rgrep and rwc into three guest banks, clear the transport, then run <code>rcat demo | rgrep FIRST | rwc</code> in one glyph. This demonstration starts a fresh guest session.</p>
+  <button id="namedDemo" class="primary" disabled>Run named-program demo</button>
+ </div></section>
+ <section class="panel"><div class="panel-bar"><h2>Runtime payload</h2><span class="meta" id="payloadMeta">0 / 1040 B</span></div><div class="body">
+  <label for="payloadSelect" class="label">RFX4 image</label>
+  <div class="controls"><select id="payloadSelect" disabled><option value="">No payload</option></select><label class="file-label">Open .rfx<input id="payloadFile" class="visually-hidden" type="file" accept=".rfx,application/octet-stream" disabled></label></div>
+  <p class="tip" id="payloadName">Select a bundled program or a trusted local RFX4 file.</p>
+  <div class="controls"><button id="loadPayload" disabled>load (unnamed)</button><button id="execPayload" disabled>exec …</button><button id="clearPayload" disabled>Clear input</button></div>
+  <div class="section-title">Named catalogue · 3 slots</div>
+  <div class="controls"><input id="installName" aria-label="Executable name" maxlength="7" placeholder="rcat" autocomplete="off" autocapitalize="off" spellcheck="false" style="min-width:0;width:90px;padding:8px 10px;font-family:var(--mono)" disabled><button id="loadNamed" class="primary" disabled>Install named</button><button id="unloadNamed" disabled>Unload named</button></div>
+  <p class="tip">Invoke by name, e.g. <code>rcat demo</code>, or use <code>run rcat demo</code>. Installed code persists after clearing the payload input.</p>
+  <div class="divider"></div>
+  <div class="section-title">State transport</div>
+  <p>Opaque 5,504-byte guest checkpoint. Includes three named executables and one unnamed image. Imports v0.6/v0.7 2,304-byte checkpoints via guest migration.</p>
+  <div class="controls"><button id="saveState" disabled>Export state</button><label class="file-label">Import state<input id="stateFile" class="visually-hidden" type="file" accept=".bin,application/octet-stream" disabled></label></div>
+ </div></section>
+</div>
+<section class="panel"><div class="panel-bar"><h2>Session history</h2><button id="clearHistory">Clear history</button></div><div class="history" id="history"></div></section>
+<details class="panel">
+ <summary>Execution proof &amp; font download</summary>
+ <div class="body">
+  <p>The same embedded font is passed to stock FreeType 2.13.3 compiled as WebAssembly. The guest VM, shell, file system, pipeline, and executable loader are all in the font. The page only packs axes, reads geometry, carries checkpoint bytes, and draws the actual raster.</p>
+  <div class="controls"><button id="compare" disabled>Compare with hinting off</button><button id="downloadFont">Download exact TTF</button><button id="downloadEngine">Download WASM</button><button id="downloadBridge">Download bridge source</button></div>
+  <p class="tip" id="controlStats">Try the negative control after executing a command.</p>
+  <div class="section-title">Font SHA-256</div><pre>@@SHA256@@</pre>
+  <div class="notice">Only work with trusted RFX4 images and checkpoints. The fonts and files stay in this tab; this is an experimental interpreter, not a security boundary. No host filesystem, OS shell, or network is exposed by the WebAssembly bridge. Native font processing has its own browser-specific risks and limits.</div>
+ </div>
+</details>
+<details class="panel" id="nativeDetails">
+ <summary>Native browser font test (experimental)</summary>
+ <div class="body">
+  <p>Test the browser's own font stack, without WebAssembly FreeType. The embedded font is loaded using FontFace, and command/payload bytes are passed through CSS variation axes. No checkpoint readback is possible here; every render replays a fresh transcript. A successful font load alone does not prove hint execution.</p>
+  <label for="nativeInput" class="label">ASCII transcript (max 128 bytes; semicolons separate commands)</label>
+  <textarea id="nativeInput" class="native-input" maxlength="128" spellcheck="false" autocapitalize="off">echo HELLO</textarea>
+  <div class="controls"><button id="nativeRun">Load / render native glyph</button><button id="copyNative">Copy current command</button><span class="meta" id="nativeStatus">Not loaded</span></div>
+  <div class="native-scroll"><div id="nativeglyph" role="img" aria-label="Browser-rendered private-use character"></div></div>
+  <p>Expected for the default input: HELLO. A missing glyph, blank screen, or load rejection is not a successful execution. The native path can be rejected by browser font sanitizers or instruction limits. The native test is expected to reject the @@PREPLEN@@-byte prep table because it exceeds the 120 KiB limit. The WebAssembly FreeType path works without altering browser protections.</p>
+ </div>
+</details>
+<details class="panel"><summary>Licenses and credits</summary><div class="body"><p>FreeType 2.13.3, compiled from unmodified sources with a reduced module list. Portions of this software are copyright © 2025 The FreeType Project (www.freetype.org). All rights reserved. The WebAssembly build also includes WASI libc and LLVM compiler runtime code. The RISC.ttf project includes the mini-rv32ima license.</p><pre id="credits">                    The FreeType Project LICENSE
+                    ----------------------------
+
+                            2006-Jan-27
+
+                    Copyright 1996-2002, 2006 by
+          David Turner, Robert Wilhelm, and Werner Lemberg
+
+
+
+Introduction
+============
+
+  The FreeType  Project is distributed in  several archive packages;
+  some of them may contain, in addition to the FreeType font engine,
+  various tools and  contributions which rely on, or  relate to, the
+  FreeType Project.
+
+  This  license applies  to all  files found  in such  packages, and
+  which do not  fall under their own explicit  license.  The license
+  affects  thus  the  FreeType   font  engine,  the  test  programs,
+  documentation and makefiles, at the very least.
+
+  This  license   was  inspired  by  the  BSD,   Artistic,  and  IJG
+  (Independent JPEG  Group) licenses, which  all encourage inclusion
+  and  use of  free  software in  commercial  and freeware  products
+  alike.  As a consequence, its main points are that:
+
+    o We don&#x27;t promise that this software works. However, we will be
+      interested in any kind of bug reports. (`as is&#x27; distribution)
+
+    o You can  use this software for whatever you  want, in parts or
+      full form, without having to pay us. (`royalty-free&#x27; usage)
+
+    o You may not pretend that  you wrote this software.  If you use
+      it, or  only parts of it,  in a program,  you must acknowledge
+      somewhere  in  your  documentation  that  you  have  used  the
+      FreeType code. (`credits&#x27;)
+
+  We  specifically  permit  and  encourage  the  inclusion  of  this
+  software, with  or without modifications,  in commercial products.
+  We  disclaim  all warranties  covering  The  FreeType Project  and
+  assume no liability related to The FreeType Project.
+
+
+  Finally,  many  people  asked  us  for  a  preferred  form  for  a
+  credit/disclaimer to use in compliance with this license.  We thus
+  encourage you to use the following text:
+
+   &quot;&quot;&quot;
+    Portions of this software are copyright © &lt;year&gt; The FreeType
+    Project (www.freetype.org).  All rights reserved.
+   &quot;&quot;&quot;
+
+  Please replace &lt;year&gt; with the value from the FreeType version you
+  actually use.
+
+
+Legal Terms
+===========
+
+0. Definitions
+--------------
+
+  Throughout this license,  the terms `package&#x27;, `FreeType Project&#x27;,
+  and  `FreeType  archive&#x27; refer  to  the  set  of files  originally
+  distributed  by the  authors  (David Turner,  Robert Wilhelm,  and
+  Werner Lemberg) as the `FreeType Project&#x27;, be they named as alpha,
+  beta or final release.
+
+  `You&#x27; refers to  the licensee, or person using  the project, where
+  `using&#x27; is a generic term including compiling the project&#x27;s source
+  code as  well as linking it  to form a  `program&#x27; or `executable&#x27;.
+  This  program is  referred to  as  `a program  using the  FreeType
+  engine&#x27;.
+
+  This  license applies  to all  files distributed  in  the original
+  FreeType  Project,   including  all  source   code,  binaries  and
+  documentation,  unless  otherwise  stated   in  the  file  in  its
+  original, unmodified form as  distributed in the original archive.
+  If you are  unsure whether or not a particular  file is covered by
+  this license, you must contact us to verify this.
+
+  The FreeType  Project is copyright (C) 1996-2000  by David Turner,
+  Robert Wilhelm, and Werner Lemberg.  All rights reserved except as
+  specified below.
+
+1. No Warranty
+--------------
+
+  THE FREETYPE PROJECT  IS PROVIDED `AS IS&#x27; WITHOUT  WARRANTY OF ANY
+  KIND, EITHER  EXPRESS OR IMPLIED,  INCLUDING, BUT NOT  LIMITED TO,
+  WARRANTIES  OF  MERCHANTABILITY   AND  FITNESS  FOR  A  PARTICULAR
+  PURPOSE.  IN NO EVENT WILL ANY OF THE AUTHORS OR COPYRIGHT HOLDERS
+  BE LIABLE  FOR ANY DAMAGES CAUSED  BY THE USE OR  THE INABILITY TO
+  USE, OF THE FREETYPE PROJECT.
+
+2. Redistribution
+-----------------
+
+  This  license  grants  a  worldwide, royalty-free,  perpetual  and
+  irrevocable right  and license to use,  execute, perform, compile,
+  display,  copy,   create  derivative  works   of,  distribute  and
+  sublicense the  FreeType Project (in  both source and  object code
+  forms)  and  derivative works  thereof  for  any  purpose; and  to
+  authorize others  to exercise  some or all  of the  rights granted
+  herein, subject to the following conditions:
+
+    o Redistribution of  source code  must retain this  license file
+      (`FTL.TXT&#x27;) unaltered; any  additions, deletions or changes to
+      the original  files must be clearly  indicated in accompanying
+      documentation.   The  copyright   notices  of  the  unaltered,
+      original  files must  be  preserved in  all  copies of  source
+      files.
+
+    o Redistribution in binary form must provide a  disclaimer  that
+      states  that  the software is based in part of the work of the
+      FreeType Team,  in  the  distribution  documentation.  We also
+      encourage you to put an URL to the FreeType web page  in  your
+      documentation, though this isn&#x27;t mandatory.
+
+  These conditions  apply to any  software derived from or  based on
+  the FreeType Project,  not just the unmodified files.   If you use
+  our work, you  must acknowledge us.  However, no  fee need be paid
+  to us.
+
+3. Advertising
+--------------
+
+  Neither the  FreeType authors and  contributors nor you  shall use
+  the name of the  other for commercial, advertising, or promotional
+  purposes without specific prior written permission.
+
+  We suggest,  but do not require, that  you use one or  more of the
+  following phrases to refer  to this software in your documentation
+  or advertising  materials: `FreeType Project&#x27;,  `FreeType Engine&#x27;,
+  `FreeType library&#x27;, or `FreeType Distribution&#x27;.
+
+  As  you have  not signed  this license,  you are  not  required to
+  accept  it.   However,  as  the FreeType  Project  is  copyrighted
+  material, only  this license, or  another one contracted  with the
+  authors, grants you  the right to use, distribute,  and modify it.
+  Therefore,  by  using,  distributing,  or modifying  the  FreeType
+  Project, you indicate that you understand and accept all the terms
+  of this license.
+
+4. Contacts
+-----------
+
+  There are two mailing lists related to FreeType:
+
+    o freetype@nongnu.org
+
+      Discusses general use and applications of FreeType, as well as
+      future and  wanted additions to the  library and distribution.
+      If  you are looking  for support,  start in  this list  if you
+      haven&#x27;t found anything to help you in the documentation.
+
+    o freetype-devel@nongnu.org
+
+      Discusses bugs,  as well  as engine internals,  design issues,
+      specific licenses, porting, etc.
+
+  Our home page can be found at
+
+    https://www.freetype.org
+
+
+--- end of FTL.TXT ---
+
+
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: wasi-libc
+Upstream-Contact: Dan Gohman &lt;sunfish@mozilla.com&gt;
+Source: https://github.com/WebAssembly/wasi-libc
+
+Files: *
+Copyright:
+ 2018-2020 Dan Gohman &lt;sunfish@mozilla.com&gt;
+ 2018-2020 wasi-libc contributors
+License: CC0-1.0
+
+Files: libc-bottom-half/sources/accept.c
+Copyright: 2022 Harald Hoyer &lt;harald@profian.com&gt;
+License: BSD-2-clause
+
+Files: libc-bottom-half/cloudlibc/*
+Copyright: 2015-2017 Nuxi (https://nuxi.nl/) and contributors
+License: BSD-2-clause
+
+Files: tools/wasi-headers/*
+Copyright:
+ 2018-2020 Dan Gohman &lt;sunfish@mozilla.com&gt;
+ 2018-2020 wasi-libc contributors
+License: Apache-2.0
+
+Files: debian/*
+Copyright: 2020 Ximin Luo &lt;infinity0@debian.org&gt;
+License: MIT
+
+License: CC0-1.0
+ On Debian systems, the full text of the CC0 1.0 Universal License can be found
+ in the file `/usr/share/common-licenses/CC0-1.0&#x27;.
+
+License: Apache-2.0
+ Debian systems provide the Apache 2.0 license in
+ /usr/share/common-licenses/Apache-2.0
+
+# Everything below here is for the embedded copy of musl, and is essentially
+# lifted off musl&#x27;s debian/copyright.
+
+Files: libc-top-half/musl/*
+Copyright: 2005-2019 Rich Felker &lt;dalias@aerifal.cx&gt;
+           2005-2019 Many other contributors
+License: MIT
+
+Files: libc-top-half/musl/include/*
+       libc-top-half/musl/arch/*/bits/*
+       libc-top-half/musl/crt/*
+Copyright: 2005-2014 Rich Felker &lt;dalias@aerifal.cx&gt;
+License: public-domain
+ The following files are trivial, in my opinion not copyrightable in
+ the first place, and hereby explicitly released to the Public Domain:
+ .
+ All public headers: include/*, arch/*/bits/*
+ Startup files: crt/*
+
+Files: libc-top-half/musl/src/regex/reg*
+       libc-top-half/musl/src/regex/tre*
+Copyright: 2001-2008 Ville Laurikari &lt;vl@iki.fi&gt;
+           2012 Rich Felker &lt;dalias@aerifal.cx&gt;
+License: BSD-2-clause
+
+Files: libc-top-half/musl/src/math/tgammal.c
+       libc-top-half/musl/src/math/lgammal.c
+       libc-top-half/musl/src/math/powl.c
+       libc-top-half/musl/src/math/logl.c
+       libc-top-half/musl/src/math/log2l.c
+       libc-top-half/musl/src/math/log1pl.c
+       libc-top-half/musl/src/math/log10l.c
+       libc-top-half/musl/src/math/erfl.c
+       libc-top-half/musl/src/math/expm1l.c
+       libc-top-half/musl/src/math/expl.c
+       libc-top-half/musl/src/math/__polevll.c
+Copyright: 2008 Stephen L. Moshier &lt;steve@moshier.net&gt;
+           1993 Sun Microsystems, Inc.
+License: ISC
+
+Files: libc-top-half/musl/src/math/fmal.c
+       libc-top-half/musl/src/math/fmaf.c
+       libc-top-half/musl/src/math/fma.c
+       libc-top-half/musl/src/math/exp2l.c
+Copyright: 2005-2011 David Schultz &lt;das@freebsd.org&gt;
+           1993 Sun Microsystems, Inc.
+License: BSD-2-clause
+
+Files: libc-top-half/musl/src/math/tanf.c
+       libc-top-half/musl/src/math/tan.c
+       libc-top-half/musl/src/math/sqrtf.c
+       libc-top-half/musl/src/math/sqrt.c
+       libc-top-half/musl/src/math/sinf.c
+       libc-top-half/musl/src/math/sincosf.c
+       libc-top-half/musl/src/math/sincos.c
+       libc-top-half/musl/src/math/sin.c
+       libc-top-half/musl/src/math/scalbf.c
+       libc-top-half/musl/src/math/scalb.c
+       libc-top-half/musl/src/math/log1pf.c
+       libc-top-half/musl/src/math/log1p.c
+       libc-top-half/musl/src/math/log10f.c
+       libc-top-half/musl/src/math/log10.c
+       libc-top-half/musl/src/math/lgammaf_r.c
+       libc-top-half/musl/src/math/lgamma_r.c
+       libc-top-half/musl/src/math/j*.c
+       libc-top-half/musl/src/math/expm1f.c
+       libc-top-half/musl/src/math/expm1.c
+       libc-top-half/musl/src/math/erf.c
+       libc-top-half/musl/src/math/erff.c
+       libc-top-half/musl/src/math/cosf.c
+       libc-top-half/musl/src/math/cos.c
+       libc-top-half/musl/src/math/cbrt*.c
+       libc-top-half/musl/src/math/atanl.c
+       libc-top-half/musl/src/math/atanf.c
+       libc-top-half/musl/src/math/atan2*.c
+       libc-top-half/musl/src/math/atan.c
+       libc-top-half/musl/src/math/asinl.c
+       libc-top-half/musl/src/math/asinf.c
+       libc-top-half/musl/src/math/asin.c
+       libc-top-half/musl/src/math/acosl.c
+       libc-top-half/musl/src/math/acosf.c
+       libc-top-half/musl/src/math/acos.c
+       libc-top-half/musl/src/math/__tan*.c
+       libc-top-half/musl/src/math/__sin*.c
+       libc-top-half/musl/src/math/__rem*.c
+       libc-top-half/musl/src/math/__cos*.c
+Copyright: 1993, 2004 Sun Microsystems, Inc.
+           2008, 2009-2011 Bruce D. Evans
+           2008, 2009-2011 Steven G. Kargl
+           2008, 2009-2011 David Schultz
+License: permissive
+ Developed at SunPro, a Sun Microsystems, Inc. business.
+ Permission to use, copy, modify, and distribute this
+ software is freely granted, provided that this notice
+ is preserved.
+
+Files: libc-top-half/musl/src/math/logf.c
+       libc-top-half/musl/src/math/logf_data.*
+       libc-top-half/musl/src/math/log2.c
+       libc-top-half/musl/src/math/log2_data.*
+       libc-top-half/musl/src/math/log2f.c
+       libc-top-half/musl/src/math/log2f_data.*
+       libc-top-half/musl/src/math/log.c
+       libc-top-half/musl/src/math/log_data.*
+       libc-top-half/musl/src/math/exp.c
+       libc-top-half/musl/src/math/exp_data.*
+       libc-top-half/musl/src/math/exp2.c
+       libc-top-half/musl/src/math/expf.c
+       libc-top-half/musl/src/math/exp2f.c
+       libc-top-half/musl/src/math/exp2f_data.*
+       libc-top-half/musl/src/math/pow.c
+       libc-top-half/musl/src/math/pow_data.c
+       libc-top-half/musl/src/math/powf.c
+       libc-top-half/musl/src/math/powf_data.*
+Copyright: 2017-2018 Arm Limited.
+License: MIT
+
+Files: libc-top-half/musl/arch/riscv64/*
+       libc-top-half/musl/src/*/riscv64/*
+Copyright: Alex Suykov &lt;alex.suykov@gmail.com&gt;
+           Aric Belsito &lt;lluixhi@gmail.com&gt;
+           Drew DeVault &lt;sir@cmpwn.com&gt;
+           Michael Clark &lt;mjc@sifive.com&gt;
+           Michael Forney &lt;mforney@mforney.org&gt;
+           Stefan O&#x27;Rear &lt;sorear2@gmail.com&gt;
+           Rich Felker &lt;dalias@aerifal.cx&gt;
+License: MIT
+ 
+Files: libc-top-half/musl/src/crypt/crypt_blowfish.c
+Copyright: 1998-2012 Solar Designer &lt;solar@openwall.com&gt;
+           2012 Rich Felker &lt;dalias@aerifal.cx&gt;
+License: public-domain
+ Written by Solar Designer &lt;solar at openwall.com&gt; in 1998-2012.
+ No copyright is claimed, and the software is hereby placed in the public
+ domain.  In case this attempt to disclaim copyright and place the software
+ in the public domain is deemed null and void, then the software is
+ Copyright (c) 1998-2012 Solar Designer and it is hereby released to the
+ general public under the following terms:
+ .
+ Redistribution and use in source and binary forms, with or without
+ modification, are permitted.
+ .
+ There&#x27;s ABSOLUTELY NO WARRANTY, express or implied.
+ .
+ It is my intent that you should be able to use this on your system,
+ as part of a software package, or anywhere else to improve security,
+ ensure compatibility, or for any other purpose.  I would appreciate
+ it if you give credit where it is due and keep your modifications in
+ the public domain as well, but I don&#x27;t require that in order to let
+ you place this code and any modifications you make under a license
+ of your choice.
+
+Files: libc-top-half/musl/src/crypt/crypt_des.c
+Copyright: 1994 David Burren
+           2000,2002,2010,2012 Solar Designer &lt;solar@openwall.com&gt;
+           2012 Rich Felker &lt;dalias@aerifal.cx&gt;
+License: BSD-3-clause
+ 
+Files: libc-top-half/musl/src/stdlib/qsort.c
+Copyright: 2011 Valentin Ochs
+License: MIT
+
+Files: libc-top-half/musl/src/setjmp/x32/longjmp.s
+       libc-top-half/musl/src/setjmp/x32/setjmp.s
+       libc-top-half/musl/src/setjmp/x86_64/longjmp.s
+       libc-top-half/musl/src/setjmp/x86_64/setjmp.s
+       libc-top-half/musl/src/thread/x32/__set_thread_area.s
+       libc-top-half/musl/src/thread/x32/__unmapself.s
+       libc-top-half/musl/src/thread/x86_64/__set_thread_area.s
+       libc-top-half/musl/src/thread/x86_64/__unmapself.s
+Copyright: 2011-2012 Nicholas J. Kain
+License: MIT
+
+Files: libc-top-half/musl/arch/mips64/*
+       libc-top-half/musl/src/*/mips64/*
+Copyright: 2016 Mahesh Bodapati
+           2016 Jaydeep Patil
+           2016 Imagination Technologies
+License: MIT
+
+License: MIT
+ Permission is hereby granted, free of charge, to any person obtaining a
+ copy of this software and associated documentation files (the &quot;Software&quot;),
+ to deal in the Software without restriction, including without limitation
+ the rights to use, copy, modify, merge, publish, distribute, sublicense,
+ and/or sell copies of the Software, and to permit persons to whom the
+ Software is furnished to do so, subject to the following conditions:
+ .
+ The above copyright notice and this permission notice shall be included
+ in all copies or substantial portions of the Software.
+ .
+ THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS
+ OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+ MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+ IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+ CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, 
+ TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE 
+ SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+License: ISC
+ Permission to use, copy, modify, and distribute this software for any
+ purpose with or without fee is hereby granted, provided that the above
+ copyright notice and this permission notice appear in all copies.
+ .
+ THE SOFTWARE IS PROVIDED &quot;AS IS&quot; AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+ WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+ MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+ WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+License: BSD-2-clause
+ Redistribution and use in source and binary forms, with or without
+ modification, are permitted provided that the following conditions
+ are met:
+ .
+ 1. Redistributions of source code must retain the above copyright
+    notice, this list of conditions and the following disclaimer.
+ .
+ 2. Redistributions in binary form must reproduce the above copyright
+    notice, this list of conditions and the following disclaimer in the
+    documentation and/or other materials provided with the distribution.
+ .
+ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDER AND CONTRIBUTORS
+ ``AS IS&#x27;&#x27; AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+ LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+ A PARTICULAR PURPOSE ARE DISCLAIMED.  IN NO EVENT SHALL THE COPYRIGHT
+ HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+ SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+ LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+ DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+ THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+ (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+License: BSD-3-clause
+ Redistribution and use in source and binary forms, with or without
+ modification, are permitted provided that the following conditions
+ are met:
+ 1. Redistributions of source code must retain the above copyright
+    notice, this list of conditions and the following disclaimer.
+ 2. Redistributions in binary form must reproduce the above copyright
+    notice, this list of conditions and the following disclaimer in the
+    documentation and/or other materials provided with the distribution.
+ 3. Neither the name of the author nor the names of other contributors
+    may be used to endorse or promote products derived from this software
+    without specific prior written permission.
+ .
+ THIS SOFTWARE IS PROVIDED BY THE AUTHOR AND CONTRIBUTORS ``AS IS&#x27;&#x27; AND
+ ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+ IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+ ARE DISCLAIMED.  IN NO EVENT SHALL THE AUTHOR OR CONTRIBUTORS BE LIABLE
+ FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+ DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS
+ OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION)
+ HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT
+ LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY
+ OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
+ SUCH DAMAGE.
+
+
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: LLVM/Clang
+Source: https://github.com/llvm/llvm-project
+Files-Excluded: .github .gitattributes .git-blame-ignore-revs .gitignore
+
+Files: *
+Copyright: 2003-2017 University of Illinois at Urbana-Champaign.
+License: APACHE-2-LLVM-EXCEPTIONS
+ On Debian systems the full text of the Apache Software License 2.0 can be
+ found in the `/usr/share/common-licenses/Apache-2.0&#x27; file.
+ .
+ ---- LLVM Exceptions to the Apache 2.0 License ----
+ .
+ As an exception, if, as a result of your compiling your source code, portions
+ of this Software are embedded into an Object form of such source code, you
+ may redistribute such embedded portions in such Object form without complying
+ with the conditions of Sections 4(a), 4(b) and 4(d) of the License.
+ .
+ In addition, if you combine or link compiled forms of this Software with
+ software that is licensed under the GPLv2 (&quot;Combined Software&quot;) and if a
+ court of competent jurisdiction determines that the patent provision (Section
+ 3), the indemnity provision (Section 9) or other Section of the License
+ conflicts with the conditions of the GPLv2, you may retroactively and
+ prospectively choose to deem waived or otherwise exclude such Section(s) of
+ the License, but only in their entirety and only with respect to the Combined
+ Software.
+
+Files: debian/*
+Copyright: 2003-2020 Sylvestre Ledru and others
+License: APACHE-2-LLVM-EXCEPTIONS
+ On Debian systems the full text of the Apache Software License 2.0 can be
+ found in the `/usr/share/common-licenses/Apache-2.0&#x27; file.
+ .
+ ---- LLVM Exceptions to the Apache 2.0 License ----
+ .
+ As an exception, if, as a result of your compiling your source code, portions
+ of this Software are embedded into an Object form of such source code, you
+ may redistribute such embedded portions in such Object form without complying
+ with the conditions of Sections 4(a), 4(b) and 4(d) of the License.
+ .
+ In addition, if you combine or link compiled forms of this Software with
+ software that is licensed under the GPLv2 (&quot;Combined Software&quot;) and if a
+ court of competent jurisdiction determines that the patent provision (Section
+ 3), the indemnity provision (Section 9) or other Section of the License
+ conflicts with the conditions of the GPLv2, you may retroactively and
+ prospectively choose to deem waived or otherwise exclude such Section(s) of
+ the License, but only in their entirety and only with respect to the Combined
+ Software.
+
+Files: compiler-rt/lib/BlocksRuntime/*
+ lldb/tools/debugserver/source/MacOSX/stack_logging.h
+Copyright: 2008-2010 Apple, Inc.
+License: MIT
+
+Files: llvm/lib/Support/reg*
+Copyright: 1992, 1993, 1994 Henry Spencer
+           1992, 1993, 1994 The Regents of the University of California
+License: BSD-3-clause
+
+Files: llvm/lib/Support/MD5.cpp llvm/include/llvm/Support/MD5.h
+Copyright: 2001 Alexander Peslyak &lt;solar at openwall.com&gt;
+License: solar-public-domain
+ This software was written by Alexander Peslyak in 2001.  No copyright is
+ claimed, and the software is hereby placed in the public domain.
+ In case this attempt to disclaim copyright and place the software in the
+ public domain is deemed null and void, then the software is
+ Copyright (c) 2001 Alexander Peslyak and it is hereby released to the
+ general public under the following terms:
+ .
+ Redistribution and use in source and binary forms, with or without
+ modification, are permitted.
+ .
+ * There&#x27;s ABSOLUTELY NO WARRANTY, express or implied.
+
+Files: lldb/third_party/Python/module/unittest2*
+Copyright: 1999-2003 Steve Purcell
+           2003-2010 Python Software Foundation
+License: Python
+ This module is free software, and you may redistribute it and/or modify
+ it under the same terms as Python itself, so long as this copyright message
+ and disclaimer are retained in their original form.
+ .
+ IN NO EVENT SHALL THE AUTHOR BE LIABLE TO ANY PARTY FOR DIRECT, INDIRECT,
+ SPECIAL, INCIDENTAL, OR CONSEQUENTIAL DAMAGES ARISING OUT OF THE USE OF
+ THIS CODE, EVEN IF THE AUTHOR HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH
+ DAMAGE.
+ .
+ THE AUTHOR SPECIFICALLY DISCLAIMS ANY WARRANTIES, INCLUDING, BUT NOT
+ LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A
+ PARTICULAR PURPOSE.  THE CODE PROVIDED HEREUNDER IS ON AN &quot;AS IS&quot; BASIS,
+ AND THERE IS NO OBLIGATION WHATSOEVER TO PROVIDE MAINTENANCE,
+ SUPPORT, UPDATES, ENHANCEMENTS, OR MODIFICATIONS.
+
+Files: llvm/llvmtest/YAMLParser/*
+Copyright: 2006 Kirill Simonov
+License: MIT
+
+Files: llvm/utils/unittest/googletest/*
+Copyright: 2006-2008, Google Inc.
+License: BSD-3-Clause
+
+Files: llvm/utils/unittest/googlemock/*
+Copyright: 2008, Google Inc.
+License: BSD-3-Clause
+
+Files: clang/lib/Headers/cuda_wrappers/*
+ clang/lib/Headers/avx512vlvp2intersectintrin.h
+ clang/lib/Headers/avx512vp2intersectintrin.h
+Copyright: 2016-2020, Google Inc.
+ Permission is hereby granted, free of charge, to any person obtaining a copy
+ of this software and associated documentation files (the &quot;Software&quot;), to deal
+ in the Software without restriction, including without limitation the rights
+ to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ copies of the Software, and to permit persons to whom the Software is
+ furnished to do so, subject to the following conditions:
+ .
+ The above copyright notice and this permission notice shall be included in
+ all copies or substantial portions of the Software.
+ .
+ THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+ THE SOFTWARE.
+
+
+License: MIT
+ Permission is hereby granted, free of charge, to any person obtaining a copy
+ of this software and associated documentation files (the &quot;Software&quot;), to deal
+ in the Software without restriction, including without limitation the rights
+ to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ copies of the Software, and to permit persons to whom the Software is
+ furnished to do so, subject to the following conditions:
+ .
+ The above copyright notice and this permission notice shall be included in
+ all copies or substantial portions of the Software.
+ .
+ THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+ THE SOFTWARE.
+
+
+MIT License
+
+Copyright (c) 2022 CNLohr
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+</pre></div></details>
+<footer>Self-contained · no external requests · state remains in this tab until export</footer>
+</main>
+<script id="startupDiagnostic">
+(function(){
+ var status=document.getElementById('engineStatus'),stats=document.getElementById('renderStats'),notice=document.getElementById('bootError'),badge=document.getElementById('engineBadge');
+ var started=Date.now(),done=false,current='Starting JavaScript';
+ function stage(label){
+  if(done)return;
+  current=label;status.textContent=label;stats.textContent=label;
+  notice.style.display='block';notice.textContent=label+'…';
+ }
+ function fail(message){
+  if(done)return;
+  done=true;clearTimeout(timer);
+  badge.classList.remove('ready');status.textContent='Renderer unavailable';stats.textContent='Startup failed: '+current;
+  notice.style.display='block';
+  notice.textContent='Startup failed at '+current+': '+String(message)+'. Browser: '+navigator.userAgent+' · URL protocol: '+location.protocol+'. If opened in an attachment preview, try serving the downloaded file over HTTP and opening it in Safari or Chrome.';
+  document.getElementById('message').textContent='The guest has not started.';
+  console.error('RISC.ttf startup:',message);
+ }
+ function ready(){
+  done=true;clearTimeout(timer);notice.style.display='none';notice.textContent='';
+ }
+ var timer=setTimeout(function(){fail('No startup completion after 20 seconds. The browser may block or not support the renderer');},20000);
+ window.addEventListener('error',function(e){if(!done)fail(e.message||'Script error');});
+ window.addEventListener('unhandledrejection',function(e){if(!done)fail(e.reason&&e.reason.message||e.reason||'Promise rejected');});
+ window.RiscBoot={stage:stage,fail:fail,ready:ready};
+ stage('JavaScript running');
+ if(typeof WebAssembly==='undefined')fail('WebAssembly is not available in this context');
+}());
+</script>
+<script id="embeddedFont" type="application/octet-stream">@@FONT@@</script>
+<script id="embeddedWasm" type="application/octet-stream">@@WASM@@</script>
+<script id="embeddedPayloads" type="application/json">@@PAYLOADS@@</script>
+<script id="embeddedBridge" type="text/plain">@@BRIDGE@@</script>
+<script>
+"use strict";
+const unbase64 = s => Uint8Array.from(atob(s.trim()), c=>c.charCodeAt(0));
+function encode(command,payload,checkpoint,session=true){
+ if(command.length>128 || /[^\x01-\x7f]/.test(command)) throw Error("Input must be at most 128 ASCII bytes without NUL.");
+ if(payload.length>1040)throw Error("Payload exceeds 1040 bytes.");
+ if(checkpoint && ![2304,5504].includes(checkpoint.length))throw Error("Checkpoint must be 5504 bytes (or 2304 legacy bytes).");
+ const coords=new Int32Array(3811);let n=0;
+ for(let i=0;i<128;i+=2)coords[n++]=((command.charCodeAt(i)||0)*128+(command.charCodeAt(i+1)||0))*65536;
+ function pack(bytes,groups){
+  for(let i=0;i<groups;i++){let word=0n;for(let j=0;j<7;j++)word|=BigInt(bytes[i*7+j]||0)<<BigInt(j*8);
+   for(let j=0;j<4;j++)coords[n++]=Number((word>>BigInt(j*14))&16383n)*65536;}
+ }
+ pack(payload,149);coords[n++]=payload.length*65536;
+ pack(checkpoint||new Uint8Array(),787);coords[n++]=(checkpoint?.length||0)*65536;coords[n++]=session?65536:0;
+ if(n!==coords.length)throw Error("Coordinate count mismatch");
+ return coords;
+}
+async function makeEngine(wasm,font){
+ let e;
+ const view=()=>new DataView(e.memory.buffer);
+ const imports={wasi_snapshot_preview1:{
+  environ_get:()=>0,environ_sizes_get:(a,b)=>{view().setUint32(a,0,true);view().setUint32(b,0,true);return 0;},
+  fd_close:()=>8,fd_fdstat_get:()=>8,fd_fdstat_set_flags:()=>8,fd_prestat_get:()=>8,fd_prestat_dir_name:()=>8,fd_read:()=>8,fd_seek:()=>8,path_open:()=>52,
+  fd_write:(fd,iovs,n,written)=>{let total=0;for(let i=0;i<n;i++)total+=view().getUint32(iovs+i*8+4,true);view().setUint32(written,total,true);return 0;},
+  proc_exit:n=>{throw Error("FreeType WASI exit "+n);}
+ }};
+ const instance=(await WebAssembly.instantiate(wasm,imports)).instance;e=instance.exports;
+ new Uint8Array(e.memory.buffer,e.font_ptr(),font.length).set(font);
+ let err=e.boot(font.length);if(err)throw Error("FreeType initialization error "+err);
+ const version=[e.get_major(),e.get_minor(),e.get_patch()].join(".");
+ return {version,render(command,payload=new Uint8Array(),checkpoint=null,hint=true,session=true){
+  new Int32Array(e.memory.buffer,e.coords_ptr(),3811).set(encode(command,payload,checkpoint,session));
+  const start=performance.now();const error=e.draw_font(hint?1:0);const ms=performance.now()-start;
+  if(error)throw Error("FreeType render error "+error);
+  const copy=(ptr,len)=>new Uint8Array(e.memory.buffer,ptr,len).slice();
+  const width=e.get_width(),height=e.get_height();
+  return {lit:copy(e.screen_ptr(),4480),checkpoint:e.get_committed()?copy(e.state_ptr(),5504):null,bitmap:copy(e.bitmap_ptr(),width*height),width,height,ms};
+ }};
+}
+
+const $=id=>document.getElementById(id);
+window.RiscBoot.stage('Decoding embedded font and WASM');
+const font=unbase64($('embeddedFont').textContent),wasm=unbase64($('embeddedWasm').textContent);
+if(font.length!==@@FONTLEN@@||wasm.length!==@@WASMLEN@@)throw Error('Embedded assets are missing or truncated: font '+font.length+' bytes, WASM '+wasm.length+' bytes');
+const packaged=JSON.parse($('embeddedPayloads').textContent);
+let engine=null,checkpoint=null,payload=new Uint8Array(),payloadLabel='',last=null,pixelView=false,busy=false,nativeFace=null,nativeLoading=null;
+let commands=[],historyIndex=0,savedDraft='',lastCommand='';
+const noBytes=new Uint8Array();
+const count=()=>{$('inputCount').textContent=$('command').value.length+' / 128 bytes';};
+function report(text,error=false){$('message').textContent=text;$('message').classList.toggle('error',error);}
+function updateState(){
+ $('stateStats').textContent=checkpoint?'Checkpoint: 5,504 B':'No checkpoint';
+ $('stateStats').classList.toggle('committed',!!checkpoint);
+ $('saveState').disabled=!engine||busy||!checkpoint;
+}
+function updatePayload(){
+ $('payloadMeta').textContent=payload.length+' / 1040 B';
+ $('payloadName').textContent=payload.length?'Selected: '+payloadLabel+' · use load or load NAME to install into guest memory.':'No payload selected. Installed guest images remain in the checkpoint.';
+ $('loadPayload').disabled=!engine||busy||!payload.length;
+ $('loadNamed').disabled=!engine||busy||!payload.length;
+ $('unloadNamed').disabled=!engine||busy;
+ $('clearPayload').disabled=!payload.length||busy;
+}
+function enableUI(){
+ for(const el of document.querySelectorAll('#command,#run,#reset,#viewToggle,#compare,#pipelineDemo,#namedDemo,#installName,#execPayload,#payloadSelect,#payloadFile,#stateFile,[data-command]'))el.disabled=!engine||busy;
+ updateState();updatePayload();
+}
+function raster(canvas,result,pixels=false){
+ if(pixels){
+  canvas.width=192;canvas.height=32;const ctx=canvas.getContext('2d');ctx.fillStyle='#07110c';ctx.fillRect(0,0,192,32);ctx.fillStyle='#94f4ab';
+  for(let i=0;i<4480;i++)if(result.lit[i]){
+   const cell=Math.floor(i/35),dot=i%35;
+   ctx.fillRect((cell%32)*6+dot%5,Math.floor(cell/32)*8+Math.floor(dot/5),1,1);
+  }
+ }else{
+  // FreeType supplies grayscale coverage. Only tint the coverage, no text is decoded.
+  canvas.width=result.width;canvas.height=result.height;
+  const ctx=canvas.getContext('2d'),im=ctx.createImageData(result.width,result.height);
+  for(let i=0;i<result.bitmap.length;i++){let alpha=result.bitmap[i]/255;im.data[4*i]=Math.round(7+141*alpha);im.data[4*i+1]=Math.round(17+227*alpha);im.data[4*i+2]=Math.round(12+159*alpha);im.data[4*i+3]=255;}
+  ctx.putImageData(im,0,0);
+ }
+}
+function renderCurrent(){
+ if(!last)return;
+ raster($('screen'),last.result,pixelView);
+ $('renderStats').textContent=(pixelView?'Outline geometry':'FreeType raster')+' · '+last.result.ms.toFixed(1)+' ms · '+last.result.lit.reduce((a,b)=>a+b,0)+' / 4,480 lit dots';
+ $('viewToggle').textContent=pixelView?'Raster view':'Pixel view';
+}
+function log(command,result,remark=''){
+ const entry=document.createElement('div');entry.className='entry';
+ const cmd=document.createElement('div');cmd.className='cmd';cmd.textContent=command||'(empty transcript)';
+ const recall=document.createElement('button');recall.type='button';recall.className='rerun';recall.textContent='Recall';recall.addEventListener('click',()=>{ $('command').value=command;count();$('command').focus(); });
+ entry.append(cmd,recall);
+ if(result && result.lit.some(Boolean)){const canvas=document.createElement('canvas');canvas.className='raster';canvas.setAttribute('role','img');canvas.setAttribute('aria-label','Glyph output for '+command);raster(canvas,result);entry.append(canvas);}
+ else{const blank=document.createElement('span');blank.className='blank';blank.textContent=result?'(no visible glyph output)':remark;entry.append(blank);}
+ if(result){const stamp=document.createElement('span');stamp.className='stamp';stamp.textContent=result.ms.toFixed(1)+' ms · '+(result.checkpoint?'checkpoint committed':'no checkpoint committed');entry.append(stamp);}
+ $('history').prepend(entry);while($('history').childElementCount>40)$('history').lastElementChild.remove();
+}
+function runCommand(command,{record=true,remember=true,clear=true}={}){
+ if(!engine)return false;
+ if(command.length>128||/[^\x01-\x7f]/.test(command)){report('Only ASCII without NUL, up to 128 bytes.',true);return false;}
+ let old=checkpoint?.slice()||null,selected=payload.slice();
+ try{
+  const result=engine.render(command,selected,old,true,true);
+  if(result.checkpoint)checkpoint=result.checkpoint;
+  last={command,payload:selected,inputCheckpoint:old,result};
+  lastCommand=command;renderCurrent();$('controlView').style.display='none';$('controlStats').textContent='Try the negative control after executing a command.';
+  if(record)log(command,result);
+  if(remember){commands.push(command);if(commands.length>200)commands.shift();historyIndex=commands.length;savedDraft='';}
+  if(clear){$('command').value='';count();}
+  updateState();report(result.checkpoint?'Command rendered. State committed.':'No checkpoint committed. Previous state preserved.',!result.checkpoint);
+  return !!result.checkpoint;
+ }catch(error){
+  report(error.message+' — previous checkpoint kept.',true);
+  if(record)log(command,null,error.message+' · previous state kept');
+  return false;
+ }
+}
+function resetSession(){
+ if(!engine)return;
+ checkpoint=null;last=null;commands=[];historyIndex=0;savedDraft='';$('history').replaceChildren();$('command').value='';count();
+ const ok=runCommand('echo RISC.TTF READY',{record:false,remember:false});
+ if(ok) report('Fresh guest session. No host files accessed.');
+ return ok;
+}
+function setPayload(bytes,label){payload=bytes;payloadLabel=label;if(label.startsWith('named/'))$('installName').value=label.split('/').pop().replace(/\.rfx$/,'');updatePayload();}
+function saveBytes(bytes,name,mime='application/octet-stream'){
+ const url=URL.createObjectURL(new Blob([bytes],{type:mime}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+async function pipelineDemo(){
+ if(busy||!engine)return;
+ busy=true;enableUI();
+ // Use a clean file without resetting other guest state. All strings are literal guest commands.
+ const safe=['rm demo','writeln demo FIRST','writeln demo SECOND','cat demo','cat demo | grep FIRST | wc','grep SECOND < demo > out','cat out'];
+ try{
+  for(const command of safe){if(!runCommand(command,{clear:false}))return;await new Promise(resolve=>setTimeout(resolve,30));}
+  report('Demo finished: read the output and pipe count in the history. Files demo and out remain in the guest.');
+ }finally{busy=false;enableUI();}
+}
+async function namedDemo(){
+ if(busy||!engine)return;
+ if(!confirm('Start a fresh session for the three-program demonstration? Existing guest files, installed code and history will be discarded.'))return;
+ busy=true;enableUI();
+ try{
+  $('payloadSelect').value='';setPayload(noBytes,'');
+  if(!resetSession())return;
+  for(const name of ['rcat','rgrep','rwc']){
+   const key='named/'+name+'.rfx';$('payloadSelect').value=key;setPayload(unbase64(packaged[key]),key);
+   if(!runCommand('load '+name,{clear:false}))return;
+   await new Promise(resolve=>setTimeout(resolve,35));
+  }
+  $('payloadSelect').value='';setPayload(noBytes,'');
+  for(const cmd of ['programs','writeln demo FIRST','writeln demo SECOND','rcat demo | rgrep FIRST | rwc']){
+   if(!runCommand(cmd,{clear:false}))return;
+   await new Promise(resolve=>setTimeout(resolve,35));
+  }
+  report('Three-program demo finished with no selected payload. Inspect the actual glyph (expected 1 1 6).');
+ }finally{busy=false;enableUI();}
+}
+$('commandForm').addEventListener('submit',event=>{event.preventDefault();if(!busy)runCommand($('command').value);});
+$('command').addEventListener('input',count);
+$('command').addEventListener('keydown',event=>{
+ if(!['ArrowUp','ArrowDown'].includes(event.key)||!commands.length)return;event.preventDefault();
+ if(historyIndex===commands.length)savedDraft=$('command').value;
+ historyIndex=Math.min(commands.length,Math.max(0,historyIndex+(event.key==='ArrowUp'?-1:1)));
+ $('command').value=historyIndex===commands.length?savedDraft:commands[historyIndex];count();
+});
+document.querySelectorAll('[data-command]').forEach(b=>b.addEventListener('click',()=>{if(!busy)runCommand(b.dataset.command);}));
+$('reset').addEventListener('click',()=>{if(!busy&&confirm('Reset all guest files, loaded code and history?'))resetSession();});
+$('viewToggle').addEventListener('click',()=>{pixelView=!pixelView;renderCurrent();});
+$('clearHistory').addEventListener('click',()=>$('history').replaceChildren());
+$('pipelineDemo').addEventListener('click',pipelineDemo);
+$('namedDemo').addEventListener('click',namedDemo);
+Object.keys(packaged).forEach(name=>{const option=document.createElement('option');option.value=name;option.textContent=name;$('payloadSelect').append(option);});
+$('payloadSelect').addEventListener('change',()=>{const name=$('payloadSelect').value;$('payloadFile').value='';setPayload(name?unbase64(packaged[name]):noBytes,name);});
+$('payloadFile').addEventListener('change',async()=>{const f=$('payloadFile').files[0];if(!f)return;try{if(f.size>1040)throw Error('Maximum payload size is 1040 bytes.');const bytes=new Uint8Array(await f.arrayBuffer());if(bytes.length>1040)throw Error('Maximum payload size is 1040 bytes.');$('payloadSelect').value='';setPayload(bytes,f.name);report('Raw RFX4 bytes selected; use load to validate in the guest.');}catch(e){report(e.message,true);}$('payloadFile').value='';});
+$('clearPayload').addEventListener('click',()=>{$('payloadSelect').value='';$('payloadFile').value='';setPayload(noBytes,'');});
+$('loadPayload').addEventListener('click',()=>runCommand('load'));
+$('loadNamed').addEventListener('click',()=>{const n=$('installName').value;if(!n){report('Choose a guest program name.',true);return;}runCommand('load '+n);});
+$('unloadNamed').addEventListener('click',()=>{const n=$('installName').value;if(!n){report('Enter a guest program name.',true);return;}runCommand('unload '+n);});
+$('execPayload').addEventListener('click',()=>{$('command').value='exec ';count();$('command').focus();});
+$('saveState').addEventListener('click',()=>{if(checkpoint)saveBytes(checkpoint,'risc-font-v08-state.bin');});
+$('stateFile').addEventListener('change',async()=>{
+ const f=$('stateFile').files[0];$('stateFile').value='';if(!f)return;
+ try{
+  if(busy)throw Error('Wait for the demo to finish.');
+  if(![2304,5504].includes(f.size))throw Error('Expected 5,504 bytes, or a 2,304-byte legacy checkpoint.');
+  const candidate=new Uint8Array(await f.arrayBuffer());
+  if(busy)throw Error('Wait for the demo to finish.');
+  // Guest validates the opaque checkpoint on a non-mutating transaction.
+  const valid=engine.render('',noBytes,candidate,true,true);
+  if(!valid.checkpoint)throw Error('Guest did not accept checkpoint.');
+  checkpoint=valid.checkpoint;last={command:'',payload:noBytes,inputCheckpoint:candidate,result:valid};renderCurrent();updateState();
+  $('controlView').style.display='none';report('Checkpoint accepted by the guest. Run ls or status.');
+ }catch(e){report(e.message+' Previous state preserved.',true);}
+});
+$('compare').addEventListener('click',()=>{
+ if(!last||!engine)return;
+ try{const control=engine.render(last.command,last.payload,last.inputCheckpoint,false,true);raster($('controlCanvas'),control,pixelView);
+ $('controlView').style.display='block';$('controlStats').textContent='Hinting OFF: '+control.lit.reduce((a,b)=>a+b,0)+' / 4,480 lit dots. No checkpoint. Session unchanged.';
+ $('controlView').scrollIntoView({block:'nearest',behavior:'smooth'});
+ }catch(e){report(e.message,true);}
+});
+$('downloadFont').addEventListener('click',()=>saveBytes(font,'RISC-Font-v08.ttf','font/ttf'));
+$('downloadEngine').addEventListener('click',()=>saveBytes(wasm,'freetype-risc.wasm','application/wasm'));
+$('downloadBridge').addEventListener('click',()=>saveBytes($('embeddedBridge').textContent,'bridge.c','text/plain'));
+$('copyNative').addEventListener('click',()=>{$('nativeInput').value=$('command').value||lastCommand||'echo HELLO';});
+$('nativeRun').addEventListener('click',async()=>{
+ try{
+  const input=$('nativeInput').value,coords=encode(input,payload,null,false);
+  $('nativeStatus').textContent='Loading browser font…';
+  if(!nativeFace){
+   if(!nativeLoading)nativeLoading=(async()=>{const face=new FontFace('RiscNative',font.slice().buffer);await face.load();document.fonts.add(face);nativeFace=face;return face;})();
+   await nativeLoading;
+  }
+  const axes=[];
+  for(let i=0;i<64;i++)axes.push('"C'+String(i).padStart(3,'0')+'" '+coords[i]/65536);
+  for(let i=0;i<596;i++)axes.push('"B'+String(i).padStart(3,'0')+'" '+coords[i+64]/65536);
+  axes.push('"PLEN" '+coords[660]/65536,'"SLEN" 0','"SENA" 0');
+  $('nativeglyph').style.fontVariationSettings=axes.join(', ');
+  $('nativeglyph').textContent='\ue000';
+  $('nativeStatus').textContent='Font loaded; inspect glyph';
+ }catch(e){$('nativeStatus').textContent='Rejected / unavailable: '+e.message;$('nativeglyph').textContent='';nativeLoading=null;}
+});
+(async()=>{
+ try{
+  window.RiscBoot.stage('Compiling WebAssembly');
+  if(typeof WebAssembly==='undefined')throw Error('WebAssembly unavailable');
+  if(!WebAssembly.validate(wasm))throw Error('WebAssembly module is unsupported or invalid (exception handling support is required)');
+  engine=await makeEngine(wasm,font);
+  window.RiscBoot.stage('Rendering initial guest glyph');
+  if(!resetSession())throw Error($('message').textContent||'Initial render did not commit a checkpoint');
+  $('engineBadge').classList.add('ready');$('engineStatus').textContent='FreeType '+engine.version+' / WASM';
+  enableUI();window.RiscBoot.ready();
+ }catch(e){
+  engine=null;enableUI();window.RiscBoot.fail(e.message||e);
+  report('Renderer startup failed. See the diagnostic above.',true);
+ }
+})();
+
+</script>
+</body>
+</html>

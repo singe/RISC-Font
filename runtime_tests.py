@@ -7,7 +7,7 @@ from isa_tests import alu_cases,bit_cases,shifts,mem_cases,control
 from verify import trial,visible,expected_pixels
 from render import run,Session
 
-FONT=ROOT/'RISC-Font-v07.ttf'
+FONT=ROOT/'RISC-Font-v08.ttf'
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def wrap(raw,text=None,entry=0):
     assert len(raw)<=1024 and len(raw)%4==0
@@ -30,11 +30,11 @@ def verify_ram_isa(p):
                 if t.name=='memory':
                     # Replay the memory fixture independently for each chunk.
                     initial=0x80ff7801 if i>=11 else 0x80ff7f01
-                    lines += ['li t0,0x3500',f'li t1,{initial:#x}','sw t1,0(t0)']
+                    lines += ['li t0,0x4a00',f'li t1,{initial:#x}','sw t1,0(t0)']
                 for b in t.blocks[i:i+n]:lines+=b
                 lines+=['li a0,0','jalr zero,0(t3)','fail:','mv a0,a2','jalr zero,0(t3)']+t.labels
                 # The probe runs within live shell RAM, rather than at reset.
-                body='\n'.join(lines).replace('0x2c00','0x3500').replace('0x3bfc','0x35fc')
+                body='\n'.join(lines).replace('0x2c00','0x4a00').replace('0x4ffc','0x4afc')
                 try:payload=asm_payload(body,p);break
                 except ValueError as ex:
                     if n==1:raise
@@ -97,10 +97,10 @@ def main():
           ('jump to rodata',wrap(struct.pack('<II',0x0040006f,0x00100073),text=4)),
           ('unaligned jump',wrap(struct.pack('<I',0x0020006f))),
           ('sealed image write',asm_payload('li t0,0x2800\nsw zero,0(t0)\nret',p)),
-          ('gate write from RAM',asm_payload('li t0,0x4804\nsw zero,0(t0)\nret',p)),
-          ('DMA write from RAM',asm_payload('li t0,0x4808\nli t1,4\nsw t1,0(t0)\nret',p)),
-          ('input-device write',asm_payload('li t0,0x4204\nsw zero,0(t0)\nret',p)),
-          ('exec outside window',asm_payload('li t0,0x3500\njr t0',p)),
+          ('gate write from RAM',asm_payload('li t0,0x5c04\nsw zero,0(t0)\nret',p)),
+          ('DMA write from RAM',asm_payload('li t0,0x5c08\nli t1,4\nsw t1,0(t0)\nret',p)),
+          ('input-device write',asm_payload('li t0,0x5604\nsw zero,0(t0)\nret',p)),
+          ('exec outside window',asm_payload('li t0,0x4a00\njr t0',p)),
         ]
         for n,b in invalid:
             _,lit,ms,_=run('load;exec',payload=b);shown=visible(lit)[0]

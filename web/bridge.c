@@ -6,7 +6,7 @@
 #include FT_FREETYPE_H
 #include FT_MULTIPLE_MASTERS_H
 
-enum { AXES=1983, PIXELS=4480, CHECKPOINT=2304, POINTS=20226, SCREEN_POINTS=17920 };
+enum { AXES=3811, PIXELS=4480, CHECKPOINT=5504, POINTS=23426, SCREEN_POINTS=17920 };
 static FT_Library library;
 static FT_Long font_length;
 static unsigned char font_data[1048576], screen[PIXELS], checkpoint[CHECKPOINT], bitmap[1048576];

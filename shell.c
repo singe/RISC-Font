@@ -1,7 +1,7 @@
 /* Freestanding, genuine RV32I guest command monitor. No host dependencies. */
 #include "api.h"
-#define INPUT ((volatile const u8*)0x4000)
-#define UART (*(volatile u8*)0x4800)
+#define INPUT ((volatile const u8*)0x5400)
+#define UART (*(volatile u8*)0x5c00)
 #define SLOTS 2
 #define NAMELEN 8
 #define DATALEN 24
@@ -13,10 +13,11 @@ struct file {char name[NAMELEN];u32 len;u8 data[R_FILE_CAPACITY];};
 struct fd {struct file *file;u32 pos,mode,pad;};
 /* Persistent data is deliberately contiguous with the loaded image.
    It is restored only at a command boundary, never as a live CPU stack. */
-#define SESSION_MAGIC 0x36435352u /* RSC6 */
-#define SESSION_VERSION 1u
-#define SESSION_FLAG (*(volatile const u8*)0x4100)
-#define SESSION_COMMIT (*(volatile u32*)0x480c)
+#define SESSION_MAGIC 0x38435352u /* RSC8 */
+#define SESSION_VERSION 2u
+#define LEGACY_MAGIC 0x36435352u /* RSC6 */
+#define SESSION_FLAG (*(volatile const u8*)0x5500)
+#define SESSION_COMMIT (*(volatile u32*)0x5c0c)
 struct session_state {
  u32 magic,version,status,entry,text;
  struct entry vars[SLOTS];
@@ -35,16 +36,22 @@ static u32 stdin_pos;
 static struct file pipes[2];
 #define MAX_STAGES 3
 static u32 redirect_error;
-#define PAYLOAD ((volatile const u32*)0x4200)
+#define PAYLOAD ((volatile const u32*)0x5600)
 #define EXEC_BASE 0x2800u
-#define EXEC_GATE (*(volatile u32*)0x4804)
+#define EXEC_GATE (*(volatile u32*)0x5c04)
 #define IMAGE_MAGIC 0x34584652u /* RFX4 */
 #define IMAGE_MAX 1024u
-#define IMAGE_DMA (*(volatile u32*)0x4808)
+#define IMAGE_ACTIVATE (*(volatile u32*)0x5c10)
+#define NAMED_SLOTS 3
+struct installed {char name[NAMELEN];u32 size,text,entry,pad[3];};
+struct image_catalogue {u32 legacy_size;struct installed named[NAMED_SLOTS];};
+static struct image_catalogue images __attribute__((section(".catalogue")));
+_Static_assert(sizeof(struct image_catalogue)<=0x80,"catalogue metadata overflow");
+#define IMAGE_DMA (*(volatile u32*)0x5c08)
 #define CATALOG_MAGIC 0x33505352u
 struct app_record {char name[8];u32 entry;u32 text_size;};
 struct catalog {u32 magic,count;struct app_record apps[4];};
-#define CATALOG ((const volatile struct catalog*)0x2280)
+#define CATALOG ((const volatile struct catalog*)0x2780)
 
 static void putc(char c){
  if(!redirect_file){UART=(u8)c;return;}
@@ -169,6 +176,16 @@ static __attribute__((noinline)) int fs_call(u32 op,u32 a,u32 b,u32 c){
   d->file=f;d->mode=mode;d->pos=0;return (int)(d-descriptors)+3;
  }
  if(op==RS_UNLINK)return unlink_file((const char*)a);
+ /* Optional v0.8 read-only guest buffer view, no host callback. Old
+    clients keep the same ABI; unsupported older kernels return -1. */
+ if(op==RS_VIEW){
+  struct file *f=a?file_find((const char*)a,0):stdin_file;
+  if(!f){if(a)return -1;*(u32*)b=0;return 0;}
+  u32 pos=a?0:stdin_pos;if(pos>f->len)pos=f->len;
+  *(u32*)b=f->len-pos;if(!a)stdin_pos=f->len;
+  return (int)(f->data+pos);
+ }
+
  if(op==RS_READ&&a==0){
   if(!stdin_file||stdin_pos>=stdin_file->len)return 0;
   u32 n=stdin_file->len-stdin_pos;if(c<n)n=c;
@@ -203,22 +220,78 @@ static __attribute__((noinline)) int fs_call(u32 op,u32 a,u32 b,u32 c){
  return -1;
 }
 static const struct RiscAPI api={RISC_API_VERSION,putc,puts0,putu,read_file,write_file,RISC_FS_VERSION,fs_call};
-/* Input device: byte length, then RFX4 header (magic, size, text size,
-   entry offset), then a padded flat RV32I image linked at EXEC_BASE.
-   The guest copies bytes into RAM and seals only the text range for fetch. */
-static __attribute__((noinline)) void load_image(void){
- loaded_entry=0;state.text=0;EXEC_GATE=0;
+/* The catalogue is guest-managed. The four banks contain flat RFX4
+   images; a ROM-origin transfer selects a bounded bank and copies to
+   the fixed, nonpersistent executable overlay. Only the overlay can be
+   sealed/executed. The host does not inspect image or catalogue bytes. */
+static int appname(const char *p){
+ if(*p<'a'||*p>'z')return 0;
+ for(u32 i=1;i<NAMELEN;i++){
+  char c=p[i];if(!c)return 1;
+  if(!((c>='a'&&c<='z')||(c>='0'&&c<='9')||c=='_'))return 0;
+ }
+ return 0;
+}
+static int find_named(const char *name,int create){
+ int empty=-1;
+ for(int i=0;i<NAMED_SLOTS;i++){
+  if(images.named[i].name[0]){if(eq(name,images.named[i].name))return i;}
+  else if(empty<0)empty=i;
+ }
+ return create?empty:-1;
+}
+static int valid_image(u32 size,u32 text,u32 entry){
+ return size>=4&&size<=IMAGE_MAX&&!(size&3)&&text>=4&&text<=size&&!(text&3)&&entry<text&&!(entry&3);
+}
+static __attribute__((noinline)) void load_image(char *p){
+ char *name=token(&p);int named=*name!=0,i=-1;
+ if(named){
+  if(*p||!appname(name)){last_status=2;line("BAD NAME");return;}
+  i=find_named(name,1);
+  if(i<0){last_status=1;line("CAT FULL");return;}
+ }else{
+  /* Preserve the v0.7 unnamed load semantics. */
+  loaded_entry=0;state.text=0;images.legacy_size=0;
+ }
  u32 len=PAYLOAD[0],size=PAYLOAD[2],text=PAYLOAD[3],entry=PAYLOAD[4];
- if(PAYLOAD[1]!=IMAGE_MAGIC||size<4||size>IMAGE_MAX||(size&3)||
-    len!=size+16||text<4||text>size||(text&3)||entry>=text||(entry&3)){
+ if(PAYLOAD[1]!=IMAGE_MAGIC||len!=size+16||!valid_image(size,text,entry)){
   last_status=2;line("BAD IMAGE");return;
  }
- IMAGE_DMA=size;
- EXEC_GATE=text;state.text=text;loaded_entry=EXEC_BASE+entry;last_status=0;line("LOADED");
+ EXEC_GATE=0;
+ IMAGE_DMA=((u32)(i+1)<<16)|size;
+ if(named){
+  struct installed *a=&images.named[i];
+  copy(a->name,name,NAMELEN);a->size=size;a->text=text;a->entry=entry;
+ }else{
+  images.legacy_size=size;state.text=text;loaded_entry=EXEC_BASE+entry;
+ }
+ last_status=0;line("LOADED");
+}
+static void unload_image(char *p){
+ char *name=token(&p);
+ if(*p){last_status=2;line("BAD NAME");return;}
+ if(!*name){loaded_entry=state.text=images.legacy_size=0;}
+ else{
+  int i=find_named(name,0);
+  if(i<0){last_status=127;line("NO APP");return;}
+  struct installed *a=&images.named[i];a->name[0]=0;a->size=a->text=a->entry=0;
+ }
+ last_status=0;line("UNLOADED");
+}
+static __attribute__((noinline)) void invoke(u32 bank,u32 size,u32 text,u32 entry,const char *args){
+ EXEC_GATE=0;IMAGE_ACTIVATE=(bank<<16)|size;EXEC_GATE=text;
+ close_all();last_status=(u32)((RiscEntry)(EXEC_BASE+entry))(&api,args)&255;close_all();
+ EXEC_GATE=0;
+}
+static int launch_named(const char *name,const char *args){
+ int i=find_named(name,0);
+ if(i<0)return 0;
+ struct installed *a=&images.named[i];
+ invoke((u32)i+1,a->size,a->text,a->entry,args);return 1;
 }
 static void exec_image(const char *args){
  if(!loaded_entry){last_status=127;line("NO IMAGE");return;}
- close_all();last_status=(u32)((RiscEntry)loaded_entry)(&api,args)&255;close_all();
+ invoke(0,images.legacy_size,state.text,loaded_entry-EXEC_BASE,args);
 }
 static u32 app_count(void){
  u32 n=CATALOG->count;
@@ -230,6 +303,9 @@ static void programs(void){
   if(i)putc(' ');
   for(u32 j=0;j<8;j++){char c=CATALOG->apps[i].name[j];if(!c)break;putc(c);}
  }
+ for(int i=0;i<NAMED_SLOTS;i++)if(images.named[i].name[0]){
+  putc(' ');puts0(images.named[i].name);
+ }
  putc('\n');
 }
 static void launch(char *p){
@@ -239,9 +315,10 @@ static void launch(char *p){
   u32 j=0;while(j<8&&name[j]&&name[j]==a->name[j])j++;
   if(j<8&&!name[j]&&!a->name[j]&&j){
    u32 entry=a->entry;
-   if(entry&&entry<0x2280&&!(entry&3)){close_all();last_status=(u32)((RiscEntry)entry)(&api,p)&255;close_all();return;}
+   if(entry&&entry<0x2780&&!(entry&3)){close_all();last_status=(u32)((RiscEntry)entry)(&api,p)&255;close_all();return;}
   }
  }
+ if(launch_named(name,p))return;
  last_status=127;line("NO APP");
 }
 /* Small ROM filters accept a named file or fd 0's bounded stream.
@@ -317,12 +394,15 @@ static __attribute__((noinline)) void command(char *p){
   if(eq(cmd,"exec")){exec_image(p);return;}
   break;
  case 'h':
-  if(eq(cmd,"help")){line("ECHO SUM SET GET WRITE CAT LS RM");line("PROGRAMS RUN STATUS LOAD EXEC");line("WRITELN WC HEAD GREP < > >> |");return;}
+  if(eq(cmd,"help")){line("ECHO SUM SET GET WRITE CAT LS RM");line("PROGRAMS RUN LOAD UNLOAD EXEC");line("WRITELN WC HEAD GREP < > >> |");return;}
   if(eq(cmd,"head")){filter_command('h',p);return;}
   break;
  case 'l':
-  if(eq(cmd,"load")){load_image();return;}
+  if(eq(cmd,"load")){load_image(p);return;}
   if(eq(cmd,"ls")){listing();return;}
+  break;
+ case 'u':
+  if(eq(cmd,"unload")){unload_image(p);return;}
   break;
  case 'r':
   if(eq(cmd,"run")){launch(p);return;}
@@ -364,21 +444,33 @@ static __attribute__((noinline)) void command(char *p){
   if(eq(cmd,"cat")){filter_command('c',p);return;}
   break;
  }
+ if(launch_named(cmd,p))return;
  UART='E';UART='R';UART='R';UART='\n';last_status=127;
 }
 /* Only validated command-boundary state may become executable again. */
 static int restore_state(void){
- if(!SESSION_FLAG){state.magic=SESSION_MAGIC;state.version=SESSION_VERSION;return 1;}
- if(SESSION_FLAG!=1||state.magic!=SESSION_MAGIC||state.version!=SESSION_VERSION||last_status>255)return 0;
- if(state.text>IMAGE_MAX||(state.text&3))return 0;
+ u32 flag=SESSION_FLAG;
+ if(!flag){state.magic=SESSION_MAGIC;state.version=SESSION_VERSION;return 1;}
+ if(last_status>255)return 0;
+ if(flag==3){ /* Legacy wire format: old header and entire 1 KiB image. */
+  if(state.magic!=LEGACY_MAGIC||state.version!=1)return 0;
+  images.legacy_size=loaded_entry?IMAGE_MAX:0;
+ }else if(flag!=1||state.magic!=SESSION_MAGIC||state.version!=SESSION_VERSION)return 0;
  if(loaded_entry){
-  if(!state.text||loaded_entry<EXEC_BASE||loaded_entry>=EXEC_BASE+state.text||(loaded_entry&3))return 0;
- }else if(state.text)return 0;
+  if(loaded_entry<EXEC_BASE||!valid_image(images.legacy_size,state.text,loaded_entry-EXEC_BASE))return 0;
+ }else if(state.text||images.legacy_size)return 0;
  for(struct entry *v=vars;v<vars+SLOTS;v++)
   if(v->name[0]&&(!validname(v->name)||!validstr(v->value,DATALEN)))return 0;
  for(struct file *f=files;f<files+FSLOTS;f++)
   if(f->len>R_FILE_CAPACITY||(f->name[0]&&!validname(f->name)))return 0;
- if(state.text)EXEC_GATE=state.text;
+ for(int i=0;i<NAMED_SLOTS;i++){
+  struct installed *a=&images.named[i];
+  if(a->name[0]){
+   if(!appname(a->name)||!valid_image(a->size,a->text,a->entry))return 0;
+   for(int j=0;j<i;j++)if(images.named[j].name[0]&&eq(a->name,images.named[j].name))return 0;
+  }else if(a->size||a->text||a->entry)return 0;
+ }
+ state.magic=SESSION_MAGIC;state.version=SESSION_VERSION;
  return 1;
 }
 struct stage {char *cmd;char in[NAMELEN],out[NAMELEN];u32 append,pad[2];};

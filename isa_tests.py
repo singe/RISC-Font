@@ -11,7 +11,7 @@ def u(n):return n&0xffffffff
 def s(n):return n-2**32 if n&0x80000000 else n
 def li(r,n):return f'li {r}, {s(u(n))}'
 class Test:
- def __init__(self,name):self.name=name;self.lines=['.section .text.start,"ax"','.globl _start','_start:','li t4,0x4800'];self.labels=[];self.cases=[];self.blocks=[]
+ def __init__(self,name):self.name=name;self.lines=['.section .text.start,"ax"','.globl _start','_start:','li t4,0x5c00'];self.labels=[];self.cases=[];self.blocks=[]
  def add(self,desc,asm,expected=None):
     k=len(self.cases);assert k<90
     self.cases.append(desc);block=[li('a2',33+k)]+asm
@@ -58,7 +58,7 @@ def mem_cases():
    t.add(f'{name} {idx}',['li t0,0x2c00',f'{name} t2,{idx}(t0)'],val)
  t.add('SB narrow store',['li t0,0x2c00',li('t1',0x12345678),'sb t1,1(t0)','lw t2,0(t0)'],0x80ff7801)
  t.add('SH narrow store',['li t0,0x2c00',li('t1',0xabcd1234),'sh t1,2(t0)','lw t2,0(t0)'],0x12347801)
- t.add('zeroed high RAM',['li t0,0x3bfc','lw t2,0(t0)'],0)
+ t.add('zeroed high RAM',['li t0,0x4ffc','lw t2,0(t0)'],0)
  return t
 def control():
  t=Test('control')

@@ -1,3 +1,0 @@
-{'iterations': 100, 'runtime_steps': 203, 'total_guest_steps': 1240, 'cached': {'median_ms': 6.203, 'min_ms': 6.181, 'max_ms': 6.271, 'runs': 10}, 'uncached': {'median_ms': 6.217, 'min_ms': 6.174, 'max_ms': 6.256, 'runs': 10}, 'speedup': 1.002}
-{'iterations': 300, 'runtime_steps': 603, 'total_guest_steps': 1640, 'cached': {'median_ms': 7.222, 'min_ms': 6.979, 'max_ms': 7.498, 'runs': 10}, 'uncached': {'median_ms': 8.853, 'min_ms': 8.414, 'max_ms': 10.982, 'runs': 10}, 'speedup': 1.226}
-{'iterations': 600, 'runtime_steps': 1203, 'total_guest_steps': 2240, 'cached': {'median_ms': 8.666, 'min_ms': 8.34, 'max_ms': 8.965, 'runs': 10}, 'uncached': {'error': 'FreeType error 0x8b'}}

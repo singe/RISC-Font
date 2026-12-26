@@ -16,7 +16,7 @@ struct RiscAPI {
     u32 fs_version;
     int (*syscall)(u32 number, u32 a, u32 b, u32 c);
 };
-enum {RS_OPEN=1,RS_READ,RS_WRITE,RS_CLOSE,RS_SEEK,RS_UNLINK,RS_SIZE};
+enum {RS_OPEN=1,RS_READ,RS_WRITE,RS_CLOSE,RS_SEEK,RS_UNLINK,RS_SIZE,RS_VIEW};
 /* v0.7: fd 0 reads the active input stream (EOF if none). fd 1/2 are stdout/stderr. */
 enum {R_STDIN=0,R_STDOUT=1,R_STDERR=2};
 enum {R_O_RDONLY=0,R_O_WRONLY=1,R_O_RDWR=2,R_O_CREAT=0x100,R_O_TRUNC=0x200};

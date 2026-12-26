@@ -1,342 +1,318 @@
-# RISC.ttf v0.7 — guest-native stdin and pipelines
+# RISC.ttf v0.8 — persistent named executables
 
-A runtime-programmable RV32I emulator made of ordinary TrueType hint instructions.
-The C guest shell and independently compiled RV32I applications run entirely in
-stock FreeType's TrueType interpreter. v0.7 extends v0.6's persistent shell
-with guest-native file descriptor 0, input redirection, two/three-stage
-buffered pipelines, and directly invocable cat, head, grep and wc filters.
-Updated RFX4 utilities also consume the guest stdin stream. No host shell
-parser, pipeline, filesystem implementation or RISC-V emulator runs in the
-production terminal.
+A genuine runtime-programmable RV32I emulator, freestanding C shell, bounded
+filesystem, pipelines and application loader implemented with standard
+TrueType hint instructions. The production Linux and browser terminals do
+not interpret RISC-V, shell syntax, files or pipes. They transport ASCII,
+raw executable bytes, and opaque checkpoint bytes through variation axes,
+and display the actual FreeType glyph raster. The native mini-rv32ima
+program is a **test oracle only**.
 
-**Use this experimental font only with the provided renderer in a test
-environment. Do not install it system-wide.** This is a bounded emulator
-research prototype, not a security isolation boundary or a POSIX system.
+**Use this experimental font only in a dedicated test environment. Do not
+install it system-wide.** It is not a sandbox/security isolation boundary,
+a POSIX system, or an OS shell. Only load trusted RFX4 programs and
+checkpoints. The import format is unencrypted and unauthenticated.
 
-## Run it
+## Quick start
 
-The archive includes the actual TTF, compiled ROM and RFX4 applications.
-No RV32 compiler is needed to execute them. On macOS, install FreeType
-(`brew install freetype`), then in the extracted directory:
+### Web terminal (no compiler, no dependencies beyond a browser)
 
+`demo.html` is self-contained; it embeds this exact TTF, stock FreeType
+2.13.3 compiled to WebAssembly, the C bridge and bundled RFX4 applications.
+Serve the directory containing the HTML rather than opening an attachment
+preview, e.g. on a local machine:
+
+    mkdir -p /tmp/risc-web
+    cp demo.html /tmp/risc-web/
+    cd /tmp/risc-web
+    python3 -m http.server 8000 --bind 127.0.0.1
+
+Open http://localhost:8000/demo.html in Chrome. Click **Run named-program
+demo** (explicitly starts a fresh session). It installs rcat, rgrep and rwc,
+clears the selected payload, writes a two-line file, and executes a single
+three-stage pipeline that produces `1 1 6`. Alternatively select a bundled
+RFX4, type a name and click **Install named**. Use `programs` to query the
+guest's catalogue. State export/import works with the Linux terminal.
+
+The HTML uses stock FreeType in-browser. No actual RISC-V emulator is in
+WASM or JavaScript; WASM is only the font interpreter. The native CSS test
+is separate and stateless, and Chromium's OTS rejects this release's
+274,032-byte prep table (120 KiB limit). Do not change browser protections.
+The no-hint negative control is now **blank**, not a filled grid: v0.8
+optimises glyph painting by lighting only the necessary dots.
+
+### Linux/macOS terminal
+
+Install system FreeType, Python 3 and a venv. On Debian/Ubuntu:
+
+    sudo apt install python3 python3-venv libfreetype6
     python3 -m venv .venv
     source .venv/bin/activate
     pip install -r requirements.txt
     python terminal.py
 
-Example interactive session (each prompt is a new glyph execution; a full
-pipeline is parsed and executed in one render, not split by the host):
+On macOS use `brew install freetype`. Set `FT_LIBRARY` if the installed
+library is not automatically located. The archive includes the font,
+compiled utilities and firmware; the RISC-V toolchain is not needed to run.
 
-    risc> writeln a FIRST
-    risc> writeln a SECOND
-    risc> cat a | grep FIRST
-    FIRST
-    risc> head -n 2 a | wc
-    2 2 13
-    risc> cat a | grep FIRST | wc
-    1 1 6
-    risc> grep SECOND < a > b
-    risc> cat b
-    SECOND
-    risc> :payload utilities/grep.rfx
-    risc> load
+Example (each prompt is a separate genuine font render, including the
+entire final pipeline in **one** render):
+
+    risc> :payload named/rcat.rfx
+    risc> load rcat
+    LOADED
+    risc> :payload named/rgrep.rfx
+    risc> load rgrep
+    LOADED
+    risc> :payload named/rwc.rfx
+    risc> load rwc
     LOADED
     risc> :payload -
-    risc> cat a | exec FIRST | wc
+    risc> programs
+    FIB WC CALC CP RCAT RGREP RWC
+    risc> writeln a FIRST
+    risc> writeln a SECOND
+    risc> rcat a | rgrep FIRST | rwc
     1 1 6
-    risc> :save session.bin
-    risc> :quit
+    risc> rgrep SECOND < a > b
+    risc> cat b
+    SECOND
+    risc> :save state.bin
 
-The first pipelines consist of ROM filters; the last pipeline includes an
-independently compiled RV32I RFX4 application in the middle. Use
-`python terminal.py --state session.bin` to resume. A saved v0.6 checkpoint
-can be used unchanged (including its loaded image), as tested with the
-included fixture. The RFX4 executable address and session wire format remain
-identical; this is compatibility, not an emulation of an old interpreter.
+Resume with `python terminal.py --state state.bin`. The older v0.6/v0.7
+2,304-byte checkpoints are accepted directly and upgraded by the guest to
+the 5,504-byte v0.8 protocol. The host doesn't decode old state.
 
-The only host commands are `:payload PATH` (select input bytes without loading),
-`:payload -` (clear the input transport while preserving the loaded image),
-`:save PATH`, `:restore PATH`, `:reset`, and `:quit`. They are transport and
-session-management operations. All other input is passed unchanged to the font.
-For heavier pipelines, clear the selected payload after a successful load using
-`:payload -`; the executable remains in the checkpoint. Redundant payload
-transport consumes native interpreter budget, and can make a pipeline that
-works without it hit FreeType error 0x8b.
-`:reset` discards the session, but keeps the selected payload. The latest
-committed checkpoint remains unchanged on a guest fault, timeout, rejected
-checkpoint or FreeType error.
+The host-side commands are exactly `:payload PATH`, `:payload -`, `:save
+PATH`, `:restore PATH`, `:reset` and `:quit`. Everything else is guest input.
 
-To use a new face/process per command:
+## v0.8 catalogue and semantics
 
-    python render.py 'write a HELLO' --state-out state.bin
-    python render.py 'load' --payload utilities/stat.rfx --state-in state.bin --state-out state.bin
-    python render.py 'exec a' --state-in state.bin --state-out state.bin
+- Three named persistent executable banks, **independently** sized up to
+  1,024 bytes each; a fourth bank supports the backward-compatible unnamed
+  `load` / `exec ARGS` interface. The four banks coexist.
+- `load NAME` validates the selected RFX4 and installs/replaces the named
+  image; names match `[a-z][a-z0-9_]{0,6}`. A fourth named image reports
+  `CAT FULL`. A malformed replacement leaves an existing named image
+  installed. Invalid unnamed load retains v0.7 behavior (no unnamed image).
+- `unload NAME` removes a named image; bare `unload` removes the unnamed
+  image. Old bytes may remain in the unused raw checkpoint bank; do not
+  treat unloading as secure erasure.
+- `programs` lists the immutable ROM programs followed by installed names.
+  Direct commands resolve built-ins first, then named images. `run NAME ARGS`
+  resolves ROM names first, then named images. Use unique names such as
+  rcat/rgrep/rwc to avoid name collisions. `exec ARGS` invokes only the
+  unnamed image. All command resolution is in the guest.
+- The guest selects a bank and issues bounded ROM-origin transfer operations
+  to copy payload -> storage on install or bank -> overlay on activation.
+  Every application uses the same fixed linked address 0x2800. No host
+  code switching, relocation, ELF parsing or executable interpretation
+  occurs during shell runs. Only the overlay can be sealed for execution.
+  The TT decoder cache is cleared before each seal.
+- Persistent banks and catalogue metadata cannot be written directly by
+  guest RAM-origin store instructions; ROM guest code controls the banks.
+  This is an extra integrity check, not memory isolation. Applications have
+  access to guest RAM through the ABI and the experimental VM.
+- Existing independently compiled RFX4 images use the same layout and
+  entry address. The supplied `named/` programs are separately compiled
+  C tools optimized for the budget using a guest buffer view syscall.
+  The older `utilities/` remain available and retain their argv runtime.
+  The optimized tools support literal grep, optional file or stdin, and
+  binary-safe data; they are not GNU/POSIX implementations.
 
-The third command returns 5 without receiving the executable payload. The
-raw checkpoint file is the only persistent state. `render.py` without either
-state argument still supports stateless multi-command renders. The native
-renderer uses the installed system FreeType; set FT_LIBRARY if needed.
-Stock FreeType 2.13.3 under Linux was tested; CoreText, DirectWrite and browser
-engines are not verified. Optional demo.html is explicitly stateless; browser
-CSS cannot read the checkpoint outline.
-
-## Resource changes
-
-| Resource | v0.6 | v0.7 |
-|---|---:|---:|
-| Input bytes | 128 per transaction | 128 per transaction |
-| Checkpoint | 2,304 B | 2,304 B (unchanged) |
-| ROM | 7 KiB | 8.75 KiB |
-| RAM | 8 KiB | 6.25 KiB |
-| Runtime executable window | 1,024 B | 1,024 B |
-| File capacity | 8 x 128 B | 8 x 128 B |
-| Pipe buffers | None | 2 x 128 B, transient |
-| Pipeline stages | None | Up to 3 |
-| Variable-font axes | 1,983 | 1,983 |
-| Glyph points | 20,226 | 20,226 |
-| Guest budget | 3,584 | 3,584 |
-| Runtime-decoded budget | 1,536 | 1,536 |
-| Redirection | stdout > and >> | stdin <, stdout > and >> |
-| Loaded program | One, persistent | One, persistent |
-
-ROM grew into the old transient RAM region; BSS moved above the executable
-window. The persistent state and executable addresses are unchanged. This
-reduces general RAM, but still leaves room for two pipe buffers and stack.
-
-## Checkpoint protocol
-
-Each glyph resets all writable CPU, memory, decoder-cache and output state.
-Before executing the guest, GETVARIATION decodes up to 128 ASCII bytes,
-1,040 RFX4 bytes, and a checkpoint into three bounded regions. Packing is
-7 bytes in four 14-bit coordinates. The 2,304-byte checkpoint takes 330
-groups (1,320 axes, including six discarded padding bytes), plus SLEN
-(length 0 or 2304) and SENA (0 stateless, 1 exchange). All state is directly
-copied by TT operations to the guest RAM at 0x2300. The host never interprets
-the state layout in normal operation.
-
-The first 1,280 bytes comprise a versioned shell state struct and reserved
-padding: magic RSC6, layout version 1, last application/load status, entry
-address, executable text length, two variable slots and eight file slots.
-The next 1,024 bytes are the actual runtime image, not the host's selected
-payload. The C guest validates the state header, entry/text range, file
-lengths and names before executing commands, and reseals the executable
-window. Descriptors, stack, registers, stdin cursor, pipe buffers and transient redirect state reset.
-The checkpoint is not a mid-instruction CPU snapshot.
-
-The guest ROM writes 1 to the commit register after reaching a command
-boundary. The TT VM exports state only if session mode is enabled, the
-commit write occurred, and the guest halted normally on EBREAK. The last
-2,306 points of the composite screen glyph are zero-area vertical contours:
-two exact y-coordinate markers (173,82), then the 2,304 opaque bytes as
-individual 26.6 coordinates in the range 0..255. The first 17,920 points
-remain the actual 32 x 4 character screen. State contours have no filled
-area. The Python host gets the state via stock FreeType's outline API and
-feeds it back on the next render. No undocumented persistence in interpreter
-storage, no host VM state, no host filesystem semantics for guest files.
-
-A failed render produces no committed state; the terminal keeps the previous
-checkpoint. Ordinary command errors, including full redirected files, can
-commit state. Checkpoints are raw, unencrypted and unauthenticated; use
-only self-generated checkpoints from trusted sessions. Layout validation is
-not security isolation or proof of provenance. The raw checkpoint can
-contain data and code, including previous bytes in unused file/image slots.
-
-## Guest commands and composition
+### Shell commands
 
 | Command | Behavior |
 |---|---|
-| echo TEXT | Print text |
-| sum N | Sum 1..N, 0..9 |
-| set NAME VALUE / get NAME | Two variables (1–7-byte names, up to 23-byte values) |
-| write NAME TEXT | Create or replace file |
-| writeln NAME TEXT | Append text and LF |
-| cat [FILE] | Copy a file or stdin; binary-exact when piped/redirected |
-| head [-n N] [FILE] | First N lines, default 10, N=0..128 |
-| grep PATTERN [FILE] | Literal case-sensitive line substring filter |
-| wc [FILE] | Line, word, byte counts |
-| ls / rm NAME | List/delete files |
-| programs | List immutable ROM apps (fib wc calc cp) |
-| run NAME ARGS | Execute ROM app |
-| load | Validate and replace loaded runtime executable |
-| exec ARGS | Execute current runtime image |
-| status | Last filter/app/load or pipeline status, or redirection error |
-| help | List commands |
-| COMMAND > NAME | Create or truncate NAME and route stdout to it |
-| COMMAND >> NAME | Create or append NAME and route stdout to it |
-| COMMAND < NAME | Read file bytes via stdin |
-| A \| B [\| C] | Sequential buffered pipeline (use the literal pipe operator) |
+| echo TEXT; sum N | Print; sum 1..N (0–9) |
+| set NAME VALUE / get NAME | Two persistent variables |
+| write NAME TEXT / writeln NAME TEXT | Replace / append text plus LF |
+| ls; rm NAME | List/delete guest files |
+| cat [FILE], head [-n N] [FILE], grep PATTERN [FILE], wc [FILE] | Built-in filters; no FILE or '-' selects stdin |
+| programs; run NAME ARGS | List/invoke ROM or named programs |
+| load [NAME]; unload [NAME] | Install/remove selected raw image |
+| exec ARGS | Invoke unnamed image |
+| NAME ARGS | Invoke a named image when it is not a built-in |
+| status; help | Last status; command list |
+| A \| B [\| C] | Up to three sequential buffered stages |
+| COMMAND < FILE; > FILE; >> FILE | Stdin; stdout replace; stdout append |
 
-### Pipeline and input semantics
+Semicolon/LF separate commands in a 128-byte ASCII transcript; no quotes,
+regex, globbing, shell variables in arguments, &&/|| or script execution.
+Files consist of eight slots of 128 bytes each. Pipelines are sequential,
+not concurrent; two 128-byte buffers alternate, with explicit overflow
+errors and no host shell parsing. An ordinary guest command error can
+commit its side effects; a VM fault, budget limit, rejected checkpoint or
+native FreeType failure commits nothing. The host keeps the old checkpoint.
+The terminal screen is 32 x 4 character cells, clips output, displays
+visually uppercase text, and is not a full text terminal.
 
-- All syntax is parsed by the emulated RV32I guest. The host transports raw
-  ASCII, opaque payload/checkpoint bytes and glyph geometry only.
-- Up to three sequential stages. Each non-final stage runs to completion with
-  stdout captured in an unnamed, 128-byte binary buffer. The next stage reads
-  it through fd 0; two alternating buffers prevent read/write aliasing.
-  These buffers are in transient guest BSS, never in the eight persistent
-  file slots or checkpoint. No process creation, scheduling, simultaneous
-  execution, backpressure, or concurrent producer/consumer.
-- Optional < FILE on the first stage, > FILE or >> FILE on the final stage;
-  a single-stage command can have both (in either order). Spaces around
-  operators are optional. Reject duplicate/misplaced redirects, empty
-  stages, more than three stages and invalid filenames before dispatch.
-  Names are 1–7 bytes; no quoting, escapes, regex, globbing, subshells,
-  environment expansion or &&/||.
-- cat/head/wc/grep accept a file or stdin (no filename or '-' selects stdin).
-  Direct `wc` is line/word/byte counting; `run wc` remains the legacy ROM
-  byte-count app. `grep` selects matching lines, preserving exact bytes and
-  missing final LF, with exit 0 match, 1 no match, 2 usage error.
-  For compatibility, direct `cat FILE` on the visible terminal adds LF when
-  missing; pipe/redirect output and stdin cat are byte-exact.
-- fd 0 is readable with a per-stage cursor. Repeated reads exhaust it, a
-  zero-length read returns zero, and unconnected stdin is EOF. Seek/write/
-  close on fd 0 are rejected. File descriptor 1 writes use the same stream
-  sink as putc/puts/putu; fd 2 goes straight to the display. Some historical
-  ROM apps still print their own diagnostics via stdout.
-- Pipe overflow aborts the remaining pipeline with PIPE FULL and status 1,
-  rather than silently truncating the stream. Final-file overflow produces
-  REDIR FULL. Individual byte writes can retain the prefix that fits;
-  numbered bulk writes fail without partial transfer. Ordinary command
-  errors commit the state reached (side effects from earlier stages can
-  persist). A VM FAULT, LIMIT or native FreeType rejection commits nothing.
-  No automatic rollback for ordinary nonzero application statuses.
-- Final-stage status is used (no pipefail). Legacy builtins that don't set
-  status still behave as before when used standalone; pipeline stages
-  reset status to zero before dispatch. Semicolon and LF delimit transactions
-  of commands, each render still limited to 128 ASCII bytes. Computationally
-  expensive inputs may exceed either the guest or the native interpreter
-  budget even before a 128-byte buffer fills. The screen remains a clipped
-  32 x 4 character glyph; case is visually uppercase.
+## Resource and address map
 
-## Address map and guest ABI
+| Resource | v0.7 | v0.8 |
+|---|---:|---:|
+| ROM | 8.75 KiB | 10 KiB |
+| RAM | 6.25 KiB | 10 KiB |
+| Executable overlay | 1 KiB | 1 KiB |
+| Persistent executable banks | 1 | 4 (3 named + 1 unnamed) |
+| Wire checkpoint | 2,304 B | 5,504 B |
+| File / pipe capacity | 8 x 128 B / 2 x 128 B | unchanged |
+| Variation axes | 1,983 | 3,811 |
+| Outline points | 20,226 | 23,426 |
+| Guest step budget | 3,584 | 4,096 |
+| Dynamic instruction budget | 1,536 | unchanged |
+| Font prep bytes | 173,629 | 274,032 |
 
-| Addresses | Meaning |
+The v0.8 TT instruction count is reduced through exact scaled integer
+division, one-evaluation remainders, operand-pointer decode records,
+direct chunk-based shifts, fast regular-memory paths, and glyph lighting
+only for required dots. These are changes to the generated font bytecode,
+not to the stock interpreter safeguards. The guest limit increased to
+4,096 because stock FreeType accepts it in the bounded-loop test; the
+native opcode cap can still reject some workloads sooner.
+
+| Address range | Purpose |
 |---|---|
-| 0x0000–0x22ff | 8.75 KiB ROM, catalogue 0x2280 |
-| 0x2300–0x3bff | 6.25 KiB guest RAM; stack begins 0x3c00 |
-| 0x2300–0x27ff | Persistent session structure and padding |
-| 0x2800–0x2bff | Persistent 1 KiB executable window |
-| 0x2c00 onward | Volatile BSS: descriptors, stdin state, two pipe buffers |
-| 0x4000–0x4080 | Read-only ASCII input with trailing NUL |
-| 0x4100 | Read-only state input flag (0 fresh, 1 restored, 2 bad length) |
-| 0x4200–0x4203 | Read-only RFX4 transport length |
-| 0x4204–0x4613 | Read-only payload bytes |
-| 0x4800 | UART byte store |
-| 0x4804 | ROM-origin word store: execution gate |
-| 0x4808 | ROM-origin word store: bounded DMA copy |
-| 0x480c | ROM-origin word store: checkpoint commit |
+| 0x0000–0x27ff | 10 KiB immutable ROM (catalogue at 0x2780) |
+| 0x2800–0x2bff | transient 1 KiB executable overlay |
+| 0x2c00–0x30ff | persistent state header, variables, files and reserved padding |
+| 0x3100–0x34ff | unnamed executable bank |
+| 0x3500–0x357f | catalogue metadata |
+| 0x3580–0x417f | three named 1 KiB executable banks |
+| 0x4180–0x4fff | volatile data, pipe buffers, stack (SP starts 0x5000) |
+| 0x5400–0x5480 | read-only command bytes and NUL |
+| 0x5500 | read-only checkpoint input flag |
+| 0x5600–0x5a13 | payload length and RFX4 transport |
+| 0x5c00 / 04 / 08 / 0c / 10 | UART / executable gate / install DMA / commit / activate DMA |
 
-RFX4 is unchanged from v0.5: four little-endian 32-bit header fields (magic
-RFX4, padded flat image length, executable text length, entry offset), then
-flat RV32I ILP32 image linked at 0x2800. The guest validates the header and
-initiates TT DMA itself. RAM instructions are decoded by TT on first fetch,
-then cached until a gate change or render reset. ROM instructions are
-mechanically predecoded during build. There is no host interpretation of
-RFX4 or RISC-V. The supported ISA is the tested RV32I integer subset, not
-RVC, M, privileged architecture, ECALL, or full conformance.
+The state is contiguous from 0x2c00 through 0x417f. It begins with an
+RSC8 version-2 header, retaining the legacy struct and legacy image as
+the initial 2,304 bytes. Import of old RSC6 version-1 validates and
+migrates in the guest. The exact old image length was not kept by the
+old format, so migration uses the old full 1,024-byte bank with its
+original validated text and entry. Unused bytes can contain old data.
 
-The v0.5 SDK and ABI are preserved: `api.h`, `minicrt.h`, `minicrt.c`,
-`crt0.c` (context-aware argc/argv startup). The appended fs_version=2
-extension is a guest-to-guest indirect C call, not an OS syscall.
+Packing: 64 command axes pack pairs of 7-bit ASCII bytes, 596 payload
+axes pack four 14-bit values per seven bytes, and 3,148 checkpoint
+axes pack the state the same way; PLEN, SLEN and SENA are the remaining
+axes. The state contour has two exact commit marker y-coordinates (173,
+82), then 5,504 byte-valued y-coordinates. 17,920 screen points stay
+separate. Export does not create a mid-instruction CPU snapshot.
+Legacy state is accepted at length 2,304, the new wire length is 5,504.
 
-| ID | Guest syscall | Arguments | Return |
-|---|---|---|---|
-| 1 | RS_OPEN | name, flags, 0 | fd 3..6 or -1 |
-| 2 | RS_READ | fd, buffer, length | count, 0 EOF, -1 error |
-| 3 | RS_WRITE | fd, buffer, length | count or -1 |
-| 4 | RS_CLOSE | fd, 0, 0 | 0 or -1 |
-| 5 | RS_SEEK | fd, signed offset, whence | position or -1 |
-| 6 | RS_UNLINK | name, 0, 0 | 0 or -1 |
-| 7 | RS_SIZE | fd, 0, 0 | size or -1 |
+## Build independently compiled programs
 
-Flags RDONLY=0, WRONLY=1, RDWR=2, CREAT=0x100, TRUNC=0x200. Seek within
-file only, SET/CUR/END=0/1/2. Descriptors close on each app return. v0.7 adds stdin read on fd 0 without
-changing the existing v1 prefix, syscall numbers or fs_version=2. Older RFX4
-images remain compatible, but stdin-aware images need v0.7 for fd 0.
-No directories, permissions, heap, general libc, user/kernel isolation or
-host syscall forwarding. The original runtime wc, head, cat, grep, stat,
-copy and crtcheck utilities are included as source, ELF and RFX4. wc/head/
-cat/grep now support a filename or fd 0 via utilities/stream.h. ROM cp is
-text-oriented; runtime copy is binary-safe.
+The RFX4 wire format and application entry ABI are unchanged: four
+little-endian words (magic, padded image size, executable text size,
+entry offset), then the flat RV32I ILP32 program linked at 0x2800. Up to
+1,024 bytes, no writable allocated global data/BSS. Use stack-only
+writable storage and the guest context-based API. Supported ISA is the
+tested RV32I integer subset, not RVC, M, privileged execution or ECALL.
 
-Compile a new app using a RISC-V Clang/LLD toolchain (tested Clang 19.1.7).
-RV_CLANG and RV_LLD can select custom paths:
+Install Clang and LLD with the RV32I target available. Tested Clang 19.1.7.
+Set RV_CLANG and RV_LLD to custom paths, then:
 
-    python rfxpack.py --crt --source utilities/wc.c --output mywc.rfx --keep-elf mywc.elf
-    python terminal.py --payload mywc.rfx
+    python rfxpack.py --source named/rcat.c --output mycat.rfx --keep-elf mycat.elf
+    python terminal.py --payload mycat.rfx
+    risc> load mycat
+    risc> :payload -
+    risc> mycat somefile
 
-Applications must not have writable allocated globals or BSS.
-Rebuild the firmware and font only to modify the VM, firmware or ROM apps:
+Use `--crt` to link argc/argv startup for an application implementing
+`risc_main` (see `utilities/wc.c`). No font rebuilding is needed to compile
+or install a new application.
+
+`api.h` preserves API version 1, filesystem ABI version 2 and syscalls
+1–7: OPEN, READ, WRITE, CLOSE, SEEK, UNLINK, SIZE. fd 0 is stdin, fd 1
+stdout, fd 2 stderr, 3–6 guest file descriptors. A new optional syscall
+RS_VIEW (8) takes a name pointer (or 0 for stdin) and a guest pointer
+to a length word; returns a guest address or -1. The view is read-only
+by API convention, valid within the current command; stdin view consumes
+the remaining stream. Older kernels reject unknown syscalls. The
+optimized named tools use RS_VIEW, so they specifically require v0.8;
+previous applications built against the normal SDK remain compatible.
+Raw hardware I/O and RAM addresses changed; programs relying on those
+rather than the SDK may require updates.
+
+## Rebuild the font and browser demo
 
     ./build_guest.sh
     python build_font.py
+    python web/build_web.py
 
-## Verification
+The last command uses the supplied browser renderer binary and outputs
+the self-contained demo.html. For the same unchanged stock FreeType
+version, rebuilding just the font does not require rebuilding the
+WASM bridge provided the axis count and checkpoint shape stay unchanged.
+If changing these dimensions update both the bridge and page template.
 
-Run from the project directory. verify.py compiles the separate MIT-licensed
-mini-rv32ima oracle using the host C compiler (HOST_CC optionally selects it).
-The production terminal never invokes the reference emulator.
+To rebuild the browser engine, use FreeType 2.13.3 unmodified source,
+a WASI libc sysroot with exception-enabled libsetjmp, Clang/LLD 19 and
+the wasm32 compiler runtime. `web/build_freetype_wasm.sh` accepts
+FT_SOURCE, WASI_SYSROOT and WASM_BUILTINS paths. Debian packages
+clang-19, lld-19, wasi-libc, libclang-rt-19-dev-wasm32 and the original
+FreeType 2.13.3 source were used. The shell script preserves the tested
+compiler/linker settings and is configurable for other installations.
+The FTL, WASI libc, LLVM runtime and mini-rv32ima notices are embedded
+in the page as well as the mini-rv32ima license in the archive.
+
+## Verification (stock FreeType 2.13.3, Linux)
 
     python verify.py
     python isa_tests.py
-    python repack_test.py
     python runtime_tests.py
+    python repack_test.py
     python fs_tests.py
     python session_tests.py
     python pipe_tests.py
+    python catalogue_tests.py
     python bench.py
 
-session_tests.py checks actual rendered pixels and compares every committed
-2,304-byte checkpoint against independently executed mini-rv32ima guest memory,
-including zero/high bytes, loaded code, alternate sessions, restored files,
-program swapping, descriptor writes, redirection errors, eight file slots,
-fault rollback and a saved state restored on a newly created face. No host
-command implementation is involved. See JSON reports and logs for timing,
-hashes, test outcomes and native-limit behavior.
+Results for SHA-256
+`19ea0f1363f3e0ba4646368bdef319f24a70609fc43b1891a5a3c5c10da79158`:
 
-### Observed results
+- 168 ROM ISA checks and 168 RAM ISA checks (44 independently compiled
+  images), 24 runtime payload cases, 12 fault/budget cases, six same-face
+  swaps and four ROM repack tests.
+- 58 shell commands, 20 repeat renders and ten same-face replays. The
+  no-hint control is blank. 4,096 guest steps pass the loop probe;
+  the 8,192 experimental build remains rejected by the native opcode cap.
+- 17 runtime C/filesystem tests, 123 pipeline/stdio differential
+  transactions, 74 checkpoint regression transactions.
+- 45 new catalogue differential transactions, including named load,
+  replacement failure preservation, full catalogue, unload/reuse, legacy
+  compatibility, three external applications in one render, checkpoint
+  branching, migration, byte-accurate max-size images, independent fresh C
+  code compiled after font creation, and malformed state rejection.
+  Two separate named-app fault rollback checks passed.
+- Three external stages using the new named utilities produce 1 1 6
+  from 3,271 guest instructions in a single glyph. The prior larger
+  argv-based cat/grep/wc programs work as named applications individually,
+  but their combined pipeline can exceed the native instruction cap
+  (observed error 0x8b). The demo intentionally uses the optimized
+  standalone C tools rather than claiming unrestricted pipeline capacity.
+- Chromium 156 HTTP browser test: named demo, zero selected payload
+  after install, checkpoint export/import and rerun, legacy checkpoint
+  import and no-hint control passed. Eleven embedded WASM renders
+  matched native FreeType bitmaps, outline dots and all checkpoint bytes.
+  Native CSS loading was rejected by OTS, as expected. Other browsers and
+  font engines have not been tested.
+  
+Result JSON and logs accompany this package. All fonts and payloads are
+prebuilt; tests require the RISC-V and host C toolchains.
 
-On stock FreeType 2.13.3, Linux, final font SHA-256 `445cdfcec70643a9597af2d1311518bba51ff9ea536d5cfbb8d21bb1c3086449`:
+## Next milestone: v0.9
 
-- 123 differential stdin/pipeline transactions, each with a complete 2,304-byte
-  checkpoint matching the native emulator byte-for-byte; median glyph-load
-  time 7.00 ms. One pipeline fault rollback probe.
-- 74 checkpoint regression transactions (68 committed, six malformed
-  rejected), two additional fault/limit rollback probes.
-- 58 shell/ROM cases, 20 repeated renders and ten same-face replays.
-- 168 ROM ISA and 168 RAM ISA checks (44 independent dynamic images),
-  24 runtime payload/validation cases, 12 fault/budget probes, six same-face
-  payload swaps, and four ROM repack cases.
-- 17 filesystem/utility scenarios. As in v0.6, three older combined
-  transcripts (head, copy, eight-file probe) hit native FreeType 0x8b in
-  a single render; all pass as separate checkpoint transactions.
-- Four raster comparisons proved checkpoint export makes no visible
-  difference for the same output. Full 128-byte binary pipe transfer,
-  overflow, EOF and real saved-state migration all passed.
-- ROM loop tests capped at the unchanged 3,584-step shipping budget.
-  Experimental 4,096 and 8,192-step settings hit the native 0x8b limit.
-  No native protections were disabled.
-
-See the included results and logs for exact measurements and compatibility
-limits. pipe_tests.py performs native differential verification of rendered
-pixels and opaque checkpoint bytes, including direct and external pipelines,
-fd 0 chunk/EOF behavior, binary streams, syntax failures, stderr, capacity
-limits, fault rollback, full file slots and a genuine v0.6 checkpoint.
-
-## Next milestone
-
-v0.8 should enable multiple named independently compiled executable images
-to coexist in guest storage, so pipelines can launch different loaded
-programs without host payload selection or built-in filters. A bounded
-executable catalogue/relocating loader and larger program/data transport
-are natural next steps; actual concurrent processes are not needed for
-this milestone. The project is a persistent command-boundary shell, not
-a multitasking or POSIX operating system. Never bypass native interpreter
-safety limits.
+Resource optimisation and shell scripting (quoted args, variable expansion,
+status and conditional composition). Guest-managed continuation between
+glyph renders is a future option if more complex scripts exceed native
+interpreter limits. No concurrent processes or Linux boot yet. Native CSS
+compatibility is a stretch goal, not a target that warrants changing a
+renderer security setting.
 
 ## Third-party code
 
-mini-rv32ima.h and LICENSE-mini-rv32ima (Charles Lohr, MIT) are included for
-differential testing only. The actual font VM is independently generated
-standard TrueType bytecode. Runtime and utility implementations are original,
-not copied from GNU or BusyBox.
+`mini-rv32ima.h` and `LICENSE-mini-rv32ima` (Charles Lohr, MIT) provide the
+separate differential test oracle. The font VM and guest utilities are
+independently generated/original. Stock FreeType is used for rendering
+only. No host shell or RISC-V interpreter runs in the production terminal.

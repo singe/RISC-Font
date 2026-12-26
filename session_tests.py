@@ -6,7 +6,7 @@ from verify import expected_pixels,visible
 from rfxpack import compile_payload
 from runtime_tests import wrap,asm_payload
 ROOT=Path(__file__).resolve().parent
-FONT=ROOT/'RISC-Font-v07.ttf'
+FONT=ROOT/'RISC-Font-v08.ttf'
 def sha(b):return hashlib.sha256(b).hexdigest()
 def oracle(command,payload,checkpoint):
     with tempfile.TemporaryDirectory() as d:
@@ -113,7 +113,7 @@ def main():
             except RuntimeError as e:shown=str(e)
             faults.append(dict(case='infinite loop; no checkpoint',result=shown))
         tx('cat victim',loop,expected=b'SAFE\n')
-    for off,word in [(0,0),(4,2),(8,256),(12,1),(16,1028),(92,129)]:
+    for off,word in [(0,0),(4,3),(8,256),(12,1),(16,1028),(92,129)]:
         bad=bytearray(s);struct.pack_into('<I',bad,off,word)
         new,_=tx('',bytes(bad),expected=b'BAD STATE\n');assert new is None
     # Persist on disk, independent new face, and exact checkpoint roundtrip.
@@ -122,6 +122,6 @@ def main():
         q,_=tx('',f.read_bytes(),expected=b'')
         assert q==s
     assert before==sha(FONT.read_bytes())
-    Path('session-results.json').write_text(json.dumps(dict(font_sha256=before,checkpoint_bytes=2304,transactions=report,faults=faults),indent=2)+'\n')
+    Path('session-results.json').write_text(json.dumps(dict(font_sha256=before,checkpoint_bytes=5504,transactions=report,faults=faults),indent=2)+'\n')
     print('PASS',len(report),'differential checkpoint transactions;',len(faults),'fault/budget rollback probes')
 if __name__=='__main__':main()

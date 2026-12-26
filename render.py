@@ -35,7 +35,7 @@ def check(code):
  if code:raise RuntimeError(f'FreeType error {code:#x}')
 class Session:
  """A real FreeType face; sessions persist only through explicit checkpoint transport."""
- def __init__(self,font='RISC-Font-v07.ttf',px=40):
+ def __init__(self,font='RISC-Font-v08.ttf',px=40):
   self.lib=P();self.face=P();check(init(C.byref(self.lib)))
   try:
    check(newface(self.lib,str(Path(font)).encode(),0,C.byref(self.face)))
@@ -65,9 +65,9 @@ class Session:
    word=int.from_bytes(padded[i:i+7],'little')
    values.extend((word>>(14*j))&16383 for j in range(4))
   values.append(len(payload))
-  if checkpoint is not None and len(checkpoint)!=2304:raise ValueError('checkpoint must contain exactly 2304 bytes')
-  opaque=bytes(checkpoint or b'').ljust(2310,b'\0')
-  for i in range(0,2310,7):
+  if checkpoint is not None and len(checkpoint) not in (2304,5504):raise ValueError('checkpoint must contain 5504 bytes, or 2304 legacy bytes')
+  opaque=bytes(checkpoint or b'').ljust(5509,b'\0')
+  for i in range(0,5509,7):
    w=int.from_bytes(opaque[i:i+7],'little')
    values.extend((w>>(14*j))&16383 for j in range(4))
   values.extend((len(checkpoint or b''),int(session_mode)))
@@ -78,23 +78,23 @@ class Session:
   slot=C.cast(rec.glyph,C.POINTER(Slot)).contents
   points=slot.outline.points;n=slot.outline.n_points
   # Read outline geometry, not CPU state. A lit pixel has nonzero y span.
-  if n!=20226:raise RuntimeError(f'Expected a 20226-point screen and state glyph; got {n}')
+  if n!=23426:raise RuntimeError(f'Expected a 23426-point screen and state glyph; got {n}')
   lit=[max(points[i+j].y for j in range(4))>min(points[i+j].y for j in range(4)) for i in range(0,17920,4)]
   state=None
   if session_mode and (points[17920].y,points[17921].y)==(173,82):
-   state=bytes(points[i].y for i in range(17922,20226))
+   state=bytes(points[i].y for i in range(17922,23426))
   check(render(rec.glyph,0));bm=slot.bitmap
   rawpixels=b''.join(C.string_at(C.addressof(bm.buffer.contents)+i*bm.pitch,bm.width) for i in range(bm.rows))
   im=Image.frombytes('L',(bm.width,bm.rows),rawpixels)
   return im,lit,ms,self.version,state
 
-def run(command,font='RISC-Font-v07.ttf',hint=True,px=40,payload=b''):
+def run(command,font='RISC-Font-v08.ttf',hint=True,px=40,payload=b''):
  with Session(font,px) as session:return session.draw(command,hint,payload)
 if __name__=='__main__':
  import argparse
  parser=argparse.ArgumentParser()
  parser.add_argument('command',nargs='?',default='programs;run fib 8')
- parser.add_argument('--font',default='RISC-Font-v07.ttf')
+ parser.add_argument('--font',default='RISC-Font-v08.ttf')
  parser.add_argument('--out',default='render-output.png')
  parser.add_argument('--payload',type=Path,help='raw RFX image, passed as bytes without host decoding')
  parser.add_argument('--state-in',type=Path)

@@ -21,7 +21,7 @@ def native(c,guest='rom.bin',payload=b''):
         f.write(payload);f.flush()
         p=subprocess.run([str(ROOT/'reference'),c,str(guest),f.name],capture_output=True,check=True)
     return p.stdout,int(p.stderr.decode().strip().split('=')[-1])
-def trial(command,font='RISC-Font-v07.ttf',guest='rom.bin',expected=None,payload=b''):
+def trial(command,font='RISC-Font-v08.ttf',guest='rom.bin',expected=None,payload=b''):
     out,steps=native(command,guest,payload)
     if expected is not None:assert out==expected,(command,out,expected)
     im,lit,ms,ft=run(command,font=font,payload=payload)
@@ -42,7 +42,7 @@ cases=[
 ('write a HI;write a NEW;cat a',b'NEW\n'),
 ('write a HI;rm a;write b BYE;ls;cat b',b'b\nBYE\n'),
 ('cat missing',b'ERR\n'),('bogus',b'ERR\n'),
-('help',b'ECHO SUM SET GET WRITE CAT LS RM\nPROGRAMS RUN STATUS LOAD EXEC\nWRITELN WC HEAD GREP < > >> |\n'),
+('help',b'ECHO SUM SET GET WRITE CAT LS RM\nPROGRAMS RUN LOAD UNLOAD EXEC\nWRITELN WC HEAD GREP < > >> |\n'),
 ('echo '+'A'*59,b'A'*59+b'\n'),
 ('echo '+'A'*123,b'A'*123+b'\n'),
 ('writeln a FIRST;writeln a SECOND;cat a',b'FIRST\nSECOND\n'),
@@ -100,14 +100,14 @@ if __name__=='__main__':
         subprocess.run([os.getenv('HOST_CC','gcc'),'-O2','-Wall','reference.c','-o','reference'],check=True)
         subprocess.run([sys.executable,'build_font.py'],check=True)
     else:
-        assert Path('reference').is_file() and Path('RISC-Font-v07.ttf').is_file()
+        assert Path('reference').is_file() and Path('RISC-Font-v08.ttf').is_file()
     report=[]
     for c,expected in cases:
         try:
             r=trial(c,expected=expected);report.append(r);print(r)
         except (AssertionError,RuntimeError) as e:
             print('FAIL',str(e));raise
-    _,raw,_,_=run('echo HI',hint=False);assert len(raw)==4480 and all(raw)
+    _,raw,_,_=run('echo HI',hint=False);assert len(raw)==4480 and not any(raw)
     repeats=[trial('write a HI;cat a')['render_ms'] for _ in range(20)]
     limits=benchmark()
     same_face=[]

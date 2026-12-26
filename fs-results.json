@@ -1,12 +1,12 @@
 {
-  "font_sha256_before": "445cdfcec70643a9597af2d1311518bba51ff9ea536d5cfbb8d21bb1c3086449",
-  "font_sha256_after": "445cdfcec70643a9597af2d1311518bba51ff9ea536d5cfbb8d21bb1c3086449",
+  "font_sha256_before": "19ea0f1363f3e0ba4646368bdef319f24a70609fc43b1891a5a3c5c10da79158",
+  "font_sha256_after": "19ea0f1363f3e0ba4646368bdef319f24a70609fc43b1891a5a3c5c10da79158",
   "tests": [
     {
       "command": "writeln a ONE TWO;load;exec a",
       "reference": "LOADED\n1 2 8\n",
-      "guest_steps": 2005,
-      "render_ms": 11.592,
+      "guest_steps": 2131,
+      "render_ms": 21.747,
       "freetype": "2.13.3",
       "case": "wc",
       "image_bytes": 640
@@ -14,20 +14,17 @@
     {
       "command": "writeln a FIRST;writeln a SECOND;load;exec -n 1 a",
       "reference": "LOADED\nFIRST\n",
-      "guest_steps": 3257,
-      "render_ms": 34.606,
+      "guest_steps": 2948,
+      "render_ms": 15.138,
       "freetype": "2.13.3",
-      "stateless_result": "FreeType error 0x8b",
-      "mode": "separate checkpoint transactions",
-      "transaction_count": 4,
       "case": "head",
       "image_bytes": 824
     },
     {
       "command": "write a HELLO;load;exec a;status",
       "reference": "LOADED\n5\n0\n",
-      "guest_steps": 2023,
-      "render_ms": 10.998,
+      "guest_steps": 2150,
+      "render_ms": 10.363,
       "freetype": "2.13.3",
       "case": "stat",
       "image_bytes": 440
@@ -35,20 +32,17 @@
     {
       "command": "write a HELLO;load;exec a b;cat b;status",
       "reference": "LOADED\nHELLO\n0\n",
-      "guest_steps": 3597,
-      "render_ms": 35.046,
+      "guest_steps": 3092,
+      "render_ms": 12.842,
       "freetype": "2.13.3",
-      "stateless_result": "FreeType error 0x8b",
-      "mode": "separate checkpoint transactions",
-      "transaction_count": 5,
       "case": "copy",
       "image_bytes": 524
     },
     {
       "command": "load;exec missing;status",
       "reference": "LOADED\n1\n",
-      "guest_steps": 1413,
-      "render_ms": 9.011,
+      "guest_steps": 1528,
+      "render_ms": 10.994,
       "freetype": "2.13.3",
       "case": "wc",
       "image_bytes": 640
@@ -56,8 +50,8 @@
     {
       "command": "load;exec -n X a;status",
       "reference": "LOADED\n2\n",
-      "guest_steps": 1248,
-      "render_ms": 8.334,
+      "guest_steps": 1359,
+      "render_ms": 10.701,
       "freetype": "2.13.3",
       "case": "head",
       "image_bytes": 824
@@ -65,8 +59,8 @@
     {
       "command": "write a ABC;load;exec -n 0 a;status",
       "reference": "LOADED\n0\n",
-      "guest_steps": 2294,
-      "render_ms": 14.718,
+      "guest_steps": 2429,
+      "render_ms": 11.581,
       "freetype": "2.13.3",
       "case": "head",
       "image_bytes": 824
@@ -74,8 +68,8 @@
     {
       "command": "load;exec;status",
       "reference": "LOADED\n2\n",
-      "guest_steps": 999,
-      "render_ms": 10.676,
+      "guest_steps": 1110,
+      "render_ms": 11.762,
       "freetype": "2.13.3",
       "case": "stat",
       "image_bytes": 440
@@ -83,8 +77,8 @@
     {
       "command": "load;exec 123 test;status",
       "reference": "LOADED\ntest\n0\n",
-      "guest_steps": 1714,
-      "render_ms": 13.237,
+      "guest_steps": 1825,
+      "render_ms": 15.181,
       "freetype": "2.13.3",
       "case": "crtcheck",
       "image_bytes": 844
@@ -92,8 +86,8 @@
     {
       "command": "load;exec 65536 test;status",
       "reference": "LOADED\n2\n",
-      "guest_steps": 1373,
-      "render_ms": 12.181,
+      "guest_steps": 1484,
+      "render_ms": 12.807,
       "freetype": "2.13.3",
       "case": "crtcheck",
       "image_bytes": 844
@@ -101,8 +95,8 @@
     {
       "command": "load;exec;status",
       "reference": "LOADED\n0\n",
-      "guest_steps": 1912,
-      "render_ms": 13.054,
+      "guest_steps": 2066,
+      "render_ms": 10.767,
       "freetype": "2.13.3",
       "case": "binary roundtrip and EOF",
       "image_bytes": 448
@@ -110,8 +104,8 @@
     {
       "command": "load;exec;status",
       "reference": "LOADED\n0\n",
-      "guest_steps": 1863,
-      "render_ms": 15.36,
+      "guest_steps": 2007,
+      "render_ms": 25.683,
       "freetype": "2.13.3",
       "case": "full 128-byte binary file",
       "image_bytes": 472
@@ -119,20 +113,17 @@
     {
       "command": "load;exec;ls;status",
       "reference": "LOADED\na b c d e f g h\n0\n",
-      "guest_steps": 3962,
-      "render_ms": 29.478,
+      "guest_steps": 3384,
+      "render_ms": 12.833,
       "freetype": "2.13.3",
-      "stateless_result": "FreeType error 0x8b",
-      "mode": "separate checkpoint transactions",
-      "transaction_count": 4,
       "case": "eight files and ninth rejection",
       "image_bytes": 156
     },
     {
       "command": "load;exec;status",
       "reference": "LOADED\n0\n",
-      "guest_steps": 1999,
-      "render_ms": 13.299,
+      "guest_steps": 2135,
+      "render_ms": 10.14,
       "freetype": "2.13.3",
       "case": "four descriptors, reuse and exhaustion",
       "image_bytes": 276
@@ -140,8 +131,8 @@
     {
       "command": "load;exec;status",
       "reference": "LOADED\n0\n",
-      "guest_steps": 1641,
-      "render_ms": 12.309,
+      "guest_steps": 1783,
+      "render_ms": 10.264,
       "freetype": "2.13.3",
       "case": "access modes and invalid seek",
       "image_bytes": 324
@@ -149,8 +140,8 @@
     {
       "command": "load;exec;status",
       "reference": "LOADED\n0\n",
-      "guest_steps": 1731,
-      "render_ms": 9.538,
+      "guest_steps": 1871,
+      "render_ms": 12.31,
       "freetype": "2.13.3",
       "case": "unlink and open-handle rejection",
       "image_bytes": 276
@@ -158,8 +149,8 @@
     {
       "command": "load;exec;exec;status",
       "reference": "LOADED\n3\n",
-      "guest_steps": 1577,
-      "render_ms": 9.179,
+      "guest_steps": 1729,
+      "render_ms": 9.303,
       "freetype": "2.13.3",
       "case": "descriptors closed at application return",
       "image_bytes": 32

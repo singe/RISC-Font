@@ -1,0 +1,19 @@
+{
+  "matched_renders": 11,
+  "font_sha256": "19ea0f1363f3e0ba4646368bdef319f24a70609fc43b1891a5a3c5c10da79158",
+  "native_version": "2.13.3",
+  "wasm_ms": [
+    32.15,
+    11.646,
+    14.474,
+    12.078,
+    11.64,
+    11.56,
+    13.517,
+    17.376,
+    16.272,
+    11.889,
+    10.517
+  ],
+  "browser": "Chromium 156: HTTP full named demo, checkpoint export/reimport, legacy import, no-hint control; all passed; native CSS OTS rejected prep length 274032"
+}

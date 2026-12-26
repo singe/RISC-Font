@@ -18,13 +18,16 @@ class Expr:
     def not_(self):return Expr(self.code+[codes['NOT']])
     def mul(self,n):return self.bin(n*64,'MUL')
     def q(self,n):
-        # Exact nonnegative division by small power-of-two factors, implemented
-        # with stock F26.6 DIV and FLOOR. Break large divisors into <=64 factors.
+        # DIV computes trunc(a * 64 / b). With an integer-scaled divisor
+        # n*64 and a nonnegative integer a, that is directly floor(a/n).
+        # Split only where needed so the divisor fits in signed PUSHW.
         assert n>0 and n&(n-1)==0
         if n==1:return self
-        if n>64:return self.q(16).q(n//16)
-        return Expr(self.code+push(n)+[codes['DIV'],codes['FLOOR']]+push(4096)+[codes['DIV']])
-    def mod(self,n):return self-self.q(n).mul(n)
+        if n>256:return self.q(256).q(n//256)
+        return Expr(self.code+push(n*64)+[codes['DIV']])
+    def mod(self,n):
+        # Evaluate the input once, preserving it on the TT stack.
+        return Expr(self.code+[codes['DUP']]+Expr([]).q(n).mul(n).code+[codes['SUB']])
 def push(n):
     if 0<=n<=255:return [0xb0,n]
     if -32768<=n<=32767:return [0xb8,(n>>8)&255,n&255]

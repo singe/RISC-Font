@@ -6,7 +6,7 @@ from verify import expected_pixels,visible
 from session_tests import oracle,sha
 from rfxpack import compile_payload
 ROOT=Path(__file__).resolve().parent
-FONT=ROOT/'RISC-Font-v07.ttf'
+FONT=ROOT/'RISC-Font-v08.ttf'
 def main():
     before=sha(FONT.read_bytes());tests=[];faults=[]
     def tx(c,old=None,payload=b'',expected=None,face=None):
