@@ -1,3 +1,5 @@
+**v1.5** — [whole-line echo and grep experiment with an optional Wasm shaper](shaper/README.md). The standalone HTML includes the font and a test host.
+
 **Track A v1.4** — [standalone editor font and testing instructions](editor/README.md). The main terminal below remains v1.0.
 
 # RISC.ttf v1.0 — a scriptable RISC-V shell in a TrueType font
