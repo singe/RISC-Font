@@ -1,0 +1,128 @@
+# Repository guide
+
+`main` contains the v1.0 implementation and repository-only maintenance
+changes. The original releases, as delivered, remain available at the tags.
+See [history](HISTORY.md) and [provenance](release-provenance.json).
+
+## Layout
+
+The original source tree uses predictable relative paths from its Python
+builders and test scripts. We retain those locations rather than introduce
+a sweeping path refactor purely for cosmetic organization.
+
+| Path | Purpose |
+|---|---|
+| `build_font.py`, `ttasm.py`, `bits.py` | TrueType VM generator, instruction emitter and bitmap characters |
+| `shell.c`, `startup.S`, `link.ld`, `build_rom.py`, `build_guest.sh` | Freestanding guest firmware and ROM build |
+| `api.h`, `minicrt.*`, `crt0.c`, `app.ld`, `rfxpack.py` | Guest ABI, minimal C runtime, application SDK and packer |
+| `apps/`, `programs/` | Independently compiled ROM application sources and built images |
+| `named/`, `payloads/`, `utilities/` | Separately compiled C applications and shipped RFX4 images |
+| `RISC-Font-v10.ttf`, `rom.bin`, `shell.elf`, `shell.bin`, `rom-manifest.json` | Checked-in release artifacts needed to reproduce/use the font |
+| `render.py`, `terminal.py` | Native FreeType transport and CLI |
+| `web/` | Thin renderer bridge, embedded WASM, HTML template/builder and browser tests |
+| `demo.html` | Self-contained browser terminal; generated from `web/page.template.html` |
+| `reference.c`, `mini-rv32ima.h`, `LICENSE-mini-rv32ima` | Native **test-only** oracle, never part of font execution |
+| `*_tests.py`, `verify.py`, `bench.py`, `repack_test.py` | Differential suites and boundedness/reproducibility probes |
+| `fixtures/` | Genuine saved-state migration samples |
+| `evidence/v1.0/` | Original archived test output, logs and benchmarks |
+| `docs/`, `scripts/`, `Makefile` | Release history, provenance verifier and development commands |
+
+Release binaries are intentionally tracked so a checkout runs without an
+RV32 toolchain. Platform-specific native `reference` and transient object
+files are regenerated and ignored on main. No history was removed: the
+original binaries are still at the release tags.
+
+## On a Linux machine
+
+For a quick browser demo:
+
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1
+```
+
+Open <http://localhost:8000/demo.html> and run the continuation demo.
+
+For the native CLI/verification (Debian/Ubuntu example):
+
+```sh
+sudo apt install python3 python3-venv libfreetype6 build-essential nodejs
+python3 -m venv .venv
+. .venv/bin/activate
+pip install -r requirements.txt
+python terminal.py
+make smoke
+make verify
+make history
+```
+
+- `make smoke`: rebuild the native test oracle and run continuation
+  transactions and exact native/WASM comparisons using shipped guest binaries.
+- `make verify`: run the shell/geometry/budget suite against the shipped font.
+- `make history`: verify original file identities across all tagged snapshots.
+- `make test-full`: additionally run the cross-compiled ISA, runtime, loader,
+  repack, filesystem, checkpoint, pipeline, catalogue, scripts and benchmark
+  suites. Requires LLVM Clang/LLD with RV32I support.
+
+The release was tested on stock FreeType 2.13.3. Other FreeType versions or
+browser engines may have different instruction limits/configurations.
+Never alter native font-protection settings to make tests pass.
+
+The full rebuild requires Clang/LLD (the released toolchain was LLVM 19.1.7).
+Set `RV_CLANG` and `RV_LLD` to versioned executables if needed:
+
+```sh
+RV_CLANG=clang-19 RV_LLD=ld.lld-19 make rebuild
+```
+
+This rebuilds the firmware/ROM, generates the font, then embeds the existing
+WASM and RFX4 payload binaries. For individual guest payloads use the
+`rfxpack.py` examples in the [main README](../README.md). For the optional
+WASM rebuild, see [web/build_freetype_wasm.sh](../web/build_freetype_wasm.sh)
+for the required environment variables: a stock FreeType 2.13.3 source tree,
+LLVM 19, WASI sysroot and compiler builtins.
+
+```sh
+make web-page
+node web/test_wasm.cjs > wasm-results.json
+python web/compare_wasm.py
+# Or compare to the original recorded release instead:
+python web/compare_wasm.py --results evidence/v1.0/wasm-results.json
+```
+
+Browser integration tests require Playwright and an installed supported Chromium.
+After installing them, serve/capture via `node web/test_browser.cjs` and
+`node web/test_native_css.cjs OUTPUT_DIR` following the respective script
+arguments. The tests do not require altering browser safety controls.
+
+## Push this repository to GitHub
+
+Create an empty repository (no generated README, license or .gitignore).
+Unzip the delivered archive, then run these commands *inside* its RISC-Font
+directory. It already contains the `.git` database and all commits/tags.
+Do not run `git init` or re-add the entire source as one new initial commit.
+
+```sh
+git status
+git log --oneline --decorate --topo-order --all
+git config user.name "YOUR NAME"
+git config user.email "YOUR GITHUB EMAIL"
+git remote add origin https://github.com/YOUR-ACCOUNT/YOUR-REPO.git
+git push -u origin main
+git push origin --tags
+```
+
+The accompanying Git bundle provides another way to restore the history if an
+archive utility strips hidden files: `git clone RISC-Font.bundle RISC-Font`.
+When using that fallback, replace the bundle origin using
+`git remote set-url origin https://github.com/YOUR-ACCOUNT/YOUR-REPO.git`
+instead of adding a new origin.
+The archive-import author denotes a reconstruction, not the user's personal GitHub account.
+
+## Licensing and publication
+
+The original release includes the upstream mini-rv32ima license and the
+standalone terminal includes its third-party notices. This repository
+reconstruction does not impose a new license on the original project code.
+Choose the intended project license before public release. See
+[third-party notes](THIRD_PARTY.md). This is experimental research software,
+not a production sandbox or security boundary.

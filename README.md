@@ -13,6 +13,20 @@ install it system-wide.** It is not a sandbox/security boundary, POSIX
 operating system, or host OS shell. Only load trusted RFX4 images and
 checkpoints. The import format is neither encrypted nor authenticated.
 
+## Repository and release history
+
+The original release snapshots are preserved as tags from `v0.1` to `v1.0`,
+with the intermediate v0.7 Linux-kit and standalone-web deliveries. Review
+[the development history](docs/HISTORY.md), [repository layout and build/test
+commands](docs/REPOSITORY.md) and [release-time evidence](evidence/README.md).
+The tagged files are genuine recovered release contents, not invented earlier
+versions. Run `make history` to verify their recorded file hashes.
+
+For the current checkout, `make smoke` runs continuation and native/WASM
+checks with the included guest binaries. `make test-full` runs the full suite
+with the RV32 toolchain. The original `v1.0` tag preserves the initial release
+tree and instructions byte-for-byte.
+
 ## v1.0 — release milestone
 
 - Guest-controlled resumable scripts and pipelines: `batch FILE` snapshots
@@ -299,6 +313,7 @@ installed, LLVM 19 Clang/LLD, and a native C compiler:
     ./build_guest.sh
     python build_font.py
     python web/build_web.py
+    make reference-build
     python verify.py --existing-font
     python isa_tests.py
     python runtime_tests.py

@@ -5,7 +5,15 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from render import Session
 root=Path(__file__).resolve().parents[1]
 sha=lambda b:hashlib.sha256(b).hexdigest()
-data=json.loads((root/'wasm-results.json').read_text());cp=None
+# No argument: prefer fresh local results; otherwise compare against the
+# original v1.0 evidence. An explicit input is supported for other runs.
+import argparse
+parser=argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--results',type=Path,help='WASM renderer result JSON')
+args=parser.parse_args()
+fresh=root/'wasm-results.json'
+results=args.results or (fresh if fresh.exists() else root/'evidence/v1.0/wasm-results.json')
+data=json.loads(results.read_text());cp=None
 for case in data['cases']:
  with Session(root/'RISC-Font-v10.ttf') as f:
   raw=case.get('raw_script')
