@@ -119,6 +119,8 @@ def build_editor(path, vm, reset, execute):
     }} streamEcho;
     lookup finishEcho {{ sub @result {end}' by endEcho; }} finishEcho;
     """
+    from editor.wc_rules import install
+    wc_rules=install(glyphs,metrics,cmap,alphabet,launch,sizes)
     # Optional receiver: a host can pack one full command into 64 axes.
     # The glyph unpacks 7-bit pairs in reverse order before calling launch.
     # No input axes are required for the normal GSUB editor path.
@@ -142,9 +144,9 @@ def build_editor(path, vm, reset, execute):
     fb=FontBuilder(1000,isTTF=True)
     fb.setupGlyphOrder(list(glyphs));fb.setupCharacterMap(cmap);fb.setupGlyf(glyphs)
     fb.setupHorizontalMetrics(metrics);fb.setupHorizontalHeader(ascent=900,descent=-200)
-    fb.setupNameTable(dict(familyName='RISC Font Editor 13',styleName='Regular',
-        fullName='RISC Font Editor 13 Regular',uniqueFontIdentifier='RISCFontEditor-v13',
-        psName='RISCFontEditor13-Regular',version='Version 1.300'))
+    fb.setupNameTable(dict(familyName='RISC Font Editor 14',styleName='Regular',
+        fullName='RISC Font Editor 14 Regular',uniqueFontIdentifier='RISCFontEditor-v14',
+        psName='RISCFontEditor14-Regular',version='Version 1.400'))
     fb.setupOS2(sTypoAscender=900,sTypoDescender=-200,usWinAscent=900,usWinDescent=200)
     fb.setupPost();fb.setupMaxp()
     fb.setupFvar([(f'C{i:03}',0,0,16384,'Input pair') for i in range(64)],[])
@@ -154,7 +156,7 @@ def build_editor(path, vm, reset, execute):
     m=fb.font['maxp'];m.maxStorage=vm['SLOT_MAX'];m.maxFunctionDefs=launch+1
     m.maxStackElements=4608;m.maxZones=2;m.maxTwilightPoints=0;m.maxInstructionDefs=0
     m.maxSizeOfInstructions=max(sizes)
-    addOpenTypeFeaturesFromString(fb.font,'languagesystem DFLT dflt; languagesystem latn dflt; feature rlig { lookup fixed { '+' '.join(rules)+' } fixed; '+echo_rules+' } rlig;')
+    addOpenTypeFeaturesFromString(fb.font,'languagesystem DFLT dflt; languagesystem latn dflt; feature rlig { lookup fixed { '+' '.join(rules)+' } fixed; '+echo_rules+wc_rules+' } rlig;')
     fb.font.recalcTimestamp=False
     fb.font['head'].created=fb.font['head'].modified=3860000000
     fb.save(path)

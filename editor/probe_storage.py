@@ -6,7 +6,7 @@ from render import C,Session,load,FaceRec,Slot,check
 from ttasm import Emitter,read
 from fontTools.ttLib import TTFont
 with tempfile.TemporaryDirectory() as tmp:
-    f=TTFont('editor/RISC-Font-v1.3.ttf')
+    f=TTFont('editor/RISC-Font-v1.4.ttf')
     for ch in 'AB':
         g=Emitter()
         if ch=='A':g.ws(0,777)

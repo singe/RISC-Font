@@ -1,4 +1,4 @@
-**Track A v1.3** — [standalone editor font and testing instructions](editor/README.md). The main terminal below remains v1.0.
+**Track A v1.4** — [standalone editor font and testing instructions](editor/README.md). The main terminal below remains v1.0.
 
 # RISC.ttf v1.0 — a scriptable RISC-V shell in a TrueType font
 

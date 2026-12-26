@@ -1,0 +1,12 @@
+FreeType 2.13.3
+X [65, 165, 66, 166]
+Y [66, 166, 65, 165]
+Replaced wc with cat in 8310 test glyphs
+cat diagnostic 'AZ' -> 'AZ'
+cat diagnostic 'ZA' -> 'ZA'
+cat diagnostic '8+' -> '8+'
+cat diagnostic ' Z' -> ' Z'
+cat diagnostic 'x!' -> 'X!'
+cat diagnostic 'cat nap' -> 'X X'
+cat diagnostic 'hot dog' -> 'X X'
+cat diagnostic 'something completely new' -> 'X X X'

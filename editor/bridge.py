@@ -6,13 +6,13 @@ from PyQt5.QtWidgets import QApplication,QWidget,QLabel,QLineEdit,QVBoxLayout,QC
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from render import C,P,fn,Session,check,var,load,FaceRec,Slot,render
 
-FONT=Path(__file__).with_name('RISC-Font-v1.3.ttf')
+FONT=Path(__file__).with_name('RISC-Font-v1.4.ttf')
 name_of=fn('FT_Get_Glyph_Name',C.c_int,P,C.c_uint,P,C.c_uint)
 
 class Transport:
     def __init__(self):
         if QFontDatabase.addApplicationFont(str(FONT))<0:raise RuntimeError('Missing editor font')
-        self.font=QFont('RISC Font Editor 13')
+        self.font=QFont('RISC Font Editor 14')
         self.font.setPixelSize(40)
         self.face=Session(FONT)
     def unpack(self,text):

@@ -8,10 +8,10 @@ from PyQt5.QtTest import QTest
 from PyQt5.QtCore import Qt
 app=QgsApplication([],True)
 w=QgsRichTextEditor()
-w.resize(980,390)
+w.resize(1140,390)
 w.show()
 e=w.findChild(QTextEdit)
-e.setCurrentFont(QFont("RISC Font Editor 13",27))
+e.setCurrentFont(QFont("RISC Font Editor 14",27))
 e.setFocus()
 frame=0
 def capture(count):
@@ -26,16 +26,16 @@ def type_text(text):
         QTest.keyClicks(e,c)
         capture(2)
 capture(3)
-type_text('$echo hello from a font')
+type_text('$echo something completely new | wc')
 capture(8)
 type_text(';')
 capture(20)
-assert e.toPlainText()=='$echo hello from a font;'
+assert e.toPlainText()=='$echo something completely new | wc;'
 QTest.keyClick(e,Qt.Key_Backspace)
 capture(12)
 type_text(';')
 capture(9)
-for command in ["echo New words 42!", "echo letters  with  gaps", "echo what's next?", "echo 2026-12-26", "fib 8 | wc"]:
+for command in ['echo AZ | wc','echo two   words | wc','echo cat nap | wc','echo hot dog | wc','echo 12345 | wc']:
     QTest.keyClick(e,Qt.Key_Return)
     type_text('$'+command)
     capture(7)

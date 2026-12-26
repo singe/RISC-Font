@@ -1,41 +1,40 @@
-# RISC Font Editor 13 | Track A
+# RISC Font Editor 14 — what reaches the guest?
 
-The question is whether one guest can receive a never-before-seen argument from plain editor text. v1.3 separates two different results. The normal font produces arbitrary bounded echo by composing independent guest executions. Passing the complete string to one execution still requires assistance.
+**Partial result.** Typing a previously unseen echo-to-wc expression produces one execution glyph and the expected counts. Only the short-input experiment and legacy exact matches preserve all argument bytes. The longer-input experiment intentionally loses information.
 
-## Try both on Linux
+## Reproduce
 
-From the unpacked repository root, with Debian/Ubuntu python3-pyqt5, python3-pil and system FreeType installed:
+From the source root on a disposable Linux desktop with Python 3, Qt5, Pillow and system FreeType (Debian packages python3-pyqt5 and python3-pil):
 
     /usr/bin/python3 editor/try_qt.py
 
-This opens an unmodified QPlainTextEdit with the font loaded for the current process and native full hinting requested. It has no command handler. Type a fresh variation of the following, on one line:
+This launcher loads just the TTF in a stock QPlainTextEdit and requests full hinting. There is no input handler, shaping callback, axis setter or CPU in the launcher. Type one line at a time, lowercase command names, no Enter required:
 
-    $echo coffee at 09:17!;
+    $echo AZ | wc;
+    $echo something completely new | wc;
+    $echo two   words | wc;
 
-The closing semicolon should change the visible line to COFFEE AT 09:17! Backspace restores the typed command. Source stays in the document. The dot alphabet shows both cases as capitals. Input syntax is case sensitive. Only use the research font in a test session. To experiment with another Linux application, launch a fresh process with editor/with-font and choose RISC Font Editor 13 at 30 pt. It needs native hinting, required ligatures and shaping across spaces. Broken shaping leaves the trigger visible. Missing hinting can produce a blank. Only offscreen Qt5 and QGIS editor widgets were tested.
+Expect 1 1 3, 1 3 25 and 1 2 12 respectively. The shell appends a newline. Use exactly one separator space after echo and before the pipe, then one space followed by wc and a semicolon. Extra argument spaces count, including leading and trailing spaces. Input is 1–32 printable ASCII characters excluding ; | < > & and the dollar sign. Quotes are data. Avoid styling, wrapping or tokenisation within the command. The uppercase bitmap display does not change the underlying text. Backspace removes the terminator. Each output occupies a 32-cell advance. A renderer may cache it, so each keystroke need not re-run the guest.
 
-    /usr/bin/python3 editor/bridge.py
+The recording shows simulated typing in the stock QGIS rich-text editor widget, rendered offscreen with process-local Fontconfig settings. Only Qt5 and QGIS editor widgets were tested. Other editors require rlig across spaces and full native TrueType hinting. A blank result suggests missing hinting. A literal command suggests missing shaping or an unsupported trigger. Avoid installing this research font system-wide.
 
-This separate assisted tool uses the same TTF. Enter the same command and switch on the wc checkbox. Expect 1 3 17 (one line, three words, 16 bytes plus newline). The app shapes the command using QTextLayout, obtains glyph names via FreeType, checks for the start/end markers and recovers their enclosed byte values. It quotes the string for the shell, optionally appends a pipe to wc and packs the command into 64 variation axes. Loading U+E000 once runs the full guest command. The image comes from the actual glyph raster. No host word counting is used outside tests.
+## Two experiments in one font
 
-## Input and architecture
+1. **Exact component input.** A glyph child sets an invisible contour point to an ASCII byte. A composite parent uses GC[0] to read the hinted Y coordinates, escapes the input and launches the compiled shell once. The original echo and wc execute in the same guest. The font predefines the component membership and order for all 89 singles and 7,921 pairs. This is finite selection, not dynamic glyph assembly. The earlier fixed catalog takes precedence for its exact matches (including HI). Three-byte enumeration would already need 704,969 triples.
+2. **Count equivalence.** For other 3–32 byte phrases, contextual GSUB validates prefix and suffix, tokenises spaces and non-spaces, then folds them into (length, word count, previous character class). The last space belongs to the delimiter. One of 300 execution glyphs supplies a quoted representative string with the same length and word count. The same RISC-V guest runs echo and wc once. No output digits are pre-rendered. GSUB has already computed the key statistics. This deliberately cannot preserve spelling, order or whitespace positions.
+3. **Controls.** The inherited plain echo mode is still per character, and the optional editor/bridge.py transport still uses external axes. Neither is used by the new wc demo. No state is retained between lines. The original demo.html is v1.0.
 
-The streaming syntax accepts 1–32 printable ASCII characters excluding ; | < > & and the dollar sign. Quotes are ordinary data. Semicolon ends the match. Use one trigger per line; substrings in larger runs may also match. Keep editor wrapping and syntax highlighting off. At the current limit, command length and uniform shaping matter, especially on narrow views. This is not Unicode input or a general shell parser.
+## Validation
 
-* Existing exact command rules run first. There are 482 fixed spellings for 258 transcripts. Six earlier plain echo literals now use streaming. The old catalogued echo pipelines remain exact matches and do not use the assisted decoder. See RISC-Font-v1.3.json. Standalone commands do not share state.
-* For other eligible echo strings GSUB checks the complete pattern, hides the delimiters and replaces each argument byte with one of 89 result glyphs. No whole-string enumeration. Each glyph launches a quoted one-byte echo through the shared RV32I shell and paints just the first cell. A cached glyph may be reused. No single invocation sees the whole string here. A new pipe such as $echo random phrase | wc; will not work with the font alone.
-* The assisted receiver uses GETVARIATION only on its own dedicated glyph. No variation coordinates need to be supplied for ordinary editor echo. The auxiliary axes are a one-way input channel, not shared mutable glyph storage.
-* The editor guest budget is 8,192 instructions per execution because some 32-byte wc pipelines reached the old 4,096 limit. The original v1.0 harness and FreeType limits are unchanged.
-* probe_storage.py builds a disposable A/B test. On FreeType 2.13.3 a storage write read back as 777 inside glyph A, but a subsequent B on the same face read zero. This rules out that transport on the tested renderer, not every conceivable technique.
-
-## Reproduction
-
-Use Python with fontTools and Pillow for building and reference/probe tests, and system Python with PyQt5 and Pillow for the editor checks. Run from repository root:
+Run from the unpacked root. The build and probe scripts use Python with fontTools and Pillow. Pixel tests use system PyQt5 and a light 1x offscreen theme.
 
     python3 build_font.py --editor
-    python3 editor/reference.py
+    ./editor/with-font /usr/bin/python3 editor/test_wc.py
+    python3 editor/probe_composite.py editor/RISC-Font-v1.4.ttf
+    python3 editor/probe_payload.py
     ./editor/with-font /usr/bin/python3 editor/check_qt.py
     /usr/bin/python3 editor/check_bridge.py
-    python3 editor/probe_storage.py
 
-Qt pixel tests assume a light 1x offscreen platform. The bridge tests compare shaped bytes, guest echo pixels and independent wc predictions, including punctuation, repeated spaces and length 32. See verification.txt. The recording uses timed QGIS editor captures and simulated keys, not the bridge. The document and final screenshot are included. For a clean v1.2 checkout, apply v1.3.patch with git am. For a clean reconstructed v1.0 main checkout use v1.0-to-v1.3.patch instead. The ZIP already contains the patched source; root demo.html remains the original v1.0 harness.
+The shaping audit intentionally disables hinting for glyph-ID enumeration. Pixel tests enable it. The payload probe changes only a temporary font, replacing the guest pipeline's wc with cat to reveal the difference between actual and representative input. The bitmap display folds case. The tests compare visible output and read component coordinates; they do not trace every guest memory write. See verification.txt and diagnostics.txt. The fixed catalog JSON omits the new generated rules; those are in editor/wc_rules.py.
+
+The extracted tree is ready to use. To import only the new commit on v1.3, use git am v1.4.patch. For the original reconstructed main checkout use v1.0-to-v1.4.patch instead. Do not apply both.

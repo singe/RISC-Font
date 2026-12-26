@@ -1,12 +1,17 @@
-PASS 258 v1.0 renders including independent arithmetic check
+PASS 8010 short inputs all shape to distinct single glyphs
+PASS expected long-string collision and differing word counts
+'something completely new' 1 3 25
+'cat nap' 1 2 8
+'hot dog' 1 2 8
+'  a   b   c ' 1 3 13
+'qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq' 1 1 33
+'x x x x x x x x x x x x x x x x ' 1 16 33
+'  ' 1 0 3
+PASS 89 single byte and 100 sampled pair rasters
+PASS 300 length/word-count classes and 30 seeded strings
+PASS backspace and unhinted controls
 PASS 482 typed triggers, result bitmaps, unchanged source and backspaces
 PASS streamed echo alphabet, lengths 1-32 and whitespace
 PASS four unsupported commands remain ordinary glyphs
 PASS hinting disabled gives blank output in fixed and streamed commands
 PASS 44 full shaped argument round trips and 44 whole-string wc checks
-FreeType 2.13.3
-B 0
-A 777
-B 0
-A 777
-B 0
