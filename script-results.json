@@ -1,0 +1,720 @@
+{
+  "font_sha256": "41777f4cb2e7d937e99077019d1ca869a672dc3a172fa3e6123b361a505ad625",
+  "tests": [
+    {
+      "command": "echo \"A;B | C > D\"",
+      "output": "A;B | C > D\n",
+      "steps": 1398,
+      "ms": 20.099,
+      "checkpoint_sha256": "2823df8c0f03cb97eea3485f400a1c410f87805312a6eff861f4c3a72c7ba73d",
+      "payload_bytes": 0,
+      "freetype": "2.13.3"
+    },
+    {
+      "command": "echo 'A $x'",
+      "output": "A $x\n",
+      "steps": 1063,
+      "ms": 15.906,
+      "checkpoint_sha256": "2823df8c0f03cb97eea3485f400a1c410f87805312a6eff861f4c3a72c7ba73d",
+      "payload_bytes": 0,
+      "freetype": "2.13.3"
+    },
+    {
+      "command": "echo \"A\\\"B\"",
+      "output": "A\"B\n",
+      "steps": 936,
+      "ms": 14.293,
+      "checkpoint_sha256": "2823df8c0f03cb97eea3485f400a1c410f87805312a6eff861f4c3a72c7ba73d",
+      "payload_bytes": 0,
+      "freetype": "2.13.3"
+    },
+    {
+      "command": "echo A\\ B\\;C",
+      "output": "A B;C\n",
+      "steps": 1066,
+      "ms": 15.769,
+      "checkpoint_sha256": "2823df8c0f03cb97eea3485f400a1c410f87805312a6eff861f4c3a72c7ba73d",
+      "payload_bytes": 0,
+      "freetype": "2.13.3"
+    },
+    {
+      "command": "echo A\\|B",
+      "output": "A|B\n",
+      "steps": 942,
+      "ms": 14.073,
+      "checkpoint_sha256": "2823df8c0f03cb97eea3485f400a1c410f87805312a6eff861f4c3a72c7ba73d",
+      "payload_bytes": 0,
+      "freetype": "2.13.3"
+    },
+    {
+      "command": "set x \"HELLO WORLD\"",
+      "output": "",
+      "steps": 1833,
+      "ms": 17.066,
+      "checkpoint_sha256": "879c3f6575615df4a7425936974e856e2ea7a999c51be45710990a9a9b9c1cc8",
+      "payload_bytes": 0,
+      "freetype": "2.13.3"
+    },
+    {
+      "command": "echo \"$x\"",
+      "output": "HELLO WORLD\n",
+      "steps": 1569,
+      "ms": 15.819,
+      "checkpoint_sha256": "879c3f6575615df4a7425936974e856e2ea7a999c51be45710990a9a9b9c1cc8",
+      "payload_bytes": 0,
+      "freetype": "2.13.3"
+    },
+    {
+      "command": "echo ${x}!",
+      "output": "HELLO WORLD!\n",
+      "steps": 1572,
+      "ms": 15.882,
+      "checkpoint_sha256": "879c3f6575615df4a7425936974e856e2ea7a999c51be45710990a9a9b9c1cc8",
+      "payload_bytes": 0,
+      "freetype": "2.13.3"
+    },
+    {
+      "command": "echo \"$missing\"",
+      "output": "\n",
+      "steps": 1263,
+      "ms": 15.024,
+      "checkpoint_sha256": "879c3f6575615df4a7425936974e856e2ea7a999c51be45710990a9a9b9c1cc8",
+      "payload_bytes": 0,
+      "freetype": "2.13.3"
+    },
+    {
+      "command": "echo '$x'",
+      "output": "$x\n",
+      "steps": 958,
+      "ms": 14.466,
+      "checkpoint_sha256": "879c3f6575615df4a7425936974e856e2ea7a999c51be45710990a9a9b9c1cc8",
+      "payload_bytes": 0,
+      "freetype": "2.13.3"
+    },
+    {
+      "command": "echo \\$x",
+      "output": "$x\n",
+      "steps": 905,
+      "ms": 14.396,
+      "checkpoint_sha256": "879c3f6575615df4a7425936974e856e2ea7a999c51be45710990a9a9b9c1cc8",
+      "payload_bytes": 0,
+      "freetype": "2.13.3"
+    },
+    {
+      "command": "set y \"A|B;C\"",
+      "output": "",
+      "steps": 1509,
+      "ms": 15.608,
+      "checkpoint_sha256": "348dfb6f650e8b98293c0f40407ff60e525ff38f825fa7246cbce6d530efdf6f",
+      "payload_bytes": 0,
+      "freetype": "2.13.3"
+    },
+    {
+      "command": "echo \"$y\"",
+      "output": "A|B;C\n",
+      "steps": 1392,
+      "ms": 15.855,
+      "checkpoint_sha256": "348dfb6f650e8b98293c0f40407ff60e525ff38f825fa7246cbce6d530efdf6f",
+      "payload_bytes": 0,
+      "freetype": "2.13.3"
+    },
+    {
+      "command": "echo \"$y\" | wc",
+      "output": "1 1 6\n",
+      "steps": 2338,
+      "ms": 17.569,
+      "checkpoint_sha256": "348dfb6f650e8b98293c0f40407ff60e525ff38f825fa7246cbce6d530efdf6f",
+      "payload_bytes": 0,
+      "freetype": "2.13.3"
+    },
+    {
+      "command": "echo HELLO\necho WORLD",
+      "output": "HELLO\nWORLD\n",
+      "steps": 1076,
+      "ms": 14.776,
+      "checkpoint_sha256": "348dfb6f650e8b98293c0f40407ff60e525ff38f825fa7246cbce6d530efdf6f",
+      "payload_bytes": 0,
+      "freetype": "2.13.3"
+    },
+    {
+      "command": "false && echo NO || echo YES",
+      "output": "YES\n",
+      "steps": 1613,
+      "ms": 15.964,
+      "checkpoint_sha256": "348dfb6f650e8b98293c0f40407ff60e525ff38f825fa7246cbce6d530efdf6f",
+      "payload_bytes": 0,
+      "freetype": "2.13.3"
+    },
+    {
+      "command": "true || echo NO && echo YES",
+      "output": "YES\n",
+      "steps": 1561,
+      "ms": 16.582,
+      "checkpoint_sha256": "348dfb6f650e8b98293c0f40407ff60e525ff38f825fa7246cbce6d530efdf6f",
+      "payload_bytes": 0,
+      "freetype": "2.13.3"
+    },
+    {
+      "command": "false;echo $?",
+      "output": "1\n",
+      "steps": 1255,
+      "ms": 14.992,
+      "checkpoint_sha256": "348dfb6f650e8b98293c0f40407ff60e525ff38f825fa7246cbce6d530efdf6f",
+      "payload_bytes": 0,
+      "freetype": "2.13.3"
+    },
+    {
+      "command": "bogus;echo $?",
+      "output": "ERR\n127\n",
+      "steps": 1392,
+      "ms": 15.303,
+      "checkpoint_sha256": "348dfb6f650e8b98293c0f40407ff60e525ff38f825fa7246cbce6d530efdf6f",
+      "payload_bytes": 0,
+      "freetype": "2.13.3"
+    },
+    {
+      "command": "cat missing || echo FALLBACK",
+      "output": "ERR\nFALLBACK\n",
+      "steps": 2119,
+      "ms": 17.073,
+      "checkpoint_sha256": "348dfb6f650e8b98293c0f40407ff60e525ff38f825fa7246cbce6d530efdf6f",
+      "payload_bytes": 0,
+      "freetype": "2.13.3"
+    },
+    {
+      "command": "true && echo YES",
+      "output": "YES\n",
+      "steps": 1359,
+      "ms": 15.134,
+      "checkpoint_sha256": "348dfb6f650e8b98293c0f40407ff60e525ff38f825fa7246cbce6d530efdf6f",
+      "payload_bytes": 0,
+      "freetype": "2.13.3"
+    },
+    {
+      "command": "false && write skip BAD",
+      "output": "",
+      "steps": 1180,
+      "ms": 14.645,
+      "checkpoint_sha256": "66632bda228bfee8946c7b96816240a9aa26723fa4456e3edeec6ea18fe77606",
+      "payload_bytes": 0,
+      "freetype": "2.13.3"
+    },
+    {
+      "command": "status",
+      "output": "1\n",
+      "steps": 674,
+      "ms": 13.901,
+      "checkpoint_sha256": "66632bda228bfee8946c7b96816240a9aa26723fa4456e3edeec6ea18fe77606",
+      "payload_bytes": 0,
+      "freetype": "2.13.3"
+    },
+    {
+      "command": "cat skip",
+      "output": "ERR\n",
+      "steps": 884,
+      "ms": 14.221,
+      "checkpoint_sha256": "66632bda228bfee8946c7b96816240a9aa26723fa4456e3edeec6ea18fe77606",
+      "payload_bytes": 0,
+      "freetype": "2.13.3"
+    },
+    {
+      "command": "echo X || wc",
+      "output": "X\n",
+      "steps": 1054,
+      "ms": 14.676,
+      "checkpoint_sha256": "348dfb6f650e8b98293c0f40407ff60e525ff38f825fa7246cbce6d530efdf6f",
+      "payload_bytes": 0,
+      "freetype": "2.13.3"
+    },
+    {
+      "command": "false || false",
+      "output": "",
+      "steps": 1314,
+      "ms": 15.336,
+      "checkpoint_sha256": "66632bda228bfee8946c7b96816240a9aa26723fa4456e3edeec6ea18fe77606",
+      "payload_bytes": 0,
+      "freetype": "2.13.3"
+    },
+    {
+      "command": "status",
+      "output": "1\n",
+      "steps": 674,
+      "ms": 13.742,
+      "checkpoint_sha256": "66632bda228bfee8946c7b96816240a9aa26723fa4456e3edeec6ea18fe77606",
+      "payload_bytes": 0,
+      "freetype": "2.13.3"
+    },
+    {
+      "command": "echo A;status",
+      "output": "A\n0\n",
+      "steps": 965,
+      "ms": 14.125,
+      "checkpoint_sha256": "348dfb6f650e8b98293c0f40407ff60e525ff38f825fa7246cbce6d530efdf6f",
+      "payload_bytes": 0,
+      "freetype": "2.13.3"
+    },
+    {
+      "command": "sum 10;status",
+      "output": "ERR\n2\n",
+      "steps": 1013,
+      "ms": 14.313,
+      "checkpoint_sha256": "58b189447ce3f10abf5bff0f60f6dfbd852cc3d8376d60b2badf001378f15e09",
+      "payload_bytes": 0,
+      "freetype": "2.13.3"
+    },
+    {
+      "command": "rm absent;status",
+      "output": "ERR\n1\n",
+      "steps": 1224,
+      "ms": 14.95,
+      "checkpoint_sha256": "66632bda228bfee8946c7b96816240a9aa26723fa4456e3edeec6ea18fe77606",
+      "payload_bytes": 0,
+      "freetype": "2.13.3"
+    },
+    {
+      "command": "write q \"A;B | C > D\"",
+      "output": "",
+      "steps": 2190,
+      "ms": 17.127,
+      "checkpoint_sha256": "ad2c2142359912a8b6a17cea78e8a5c53f86fadac631c1153b4c21dbef59e704",
+      "payload_bytes": 0,
+      "freetype": "2.13.3"
+    },
+    {
+      "command": "cat q",
+      "output": "A;B | C > D\n",
+      "steps": 895,
+      "ms": 13.941,
+      "checkpoint_sha256": "ad2c2142359912a8b6a17cea78e8a5c53f86fadac631c1153b4c21dbef59e704",
+      "payload_bytes": 0,
+      "freetype": "2.13.3"
+    },
+    {
+      "command": "echo \"A B\" > \"out\"",
+      "output": "",
+      "steps": 1986,
+      "ms": 18.454,
+      "checkpoint_sha256": "5716342cae6c58199440c901612d2da41412e8066b4362a0e5767e0a60b56d54",
+      "payload_bytes": 0,
+      "freetype": "2.13.3"
+    },
+    {
+      "command": "grep \"A B\" out",
+      "output": "A B\n",
+      "steps": 1718,
+      "ms": 16.458,
+      "checkpoint_sha256": "5716342cae6c58199440c901612d2da41412e8066b4362a0e5767e0a60b56d54",
+      "payload_bytes": 0,
+      "freetype": "2.13.3"
+    },
+    {
+      "command": "echo \\| | wc",
+      "output": "1 1 2\n",
+      "steps": 1869,
+      "ms": 16.274,
+      "checkpoint_sha256": "5716342cae6c58199440c901612d2da41412e8066b4362a0e5767e0a60b56d54",
+      "payload_bytes": 0,
+      "freetype": "2.13.3"
+    },
+    {
+      "command": "cat < \"out\"",
+      "output": "A B\n",
+      "steps": 1644,
+      "ms": 15.647,
+      "checkpoint_sha256": "5716342cae6c58199440c901612d2da41412e8066b4362a0e5767e0a60b56d54",
+      "payload_bytes": 0,
+      "freetype": "2.13.3"
+    },
+    {
+      "command": "echo X > \"too long\"",
+      "output": "REDIR ERR\n",
+      "steps": 1769,
+      "ms": 16.331,
+      "checkpoint_sha256": "4e639082e54c20adc1f7d1dad44eb386e52d00401f7bd9bb3df0624c83b52d15",
+      "payload_bytes": 0,
+      "freetype": "2.13.3"
+    },
+    {
+      "command": "write s 'false || echo YES'",
+      "output": "",
+      "steps": 2559,
+      "ms": 20.184,
+      "checkpoint_sha256": "b28b4d11c6c84ad0c65d96426c0291fee75e966665d30a9939cc687f8fae6e9c",
+      "payload_bytes": 0,
+      "freetype": "2.13.3"
+    },
+    {
+      "command": "source s",
+      "output": "YES\n",
+      "steps": 2117,
+      "ms": 17.612,
+      "checkpoint_sha256": "b28b4d11c6c84ad0c65d96426c0291fee75e966665d30a9939cc687f8fae6e9c",
+      "payload_bytes": 0,
+      "freetype": "2.13.3"
+    },
+    {
+      "command": "write s 'write s X;echo SAFE'",
+      "output": "",
+      "steps": 2662,
+      "ms": 17.822,
+      "checkpoint_sha256": "fc91b87670f1461062e339d1784be6f7012aa60d52cd4588dc4b74a80aaedd5c",
+      "payload_bytes": 0,
+      "freetype": "2.13.3"
+    },
+    {
+      "command": "source s",
+      "output": "SAFE\n",
+      "steps": 1974,
+      "ms": 16.587,
+      "checkpoint_sha256": "6726a1f840177e10e5ec6b454bbf8117dc3d8dbd20baf30888c208455243fa83",
+      "payload_bytes": 0,
+      "freetype": "2.13.3"
+    },
+    {
+      "command": "cat s",
+      "output": "X\n",
+      "steps": 907,
+      "ms": 32.124,
+      "checkpoint_sha256": "6726a1f840177e10e5ec6b454bbf8117dc3d8dbd20baf30888c208455243fa83",
+      "payload_bytes": 0,
+      "freetype": "2.13.3"
+    },
+    {
+      "command": "write s 'source s'",
+      "output": "",
+      "steps": 1947,
+      "ms": 16.938,
+      "checkpoint_sha256": "e3a9a23147d6592fbbe5b023a79732588e76b2be9dc8a953ec261a2557f43a0b",
+      "payload_bytes": 0,
+      "freetype": "2.13.3"
+    },
+    {
+      "command": "source s",
+      "output": "SCRIPT ERR\n",
+      "steps": 1410,
+      "ms": 15.392,
+      "checkpoint_sha256": "d2e2d9affe4b36e5b253d9c6227b46b2ed28f610674036e8506fe8b9435574b0",
+      "payload_bytes": 0,
+      "freetype": "2.13.3"
+    },
+    {
+      "command": "source missing",
+      "output": "ERR\n",
+      "steps": 1078,
+      "ms": 15.275,
+      "checkpoint_sha256": "0e7b0980db094620cfa4e83da6c1289e33dbf369cfc8223a53df336b5fe6af1d",
+      "payload_bytes": 0,
+      "freetype": "2.13.3"
+    },
+    {
+      "command": "load args",
+      "output": "LOADED\n",
+      "steps": 1068,
+      "ms": 15.184,
+      "checkpoint_sha256": "99541461006dd8b8b5de5111a652de0ae02d6405171c3de9be0272b8c83074ef",
+      "payload_bytes": 544,
+      "freetype": "2.13.3"
+    },
+    {
+      "command": "args \"two words\" \"\" xyz",
+      "output": "9:two words\n0:\n3:xyz\n",
+      "steps": 2863,
+      "ms": 19.281,
+      "checkpoint_sha256": "99541461006dd8b8b5de5111a652de0ae02d6405171c3de9be0272b8c83074ef",
+      "payload_bytes": 0,
+      "freetype": "2.13.3"
+    },
+    {
+      "command": "args a b",
+      "output": "1:a\n1:b\n",
+      "steps": 1222,
+      "ms": 15.636,
+      "checkpoint_sha256": "99541461006dd8b8b5de5111a652de0ae02d6405171c3de9be0272b8c83074ef",
+      "payload_bytes": 0,
+      "freetype": "2.13.3"
+    },
+    {
+      "command": "args \"$x\"",
+      "output": "11:HELLO WORLD\n",
+      "steps": 2492,
+      "ms": 18.552,
+      "checkpoint_sha256": "99541461006dd8b8b5de5111a652de0ae02d6405171c3de9be0272b8c83074ef",
+      "payload_bytes": 0,
+      "freetype": "2.13.3"
+    },
+    {
+      "command": "args A\"\"B \"\"",
+      "output": "2:AB\n0:\n",
+      "steps": 1896,
+      "ms": 16.965,
+      "checkpoint_sha256": "99541461006dd8b8b5de5111a652de0ae02d6405171c3de9be0272b8c83074ef",
+      "payload_bytes": 0,
+      "freetype": "2.13.3"
+    },
+    {
+      "command": "args \"|;\" \\ ",
+      "output": "2:|;\n1: \n",
+      "steps": 1856,
+      "ms": 16.997,
+      "checkpoint_sha256": "99541461006dd8b8b5de5111a652de0ae02d6405171c3de9be0272b8c83074ef",
+      "payload_bytes": 0,
+      "freetype": "2.13.3"
+    },
+    {
+      "command": "load",
+      "output": "LOADED\n",
+      "steps": 893,
+      "ms": 14.36,
+      "checkpoint_sha256": "1bd4d2bf12346c4c70f982b53b6fe01a9d790572d9fd550ae892e98846d6eb16",
+      "payload_bytes": 128,
+      "freetype": "2.13.3"
+    },
+    {
+      "command": "exec \"TWO WORDS\"",
+      "output": "HELLO TWO WORDS\n",
+      "steps": 1959,
+      "ms": 17.212,
+      "checkpoint_sha256": "6e0e62b41da960763ecb641e620e4161f639dd2f42e2555791fa4ea157315a44",
+      "payload_bytes": 0,
+      "freetype": "2.13.3"
+    },
+    {
+      "command": "status",
+      "output": "23\n",
+      "steps": 908,
+      "ms": 15.945,
+      "checkpoint_sha256": "6e0e62b41da960763ecb641e620e4161f639dd2f42e2555791fa4ea157315a44",
+      "payload_bytes": 0,
+      "freetype": "2.13.3"
+    },
+    {
+      "command": "echo \"unclosed",
+      "output": "SCRIPT ERR\n",
+      "steps": 1280,
+      "ms": 17.205,
+      "checkpoint_sha256": "575c0547246cb0344c1b7e63e0141a6ff4c921dbc84afc5465de9467faf7bfbf",
+      "payload_bytes": 0,
+      "freetype": "2.13.3"
+    },
+    {
+      "command": "status",
+      "output": "2\n",
+      "steps": 823,
+      "ms": 14.045,
+      "checkpoint_sha256": "575c0547246cb0344c1b7e63e0141a6ff4c921dbc84afc5465de9467faf7bfbf",
+      "payload_bytes": 0,
+      "freetype": "2.13.3"
+    },
+    {
+      "command": "echo ${bad",
+      "output": "SCRIPT ERR\n",
+      "steps": 1030,
+      "ms": 14.924,
+      "checkpoint_sha256": "575c0547246cb0344c1b7e63e0141a6ff4c921dbc84afc5465de9467faf7bfbf",
+      "payload_bytes": 0,
+      "freetype": "2.13.3"
+    },
+    {
+      "command": "status",
+      "output": "2\n",
+      "steps": 823,
+      "ms": 13.815,
+      "checkpoint_sha256": "575c0547246cb0344c1b7e63e0141a6ff4c921dbc84afc5465de9467faf7bfbf",
+      "payload_bytes": 0,
+      "freetype": "2.13.3"
+    },
+    {
+      "command": "true &&",
+      "output": "SCRIPT ERR\n",
+      "steps": 1099,
+      "ms": 14.664,
+      "checkpoint_sha256": "575c0547246cb0344c1b7e63e0141a6ff4c921dbc84afc5465de9467faf7bfbf",
+      "payload_bytes": 0,
+      "freetype": "2.13.3"
+    },
+    {
+      "command": "status",
+      "output": "2\n",
+      "steps": 823,
+      "ms": 17.936,
+      "checkpoint_sha256": "575c0547246cb0344c1b7e63e0141a6ff4c921dbc84afc5465de9467faf7bfbf",
+      "payload_bytes": 0,
+      "freetype": "2.13.3"
+    },
+    {
+      "command": "&& echo BAD",
+      "output": "SCRIPT ERR\n",
+      "steps": 668,
+      "ms": 14.14,
+      "checkpoint_sha256": "575c0547246cb0344c1b7e63e0141a6ff4c921dbc84afc5465de9467faf7bfbf",
+      "payload_bytes": 0,
+      "freetype": "2.13.3"
+    },
+    {
+      "command": "status",
+      "output": "2\n",
+      "steps": 823,
+      "ms": 14.525,
+      "checkpoint_sha256": "575c0547246cb0344c1b7e63e0141a6ff4c921dbc84afc5465de9467faf7bfbf",
+      "payload_bytes": 0,
+      "freetype": "2.13.3"
+    },
+    {
+      "command": "echo X & echo Y",
+      "output": "SCRIPT ERR\n",
+      "steps": 951,
+      "ms": 16.397,
+      "checkpoint_sha256": "575c0547246cb0344c1b7e63e0141a6ff4c921dbc84afc5465de9467faf7bfbf",
+      "payload_bytes": 0,
+      "freetype": "2.13.3"
+    },
+    {
+      "command": "status",
+      "output": "2\n",
+      "steps": 823,
+      "ms": 15.116,
+      "checkpoint_sha256": "575c0547246cb0344c1b7e63e0141a6ff4c921dbc84afc5465de9467faf7bfbf",
+      "payload_bytes": 0,
+      "freetype": "2.13.3"
+    },
+    {
+      "command": "echo X\\",
+      "output": "SCRIPT ERR\n",
+      "steps": 924,
+      "ms": 14.931,
+      "checkpoint_sha256": "575c0547246cb0344c1b7e63e0141a6ff4c921dbc84afc5465de9467faf7bfbf",
+      "payload_bytes": 0,
+      "freetype": "2.13.3"
+    },
+    {
+      "command": "status",
+      "output": "2\n",
+      "steps": 823,
+      "ms": 17.419,
+      "checkpoint_sha256": "575c0547246cb0344c1b7e63e0141a6ff4c921dbc84afc5465de9467faf7bfbf",
+      "payload_bytes": 0,
+      "freetype": "2.13.3"
+    },
+    {
+      "command": "",
+      "output": "",
+      "steps": 506,
+      "ms": 15.277,
+      "checkpoint_sha256": "59f32dac2fc0004852e9898a6fbe9517144d249bf5b180861396c67877b3fb51",
+      "payload_bytes": 0,
+      "freetype": "2.13.3"
+    },
+    {
+      "command": "programs",
+      "output": "fib wc calc cp rcat rgrep rwc\n",
+      "steps": 1183,
+      "ms": 22.114,
+      "checkpoint_sha256": "59f32dac2fc0004852e9898a6fbe9517144d249bf5b180861396c67877b3fb51",
+      "payload_bytes": 0,
+      "freetype": "2.13.3"
+    },
+    {
+      "command": "rcat demo | rgrep FIRST | rwc",
+      "output": "1 1 6\n",
+      "steps": 3594,
+      "ms": 21.184,
+      "checkpoint_sha256": "59f32dac2fc0004852e9898a6fbe9517144d249bf5b180861396c67877b3fb51",
+      "payload_bytes": 0,
+      "freetype": "2.13.3"
+    },
+    {
+      "command": "set x FIRST",
+      "output": "",
+      "steps": 1089,
+      "ms": 14.392,
+      "checkpoint_sha256": "89f869bd2e0a9429f6ddad4c77d8daec233fe5793b50053fe493006d5316fec1",
+      "payload_bytes": 0,
+      "freetype": "2.13.3"
+    },
+    {
+      "command": "rgrep FIRST demo && echo OK",
+      "output": "FIRST\nOK\n",
+      "steps": 2825,
+      "ms": 22.061,
+      "checkpoint_sha256": "89f869bd2e0a9429f6ddad4c77d8daec233fe5793b50053fe493006d5316fec1",
+      "payload_bytes": 0,
+      "freetype": "2.13.3"
+    },
+    {
+      "command": "grep \"$x\" demo | wc",
+      "output": "1 1 6\n",
+      "steps": 3092,
+      "ms": 18.795,
+      "checkpoint_sha256": "89f869bd2e0a9429f6ddad4c77d8daec233fe5793b50053fe493006d5316fec1",
+      "payload_bytes": 0,
+      "freetype": "2.13.3"
+    },
+    {
+      "command": "rcat demo | rgrep \"$x\"",
+      "output": "FIRST\n",
+      "steps": 3749,
+      "ms": 21.075,
+      "checkpoint_sha256": "89f869bd2e0a9429f6ddad4c77d8daec233fe5793b50053fe493006d5316fec1",
+      "payload_bytes": 0,
+      "freetype": "2.13.3"
+    },
+    {
+      "command": "rgrep \"$x\" demo | rwc",
+      "output": "1 1 6\n",
+      "steps": 3645,
+      "ms": 21.053,
+      "checkpoint_sha256": "89f869bd2e0a9429f6ddad4c77d8daec233fe5793b50053fe493006d5316fec1",
+      "payload_bytes": 0,
+      "freetype": "2.13.3"
+    },
+    {
+      "command": "write s 'grep \"$x\" demo'",
+      "output": "",
+      "steps": 2532,
+      "ms": 17.571,
+      "checkpoint_sha256": "0542ad3c0b3286335f7e1e7d6d399423c071fc0fc82553463fe6d37405477b8e",
+      "payload_bytes": 0,
+      "freetype": "2.13.3"
+    },
+    {
+      "command": "source s",
+      "output": "FIRST\n",
+      "steps": 2752,
+      "ms": 18.217,
+      "checkpoint_sha256": "0542ad3c0b3286335f7e1e7d6d399423c071fc0fc82553463fe6d37405477b8e",
+      "payload_bytes": 0,
+      "freetype": "2.13.3"
+    },
+    {
+      "command": "cat demo",
+      "output": "FIRST\nSECOND\n",
+      "steps": 1185,
+      "ms": 14.771,
+      "checkpoint_sha256": "0542ad3c0b3286335f7e1e7d6d399423c071fc0fc82553463fe6d37405477b8e",
+      "payload_bytes": 0,
+      "freetype": "2.13.3"
+    },
+    {
+      "command": "load",
+      "output": "LOADED\n",
+      "steps": 984,
+      "ms": 14.897,
+      "checkpoint_sha256": "9fd7acb08639e8398ceab6f99a2fa692d86966f4bd39f0da1e8a86c6e6a0ad0a",
+      "payload_bytes": 28,
+      "freetype": "2.13.3"
+    }
+  ],
+  "faults": [
+    {
+      "case": "three independent external stages plus variable expansion exceeds budget",
+      "glyph": "LIMIT 0930",
+      "ms": 21.059
+    },
+    {
+      "case": "guest RAM-origin write into script ROM",
+      "glyph": "FAULT 2808",
+      "ms": 16.259
+    }
+  ],
+  "legacy_v08_sha256": "59f32dac2fc0004852e9898a6fbe9517144d249bf5b180861396c67877b3fb51"
+}

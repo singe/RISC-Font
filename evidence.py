@@ -11,27 +11,34 @@ def main():
         except OSError:return ImageFont.load_default()
     sans=typ('DejaVuSans.ttf',20);bold=typ('DejaVuSans-Bold.ttf',32);mono=typ('DejaVuSansMono.ttf',21);small=typ('DejaVuSans.ttf',17)
     W=1050;bg='#101815';fg='#ddf4e3';muted='#a4bdb0';green='#bcffcd'
-    canvas=Image.new('RGB',(W,1120),bg);d=ImageDraw.Draw(canvas)
-    d.text((30,22),'RISC.ttf v0.8',font=bold,fill=fg)
-    d.text((30,66),'Three persistent installed executables • stock TrueType interpreter',font=sans,fill=muted)
+    canvas=Image.new('RGB',(W,1390),bg);d=ImageDraw.Draw(canvas)
+    d.text((30,22),'RISC.ttf v0.9',font=bold,fill=fg)
+    d.text((30,66),'Guest scripting and independent programs • stock TrueType interpreter',font=sans,fill=muted)
     state=None;frames=[];version=None
     def tx(cmd,payload=b'',label=None):
         nonlocal state,version
         out,steps,want=oracle(cmd,payload,state)
-        with Session(ROOT/'RISC-Font-v08.ttf') as f:im,lit,ms,ver,n=f.exchange(cmd,payload,state)
+        with Session(ROOT/'RISC-Font-v09.ttf') as f:im,lit,ms,ver,n=f.exchange(cmd,payload,state)
         assert n==want and lit==expected_pixels(out)
         state=n;version=ver
         if label:frames.append((cmd,label,im,ms))
+    tx('set x "HELLO WORLD"')
+    tx('echo "$x"',label='Persistent shell variable and quote-aware expansion')
+    tx('load args',(ROOT/'named/args.rfx').read_bytes())
+    tx('args "two words" "" XYZ',label='Independent RV32I argv consumer, including an empty argument')
+    tx('false && echo NO || echo YES',label='Guest short-circuit control flow')
+    tx("write s 'false || echo SAVED'")
+    tx('source s',label='Script stored in a guest file, executed by the guest')
+    tx('unload args')
     tx('writeln a FIRST');tx('writeln a SECOND')
     for name in ['rcat','rgrep','rwc']:
-        tx('load '+name,(ROOT/'named'/f'{name}.rfx').read_bytes(),label='Independent RFX4 image, installed into its persistent guest bank')
-    tx('programs',label='New glyph, no input payload • all three names persist')
-    tx('rcat a | rgrep FIRST | rwc',label='Three independently compiled RV32I programs, one real glyph render')
-    tx('rgrep SECOND < a > b')
-    tx('cat b',label='Redirected external output persists into a new glyph render')
+        tx('load '+name,(ROOT/'named'/f'{name}.rfx').read_bytes())
+    tx('rcat a | rgrep FIRST | rwc',label='Three independent applications in one actual glyph render')
+    tx('set x FIRST')
+    tx('rgrep "$x" a | rwc',label='Variable expansion and two independent external stages')
     top=110
     for command,desc,im,ms in frames:
-        d.rounded_rectangle((27,top,1023,top+148),radius=12,fill='#19251e')
+        d.rounded_rectangle((27,top,1023,top+198),radius=12,fill='#19251e')
         d.text((45,top+10),'risc> '+command,font=mono,fill=green)
         d.text((45,top+41),desc,font=small,fill=muted)
         d.text((1005,top+11),f'{ms:.1f} ms',font=small,anchor='ra',fill=muted)
@@ -39,7 +46,7 @@ def main():
         crop=im.crop((0,0,im.width,height))
         screen=Image.new('RGB',crop.size,'#07100b');screen.paste(green,(0,0,*crop.size),crop)
         canvas.paste(screen,(45,top+72))
-        top+=160
-    d.text((30,1080),'FreeType '+version+'  |  Each frame: one actual glyph render  |  No host parsing or RISC-V execution',font=small,fill=muted)
+        top+=208
+    d.text((30,1360),'FreeType '+version+'  |  Each frame: one actual glyph render  |  No host parsing or RISC-V execution',font=small,fill=muted)
     canvas.save(ROOT/'execution-evidence.png')
 if __name__=='__main__':main()

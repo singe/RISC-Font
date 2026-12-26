@@ -1,0 +1,6 @@
+{
+  "font_sha256": "19ea0f1363f3e0ba4646368bdef319f24a70609fc43b1891a5a3c5c10da79158",
+  "checkpoint_sha256": "59f32dac2fc0004852e9898a6fbe9517144d249bf5b180861396c67877b3fb51",
+  "checkpoint_bytes": 5504,
+  "description": "Original v0.8 browser demo checkpoint, file demo, installed rcat/rgrep/rwc"
+}

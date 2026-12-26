@@ -1,0 +1,8 @@
+0 echo HELLO
+1 echo NATIVE
+2 run calc 4+5
+3 false || echo YES
+4 set x 7;echo $x
+5 echo "A;B | C"
+6 echo FIRST;echo SECOND
+7 load;exec NATIVE

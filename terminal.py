@@ -15,8 +15,9 @@ def main():
     a=p.parse_args();payload=a.payload.read_bytes() if a.payload else b''
     if len(payload)>1040:p.error('payload exceeds 1040 bytes')
     checkpoint=None
-    print('RISC.ttf v0.8 | Persistent font-only RV32I guest')
+    print('RISC.ttf v0.9 | Persistent font-only RV32I guest')
     print('128 ASCII bytes per render; no transcript replay. Up to 3 pipeline stages; 3 named executable slots plus an unnamed image.')
+    print('Guest scripting: quotes, $name, $?, &&, ||, source FILE; 128-byte transcript and bounded execution.')
     print('Host controls: :payload PATH (or - to clear), :save PATH, :restore PATH, :reset, :quit')
     with Session() as font:
         if a.state:

@@ -1,4 +1,4 @@
-"""RISC.ttf v0.7: compiler-generated RV32I guest, stock TT interpreter.
+"""RISC.ttf v0.9: compiler-generated RV32I guest, stock TT interpreter.
 
 ROM instructions are mechanically predecoded at font-build time. Executable RAM
 instructions are fetched and decoded at render time by TrueType bytecode. The VM alone branches,
@@ -17,7 +17,7 @@ from bits import rows
 COLS,ROWS=32,4
 NOUT=COLS*ROWS
 MAX_INPUT=128
-ROM_END=0x2800; RAM_START=0x2800; RAM_END=0x5000
+ROM_END=0x2800; EXT_BASE=0x6000; EXT_END=0x7000; RAM_START=0x2800; RAM_END=0x5000
 INPUT=0x5400; PAYLOAD=0x5600; UART=0x5c00; GATE=0x5c04; DMA=0x5c08; COMMIT=0x5c0c; ACTIVATE=0x5c10; STATE_FLAG=0x5500
 EXEC_BASE=0x2800; EXEC_MAX=1024; PAYLOAD_MAX=16+EXEC_MAX; GROUPS=(PAYLOAD_MAX+6)//7; DYN_BUDGET=1536
 STATE_BASE=0x2c00; STATE_SIZE=0x1580; LEGACY_SIZE=0x900; STATE_GROUPS=(STATE_SIZE+6)//7
@@ -31,8 +31,8 @@ OPID,D0,D1,D2,D3,F3,F7,OPCODE,EXEC_LEN,DYN_COUNT=range(102,112)
 DYNAMIC_LEN,PACK_PTR,COPY_PTR,CACHE_PTR,CACHE_MISS=range(112,117)
 PACK_BASE,PACK_MAX,STATE_MODE,COMMITTED,EXPORT_PTR=range(117,122)
 COPY_SRC,COPY_DST,BANK_PTR=range(122,125)
-SLOT_MAX=48500
-STEP=1; BLOCK=2; CLEAR64=3; PIXEL=4; PAINTCELL=5; BITS=6; SH_ONE=7; DYNDECODE=8; UNPACK=9; COPY4=10; CLEAR_CACHE=11; EXPORT16=12
+EXT_MEM=48500; EXT_DECODE=52600; SLOT_MAX=60800
+STEP=1; BLOCK=2; CLEAR64=3; PIXEL=4; PAINTCELL=5; BITS=6; SH_ONE=7; DYNDECODE=8; UNPACK=9; COPY4=10; CLEAR_CACHE=11; EXPORT16=12; INIT=13; INIT_ONE=14
 OP_NAMES='ILLEGAL ADD SUB SLL SLT SLTU XOR SRL SRA OR AND LUI AUIPC JAL JALR BEQ BNE BLT BGE BLTU BGEU LB LH LW LBU LHU SB SH SW FENCE EBREAK'.split()
 OPS={name:16+i for i,name in enumerate(OP_NAMES)}
 F3_ALU={0:'ADD',1:'SLL',2:'SLT',3:'SLTU',4:'XOR',5:'SRL',6:'OR',7:'AND'}
@@ -78,10 +78,10 @@ parser.add_argument('--manifest',type=Path,help='ROM manifest with executable ra
 parser.add_argument('--text-size',type=int)
 parser.add_argument('--budget',type=int,default=4096)
 parser.add_argument('--no-cache',action='store_true',help='benchmark runtime decode without lazy cache')
-parser.add_argument('--output',default='RISC-Font-v08.ttf')
+parser.add_argument('--output',default='RISC-Font-v09.ttf')
 args=parser.parse_args()
 GUEST=Path(args.guest).read_bytes(); BUDGET=args.budget
-assert 0<len(GUEST)<ROM_END and 1<=BUDGET<=8192
+assert 0<len(GUEST)<=EXT_END and (len(GUEST)<ROM_END or len(GUEST)>EXT_BASE) and 1<=BUDGET<=8192
 manifest=args.manifest
 if manifest is None and args.guest=='rom.bin' and args.text_size is None:manifest=Path('rom-manifest.json')
 if manifest:
@@ -188,14 +188,14 @@ def loadop(n,signed=False):
     if n==1:regions=regions.or_(read(ADR).eq(STATE_FLAG))
     valid=read(ADH).eq(0)
     if n>1:valid=valid.and_(read(ADR).mod(n).eq(0))
-    def body():
-        e.ws(VL,read(MEM+read(ADR)));e.ws(VH,0)
-        if n>=2:e.ws(VL,read(VL)+read(MEM+read(ADR)+1).mul(256))
-        if n==4:e.ws(VH,read(MEM+read(ADR)+2)+read(MEM+read(ADR)+3).mul(256))
+    def body(base=MEM):
+        e.ws(VL,read(base+read(ADR)));e.ws(VH,0)
+        if n>=2:e.ws(VL,read(VL)+read(base+read(ADR)+1).mul(256))
+        if n==4:e.ws(VH,read(base+read(ADR)+2)+read(base+read(ADR)+3).mul(256))
         if signed and n==1:e.iff(read(VL).ge(128),lambda:(e.ws(VL,read(VL)+65280),e.ws(VH,65535)))
         if signed and n==2:e.iff(read(VL).ge(32768),lambda:e.ws(VH,65535))
         wb()
-    e.iff(valid,lambda:e.iff(read(ADR).lt(RAM_END-n+1),body,lambda:e.iff(regions,body,stop)),stop)
+    e.iff(valid,lambda:e.iff(read(ADR).lt(RAM_END-n+1),body,lambda:e.iff(regions,body,lambda:e.iff(read(ADR).ge(EXT_BASE).and_(read(ADR).lt(EXT_END-n+1)),lambda:body(EXT_MEM-EXT_BASE),stop))),stop)
 def uart():
     # newline advances to the beginning of the next row. Outside the display
     # the VM continues (screen output is clipped, not executed by host).
@@ -302,7 +302,6 @@ def dyn_decode():
       (3,loads),(35,stores),(15,fence),(0x73,system)],lambda:None)
 
 def execute():
-    for slot,i in ((AL,2),(AH,3),(BL,4),(BH,5)):e.ws(slot,operand(i))
     e.ws(NEXT,read(PC)+4);e.call(read(OPID));e.ws(PC,read(NEXT))
 def step():
     def rom():e.ws(PTR,DECODE+read(PC).mul(2))
@@ -323,9 +322,11 @@ def step():
                 if args.no_cache:miss()
                 else:e.iff(field(0).eq(0),miss)
             e.iff(read(DYN_COUNT).lt(DYN_BUDGET),decode_cached,lambda:stop(3))
-        e.iff(read(PC).ge(EXEC_BASE).and_((read(PC)+4).lt(EXEC_BASE+read(EXEC_LEN)+1)),fetch,stop)
+        e.iff((read(PC)+4).lt(EXEC_BASE+read(EXEC_LEN)+1),fetch,stop)
     def aligned():
-        e.iff(read(PC).lt(ROM_END),rom,ram)
+        e.iff(read(PC).lt(ROM_END),rom,lambda:e.iff(read(PC).lt(EXEC_BASE+EXEC_MAX),ram,
+              lambda:e.iff(read(PC).ge(EXT_BASE).and_(read(PC).lt(EXT_END)),
+              lambda:e.ws(PTR,EXT_DECODE+(read(PC)-EXT_BASE).mul(2)),stop)))
         def decoded():
             e.ws(OPID,field(0));e.iff(read(OPID).ge(min(OPS.values())).and_(read(OPID).lt(max(OPS.values())+1)),execute,stop)
         e.iff(read(STOP).eq(0),decoded)
@@ -392,29 +393,64 @@ funcs={'ILLEGAL':stop,'ADD':add,'SUB':sub,'SLL':lambda:shift(0),'SLT':lambda:cmp
 'BLTU':lambda:branch(ult),'BGEU':lambda:branch(lambda:ult().not_()),'LB':lambda:loadop(1,True),'LH':lambda:loadop(2,True),
 'LW':lambda:loadop(4),'LBU':lambda:loadop(1),'LHU':lambda:loadop(2),'SB':lambda:storeop(1),'SH':lambda:storeop(2),
 'SW':lambda:storeop(4),'FENCE':lambda:None,'EBREAK':lambda:stop(1)}
-for op,n in OPS.items():e.fdef(n,funcs[op])
+# Fetch only the operands actually used by the chosen handler.
+# Loads/JALR need rs1, not rs2; LUI/AUIPC/JAL and terminal instructions
+# need neither. Saves stock TT opcodes on every instruction of those kinds.
+no_operands={'ILLEGAL','LUI','AUIPC','JAL','FENCE','EBREAK'}
+one_operand={'JALR','LB','LH','LW','LBU','LHU'}
+def handler(op):
+    if op not in no_operands:
+        e.ws(AL,operand(2));e.ws(AH,operand(3))
+    if op not in no_operands|one_operand:
+        e.ws(BL,operand(4));e.ws(BH,operand(5))
+    funcs[op]()
+for op,n in OPS.items():e.fdef(n,lambda op=op:handler(op))
 
+# Compact prep initialization. Values are pushed in reverse, then the
+# function writes each value and increments the contiguous storage pointer.
+# All prepared values are unsigned 16-bit except the final power-of-two.
+def init_word():
+    e.put('DUP','ROLL','DUP',0,'LT','IF',65536,'ADD','EIF','WS',1,'ADD')
+e.fdef(INIT,lambda:[init_word() for _ in range(16)])
+e.fdef(INIT_ONE,init_word)
 # Prep installs only immutable ROM/cache/tables. Glyph resets all writable state.
 prep=Emitter()
-for i,b in enumerate(GUEST):prep.ws(MEM+i,b)
-for addr in range(0,ROM_END,4):
-    slot=DECODE+(addr//4)*STRIDE
-    if addr in decoded:
-        op,rd,r1,r2,il,ih,mode=decoded[addr][1]
-        rec=(op,rd,r1,32+r1,slot+6 if mode else r2,slot+7 if mode else 32+r2,il,ih)
-        for j,x in enumerate(rec):prep.ws(slot+j,x)
-    else:prep.ws(slot,0) # non-executable, including data and unused ROM
-for c in range(128):
-    for r,x in enumerate(rows(c)):prep.ws(BITMAP+c*7+r,x)
+def init_bulk(start,values):
+    values=list(values)
+    for offset in range(0,len(values),240):
+        chunk=values[offset:offset+240]
+        assert all(0<=v<=65535 for v in chunk)
+        if max(chunk)<=255:
+            prep.code.extend([0x40,len(chunk),*reversed(chunk)])
+        else:
+            prep.code.extend([0x41,len(chunk)])
+            for v in reversed(chunk):prep.code.extend([(v>>8)&255,v&255])
+        prep.put(start+offset)
+        for _ in range(len(chunk)//16):prep.call(INIT)
+        for _ in range(len(chunk)%16):prep.call(INIT_ONE)
+        prep.put('POP')
+init_bulk(MEM,GUEST[:ROM_END])
+if len(GUEST)>EXT_BASE:init_bulk(EXT_MEM,GUEST[EXT_BASE:])
+def init_decode(base,lo,hi):
+    recs=[]
+    for addr in range(lo,hi,4):
+        slot=base+(addr-lo)*2
+        if addr in decoded:
+            op,rd,r1,r2,il,ih,mode=decoded[addr][1]
+            recs.extend((op,rd,r1,32+r1,slot+6 if mode else r2,slot+7 if mode else 32+r2,il,ih))
+        else:recs.extend((0,)*8)
+    init_bulk(base,recs)
+init_decode(DECODE,0,ROM_END)
+if len(GUEST)>EXT_BASE:init_decode(EXT_DECODE,EXT_BASE,EXT_END)
+# Custom test ROMs have no extension; fresh FreeType storage is zero.
+init_bulk(BITMAP,(x for c in range(128) for x in rows(c)))
 for j,fn in enumerate([lambda a,b:a&b,lambda a,b:a^b,lambda a,b:a|b]):
-    for a in range(16):
-        for b in range(16):prep.ws(LUT+j*256+a*16+b,fn(a,b))
-
-for i in range(17):prep.ws(POW2+i,1<<i)
+    init_bulk(LUT+j*256,(fn(a,b) for a in range(16) for b in range(16)))
+init_bulk(POW2,(1<<i for i in range(16)));prep.ws(POW2+16,65536)
 maps=[F3_ALU,{0:'BEQ',1:'BNE',4:'BLT',5:'BGE',6:'BLTU',7:'BGEU'},
       {0:'LB',1:'LH',2:'LW',4:'LBU',5:'LHU'},{0:'SB',1:'SH',2:'SW'}]
 for i,m in enumerate(maps):
-    for j in range(8):prep.ws(MAP+i*8+j,OPS[m.get(j,'ILLEGAL')])
+    init_bulk(MAP+i*8,(OPS[m.get(j,'ILLEGAL')] for j in range(8)))
 g=Emitter()
 for i in range(128+NOUT):g.ws(i,0)
 g.ws(CLEARPTR,MEM+RAM_START);g.loop((RAM_END-RAM_START)//64,CLEAR64)
@@ -514,7 +550,7 @@ for c in range(32,127):
 fb=FontBuilder(1000,isTTF=True)
 fb.setupGlyphOrder(list(glyphs));fb.setupCharacterMap(cmap);fb.setupGlyf(glyphs)
 fb.setupHorizontalMetrics(metrics);fb.setupHorizontalHeader(ascent=3300,descent=-200)
-fb.setupNameTable({'familyName':'RISC Font v08','styleName':'Regular','uniqueFontIdentifier':'RISCFont-v08','fullName':'RISC Font v08','psName':'RISCFont-v08'})
+fb.setupNameTable({'familyName':'RISC Font v09','styleName':'Regular','uniqueFontIdentifier':'RISCFont-v09','fullName':'RISC Font v09','psName':'RISCFont-v09'})
 fb.setupOS2(sTypoAscender=3300,sTypoDescender=-200,usWinAscent=3300,usWinDescent=200)
 fb.setupPost();fb.setupMaxp()
 fb.setupFvar([(f'C{i:03}',0,0,16384,'Input pair') for i in range(MAX_INPUT//2)]+[(f'B{i:03}',0,0,16384,'Packed payload') for i in range(GROUPS*4)]+[('PLEN',0,0,16384,'Payload length')]+[(f'S{i:03X}',0,0,16384,'Checkpoint data') for i in range(STATE_GROUPS*4)]+[('SLEN',0,0,16384,'Checkpoint length'),('SENA',0,0,16384,'Checkpoint enable')],[])

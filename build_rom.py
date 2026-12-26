@@ -3,7 +3,7 @@ import argparse, hashlib, json, os, re, shutil, struct, subprocess
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parent
-CAT=0x2780; MAGIC=0x33505352; MAX_APPS=4
+CAT=0x2780; EXT=0x6000; END=0x7000; MAGIC=0x33505352; MAX_APPS=4
 CC=os.environ.get('RV_CLANG','clang'); LD=os.environ.get('RV_LLD','ld.lld')
 FLAGS=['--target=riscv32-unknown-elf','-march=rv32i','-mabi=ilp32','-Oz','-ffreestanding','-fno-builtin','-fno-stack-protector','-msmall-data-limit=0']
 def call(*args):subprocess.run([str(a) for a in args],check=True)
@@ -29,14 +29,14 @@ def pack(out,apps,firmware=None):
         call(CC,*FLAGS,'-c',ROOT/'shell.c','-o',out/'shell.o')
         call(CC,*FLAGS,'-c',ROOT/'startup.S','-o',out/'startup.o')
         call(LD,'--no-relax','-T',ROOT/'link.ld','-o',out/'shell.elf',out/'startup.o',out/'shell.o')
-    rom=bytearray(CAT+8+16*len(apps));regions=[];entries=[]
+    rom=bytearray(END);regions=[];entries=[]
     occupied=set()
     def add(path,name,base,fw=False):
         entry,sections=elf(path);end=base;ex=[]
         for sec,typ,flags,addr,size,data in sections:
             if fw and typ==8 and flags&1 and ((0x2c00<=addr and addr+size<=0x3100) or (0x3500<=addr and addr+size<=0x3580) or (0x4180<=addr and addr+size<=0x4980)):continue
             if flags&1 or typ!=1:raise ValueError(f'unsupported allocated section {name}:{sec}')
-            if not base<=addr or addr+size>CAT:raise ValueError(f'ROM full: {name}:{sec} @ {addr:#x}+{size:#x}')
+            if not ((base<=addr and addr+size<=CAT) or (EXT<=addr and addr+size<=END)):raise ValueError(f'ROM full: {name}:{sec} @ {addr:#x}+{size:#x}')
             if any(i in occupied for i in range(addr,addr+size)):raise ValueError('overlapping ROM sections')
             occupied.update(range(addr,addr+size));rom[addr:addr+size]=data;end=max(end,addr+size)
             if flags&4:
@@ -49,6 +49,7 @@ def pack(out,apps,firmware=None):
     if entry!=0:raise ValueError('firmware entry must be zero')
     fw=bytes(rom[:end]);(out/'shell.bin').write_bytes(fw)
     next_addr=(end+3)&~3
+    if next_addr<EXT:next_addr=EXT
     for name,source in apps:
         obj=ap/(name+'.o');exe=ap/(name+'.elf')
         call(CC,*FLAGS,'-c',source,'-o',obj)
@@ -60,13 +61,14 @@ def pack(out,apps,firmware=None):
     struct.pack_into('<II',rom,CAT,MAGIC,len(entries))
     for i,e in enumerate(entries):
         struct.pack_into('<8sII',rom,CAT+8+16*i,e['name'].encode(),e['entry'],e['text_size'])
+    rom=rom[:max(next_addr,CAT+8+16*len(entries))]
     (out/'rom.bin').write_bytes(rom)
     manifest=dict(format=1,rom_size=len(rom),sha256=sha(rom),catalog_address=CAT,
                   firmware=dict(size=len(fw),sha256=sha(fw)),applications=entries,exec_regions=regions)
     (out/'rom-manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
     (out/'compiler.txt').write_text(subprocess.check_output([CC,'--version'],text=True).splitlines()[0]+'\n')
     print(f'firmware {len(fw)} bytes; apps '+', '.join(f"{e['name']}={e['size']} @ {e['base']:#x}" for e in entries))
-    print(f'ROM {len(rom)} / 10240 bytes, {CAT-next_addr} bytes free before catalogue')
+    print(f'ROM {len(rom)} mapped bytes, {END-next_addr} bytes free in extension')
     return manifest
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)

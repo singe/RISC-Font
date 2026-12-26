@@ -7,7 +7,7 @@ from isa_tests import alu_cases,bit_cases,shifts,mem_cases,control
 from verify import trial,visible,expected_pixels
 from render import run,Session
 
-FONT=ROOT/'RISC-Font-v08.ttf'
+FONT=ROOT/'RISC-Font-v09.ttf'
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def wrap(raw,text=None,entry=0):
     assert len(raw)<=1024 and len(raw)%4==0

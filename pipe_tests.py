@@ -6,7 +6,7 @@ from verify import expected_pixels,visible
 from session_tests import oracle,sha
 from rfxpack import compile_payload
 ROOT=Path(__file__).resolve().parent
-FONT=ROOT/'RISC-Font-v08.ttf'
+FONT=ROOT/'RISC-Font-v09.ttf'
 def main():
     before=sha(FONT.read_bytes());tests=[];faults=[]
     def tx(c,old=None,payload=b'',expected=None,face=None):
@@ -39,7 +39,7 @@ def main():
       ('cat missing | wc',b'ERR\n0 0 0\n'),('notcmd | wc',b'ERR\n0 0 0\n'),('echo A | notcmd',b'ERR\n'),('status',b'127\n'),('grep X missing',b'ERR\n'),
       ('status',b'1\n'),('head -n',b'ERR\n'),('status',b'2\n'),
     ]:s=tx(c,s,expected=e)
-    for c in ['echo X | | wc','| wc','echo X |','echo X || wc','echo X | wc | wc | wc',
+    for c in ['echo X | | wc','| wc','echo X |','echo X | wc | wc | wc',
               'echo X > b | wc','echo X | wc < a','cat < a < b','echo X > b >> c',
               'cat <> a','echo >','cat < missing','cat > longname123','cat >>> b',
               'cat > b junk','echo X |    ']:

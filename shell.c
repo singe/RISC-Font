@@ -52,6 +52,20 @@ _Static_assert(sizeof(struct image_catalogue)<=0x80,"catalogue metadata overflow
 struct app_record {char name[8];u32 entry;u32 text_size;};
 struct catalog {u32 magic,count;struct app_record apps[4];};
 #define CATALOG ((const volatile struct catalog*)0x2780)
+/* Script extension uses a separately mapped read-only ROM bank at 0x6000. */
+#define SCRIPT __attribute__((section(".script"),noinline))
+static u32 script_mode,source_depth,protected_args;
+static const char *script_args;
+static SCRIPT void script_run(const volatile u8 *src);
+static void transcript(const volatile u8 *src);
+static SCRIPT void source_file(char *p);
+/* The high bit protects literal spaces/metacharacters during guest parsing.
+   0x80 preserves an empty word. It never reaches application raw args. */
+static SCRIPT void unquote(char *p){
+ char *d=p;
+ while(*p){u8 c=(u8)*p++;if(c!=128)*d++=c&127;}
+ *d=0;
+}
 
 static void putc(char c){
  if(!redirect_file){UART=(u8)c;return;}
@@ -75,7 +89,7 @@ static __attribute__((noinline)) char* token(char**p){
  char*s=*p;while(*s==' ')s++;char*start=s;
  while(*s&&*s!=' ')s++;
  if(*s)*s++=0;while(*s==' ')s++;
- *p=s;return start;
+ *p=s;if(script_mode)unquote(start);return start;
 }
 static __attribute__((noinline)) struct entry* find(struct entry *t,const char *name,int create){
  struct entry *free=0;
@@ -176,6 +190,7 @@ static __attribute__((noinline)) int fs_call(u32 op,u32 a,u32 b,u32 c){
   d->file=f;d->mode=mode;d->pos=0;return (int)(d-descriptors)+3;
  }
  if(op==RS_UNLINK)return unlink_file((const char*)a);
+ if(op==RS_ARGS)return (int)script_args;
  /* Optional v0.8 read-only guest buffer view, no host callback. Old
     clients keep the same ABI; unsupported older kernels return -1. */
  if(op==RS_VIEW){
@@ -278,9 +293,18 @@ static void unload_image(char *p){
  }
  last_status=0;line("UNLOADED");
 }
+static SCRIPT u32 call_script_app(RiscEntry entry,const char *args){
+ char raw[129];copy(raw,args,sizeof(raw));unquote(raw);
+ script_args=args;u32 rc=(u32)entry(&api,raw)&255;script_args=0;return rc;
+}
+static __attribute__((noinline)) u32 call_app(RiscEntry entry,const char *args){
+ close_all();
+ u32 rc=script_mode?call_script_app(entry,args):(u32)entry(&api,args)&255;
+ close_all();return rc;
+}
 static __attribute__((noinline)) void invoke(u32 bank,u32 size,u32 text,u32 entry,const char *args){
  EXEC_GATE=0;IMAGE_ACTIVATE=(bank<<16)|size;EXEC_GATE=text;
- close_all();last_status=(u32)((RiscEntry)(EXEC_BASE+entry))(&api,args)&255;close_all();
+ last_status=call_app((RiscEntry)(EXEC_BASE+entry),args);
  EXEC_GATE=0;
 }
 static int launch_named(const char *name,const char *args){
@@ -315,7 +339,7 @@ static void launch(char *p){
   u32 j=0;while(j<8&&name[j]&&name[j]==a->name[j])j++;
   if(j<8&&!name[j]&&!a->name[j]&&j){
    u32 entry=a->entry;
-   if(entry&&entry<0x2780&&!(entry&3)){close_all();last_status=(u32)((RiscEntry)entry)(&api,p)&255;close_all();return;}
+   if(entry&&!(entry&3)&&(entry<0x2780||(entry>=0x6000&&entry<0x7000))){last_status=call_app((RiscEntry)entry,p);return;}
   }
  }
  if(launch_named(name,p))return;
@@ -388,13 +412,14 @@ static void filter_command(char kind,char *p){
 }
 static __attribute__((noinline)) void command(char *p){
  char *cmd=token(&p);if(!*cmd)return;
+ u32 previous=last_status;last_status=0;
  switch(*cmd){
  case 'e':
-  if(eq(cmd,"echo")){line(p);return;}
+  if(eq(cmd,"echo")){if(script_mode)unquote(p);line(p);return;}
   if(eq(cmd,"exec")){exec_image(p);return;}
   break;
  case 'h':
-  if(eq(cmd,"help")){line("ECHO SUM SET GET WRITE CAT LS RM");line("PROGRAMS RUN LOAD UNLOAD EXEC");line("WRITELN WC HEAD GREP < > >> |");return;}
+  if(eq(cmd,"help")){line("ECHO SUM SET GET WRITE CAT LS RM");line("PROGRAMS RUN LOAD UNLOAD EXEC");line("WRITELN WC HEAD GREP < > >> |");line("SOURCE TRUE FALSE $VAR && ||");return;}
   if(eq(cmd,"head")){filter_command('h',p);return;}
   break;
  case 'l':
@@ -406,22 +431,30 @@ static __attribute__((noinline)) void command(char *p){
   break;
  case 'r':
   if(eq(cmd,"run")){launch(p);return;}
-  if(eq(cmd,"rm")){if(unlink_file(token(&p)))line("ERR");return;}
+  if(eq(cmd,"rm")){if(unlink_file(token(&p))){last_status=1;line("ERR");}return;}
   break;
  case 'p':
   if(eq(cmd,"programs")){programs();return;}
   break;
+ case 't':
+  if(eq(cmd,"true"))return;
+  break;
+ case 'f':
+  if(eq(cmd,"false")){last_status=1;return;}
+  break;
  case 's':
-  if(eq(cmd,"status")){putu(last_status);putc('\n');return;}
+  if(eq(cmd,"source")){source_file(p);return;}
+  if(eq(cmd,"status")){last_status=previous;putu(previous);putc('\n');return;}
   if(eq(cmd,"sum")){
-   if(p[0]<'0'||p[0]>'9'||p[1]){line("ERR");return;}
+   if(script_mode)unquote(p);
+   if(p[0]<'0'||p[0]>'9'||p[1]){last_status=2;line("ERR");return;}
    volatile u32 n=p[0]-'0';u32 s=0;while(n){s+=n;n--;}
    putu(s);putc('\n');return;
   }
   if(eq(cmd,"set")){
-   char *name=token(&p);
-   if(!validname(name)||!validstr(p,DATALEN)){line("ERR");return;}
-   struct entry *v=find(vars,name,1);if(!v){line("ERR");return;}
+   char *name=token(&p);if(script_mode)unquote(p);
+   if(!validname(name)||!validstr(p,DATALEN)){last_status=2;line("ERR");return;}
+   struct entry *v=find(vars,name,1);if(!v){last_status=1;line("ERR");return;}
    copy(v->value,p,DATALEN);return;
   }
   break;
@@ -429,14 +462,14 @@ static __attribute__((noinline)) void command(char *p){
   if(eq(cmd,"grep")){filter_command('g',p);return;}
   if(eq(cmd,"get")){
    char *name=token(&p);struct entry *v=find(vars,name,0);
-   if(!v)line("ERR");else line(v->value);return;
+   if(!v){last_status=1;line("ERR");}else line(v->value);return;
   }
   break;
  case 'w': {
   if(eq(cmd,"wc")){filter_command('w',p);return;}
   int nl=eq(cmd,"writeln");
   if(nl||eq(cmd,"write")){
-   char *name=token(&p);if(write_text(name,p,nl))line("ERR");return;
+   char *name=token(&p);if(script_mode)unquote(p);if(write_text(name,p,nl)){last_status=1;line("ERR");}return;
   }
   break;
  }
@@ -488,7 +521,8 @@ static int parse_stage(char *p,struct stage *s){
   while(*p==' ')p++;
   u32 n=0;
   while(*p&&*p!=' '&&*p!='<'&&*p!='>'){
-   if(n==NAMELEN-1)return 0;dest[n++]=*p++;
+   u8 c=(u8)*p++;if(c==128)continue;
+   if(n==NAMELEN-1)return 0;dest[n++]=c&127;
   }
   if(!n)return 0;dest[n]=0;
   while(*p==' ')p++;
@@ -518,7 +552,7 @@ static __attribute__((noinline)) void dispatch(char *p,int meta){
    if(!st[i].append)f->len=0;
   }
   redirect_error=0;redirect_file=f;
-  if(count>1)last_status=0;
+  /* Every stage updates its own status; the last stage wins. */
   command(st[i].cmd);redirect_file=stdin_file=0;
   if(redirect_error){line(i+1<count?"PIPE FULL":"REDIR FULL");last_status=1;return;}
  }
@@ -526,19 +560,122 @@ static __attribute__((noinline)) void dispatch(char *p,int meta){
 syntax:
  line("REDIR ERR");last_status=1;
 }
-void shell(void){
- if(!restore_state()){line("BAD STATE");return;}
+/* Plain transcripts retain the cheap v0.8 scanner. Rare script syntax
+   switches only the unexecuted suffix to the quote-aware guest lexer. */
+static const u8 lexflags[128]={
+ ['<']=1,['>']=1,['|']=3,['"']=2,['\'']=2,['$']=2,['&']=2,['\\']=2
+};
+static __attribute__((noinline)) void transcript(const volatile u8 *src){
  char buf[129],*p=buf;int meta=0;
- /* Split commands and identify redirection during the single input copy. */
+ const volatile u8 *start=src;
  for(u32 n=0;n<=128;n++){
-  u8 c=INPUT[n];
+  u8 c=*src++;
   if(!c||c==';'||c=='\n'){
    *p=0;if(p!=buf)dispatch(buf,meta);
-   if(!c)break;p=buf;meta=0;
+   if(!c)break;p=buf;meta=0;start=src;
   }else{
-   if(c=='>'||c=='<'||c=='|')meta=1;
-   *p++=(char)c;
+   u8 f=lexflags[c];
+   if(f){if(f==2||(f==3&&*src=='|')){script_run(start);return;}meta=1;}*p++=(char)c;
   }
  }
- SESSION_COMMIT=1;
+}
+static SCRIPT int var_char(u8 c){
+ return (c>='a'&&c<='z')||(c>='A'&&c<='Z')||(c>='0'&&c<='9')||c=='_';
+}
+/* Expand one scalar without field splitting or reinterpreting metacharacters. */
+static SCRIPT int emit_literal(char *buf,u32 *n,u8 c){
+ if(*n>=128)return 0;
+ if(c==' '||c=='<'||c=='>'||c=='|'||c=='\t')c|=128;
+ if(c&128)protected_args=1;
+ buf[(*n)++]=(char)c;return 1;
+}
+static SCRIPT int expand(const volatile u8 **srcp,char *buf,u32 *n,int active){
+ const volatile u8 *src=*srcp;u8 c=*src;
+ char name[8];u32 len=0;const char *val=0;
+ if(c=='?'){
+  src++;char rev[3];u32 k=0;volatile u32 v=last_status;
+  /* status range 0..255, no multiplication/division extension. */
+  if(active){
+   u32 h=0,t=0;while(v>=100){v-=100;h++;}while(v>=10){v-=10;t++;}
+   if(h)rev[k++]='0'+h;if(h||t)rev[k++]='0'+t;rev[k++]='0'+v;
+   for(u32 i=0;i<k;i++)if(!emit_literal(buf,n,rev[i]))return 0;
+  }
+ }else{
+  int brace=c=='{';if(brace)src++;
+  if(!var_char(*src)){if(brace)return 0;return !active||emit_literal(buf,n,'$');}
+  while(var_char(*src)){if(len<7)name[len]=*src;len++;src++;}
+  if(brace){if(*src!='}')return 0;src++;}
+  if(active){
+   if(len<=7){name[len]=0;struct entry *v=find(vars,name,0);if(v)val=v->value;}
+   if(!val||!*val){if(!emit_literal(buf,n,128))return 0;}
+   else while(*val)if(!emit_literal(buf,n,(u8)*val++))return 0;
+  }
+ }
+ *srcp=src;return 1;
+}
+static const u8 script_special[128]={
+ [0]=1,[';']=1,['\n']=1,['&']=1,['|']=1,['<']=1,['>']=1,['"']=1,['\'']=1,['$']=1,['\\']=1,['\t']=1
+};
+static SCRIPT void script_run(const volatile u8 *src){
+ char buf[129];u32 n=0,opened=0;u8 quote=0;
+ int meta=0,active=1,need=0,had=0;
+ u32 old_mode=script_mode;protected_args=0;
+ for(;;){
+  u8 c=*src++;
+  if(!quote&&!script_special[c]){
+   if(c!=' ')had=1;
+   if(active){if(n==128)goto syntax;buf[n++]=(char)c;}
+   continue;
+  }
+  if(!c&&quote)goto syntax;
+  if(!quote){
+   int link=0;
+   if(c=='&'){if(*src!='&')goto syntax;src++;link=1;}
+   else if(c=='|'&&*src=='|'){src++;link=2;}
+   if(!c||c==';'||c=='\n'||link){
+    if(!had&&(link||need))goto syntax;
+    if(had&&active){while(n&&buf[n-1]==' ')n--;buf[n]=0;script_mode=protected_args;dispatch(buf,meta);}
+    if(!c)break;
+    active=link==1?last_status==0:link==2?last_status!=0:1;
+    need=link;n=0;meta=0;had=0;protected_args=0;continue;
+   }
+  }
+  if(c=='\\'&&quote!='\''){
+   c=*src++;if(!c)goto syntax;
+   had=1;if(active&&!emit_literal(buf,&n,c))goto syntax;continue;
+  }
+  if(c=='"'||c=='\''){
+   if(!quote){quote=c;opened=n;had=1;continue;}
+   if(c==quote){quote=0;if(active&&n==opened&&!emit_literal(buf,&n,128))goto syntax;continue;}
+  }
+  if(c=='$'&&quote!='\''){
+   had=1;if(!expand(&src,buf,&n,active))goto syntax;continue;
+  }
+  if(quote){had=1;if(active&&!emit_literal(buf,&n,c))goto syntax;continue;}
+  if(c!=' '&&c!='\t')had=1;
+  if(active){
+   if(n==128)goto syntax;
+   if(c=='<'||c=='>'||c=='|')meta=1;
+   buf[n++]=(char)(c=='\t'?' ':c);
+  }
+ }
+ script_mode=old_mode;return;
+syntax:
+ script_mode=old_mode;last_status=2;line("SCRIPT ERR");
+}
+static SCRIPT void source_file(char *p){
+ char *name=token(&p);
+ if(source_depth||redirect_file||stdin_file||*p){last_status=2;line("SCRIPT ERR");return;}
+ struct file *f=file_find(name,0);
+ if(!f){last_status=1;line("ERR");return;}
+ u8 buf[129];u32 n=f->len;
+ for(u32 i=0;i<n;i++){u8 c=f->data[i];if(!c||c>127){last_status=2;line("SCRIPT ERR");return;}buf[i]=c;}
+ buf[n]=0;
+ u32 old=script_mode;script_mode=0;source_depth=1;
+ transcript(buf);
+ source_depth=0;script_mode=old;
+}
+void shell(void){
+ if(!restore_state()){line("BAD STATE");return;}
+ transcript(INPUT);SESSION_COMMIT=1;
 }

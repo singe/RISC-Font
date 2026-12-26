@@ -1,0 +1,58 @@
+[
+  {
+    "command": "echo HELLO",
+    "payload": null,
+    "expected": "HELLO\n",
+    "matched_dots": 4480,
+    "lit_dots": 73
+  },
+  {
+    "command": "echo NATIVE",
+    "payload": null,
+    "expected": "NATIVE\n",
+    "matched_dots": 4480,
+    "lit_dots": 88
+  },
+  {
+    "command": "run calc 4+5",
+    "payload": null,
+    "expected": "9\n",
+    "matched_dots": 4480,
+    "lit_dots": 16
+  },
+  {
+    "command": "false || echo YES",
+    "payload": null,
+    "expected": "YES\n",
+    "matched_dots": 4480,
+    "lit_dots": 43
+  },
+  {
+    "command": "set x 7;echo $x",
+    "payload": null,
+    "expected": "7\n",
+    "matched_dots": 4480,
+    "lit_dots": 11
+  },
+  {
+    "command": "echo \"A;B | C\"",
+    "payload": null,
+    "expected": "A;B | C\n",
+    "matched_dots": 4480,
+    "lit_dots": 66
+  },
+  {
+    "command": "echo FIRST;echo SECOND",
+    "payload": null,
+    "expected": "FIRST\nSECOND\n",
+    "matched_dots": 4480,
+    "lit_dots": 166
+  },
+  {
+    "command": "load;exec NATIVE",
+    "payload": "payloads/hello.rfx",
+    "expected": "LOADED\nHELLO NATIVE\n",
+    "matched_dots": 4480,
+    "lit_dots": 260
+  }
+]

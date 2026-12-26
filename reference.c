@@ -3,7 +3,7 @@
 #include <stdint.h>
 #include <stdlib.h>
 #include <string.h>
-#define MINI_RV32_RAM_SIZE 0x5c00
+#define MINI_RV32_RAM_SIZE 0x7004
 #define MINIRV32_RAM_IMAGE_OFFSET 0
 #define MINIRV32_MMIO_RANGE(n) ((n)==0x5c00 || (n)==0x5c04 || (n)==0x5c08 || (n)==0x5c0c || (n)==0x5c10)
 static unsigned char out[4096]; static unsigned used,steps,trapcode,committed;
@@ -15,6 +15,17 @@ static unsigned char out[4096]; static unsigned used,steps,trapcode,committed;
  if((addr)==0x5c08)memcpy(image+BANK(bank),image+0x5614,count); else memcpy(image+0x2800,image+BANK(bank),count); } \
  else if((addr)==0x5c0c) committed=(val)==1; else if((addr)!=0x5c04) abort(); \
 }while(0)
+/* The optional memory-bus macros preserve the original MMIO addresses.
+   The untouched upstream core still executes every RV instruction. */
+#define MINIRV32_CUSTOM_MEMORY_BUS
+#define MINIRV32_STORE4(ofs,val) do { if(MINIRV32_MMIO_RANGE(ofs)) MINIRV32_HANDLE_MEM_STORE_CONTROL(ofs,val); else *(uint32_t*)(image+(ofs))=(val); }while(0)
+#define MINIRV32_STORE1(ofs,val) do { if(MINIRV32_MMIO_RANGE(ofs)) MINIRV32_HANDLE_MEM_STORE_CONTROL(ofs,val); else image[(ofs)]=(uint8_t)(val); }while(0)
+#define MINIRV32_STORE2(ofs,val) (*(uint16_t*)(image+(ofs))=(val))
+#define MINIRV32_LOAD4(ofs) (*(uint32_t*)(image+(ofs)))
+#define MINIRV32_LOAD2(ofs) (*(uint16_t*)(image+(ofs)))
+#define MINIRV32_LOAD1(ofs) (image[(ofs)])
+#define MINIRV32_LOAD2_SIGNED(ofs) (*(int16_t*)(image+(ofs)))
+#define MINIRV32_LOAD1_SIGNED(ofs) ((int8_t)image[(ofs)])
 #define MINIRV32_POSTEXEC(pc,ir,trap) do{steps++;if(trap)trapcode=trap;}while(0)
 #define MINIRV32_IMPLEMENTATION
 #include "mini-rv32ima.h"
@@ -22,7 +33,7 @@ int main(int argc,char**argv){
  if(argc<2||strlen(argv[1])>128)return 2;
  static uint8_t image[MINI_RV32_RAM_SIZE];
  FILE*f=fopen(argc>2?argv[2]:"rom.bin","rb");if(!f)return 3;
- size_t n=fread(image,1,10240,f);fclose(f);if(!n||n==10240)return 4;
+ size_t n=fread(image,1,0x7001,f);fclose(f);if(!n||n>0x7000)return 4;
  memcpy(image+0x5400,argv[1],strlen(argv[1]));
  if(argc>3){
   f=fopen(argv[3],"rb");if(!f)return 6;

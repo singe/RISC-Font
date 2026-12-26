@@ -1,0 +1,3 @@
+{'iterations': 100, 'runtime_steps': 203, 'total_guest_steps': 1469, 'cached': {'median_ms': 13.355, 'min_ms': 6.664, 'max_ms': 17.116, 'runs': 10}, 'uncached': {'median_ms': 8.164, 'min_ms': 7.28, 'max_ms': 14.212, 'runs': 10}, 'speedup': 0.611}
+{'iterations': 300, 'runtime_steps': 603, 'total_guest_steps': 1869, 'cached': {'median_ms': 8.16, 'min_ms': 7.449, 'max_ms': 9.894, 'runs': 10}, 'uncached': {'median_ms': 9.971, 'min_ms': 9.237, 'max_ms': 14.751, 'runs': 10}, 'speedup': 1.222}
+{'iterations': 600, 'runtime_steps': 1203, 'total_guest_steps': 2469, 'cached': {'median_ms': 9.978, 'min_ms': 8.833, 'max_ms': 12.609, 'runs': 10}, 'uncached': {'median_ms': 14.032, 'min_ms': 12.626, 'max_ms': 19.995, 'runs': 10}, 'speedup': 1.406}

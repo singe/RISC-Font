@@ -5,7 +5,7 @@ from pathlib import Path
 from fontTools.ttLib import TTFont
 ROOT=Path(__file__).resolve().parent.parent
 def build(out):
-    web=ROOT/'web';font_path=ROOT/'RISC-Font-v08.ttf'
+    web=ROOT/'web';font_path=ROOT/'RISC-Font-v09.ttf'
     font=font_path.read_bytes();wasm=(web/'freetype-risc.wasm').read_bytes();b64=lambda b:base64.b64encode(b).decode()
     payloads={p.parent.name+'/'+p.name:b64(p.read_bytes()) for p in sorted([*ROOT.glob('payloads/*.rfx'),*ROOT.glob('utilities/*.rfx'),*ROOT.glob('named/*.rfx')])}
     with TTFont(font_path) as f:prep=f.reader.tables['prep'].length
