@@ -1,7 +1,6 @@
-$run fib 8;
-$calc 7-9;
-$sum 9;
-$echo HELLO WORLD | wc;
-$write f HI;run cp f g;ls;
+$echo hello from a font;
+$echo New words 42!;
+$echo letters  with  gaps;
+$echo what's next?;
+$echo 2026-12-26;
 $fib 8 | wc;
-$programs;

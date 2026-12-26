@@ -1831,124 +1831,100 @@
     "glyph": "cmd0233",
     "command": "run calc 9-9"
   },
-  "$echo HI;": {
-    "glyph": "cmd0234",
-    "command": "echo HI"
-  },
   "$echo HI | wc;": {
-    "glyph": "cmd0235",
+    "glyph": "cmd0234",
     "command": "echo HI | wc"
   },
   "$echo HI | grep HI;": {
-    "glyph": "cmd0236",
+    "glyph": "cmd0235",
     "command": "echo HI | grep HI"
   },
-  "$echo HELLO;": {
-    "glyph": "cmd0237",
-    "command": "echo HELLO"
-  },
   "$echo HELLO | wc;": {
-    "glyph": "cmd0238",
+    "glyph": "cmd0236",
     "command": "echo HELLO | wc"
   },
   "$echo HELLO | grep HELLO;": {
-    "glyph": "cmd0239",
+    "glyph": "cmd0237",
     "command": "echo HELLO | grep HELLO"
   },
-  "$echo FONT;": {
-    "glyph": "cmd0240",
-    "command": "echo FONT"
-  },
   "$echo FONT | wc;": {
-    "glyph": "cmd0241",
+    "glyph": "cmd0238",
     "command": "echo FONT | wc"
   },
   "$echo FONT | grep FONT;": {
-    "glyph": "cmd0242",
+    "glyph": "cmd0239",
     "command": "echo FONT | grep FONT"
   },
-  "$echo SHELL;": {
-    "glyph": "cmd0243",
-    "command": "echo SHELL"
-  },
   "$echo SHELL | wc;": {
-    "glyph": "cmd0244",
+    "glyph": "cmd0240",
     "command": "echo SHELL | wc"
   },
   "$echo SHELL | grep SHELL;": {
-    "glyph": "cmd0245",
+    "glyph": "cmd0241",
     "command": "echo SHELL | grep SHELL"
   },
-  "$echo RISC;": {
-    "glyph": "cmd0246",
-    "command": "echo RISC"
-  },
   "$echo RISC | wc;": {
-    "glyph": "cmd0247",
+    "glyph": "cmd0242",
     "command": "echo RISC | wc"
   },
   "$echo RISC | grep RISC;": {
-    "glyph": "cmd0248",
+    "glyph": "cmd0243",
     "command": "echo RISC | grep RISC"
   },
-  "$echo HELLO WORLD;": {
-    "glyph": "cmd0249",
-    "command": "echo HELLO WORLD"
-  },
   "$echo HELLO WORLD | wc;": {
-    "glyph": "cmd0250",
+    "glyph": "cmd0244",
     "command": "echo HELLO WORLD | wc"
   },
   "$echo HELLO WORLD | grep HELLO;": {
-    "glyph": "cmd0251",
+    "glyph": "cmd0245",
     "command": "echo HELLO WORLD | grep HELLO"
   },
   "$programs;": {
-    "glyph": "cmd0252",
+    "glyph": "cmd0246",
     "command": "programs"
   },
   "$ls;": {
-    "glyph": "cmd0253",
+    "glyph": "cmd0247",
     "command": "ls"
   },
   "$false;status;": {
-    "glyph": "cmd0254",
+    "glyph": "cmd0248",
     "command": "false;status"
   },
   "$true;status;": {
-    "glyph": "cmd0255",
+    "glyph": "cmd0249",
     "command": "true;status"
   },
   "$set x 7;get x;": {
-    "glyph": "cmd0256",
+    "glyph": "cmd0250",
     "command": "set x 7;get x"
   },
   "$write f HI;ls;": {
-    "glyph": "cmd0257",
+    "glyph": "cmd0251",
     "command": "write f HI;ls"
   },
   "$write f HI;cat f;": {
-    "glyph": "cmd0258",
+    "glyph": "cmd0252",
     "command": "write f HI;cat f"
   },
   "$write f HELLO;run wc f;": {
-    "glyph": "cmd0259",
+    "glyph": "cmd0253",
     "command": "write f HELLO;run wc f"
   },
   "$write f HI;run cp f g;cat g;": {
-    "glyph": "cmd0260",
+    "glyph": "cmd0254",
     "command": "write f HI;run cp f g;cat g"
   },
   "$write f HI;run cp f g;ls;": {
-    "glyph": "cmd0261",
+    "glyph": "cmd0255",
     "command": "write f HI;run cp f g;ls"
   },
   "$echo FONT > log;echo SHELL >> log;cat log | grep FONT;": {
-    "glyph": "cmd0262",
+    "glyph": "cmd0256",
     "command": "echo FONT > log;echo SHELL >> log;cat log | grep FONT"
   },
   "$run fib 8 > seq;cat seq | wc;": {
-    "glyph": "cmd0263",
+    "glyph": "cmd0257",
     "command": "run fib 8 > seq;cat seq | wc"
   }
 }

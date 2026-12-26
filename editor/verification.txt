@@ -1,3 +1,12 @@
-PASS 488 typed triggers, result bitmaps, unchanged source and backspaces
+PASS 258 v1.0 renders including independent arithmetic check
+PASS 482 typed triggers, result bitmaps, unchanged source and backspaces
+PASS streamed echo alphabet, lengths 1-32 and whitespace
 PASS four unsupported commands remain ordinary glyphs
-PASS hinting disabled gives blank output in three command families
+PASS hinting disabled gives blank output in fixed and streamed commands
+PASS 44 full shaped argument round trips and 44 whole-string wc checks
+FreeType 2.13.3
+B 0
+A 777
+B 0
+A 777
+B 0

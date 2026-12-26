@@ -4,14 +4,14 @@ set -eu
 dir=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
-cp "$dir/RISC-Font-v1.2.ttf" "$tmp/"
+cp "$dir/RISC-Font-v1.3.ttf" "$tmp/"
 cat >"$tmp/active.conf" <<EOF
 <fontconfig>
 <include>/etc/fonts/fonts.conf</include>
 <dir prefix="relative">.</dir>
 <cachedir prefix="relative">cache</cachedir>
 <match target="font">
- <test name="family"><string>RISC Font Editor 12</string></test>
+ <test name="family"><string>RISC Font Editor 13</string></test>
  <edit name="hinting" mode="assign"><bool>true</bool></edit>
  <edit name="autohint" mode="assign"><bool>false</bool></edit>
  <edit name="hintstyle" mode="assign"><const>hintfull</const></edit>

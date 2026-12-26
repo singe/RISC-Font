@@ -11,7 +11,7 @@ w=QgsRichTextEditor()
 w.resize(980,390)
 w.show()
 e=w.findChild(QTextEdit)
-e.setCurrentFont(QFont("RISC Font Editor 12",27))
+e.setCurrentFont(QFont("RISC Font Editor 13",27))
 e.setFocus()
 frame=0
 def capture(count):
@@ -26,16 +26,16 @@ def type_text(text):
         QTest.keyClicks(e,c)
         capture(2)
 capture(3)
-type_text('$run fib 8')
+type_text('$echo hello from a font')
 capture(8)
 type_text(';')
 capture(20)
-assert e.toPlainText()=='$run fib 8;'
+assert e.toPlainText()=='$echo hello from a font;'
 QTest.keyClick(e,Qt.Key_Backspace)
 capture(12)
 type_text(';')
 capture(9)
-for command in ['calc 7-9','sum 9','echo HELLO WORLD | wc','write f HI;run cp f g;ls','fib 8 | wc','programs']:
+for command in ["echo New words 42!", "echo letters  with  gaps", "echo what's next?", "echo 2026-12-26", "fib 8 | wc"]:
     QTest.keyClick(e,Qt.Key_Return)
     type_text('$'+command)
     capture(7)

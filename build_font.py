@@ -76,13 +76,14 @@ parser=argparse.ArgumentParser()
 parser.add_argument('--guest',default='rom.bin');parser.add_argument('--elf',default='shell.elf')
 parser.add_argument('--manifest',type=Path,help='ROM manifest with executable ranges (default rom-manifest.json for shipped ROM)')
 parser.add_argument('--text-size',type=int)
-parser.add_argument('--budget',type=int,default=4096)
+parser.add_argument('--budget',type=int)
 parser.add_argument('--no-cache',action='store_true',help='benchmark runtime decode without lazy cache')
 parser.add_argument('--output')
-parser.add_argument('--editor', action='store_true', help='build standalone v1.2 editor font')
+parser.add_argument('--editor', action='store_true', help='build standalone v1.3 editor font')
 args=parser.parse_args()
+if args.budget is None:args.budget=8192 if args.editor else 4096
 if not args.output:
-    args.output = 'editor/RISC-Font-v1.2.ttf' if args.editor else 'RISC-Font-v10.ttf'
+    args.output = 'editor/RISC-Font-v1.3.ttf' if args.editor else 'RISC-Font-v10.ttf'
 GUEST=Path(args.guest).read_bytes(); BUDGET=args.budget
 assert 0<len(GUEST)<=EXT_END and (len(GUEST)<ROM_END or len(GUEST)>EXT_BASE) and 1<=BUDGET<=8192
 manifest=args.manifest

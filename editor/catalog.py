@@ -14,7 +14,7 @@ def commands():
                 yield 'run '+expr, 'run '+expr
                 yield expr, 'run '+expr
     for word in ('HI','HELLO','FONT','SHELL','RISC','HELLO WORLD'):
-        for tail in ('',' | wc',' | grep '+word.split()[0]):
+        for tail in (' | wc',' | grep '+word.split()[0]):
             command = 'echo '+word+tail
             yield command, command
     for command in (

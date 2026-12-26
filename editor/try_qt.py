@@ -3,10 +3,10 @@ from pathlib import Path
 from PyQt5.QtWidgets import QApplication, QPlainTextEdit
 from PyQt5.QtGui import QFont, QFontDatabase
 app=QApplication([])
-loaded=QFontDatabase.addApplicationFont(str(Path(__file__).with_name('RISC-Font-v1.2.ttf')))
+loaded=QFontDatabase.addApplicationFont(str(Path(__file__).with_name('RISC-Font-v1.3.ttf')))
 if loaded < 0: raise RuntimeError('Font unavailable')
 widget=QPlainTextEdit()
-font=QFont("RISC Font Editor 12")
+font=QFont("RISC Font Editor 13")
 font.setPixelSize(40)
 font.setHintingPreference(QFont.PreferFullHinting)
 widget.setFont(font)
