@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RISC.ttf — CPU in a font</title>
+<style>
+@font-face{font-family:Risc;src:url("RISC-Font-PoC.ttf") format("truetype");font-display:block}
+:root{color-scheme:dark;background:#111816;color:#dcebe3;font:16px ui-monospace,SFMono-Regular,monospace}
+*{box-sizing:border-box}body{max-width:680px;margin:4rem auto;padding:0 1.25rem}
+h1{font-size:2.1rem;margin:0 0 .35rem;color:#b6ffcb}p{line-height:1.5;color:#adc3b7}
+label{display:block;font-size:.85rem;color:#b6ffcb;margin:2rem 0 .4rem}
+input{width:100%;background:#151f1a;border:1px solid #3c6250;padding:.8rem;color:#fff;font:inherit;border-radius:4px}
+#screen{font-family:Risc;font-size:min(17vw,100px);line-height:1;white-space:nowrap;color:#b6ffcb;display:block;overflow:hidden;background:#101710;border:1px solid #3c6250;min-height:120px;padding:16px 10px;margin:12px 0}
+small{color:#8da498;}button{background:#1e3026;border:1px solid #416b4f;color:#c7fbd4;padding:.65em .85em;font:inherit;cursor:pointer;border-radius:4px;margin:.25em .25em .25em 0}
+code{color:#b6ffcb}.notice{font-size:.88rem;border-top:1px solid #324a3d;padding-top:16px;margin-top:2rem}
+</style>
+<h1>RISC.ttf</h1>
+<p>Experimental RV32I-subset CPU and two-command monitor running in TrueType hinting bytecode.</p>
+<label for="command">Guest input (up to 8 ASCII characters)</label>
+<input id="command" value="sum 7" maxlength="8" autocomplete="off" spellcheck="false">
+<div id="screen" role="img" aria-label="Guest output rendered by font">A</div>
+<small>Try:</small>
+<div><button data-command="sum 5">sum 5</button><button data-command="sum 9">sum 9</button><button data-command="echo HI">echo HI</button><button data-command="bad">bad</button></div>
+<p class="notice">The JavaScript only passes input bytes via variable font axes. The font executes the guest and draws the output. If you see solid blocks or a plain A, your browser is not executing this font's hinting logic. Use the verified FreeType runner instead.</p>
+<script>
+const input=document.querySelector("#command"),screen=document.querySelector("#screen");
+function send(){let value=input.value.replace(/[^\x20-\x7e]/g,"").slice(0,8);if(input.value!==value)input.value=value;
+screen.style.fontVariationSettings=Array.from({length:8},(_,i)=>'"C'+String(i).padStart(3,'0')+'" '+(value.charCodeAt(i)||0)).join(", ");
+}
+input.addEventListener("input",send);document.querySelectorAll("[data-command]").forEach(b=>b.addEventListener("click",()=>{input.value=b.dataset.command;send();}));send();
+</script>
+</html>

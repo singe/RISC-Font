@@ -1,0 +1,30 @@
+fpgm bytecode 1103 glyph bytecode 23739 font 29512
+fpgm bytecode 1102 glyph bytecode 22259 font 28032
+fpgm bytecode 1102 glyph bytecode 22039 font 27812
+LLVM-generated RV32I .text: 24 bytes: 03450020834510203305b500130505fd2300a03073001000
+fpgm bytecode 1102 glyph bytecode 22139 font 27912
+{'command': 'sum 0', 'reference': 'SUM=0', 'guest_steps': 39, 'render_ms': 0.602, 'freetype': '2.13.3'}
+{'command': 'sum 1', 'reference': 'SUM=1', 'guest_steps': 40, 'render_ms': 0.571, 'freetype': '2.13.3'}
+{'command': 'sum 2', 'reference': 'SUM=3', 'guest_steps': 44, 'render_ms': 0.56, 'freetype': '2.13.3'}
+{'command': 'sum 3', 'reference': 'SUM=6', 'guest_steps': 48, 'render_ms': 0.78, 'freetype': '2.13.3'}
+{'command': 'sum 4', 'reference': 'SUM=10', 'guest_steps': 58, 'render_ms': 0.604, 'freetype': '2.13.3'}
+{'command': 'sum 5', 'reference': 'SUM=15', 'guest_steps': 62, 'render_ms': 0.558, 'freetype': '2.13.3'}
+{'command': 'sum 6', 'reference': 'SUM=21', 'guest_steps': 70, 'render_ms': 0.589, 'freetype': '2.13.3'}
+{'command': 'sum 7', 'reference': 'SUM=28', 'guest_steps': 74, 'render_ms': 0.557, 'freetype': '2.13.3'}
+{'command': 'sum 8', 'reference': 'SUM=36', 'guest_steps': 82, 'render_ms': 0.577, 'freetype': '2.13.3'}
+{'command': 'sum 9', 'reference': 'SUM=45', 'guest_steps': 90, 'render_ms': 0.583, 'freetype': '2.13.3'}
+{'command': 'echo HI', 'reference': 'HI', 'guest_steps': 33, 'render_ms': 0.605, 'freetype': '2.13.3'}
+{'command': 'echo Z', 'reference': 'Z', 'guest_steps': 28, 'render_ms': 0.563, 'freetype': '2.13.3'}
+{'command': 'echo ABC', 'reference': 'ABC', 'guest_steps': 38, 'render_ms': 0.594, 'freetype': '2.13.3'}
+{'command': 'echo ', 'reference': '', 'guest_steps': 23, 'render_ms': 0.557, 'freetype': '2.13.3'}
+{'command': 'bad', 'reference': 'ERR', 'guest_steps': 15, 'render_ms': 0.572, 'freetype': '2.13.3'}
+{'command': 'sum x', 'reference': 'ERR', 'guest_steps': 26, 'render_ms': 0.535, 'freetype': '2.13.3'}
+{'command': 'sum 10', 'reference': 'ERR', 'guest_steps': 28, 'render_ms': 0.607, 'freetype': '2.13.3'}
+{'command': 'sum 5x', 'reference': 'ERR', 'guest_steps': 28, 'render_ms': 0.545, 'freetype': '2.13.3'}
+{'command': '', 'reference': 'SUM=15', 'guest_steps': 62, 'render_ms': 0.562, 'freetype': '2.13.3'}
+Replacement guest: {'command': 'sum 7', 'reference': 'RV32I', 'guest_steps': 12, 'render_ms': 0.575, 'freetype': '2.13.3'}
+Infinite loop bounded: TRAP 0.641426000129286
+LLVM guest: {'command': '12', 'reference': '3', 'guest_steps': 6, 'render_ms': 0.545, 'freetype': '2.13.3'}
+LLVM guest: {'command': '45', 'reference': '9', 'guest_steps': 6, 'render_ms': 0.535, 'freetype': '2.13.3'}
+LLVM guest: {'command': '03', 'reference': '3', 'guest_steps': 6, 'render_ms': 0.532, 'freetype': '2.13.3'}
+PASS 19 command tests; replacement guest; bounded loop; unhinted control; 30 repeat tests
