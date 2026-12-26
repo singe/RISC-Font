@@ -8,7 +8,7 @@ def show(lit):
     for r in range(ROWS):
         print(''.join(PATTERNS.get(tuple(lit[(r*COLS+c)*35:(r*COLS+c+1)*35]),'?') for c in range(COLS)).rstrip())
 def main():
-    print('RISC.ttf v0.2  |  Font-only RV32I guest')
+    print('RISC.ttf v0.3  |  Font-only RV32I guest')
     print('Enter guest commands. Host controls: :reset or :quit. Replay limit: 64 ASCII bytes.')
     transcript=''
     with Session() as font:

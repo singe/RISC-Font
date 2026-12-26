@@ -1,0 +1,91 @@
+firmware 2584 bytes; apps probe=109 @ 0xa18, calc=453 @ 0xa88
+ROM 4008 / 4096 bytes, 816 bytes free before catalogue
+ROM 4008 text 2968 regions [(0, 2416), (2584, 104), (2696, 448)] opcodes {'LUI': 42, 'AUIPC': 49, 'JALR': 80, 'EBREAK': 1, 'ADD': 255, 'SW': 46, 'BEQ': 67, 'LBU': 30, 'SB': 19, 'BNE': 27, 'JAL': 23, 'LW': 68, 'SLL': 6, 'XOR': 3, 'SLTU': 7, 'AND': 4, 'BLTU': 5, 'BGEU': 5, 'SRL': 1, 'SUB': 3, 'OR': 1}
+bytecode fpgm/prep/glyph 5580 68355 3989 file 110560 budget 4096
+{
+  "firmware_sha256": "67665f730d7413b1887b225e5285dd36b188a2869bc03ac3c657817a1cbb7f4d",
+  "firmware_elf_sha256": "2c658cb503cfd123bdc9790ce0bfff5542f2da35b247499f20e28404f7d3d975",
+  "original_apps": [
+    {
+      "name": "fib",
+      "base": 2584,
+      "entry": 2584,
+      "size": 345,
+      "text_size": 340,
+      "sha256": "758e099aab4273df1cb0dd6095eb0fb5b492555e12110b313c05eaab5a30f6aa"
+    },
+    {
+      "name": "wc",
+      "base": 2932,
+      "entry": 2932,
+      "size": 125,
+      "text_size": 112,
+      "sha256": "34db6092e633b74f1d7276781831a8ea282e6306859374f726dd382e16984574"
+    },
+    {
+      "name": "calc",
+      "base": 3060,
+      "entry": 3060,
+      "size": 453,
+      "text_size": 448,
+      "sha256": "77a5b548f49a86dc0de27f3d9d8928c63e0099a0c1aa9aedd21ecceb38644f25"
+    },
+    {
+      "name": "cp",
+      "base": 3516,
+      "entry": 3516,
+      "size": 201,
+      "text_size": 196,
+      "sha256": "7042fd6553a59cc188d427966401e45dd5d820301ebe4cc27637a84391b2bfa3"
+    }
+  ],
+  "repacked_apps": [
+    {
+      "name": "probe",
+      "base": 2584,
+      "entry": 2584,
+      "size": 109,
+      "text_size": 104,
+      "sha256": "bf90f5928c9532c3c61797953186507ed6abf10bfafecc11ed2d042fff875f77"
+    },
+    {
+      "name": "calc",
+      "base": 2696,
+      "entry": 2696,
+      "size": 453,
+      "text_size": 448,
+      "sha256": "f578be9dc8fc2e17341fafdf2e7508c8b568736b711b4e40fe9f98b9f14f3449"
+    }
+  ],
+  "tests": [
+    {
+      "command": "programs",
+      "reference": "probe calc\n",
+      "guest_steps": 403,
+      "render_ms": 3.236,
+      "freetype": "2.13.3"
+    },
+    {
+      "command": "run probe hello;status",
+      "reference": "NEW hello\n23\n",
+      "guest_steps": 909,
+      "render_ms": 3.726,
+      "freetype": "2.13.3"
+    },
+    {
+      "command": "run calc 8+9;run probe OK;status",
+      "reference": "17\nNEW OK\n23\n",
+      "guest_steps": 1546,
+      "render_ms": 6.473,
+      "freetype": "2.13.3"
+    },
+    {
+      "command": "run fib 8;status",
+      "reference": "NO APP\n127\n",
+      "guest_steps": 800,
+      "render_ms": 5.233,
+      "freetype": "2.13.3"
+    }
+  ]
+}
+PASS: new application, relocated calc, removed fib, unchanged firmware, stock FreeType

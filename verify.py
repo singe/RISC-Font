@@ -16,10 +16,10 @@ def expected_pixels(out):
 def visible(lit):
     inv={tuple(bool(r&(1<<(4-k))) for r in rows(i) for k in range(5)):chr(i).upper() for i in map(ord,PAT)}
     return [''.join(inv.get(tuple(lit[(row*COLS+x)*35:(row*COLS+x+1)*35]),'?') for x in range(COLS)).rstrip() for row in range(ROWS)]
-def native(c,guest='shell.bin'):
+def native(c,guest='rom.bin'):
     p=subprocess.run([str(ROOT/'reference'),c,str(guest)],capture_output=True,check=True)
     return p.stdout,int(p.stderr.decode().strip().split('=')[-1])
-def trial(command,font='RISC-Font-v02.ttf',guest='shell.bin',expected=None):
+def trial(command,font='RISC-Font-v03.ttf',guest='rom.bin',expected=None):
     out,steps=native(command,guest)
     if expected is not None:assert out==expected,(command,out,expected)
     im,lit,ms,ft=run(command,font=font)
@@ -40,10 +40,30 @@ cases=[
 ('write a HI;write a NEW;cat a',b'NEW\n'),
 ('write a HI;rm a;write b BYE;ls;cat b',b'b\nBYE\n'),
 ('cat missing',b'ERR\n'),('bogus',b'ERR\n'),
-('help',b'ECHO SUM SET GET WRITE CAT LS RM\n'),
+('help',b'ECHO SUM SET GET WRITE CAT LS RM\nPROGRAMS RUN STATUS\n'),
 ('echo '+'A'*59,b'A'*59+b'\n'),
 ('set toolongname YES;get x',b'ERR\nERR\n'),
 ('write a '+('Q'*24),b'ERR\n'),
+('programs',b'fib wc calc cp\n'),
+('run fib 8',b'0 1 1 2 3 5 8 13\n'),
+('run fib 15',b'0 1 1 2 3 5 8 13 21 34 55 89 144 233 377\n'),
+('run fib 0;status',b'ERR\n2\n'),
+('run calc 4+5',b'9\n'),
+('run calc 99+99;status',b'198\n0\n'),
+('run calc 2 - 7;status',b'-5\n0\n'),
+('run calc nope;status',b'ERR\n2\n'),
+('write a HELLO;run wc a;echo AFTER',b'5 bytes\nAFTER\n'),
+('run wc missing;status',b'ERR\n1\n'),
+('run missing;status',b'NO APP\n127\n'),
+('run;status',b'NO APP\n127\n'),
+('run fib 3;echo BACK;run calc 2+3;status',b'0 1 1\nBACK\n5\n0\n'),
+('write a HI;run cp a b;cat b;ls;status',b'HI\na b\n0\n'),
+('run cp a b;status',b'ERR\n1\n'),
+('write a HI;run cp a b c;ls;status',b'ERR\na\n1\n'),
+('write a HI;run cp a toolongname;ls;status',b'ERR\na\n1\n'),
+('write a HI;write b BYE;run cp a b;cat b',b'HI\n'),
+('write a HI;write b BYE;run cp a c;status',b'ERR\n1\n'),
+('write a HELLO;run cp a b;rm a;run wc b',b'5 bytes\n'),
 ]
 def build(guest,text_size,budget,font):
     subprocess.run([sys.executable,'build_font.py','--guest',str(guest),'--text-size',str(text_size),'--budget',str(budget),'--output',str(font)],check=True,stdout=subprocess.DEVNULL)
@@ -63,7 +83,7 @@ def benchmark():
                 stats.append(dict(budget=budget,median_ms=round(statistics.median(times),3),min_ms=round(min(times),3),max_ms=round(max(times),3),result='bounded LIMIT'))
             except RuntimeError as e:stats.append(dict(budget=budget,result=str(e)))
         # Illegal opcode and a branch to before ROM must trap rather than execute.
-        for name,word in [('illegal',0xffffffff),('negative_pc',0xffdff06f)]:
+        for name,word in [('illegal',0xffffffff),('negative_pc',0xffdff06f),('nonexec_gap',0x0040006f)]:
             b.write_bytes(struct.pack('<I',word));f=p/'bad.ttf';build(b,4,128,f)
             _,lit,_,_=run('',font=f)
             assert visible(lit)[0].startswith('FAULT'),(name,visible(lit))
@@ -82,7 +102,7 @@ if __name__=='__main__':
     limits=benchmark()
     same_face=[]
     with Session() as f:
-        for c,out in [('write a HI;cat a',b'HI\n'),('cat a',b'ERR\n'),('write a HI;cat a',b'HI\n'),('set x 8;get x',b'8\n'),('get x',b'ERR\n'),('set x 8;get x',b'8\n'),('set x 8;get x',b'8\n')]:
+        for c,out in [('write a HI;cat a',b'HI\n'),('cat a',b'ERR\n'),('write a HI;cat a',b'HI\n'),('set x 8;get x',b'8\n'),('get x',b'ERR\n'),('set x 8;get x',b'8\n'),('set x 8;get x',b'8\n'),('run calc bad;status',b'ERR\n2\n'),('status',b'0\n'),('run calc 1+2',b'3\n')]:
             _,lit,ms,_=f.draw(c);assert lit==expected_pixels(out),(c,visible(lit))
             same_face.append(dict(command=c,expected=out.decode(),render_ms=round(ms,3)))
 

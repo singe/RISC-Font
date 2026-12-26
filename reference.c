@@ -14,7 +14,7 @@ static unsigned char out[4096]; static unsigned used,steps,trapcode;
 int main(int argc,char**argv){
  if(argc<2||strlen(argv[1])>64)return 2;
  static uint8_t image[MINI_RV32_RAM_SIZE];
- FILE*f=fopen(argc>2?argv[2]:"shell.bin","rb");if(!f)return 3;
+ FILE*f=fopen(argc>2?argv[2]:"rom.bin","rb");if(!f)return 3;
  size_t n=fread(image,1,4096,f);fclose(f);if(!n||n==4096)return 4;
  memcpy(image+0x4000,argv[1],strlen(argv[1]));
  struct MiniRV32IMAState s={0};s.extraflags=3;

@@ -35,7 +35,7 @@ def check(code):
  if code:raise RuntimeError(f'FreeType error {code:#x}')
 class Session:
  """A real FreeType face, reused to test deterministic transcript rendering."""
- def __init__(self,font='RISC-Font-v02.ttf',px=40):
+ def __init__(self,font='RISC-Font-v03.ttf',px=40):
   self.lib=P();self.face=P();check(init(C.byref(self.lib)))
   try:
    check(newface(self.lib,str(Path(font)).encode(),0,C.byref(self.face)))
@@ -67,13 +67,13 @@ class Session:
   im=Image.frombytes('L',(bm.width,bm.rows),rawpixels)
   return im,lit,ms,self.version
 
-def run(command,font='RISC-Font-v02.ttf',hint=True,px=40):
+def run(command,font='RISC-Font-v03.ttf',hint=True,px=40):
  with Session(font,px) as session:return session.draw(command,hint)
 if __name__=='__main__':
  import argparse
  parser=argparse.ArgumentParser()
- parser.add_argument('command',nargs='?',default='set x 7;get x;write a HI;cat a')
- parser.add_argument('--font',default='RISC-Font-v02.ttf')
+ parser.add_argument('command',nargs='?',default='programs;run fib 8')
+ parser.add_argument('--font',default='RISC-Font-v03.ttf')
  parser.add_argument('--out',default='render-output.png')
  parser.add_argument('--no-hint',action='store_true')
  args=parser.parse_args()

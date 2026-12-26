@@ -2,9 +2,9 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>RISC.ttf v0.2</title>
+<title>RISC.ttf v0.3</title>
 <style>
-@font-face{font-family:Risc;src:url("RISC-Font-v02.ttf") format("truetype");font-display:block}
+@font-face{font-family:Risc;src:url("RISC-Font-v03.ttf") format("truetype");font-display:block}
 :root{color-scheme:dark;--ink:#b7ffcb;--muted:#a1b5aa;background:#101814;color:#e6eee9;font:16px ui-monospace,Menlo,monospace}
 *{box-sizing:border-box}body{max-width:1050px;margin:3rem auto;padding:0 1rem}h1{color:var(--ink);font-size:2.1rem;margin:.2em 0}p{color:var(--muted);line-height:1.5}
 label{display:block;color:var(--ink);font-size:.9rem;margin-top:1.8rem}textarea{resize:vertical;width:100%;min-height:90px;background:#141e18;border:1px solid #3a5a46;border-radius:5px;padding:.8rem;color:inherit;font:inherit;line-height:1.6}
@@ -12,13 +12,13 @@ label{display:block;color:var(--ink);font-size:.9rem;margin-top:1.8rem}textarea{
 button{font:inherit;padding:.7rem;margin:.25rem .15rem .25rem 0;border:1px solid #365443;border-radius:4px;background:#1e3125;color:var(--ink);cursor:pointer}small{color:var(--muted)}
 .notice{margin-top:2rem;border-top:1px solid #365443;padding-top:1rem;font-size:.85rem}
 </style>
-<h1>RISC.ttf / v0.2</h1>
+<h1>RISC.ttf / v0.3</h1>
 <p>Type a transcript. A freestanding C shell runs in a RISC-V CPU implemented with TrueType hinting instructions. The host only forwards input.</p>
 <label for="input">Guest command transcript</label>
-<textarea id="input" maxlength="64" spellcheck="false">set x 7;get x;write a HI;cat a</textarea>
+<textarea id="input" maxlength="64" spellcheck="false">write a HELLO;run wc a;run calc 9+7;status</textarea>
 <small id="count"></small>
 <div id="screen" role="img" aria-label="Virtual screen rendered by the font">&#xe000;</div>
-<div><button data-cmd="set x 7;get x;write a HI;cat a">Variables + file</button><button data-cmd="write a HELLO;write b WORLD;ls;cat a;cat b">List + read files</button><button data-cmd="echo HELLO;sum 9;help">Commands</button><button data-cmd="">Reset</button></div>
+<div><button data-cmd="write a HELLO;run wc a;run calc 9+7;status">Run programs</button><button data-cmd="write a HI;run cp a b;cat b;ls;status">Copy a file</button><button data-cmd="programs;run fib 8">List + Fibonacci</button><button data-cmd="">Reset</button></div>
 <p class="notice">Separate commands with semicolons or newlines (64 ASCII bytes max). Browser hint support varies: if you see solid dots or a missing glyph, use the tested FreeType terminal.py or render.py. This demonstration has no shell implementation in JavaScript.</p>
 <script>
 const input=document.querySelector("#input"),screen=document.querySelector("#screen"),count=document.querySelector("#count");

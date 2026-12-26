@@ -1,11 +1,11 @@
-"""RISC.ttf v0.2: compiler-generated RV32I guest, stock TT interpreter.
+"""RISC.ttf v0.3: compiler-generated RV32I guest, stock TT interpreter.
 
 Immutable instructions are mechanically predecoded at font-build time. The guest
 binary remains mapped as ROM for reads. At render time the VM alone branches,
 updates registers and memory, and operates the virtual UART. No shell parsing,
 guest execution, or output computation happens in the font builder or renderer.
 """
-import argparse,struct
+import argparse,struct,json,hashlib
 from pathlib import Path
 from collections import Counter
 from fontTools.fontBuilder import FontBuilder
@@ -65,15 +65,30 @@ def elf_text_size(path):
     s=sec[ns];names=b[s[4]:s[4]+s[5]]
     return next(s[5] for s in sec if names[s[0]:].split(b'\0',1)[0]==b'.text')
 parser=argparse.ArgumentParser()
-parser.add_argument('--guest',default='shell.bin');parser.add_argument('--elf',default='shell.elf')
+parser.add_argument('--guest',default='rom.bin');parser.add_argument('--elf',default='shell.elf')
+parser.add_argument('--manifest',type=Path,help='ROM manifest with executable ranges (default rom-manifest.json for shipped ROM)')
 parser.add_argument('--text-size',type=int)
 parser.add_argument('--budget',type=int,default=4096)
-parser.add_argument('--output',default='RISC-Font-v02.ttf')
+parser.add_argument('--output',default='RISC-Font-v03.ttf')
 args=parser.parse_args()
-GUEST=Path(args.guest).read_bytes(); TEXT=args.text_size or elf_text_size(args.elf); BUDGET=args.budget
-assert 0<TEXT<=len(GUEST)<ROM_END and TEXT%4==0 and 1<=BUDGET<=8192
-decoded=[decode(struct.unpack_from('<I',GUEST,i)[0]) for i in range(0,TEXT,4)]
-print('ROM',len(GUEST),'text',TEXT,'opcodes',dict(Counter(x[0] for x in decoded)))
+GUEST=Path(args.guest).read_bytes(); BUDGET=args.budget
+assert 0<len(GUEST)<ROM_END and 1<=BUDGET<=8192
+manifest=args.manifest
+if manifest is None and args.guest=='rom.bin' and args.text_size is None:manifest=Path('rom-manifest.json')
+if manifest:
+    m=json.loads(manifest.read_text())
+    assert m['rom_size']==len(GUEST) and m['sha256']==hashlib.sha256(GUEST).hexdigest()
+    regions=[(r['start'],r['size']) for r in m['exec_regions']]
+else:
+    regions=[(0,args.text_size or elf_text_size(args.elf))]
+decoded={}
+for start,size in regions:
+    assert start>=0 and size>0 and start%4==size%4==0 and start+size<=len(GUEST)
+    for addr in range(start,start+size,4):
+        assert addr not in decoded
+        decoded[addr]=decode(struct.unpack_from('<I',GUEST,addr)[0])
+assert 0 in decoded
+print('ROM',len(GUEST),'text',4*len(decoded),'regions',regions,'opcodes',dict(Counter(x[0] for x in decoded.values())))
 
 e=Emitter()
 def stop(code=2):e.ws(STOP,1);e.ws(STATUS,code)
@@ -172,9 +187,8 @@ def storeop(n):
         else:stop()
     e.iff(valid,body,notram)
 def step():
-    def valid():
+    def execute():
         e.ws(CYCLES,read(CYCLES)+1)
-        e.ws(PTR,DECODE+read(PC).q(4).mul(STRIDE))
         for i,s in [(1,RD),(2,R1),(3,R2),(4,IL),(5,IH),(6,MODE)]:e.ws(s,read(read(PTR)+i))
         e.ws(AL,read(read(R1)));e.ws(AH,read(32+read(R1)))
         def imm():e.ws(BL,read(IL));e.ws(BH,read(IH))
@@ -183,7 +197,10 @@ def step():
         e.ws(NEXT,read(PC)+4)
         e.call(read(read(PTR))) # dispatch only to statically decoded opcode handler
         e.ws(PC,read(NEXT))
-    e.iff(read(STOP).eq(0),lambda:e.iff(read(PC).ge(0).and_(read(PC).lt(TEXT)).and_(read(PC).mod(4).eq(0)),valid,stop))
+    def valid():
+        e.ws(PTR,DECODE+read(PC).q(4).mul(STRIDE))
+        e.iff(read(read(PTR)).ge(min(OPS.values())).and_(read(read(PTR)).lt(max(OPS.values())+1)),execute,stop)
+    e.iff(read(STOP).eq(0),lambda:e.iff(read(PC).ge(0).and_(read(PC).lt(ROM_END)).and_(read(PC).mod(4).eq(0)),valid,stop))
 def block():e.iff(read(STOP).eq(0),lambda:e.loop(128,STEP))
 def clear64():
     for i in range(64):e.ws(read(CLEARPTR)+i,0)
@@ -215,8 +232,11 @@ for op,n in OPS.items():e.fdef(n,funcs[op])
 # Prep installs only immutable ROM/cache/tables. Glyph resets all writable state.
 prep=Emitter()
 for i,b in enumerate(GUEST):prep.ws(MEM+i,b)
-for i,(_,rec) in enumerate(decoded):
-    for j,x in enumerate(rec):prep.ws(DECODE+i*STRIDE+j,x)
+for addr in range(0,ROM_END,4):
+    slot=DECODE+(addr//4)*STRIDE
+    if addr in decoded:
+        for j,x in enumerate(decoded[addr][1]):prep.ws(slot+j,x)
+    else:prep.ws(slot,0) # non-executable, including data and unused ROM
 for c in range(128):
     for r,x in enumerate(rows(c)):prep.ws(BITMAP+c*7+r,x)
 for j,fn in enumerate([lambda a,b:a&b,lambda a,b:a^b,lambda a,b:a|b]):
@@ -283,7 +303,7 @@ for c in range(32,127):
 fb=FontBuilder(1000,isTTF=True)
 fb.setupGlyphOrder(list(glyphs));fb.setupCharacterMap(cmap);fb.setupGlyf(glyphs)
 fb.setupHorizontalMetrics(metrics);fb.setupHorizontalHeader(ascent=3300,descent=-200)
-fb.setupNameTable({'familyName':'RISC Font v02','styleName':'Regular','uniqueFontIdentifier':'RISCFont-v02','fullName':'RISC Font v02','psName':'RISCFont-v02'})
+fb.setupNameTable({'familyName':'RISC Font v03','styleName':'Regular','uniqueFontIdentifier':'RISCFont-v03','fullName':'RISC Font v03','psName':'RISCFont-v03'})
 fb.setupOS2(sTypoAscender=3300,sTypoDescender=-200,usWinAscent=3300,usWinDescent=200)
 fb.setupPost();fb.setupMaxp()
 fb.setupFvar([(f'C{i:03}',0,0,16384,f'Input pair {i}') for i in range(MAX_INPUT//2)],[])

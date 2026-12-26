@@ -1,0 +1,71 @@
+{
+  "format": 1,
+  "rom_size": 4040,
+  "sha256": "ce473d813337c32dd96df7b400ca8aa29ba21fd12b9a463f11adf09b3cfb69f6",
+  "catalog_address": 3968,
+  "firmware": {
+    "size": 2584,
+    "sha256": "67665f730d7413b1887b225e5285dd36b188a2869bc03ac3c657817a1cbb7f4d"
+  },
+  "applications": [
+    {
+      "name": "fib",
+      "base": 2584,
+      "entry": 2584,
+      "size": 345,
+      "text_size": 340,
+      "sha256": "758e099aab4273df1cb0dd6095eb0fb5b492555e12110b313c05eaab5a30f6aa"
+    },
+    {
+      "name": "wc",
+      "base": 2932,
+      "entry": 2932,
+      "size": 125,
+      "text_size": 112,
+      "sha256": "34db6092e633b74f1d7276781831a8ea282e6306859374f726dd382e16984574"
+    },
+    {
+      "name": "calc",
+      "base": 3060,
+      "entry": 3060,
+      "size": 453,
+      "text_size": 448,
+      "sha256": "77a5b548f49a86dc0de27f3d9d8928c63e0099a0c1aa9aedd21ecceb38644f25"
+    },
+    {
+      "name": "cp",
+      "base": 3516,
+      "entry": 3516,
+      "size": 201,
+      "text_size": 196,
+      "sha256": "7042fd6553a59cc188d427966401e45dd5d820301ebe4cc27637a84391b2bfa3"
+    }
+  ],
+  "exec_regions": [
+    {
+      "name": "shell:.text",
+      "start": 0,
+      "size": 2416
+    },
+    {
+      "name": "fib:.text",
+      "start": 2584,
+      "size": 340
+    },
+    {
+      "name": "wc:.text",
+      "start": 2932,
+      "size": 112
+    },
+    {
+      "name": "calc:.text",
+      "start": 3060,
+      "size": 448
+    },
+    {
+      "name": "cp:.text",
+      "start": 3516,
+      "size": 196
+    }
+  ]
+}

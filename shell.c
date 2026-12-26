@@ -1,6 +1,5 @@
 /* Freestanding, genuine RV32I guest command monitor. No host dependencies. */
-typedef unsigned char u8;
-typedef unsigned int u32;
+#include "api.h"
 #define INPUT ((volatile const u8*)0x4000)
 #define UART (*(volatile u8*)0x4100)
 #define SLOTS 2
@@ -8,6 +7,12 @@ typedef unsigned int u32;
 #define DATALEN 24
 struct entry {char name[NAMELEN];char value[DATALEN];};
 static struct entry vars[SLOTS],files[SLOTS];
+static u32 last_status;
+#define CATALOG_MAGIC 0x33505352u
+struct app_record {char name[8];u32 entry;u32 text_size;};
+struct catalog {u32 magic,count;struct app_record apps[4];};
+#define CATALOG ((const volatile struct catalog*)0xf80)
+
 static void putc(char c){UART=(u8)c;}
 static __attribute__((noinline)) void puts0(const char *s){while(*s)putc(*s++);}
 static void line(const char *s){puts0(s);putc('\n');}
@@ -39,20 +44,66 @@ static __attribute__((noinline)) void listing(struct entry*t){
  }
  putc('\n');
 }
-static __attribute__((noinline)) void number(u32 n){
- /* sum command is bounded 0..9 -> 0..45; no M extension necessary. */
- volatile u32 v=n;u32 tens=0;while(v>=10){v-=10;tens++;}n=v;
- if(tens)putc('0'+tens);putc('0'+n);putc('\n');
+static __attribute__((noinline)) void putu(u32 n){
+ if(n>65535){putc('?');return;}
+ static const u32 powers[]={10000,1000,100,10,1};u32 seen=0;
+ volatile u32 v=n;
+ for(u32 i=0;i<5;i++){
+  u32 p=powers[i],d=0;while(v>=p){v-=p;d++;}
+  if(d||seen||i==4){putc('0'+d);seen=1;}
+ }
+}
+static int validstr(const char *s,u32 cap){
+ while(cap--){if(!*s++)return 1;}return 0;
+}
+static int read_file(const char *name,char *dst,u32 cap){
+ struct entry *e=find(files,name,0);if(!e)return -1;
+ u32 n=0;while(e->value[n])n++;if(n>=cap)return -1;
+ copy(dst,e->value,cap);return (int)n;
+}
+static int write_file(const char *name,const char *data){
+ if(!*name||!validstr(name,NAMELEN)||!validstr(data,DATALEN))return -1;
+ for(const char *p=name;*p;p++)if(*p==' ')return -1;
+ struct entry *e=find(files,name,1);if(!e)return -1;
+ copy(e->value,data,DATALEN);return 0;
+}
+static const struct RiscAPI api={RISC_API_VERSION,putc,puts0,putu,read_file,write_file};
+static u32 app_count(void){
+ u32 n=CATALOG->count;
+ return CATALOG->magic==CATALOG_MAGIC&&n<=4?n:0;
+}
+static void programs(void){
+ u32 n=app_count();
+ for(u32 i=0;i<n;i++){
+  if(i)putc(' ');
+  for(u32 j=0;j<8;j++){char c=CATALOG->apps[i].name[j];if(!c)break;putc(c);}
+ }
+ putc('\n');
+}
+static void launch(char *p){
+ char *name=token(&p);u32 n=app_count();
+ for(u32 i=0;i<n;i++){
+  const volatile struct app_record *a=&CATALOG->apps[i];
+  u32 j=0;while(j<8&&name[j]&&name[j]==a->name[j])j++;
+  if(j<8&&!name[j]&&!a->name[j]&&j){
+   u32 entry=a->entry;
+   if(entry&&entry<0xf80&&!(entry&3)){last_status=(u32)((RiscEntry)entry)(&api,p)&255;return;}
+  }
+ }
+ last_status=127;line("NO APP");
 }
 static __attribute__((noinline)) void command(char *p){
  char *cmd=token(&p);
  if(!*cmd)return;
  if(eq(cmd,"echo")){line(p);return;}
- if(eq(cmd,"help")){line("ECHO SUM SET GET WRITE CAT LS RM");return;}
+ if(eq(cmd,"help")){line("ECHO SUM SET GET WRITE CAT LS RM");line("PROGRAMS RUN STATUS");return;}
+ if(eq(cmd,"run")){launch(p);return;}
+ if(eq(cmd,"programs")){programs();return;}
+ if(eq(cmd,"status")){putu(last_status);putc('\n');return;}
  if(eq(cmd,"sum")){
   if(p[0]<'0'||p[0]>'9'||p[1]){line("ERR");return;}
   volatile u32 n=p[0]-'0';u32 s=0;while(n){s+=n;n--;}
-  number(s);return;
+  putu(s);putc('\n');return;
  }
  if(eq(cmd,"ls")){listing(files);return;}
  int create=eq(cmd,"set")||eq(cmd,"write");
