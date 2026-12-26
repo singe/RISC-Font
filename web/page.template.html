@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
-<title>RISC.ttf v0.9 — Terminal</title>
+<title>RISC.ttf v1.0 — Terminal</title>
 <style>
 :root{--bg:#0d1110;--panel:#151c19;--screen:#07110c;--line:#2b3932;--ink:#e2e9e4;--dim:#a4b0a8;--green:#94f4ab;--warn:#f0bd77;--mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;color-scheme:dark}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}button,input,textarea,select{font:inherit;color:inherit}button,input,textarea,select{border-radius:7px;border:1px solid var(--line);background:#0e1511}button{cursor:pointer;padding:8px 12px;font-size:13px;font-weight:600;white-space:nowrap}button:hover:not(:disabled){border-color:var(--green);color:var(--green)}button:disabled{opacity:.45;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--green);outline-offset:2px}.primary{background:var(--green);color:#0a2010;border-color:var(--green)}.primary:hover:not(:disabled){background:#c3ffce;color:#0a2010}a{color:var(--green)}main{max-width:1020px;margin:0 auto;padding:36px 22px 44px}header{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;margin-bottom:24px}.eyebrow{font:12px var(--mono);color:var(--green);letter-spacing:.08em}h1{font:700 clamp(32px,5vw,49px)/1.12 var(--mono);margin:8px 0 8px;letter-spacing:-.06em}h1 span{color:var(--dim);font-size:.46em;letter-spacing:0;font-weight:400}header p{color:var(--dim);margin:0;max-width:575px}.engine-badge{display:flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid var(--line);border-radius:20px;color:var(--dim);font:12px var(--mono);white-space:nowrap}.indicator{width:7px;height:7px;border-radius:50%;background:var(--warn)}.ready .indicator{background:var(--green);box-shadow:0 0 9px #94f4ab70}
@@ -16,7 +16,7 @@ details.panel>summary{cursor:pointer;padding:13px 15px;font-weight:600;font-size
 <body>
 <main>
 <header>
- <div><div class="eyebrow">RV32I / TRUEType</div><h1>RISC.ttf <span>v0.9</span></h1><p>A persistent, scriptable RISC-V shell inside a font. Commands, expansion, conditionals and executable loading run in the TrueType interpreter.</p></div>
+ <div><div class="eyebrow">RV32I / TRUEType</div><h1>RISC.ttf <span>v1.0</span></h1><p>A persistent, scriptable RISC-V shell inside a font. Commands, expansion, conditionals and executable loading run in the TrueType interpreter.</p></div>
  <div class="engine-badge" id="engineBadge"><span class="indicator"></span><span id="engineStatus">JavaScript not started</span></div>
 </header>
 <noscript><div class="notice">This page requires JavaScript and WebAssembly for local font rendering.</div></noscript>
@@ -35,12 +35,15 @@ details.panel>summary{cursor:pointer;padding:13px 15px;font-weight:600;font-size
  </div>
 </section>
 <section class="panel" aria-label="Guest script editor">
- <div class="panel-bar"><h2>Script editor</h2><span id="scriptCount" class="meta">0 / 128 bytes</span></div>
+ <div class="panel-bar"><h2>Script editor</h2><span id="scriptCount" class="meta">0 / 384 bytes</span></div>
  <div class="body">
-  <label for="scriptText" class="label">Guest script — one glyph render, no host splitting</label>
-  <textarea id="scriptText" class="native-input" maxlength="128" spellcheck="false" autocapitalize="off" disabled>false &amp;&amp; echo NO || echo YES</textarea>
-  <div class="controls"><button id="scriptRun" class="primary" disabled>Run script</button><button id="scriptDemo" disabled>Run scripting demo</button></div>
-  <p class="tip">Supports single and double quotes, backslash escapes, <code>$name</code>, <code>${name}</code>, <code>$?</code>, <code>&amp;&amp;</code>, <code>||</code>, and <code>source FILE</code>. Scripts must fit the renderer budget. The demo starts a fresh session and installs an independent argv-testing application.</p>
+  <label for="scriptText" class="label">Guest script — one render or resumable job</label>
+  <textarea id="scriptText" class="native-input" maxlength="384" spellcheck="false" autocapitalize="off" disabled>false &amp;&amp; echo NO || echo YES</textarea>
+  <div class="controls"><button id="jobRun" class="primary" disabled>Run as job</button><button id="scriptRun" disabled>Run in one glyph</button><button id="scriptDemo" disabled>Run scripting demo</button><button id="jobDemo" disabled>Run continuation demo</button></div>
+  <p class="tip">Supports single and double quotes, backslash escapes, <code>$name</code>, <code>${name}</code>, <code>$?</code>, <code>&amp;&amp;</code>, <code>||</code>, and <code>source FILE</code>. Single renders accept 128 bytes; jobs accept 384 bytes and advance at guest-selected command or pipeline-stage boundaries. The continuation demo installs three independent programs and runs a saved script.</p>
+  <div class="divider"></div>
+  <div class="controls"><button id="jobContinue" disabled>Continue</button><button id="jobStep" disabled>Step</button><button id="jobPause" disabled>Pause</button><button id="jobCancel" disabled>Cancel job</button><label style="font-size:12px"><input type="checkbox" id="jobAuto" checked> Auto-resume new jobs</label></div>
+  <p class="tip" id="jobStatus" role="status">No pending job. Use batch FILE, batch -, or Run as job.</p>
  </div>
 </section>
 <div class="grid">
@@ -69,7 +72,7 @@ details.panel>summary{cursor:pointer;padding:13px 15px;font-weight:600;font-size
   <p class="tip">Invoke by name, e.g. <code>rcat demo</code>, or use <code>run rcat demo</code>. Installed code persists after clearing the payload input.</p>
   <div class="divider"></div>
   <div class="section-title">State transport</div>
-  <p>Opaque 5,504-byte guest checkpoint. Includes three named executables and one unnamed image. Compatible with v0.8 checkpoints. Imports v0.6/v0.7 2,304-byte checkpoints via guest migration.</p>
+  <p>Opaque 6,336-byte guest checkpoint, including paused scripts, pipeline buffers and installed programs. Imports v0.6–v0.9 checkpoints via guest migration.</p>
   <div class="controls"><button id="saveState" disabled>Export state</button><label class="file-label">Import state<input id="stateFile" class="visually-hidden" type="file" accept=".bin,application/octet-stream" disabled></label></div>
  </div></section>
 </div>
@@ -776,15 +779,15 @@ const unbase64 = s => Uint8Array.from(atob(s.trim()), c=>c.charCodeAt(0));
 function encode(command,payload,checkpoint,session=true){
  if(command.length>128 || /[^\x01-\x7f]/.test(command)) throw Error("Input must be at most 128 ASCII bytes without NUL.");
  if(payload.length>1040)throw Error("Payload exceeds 1040 bytes.");
- if(checkpoint && ![2304,5504].includes(checkpoint.length))throw Error("Checkpoint must be 5504 bytes (or 2304 legacy bytes).");
- const coords=new Int32Array(3811);let n=0;
+ if(checkpoint && ![2304,5504,6336].includes(checkpoint.length))throw Error("Checkpoint must be 6336 bytes (or 2304/5504 legacy bytes).");
+ const coords=new Int32Array(4287);let n=0;
  for(let i=0;i<128;i+=2)coords[n++]=((command.charCodeAt(i)||0)*128+(command.charCodeAt(i+1)||0))*65536;
  function pack(bytes,groups){
   for(let i=0;i<groups;i++){let word=0n;for(let j=0;j<7;j++)word|=BigInt(bytes[i*7+j]||0)<<BigInt(j*8);
    for(let j=0;j<4;j++)coords[n++]=Number((word>>BigInt(j*14))&16383n)*65536;}
  }
  pack(payload,149);coords[n++]=payload.length*65536;
- pack(checkpoint||new Uint8Array(),787);coords[n++]=(checkpoint?.length||0)*65536;coords[n++]=session?65536:0;
+ pack(checkpoint||new Uint8Array(),906);coords[n++]=(checkpoint?.length||0)*65536;coords[n++]=session?65536:0;
  if(n!==coords.length)throw Error("Coordinate count mismatch");
  return coords;
 }
@@ -802,12 +805,12 @@ async function makeEngine(wasm,font){
  let err=e.boot(font.length);if(err)throw Error("FreeType initialization error "+err);
  const version=[e.get_major(),e.get_minor(),e.get_patch()].join(".");
  return {version,render(command,payload=new Uint8Array(),checkpoint=null,hint=true,session=true){
-  new Int32Array(e.memory.buffer,e.coords_ptr(),3811).set(encode(command,payload,checkpoint,session));
+  new Int32Array(e.memory.buffer,e.coords_ptr(),4287).set(encode(command,payload,checkpoint,session));
   const start=performance.now();const error=e.draw_font(hint?1:0);const ms=performance.now()-start;
   if(error)throw Error("FreeType render error "+error);
   const copy=(ptr,len)=>new Uint8Array(e.memory.buffer,ptr,len).slice();
   const width=e.get_width(),height=e.get_height();
-  return {lit:copy(e.screen_ptr(),4480),checkpoint:e.get_committed()?copy(e.state_ptr(),5504):null,bitmap:copy(e.bitmap_ptr(),width*height),width,height,ms};
+  return {lit:copy(e.screen_ptr(),4480),checkpoint:e.get_committed()?copy(e.state_ptr(),6336):null,pending:e.get_committed()===2,bitmap:copy(e.bitmap_ptr(),width*height),width,height,ms};
  }};
 }
 
@@ -817,15 +820,19 @@ const font=unbase64($('embeddedFont').textContent),wasm=unbase64($('embeddedWasm
 if(font.length!==@@FONTLEN@@||wasm.length!==@@WASMLEN@@)throw Error('Embedded assets are missing or truncated: font '+font.length+' bytes, WASM '+wasm.length+' bytes');
 const packaged=JSON.parse($('embeddedPayloads').textContent);
 let engine=null,checkpoint=null,payload=new Uint8Array(),payloadLabel='',last=null,pixelView=false,busy=false,nativeFace=null,nativeLoading=null;
+let pending=false,driving=false,pauseRequested=false,jobRenders=0;
 let commands=[],historyIndex=0,savedDraft='',lastCommand='';
 const noBytes=new Uint8Array();
 const count=()=>{$('inputCount').textContent=$('command').value.length+' / 128 bytes';};
-const scriptCount=()=>{$('scriptCount').textContent=$('scriptText').value.length+' / 128 bytes';};scriptCount();
+const scriptCount=()=>{$('scriptCount').textContent=$('scriptText').value.length+' / 384 bytes';};scriptCount();
 function report(text,error=false){$('message').textContent=text;$('message').classList.toggle('error',error);}
 function updateState(){
- $('stateStats').textContent=checkpoint?'Checkpoint: 5,504 B':'No checkpoint';
+ $('stateStats').textContent=checkpoint?'Checkpoint: 6,336 B'+(pending?' · pending job':''):'No checkpoint';
  $('stateStats').classList.toggle('committed',!!checkpoint);
  $('saveState').disabled=!engine||busy||!checkpoint;
+ $('jobStatus').textContent=pending?'Pending job · '+jobRenders+' resume renders in this tab'+(driving?' · running':' · paused'):'No pending job. Use batch FILE, batch -, or Run as job.';
+ $('jobContinue').disabled=$('jobStep').disabled=$('jobCancel').disabled=!engine||busy||!pending;
+ $('jobPause').disabled=!driving||pauseRequested;
 }
 function updatePayload(){
  $('payloadMeta').textContent=payload.length+' / 1040 B';
@@ -836,7 +843,7 @@ function updatePayload(){
  $('clearPayload').disabled=!payload.length||busy;
 }
 function enableUI(){
- for(const el of document.querySelectorAll('#command,#run,#reset,#viewToggle,#compare,#pipelineDemo,#namedDemo,#scriptText,#scriptRun,#scriptDemo,#installName,#execPayload,#payloadSelect,#payloadFile,#stateFile,[data-command]'))el.disabled=!engine||busy;
+ for(const el of document.querySelectorAll('#command,#run,#reset,#viewToggle,#compare,#pipelineDemo,#namedDemo,#scriptText,#scriptRun,#scriptDemo,#jobRun,#jobDemo,#jobAuto,#installName,#execPayload,#payloadSelect,#payloadFile,#stateFile,[data-command]'))el.disabled=!engine||busy;
  updateState();updatePayload();
 }
 function raster(canvas,result,pixels=false){
@@ -868,21 +875,21 @@ function log(command,result,remark=''){
  if(result && result.lit.some(Boolean)){const canvas=document.createElement('canvas');canvas.className='raster';canvas.setAttribute('role','img');canvas.setAttribute('aria-label','Glyph output for '+command);raster(canvas,result);entry.append(canvas);}
  else{const blank=document.createElement('span');blank.className='blank';blank.textContent=result?'(no visible glyph output)':remark;entry.append(blank);}
  if(result){const stamp=document.createElement('span');stamp.className='stamp';stamp.textContent=result.ms.toFixed(1)+' ms · '+(result.checkpoint?'checkpoint committed':'no checkpoint committed');entry.append(stamp);}
- $('history').prepend(entry);while($('history').childElementCount>40)$('history').lastElementChild.remove();
+ $('history').prepend(entry);while($('history').childElementCount>256)$('history').lastElementChild.remove();
 }
-function runCommand(command,{record=true,remember=true,clear=true}={}){
+function runCommand(command,{record=true,remember=true,clear=true,payloadOverride=null}={}){
  if(!engine)return false;
  if(command.length>128||/[^\x01-\x7f]/.test(command)){report('Only ASCII without NUL, up to 128 bytes.',true);return false;}
- let old=checkpoint?.slice()||null,selected=payload.slice();
+ let old=checkpoint?.slice()||null,selected=(payloadOverride??payload).slice();
  try{
   const result=engine.render(command,selected,old,true,true);
-  if(result.checkpoint)checkpoint=result.checkpoint;
+  if(result.checkpoint){const wasPending=pending;checkpoint=result.checkpoint;pending=result.pending;if(!wasPending&&pending)jobRenders=0;if(wasPending&&command==='resume')jobRenders++;}
   last={command,payload:selected,inputCheckpoint:old,result};
   lastCommand=command;renderCurrent();$('controlView').style.display='none';$('controlStats').textContent='Try the negative control after executing a command.';
   if(record)log(command,result);
   if(remember){commands.push(command);if(commands.length>200)commands.shift();historyIndex=commands.length;savedDraft='';}
   if(clear){$('command').value='';count();}
-  updateState();report(result.checkpoint?'Command rendered. State committed.':'No checkpoint committed. Previous state preserved.',!result.checkpoint);
+  updateState();report(result.checkpoint?(pending?'Guest committed a pending job boundary.':'Command rendered. State committed.'):'No checkpoint committed. Previous state preserved.',!result.checkpoint);
   return !!result.checkpoint;
  }catch(error){
   report(error.message+' — previous checkpoint kept.',true);
@@ -892,7 +899,7 @@ function runCommand(command,{record=true,remember=true,clear=true}={}){
 }
 function resetSession(){
  if(!engine)return;
- checkpoint=null;last=null;commands=[];historyIndex=0;savedDraft='';$('history').replaceChildren();$('command').value='';count();
+ checkpoint=null;pending=false;jobRenders=0;last=null;commands=[];historyIndex=0;savedDraft='';$('history').replaceChildren();$('command').value='';count();
  const ok=runCommand('echo RISC.TTF READY',{record:false,remember:false});
  if(ok) report('Fresh guest session. No host files accessed.');
  return ok;
@@ -958,9 +965,63 @@ async function scriptDemo(){
  }finally{busy=false;enableUI();}
 }
 $('scriptText').addEventListener('input',scriptCount);
+async function driveJob(){
+ if(driving||!pending)return;
+ driving=true;pauseRequested=false;updateState();
+ let ok=true,n=0;
+ try{
+  while(pending&&!pauseRequested&&n<1024){
+   ok=runCommand('resume',{clear:false,remember:false,payloadOverride:noBytes});n++;
+   if(!ok)break;
+   await new Promise(resolve=>setTimeout(resolve,20));
+  }
+  if(ok)report(pending?'Job paused. Last committed checkpoint retained.':'Job complete. Inspect glyph outputs in history.');
+ }finally{driving=false;updateState();}
+}
+async function continueJob(){
+ if(busy||!pending)return;
+ busy=true;enableUI();
+ try{await driveJob();}finally{busy=false;enableUI();}
+}
+async function submitCommand(command,options={}){
+ if(busy)return;
+ const before=pending;
+ if(runCommand(command,options)&&!before&&pending&&$('jobAuto').checked)await continueJob();
+}
+async function jobDemo(){
+ if(busy||!engine)return;
+ if(!confirm('Start a fresh guest session for the continuation demo? Existing state and history will be discarded.'))return;
+ busy=true;enableUI();
+ try{
+  $('payloadSelect').value='';setPayload(noBytes,'');if(!resetSession())return;
+  for(const name of ['rcat','rgrep','rwc']){
+   const key='named/'+name+'.rfx';$('payloadSelect').value=key;setPayload(unbase64(packaged[key]),key);
+   if(!runCommand('load '+name,{clear:false}))return;
+   await new Promise(resolve=>setTimeout(resolve,20));
+  }
+  $('payloadSelect').value='';setPayload(noBytes,'');
+  for(const command of ['writeln demo FIRST','writeln demo SECOND','set x FIRST',`writeln s 'rcat demo | rgrep "$x" | rwc'`,"writeln s 'false || echo DONE'",'batch s']){
+   if(!runCommand(command,{clear:false}))return;
+   await new Promise(resolve=>setTimeout(resolve,20));
+  }
+  $('scriptText').value='rcat demo | rgrep "$x" | rwc\nfalse || echo DONE';scriptCount();
+  if(pending&&$('jobAuto').checked)await driveJob();
+  else if(pending)report('Saved guest script ready; choose Step or Continue.');
+ }finally{busy=false;enableUI();}
+}
+$('jobRun').addEventListener('click',()=>{
+ const raw=$('scriptText').value;
+ if(!raw.length||raw.length>384||/[^\x01-\x7f]/.test(raw)){report('Job script must be 1–384 ASCII bytes without NUL.',true);return;}
+ submitCommand('batch',{payloadOverride:new TextEncoder().encode(raw),clear:false,remember:false});
+});
+$('jobDemo').addEventListener('click',jobDemo);
+$('jobContinue').addEventListener('click',continueJob);
+$('jobStep').addEventListener('click',()=>{if(!busy&&pending)runCommand('resume',{payloadOverride:noBytes,clear:false,remember:false});});
+$('jobPause').addEventListener('click',()=>{pauseRequested=true;updateState();});
+$('jobCancel').addEventListener('click',()=>{if(!busy&&pending)runCommand('cancel',{payloadOverride:noBytes,clear:false});});
 $('scriptRun').addEventListener('click',()=>{if(!busy)runCommand($('scriptText').value,{clear:false,remember:false});});
 $('scriptDemo').addEventListener('click',scriptDemo);
-$('commandForm').addEventListener('submit',event=>{event.preventDefault();if(!busy)runCommand($('command').value);});
+$('commandForm').addEventListener('submit',event=>{event.preventDefault();if(!busy)submitCommand($('command').value);});
 $('command').addEventListener('input',count);
 $('command').addEventListener('keydown',event=>{
  if(!['ArrowUp','ArrowDown'].includes(event.key)||!commands.length)return;event.preventDefault();
@@ -982,19 +1043,19 @@ $('loadPayload').addEventListener('click',()=>runCommand('load'));
 $('loadNamed').addEventListener('click',()=>{const n=$('installName').value;if(!n){report('Choose a guest program name.',true);return;}runCommand('load '+n);});
 $('unloadNamed').addEventListener('click',()=>{const n=$('installName').value;if(!n){report('Enter a guest program name.',true);return;}runCommand('unload '+n);});
 $('execPayload').addEventListener('click',()=>{$('command').value='exec ';count();$('command').focus();});
-$('saveState').addEventListener('click',()=>{if(checkpoint)saveBytes(checkpoint,'risc-font-v09-state.bin');});
+$('saveState').addEventListener('click',()=>{if(checkpoint)saveBytes(checkpoint,'risc-font-v10-state.bin');});
 $('stateFile').addEventListener('change',async()=>{
  const f=$('stateFile').files[0];$('stateFile').value='';if(!f)return;
  try{
   if(busy)throw Error('Wait for the demo to finish.');
-  if(![2304,5504].includes(f.size))throw Error('Expected 5,504 bytes, or a 2,304-byte legacy checkpoint.');
+  if(![2304,5504,6336].includes(f.size))throw Error('Expected 6,336 bytes, or a 2,304-/5,504-byte legacy checkpoint.');
   const candidate=new Uint8Array(await f.arrayBuffer());
   if(busy)throw Error('Wait for the demo to finish.');
   // Guest validates the opaque checkpoint on a non-mutating transaction.
   const valid=engine.render('',noBytes,candidate,true,true);
   if(!valid.checkpoint)throw Error('Guest did not accept checkpoint.');
-  checkpoint=valid.checkpoint;last={command:'',payload:noBytes,inputCheckpoint:candidate,result:valid};renderCurrent();updateState();
-  $('controlView').style.display='none';report('Checkpoint accepted by the guest. Run ls or status.');
+  checkpoint=valid.checkpoint;pending=valid.pending;jobRenders=0;last={command:'',payload:noBytes,inputCheckpoint:candidate,result:valid};renderCurrent();updateState();
+  $('controlView').style.display='none';report(pending?'Checkpoint accepted. Pending job restored; choose Continue or Step.':'Checkpoint accepted by the guest. Run ls or status.');
  }catch(e){report(e.message+' Previous state preserved.',true);}
 });
 $('compare').addEventListener('click',()=>{
@@ -1004,7 +1065,7 @@ $('compare').addEventListener('click',()=>{
  $('controlView').scrollIntoView({block:'nearest',behavior:'smooth'});
  }catch(e){report(e.message,true);}
 });
-$('downloadFont').addEventListener('click',()=>saveBytes(font,'RISC-Font-v09.ttf','font/ttf'));
+$('downloadFont').addEventListener('click',()=>saveBytes(font,'RISC-Font-v10.ttf','font/ttf'));
 $('downloadEngine').addEventListener('click',()=>saveBytes(wasm,'freetype-risc.wasm','application/wasm'));
 $('downloadBridge').addEventListener('click',()=>saveBytes($('embeddedBridge').textContent,'bridge.c','text/plain'));
 $('copyNative').addEventListener('click',()=>{$('nativeInput').value=$('command').value||lastCommand||'echo HELLO';});

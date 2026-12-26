@@ -1,0 +1,1 @@
+PASS 29 native/WASM exact raster, outline and checkpoint comparisons

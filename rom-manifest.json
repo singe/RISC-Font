@@ -1,75 +1,75 @@
 {
   "format": 1,
-  "rom_size": 28108,
-  "sha256": "db782503001ec428dda6e86f59e830a58dd252191bfbcb4ebc3e5e6696b56ef2",
+  "rom_size": 30636,
+  "sha256": "624abb1e578c0c8537a1bdb4157646dd03dba4712d1d9633874cf600701fc0e5",
   "catalog_address": 10112,
   "firmware": {
-    "size": 26972,
-    "sha256": "7e7d1519c2f7b8911eaa4226369728acf170446906b4d7f8973eedef7cd5b1d5"
+    "size": 29500,
+    "sha256": "ddd921157da6cf27075917343624c54f7e98b28f92144216ddcd21b15c06b358"
   },
   "applications": [
     {
       "name": "fib",
-      "base": 26972,
-      "entry": 26972,
+      "base": 29500,
+      "entry": 29500,
       "size": 345,
       "text_size": 340,
-      "sha256": "231e09323cf1a681578d2938cc243069996a8d84acf122bec0555b839ebb0058"
+      "sha256": "01e754368721a8a8778b57c1cf2b1a9e1e70bde8aaa8d0efca56a177462bdc7c"
     },
     {
       "name": "wc",
-      "base": 27320,
-      "entry": 27320,
+      "base": 29848,
+      "entry": 29848,
       "size": 125,
       "text_size": 112,
-      "sha256": "8313ed22a0b467b67a89bd7cb73123c60eb04cf9071eaa2194af2fb7932b94e6"
+      "sha256": "c4f80378306f4b49c6d53d34521bd4eb45fb276ee76867a644856adf98e2eb4c"
     },
     {
       "name": "calc",
-      "base": 27448,
-      "entry": 27448,
+      "base": 29976,
+      "entry": 29976,
       "size": 453,
       "text_size": 448,
-      "sha256": "aa89cead431c7be463b00b3de38cc1d8eec6b5c06e999e499ec09ebcca56dc1e"
+      "sha256": "d744cf2b323b624b7a6294dfc2096974561ed8696e11127c19cb371f046216f5"
     },
     {
       "name": "cp",
-      "base": 27904,
-      "entry": 27904,
+      "base": 30432,
+      "entry": 30432,
       "size": 201,
       "text_size": 196,
-      "sha256": "9dd8e9970a10b2a012b3ce0e97f21b656daa5a91a1aae86f0ad6bbccd2e8f83c"
+      "sha256": "dc92f653d20f60d8ed2a407c120a0d0baf76c35cf5810782e18b90978a08bc78"
     }
   ],
   "exec_regions": [
     {
       "name": "shell:.text",
       "start": 0,
-      "size": 8988
+      "size": 9256
     },
     {
       "name": "shell:.script",
       "start": 24576,
-      "size": 2396
+      "size": 4924
     },
     {
       "name": "fib:.text",
-      "start": 26972,
+      "start": 29500,
       "size": 340
     },
     {
       "name": "wc:.text",
-      "start": 27320,
+      "start": 29848,
       "size": 112
     },
     {
       "name": "calc:.text",
-      "start": 27448,
+      "start": 29976,
       "size": 448
     },
     {
       "name": "cp:.text",
-      "start": 27904,
+      "start": 30432,
       "size": 196
     }
   ]

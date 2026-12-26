@@ -8,7 +8,7 @@ from runtime_tests import asm_payload
 from rfxpack import compile_payload
 
 ROOT=Path(__file__).resolve().parent
-FONT=ROOT/'RISC-Font-v09.ttf'
+FONT=ROOT/'RISC-Font-v10.ttf'
 sha=lambda b:hashlib.sha256(b).hexdigest()
 def main():
  before=sha(FONT.read_bytes()); tests=[]; faults=[];cp=None

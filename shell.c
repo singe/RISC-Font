@@ -14,7 +14,7 @@ struct fd {struct file *file;u32 pos,mode,pad;};
 /* Persistent data is deliberately contiguous with the loaded image.
    It is restored only at a command boundary, never as a live CPU stack. */
 #define SESSION_MAGIC 0x38435352u /* RSC8 */
-#define SESSION_VERSION 2u
+#define SESSION_VERSION 3u
 #define LEGACY_MAGIC 0x36435352u /* RSC6 */
 #define SESSION_FLAG (*(volatile const u8*)0x5500)
 #define SESSION_COMMIT (*(volatile u32*)0x5c0c)
@@ -54,7 +54,24 @@ struct catalog {u32 magic,count;struct app_record apps[4];};
 #define CATALOG ((const volatile struct catalog*)0x2780)
 /* Script extension uses a separately mapped read-only ROM bank at 0x6000. */
 #define SCRIPT __attribute__((section(".script"),noinline))
-static u32 script_mode,source_depth,protected_args;
+static u32 script_mode,source_depth,protected_args,job_mode;
+#define JOB_CAP 384u
+struct saved_stage {u32 off;char in[8],out[8];u32 append,pad[2];};
+struct saved_job {
+ u32 len,pos,active,link,count,next,protected;
+ struct saved_stage stage[3];
+ struct file pipe;
+ char cmd[129];u8 pad[3];
+ u8 text[JOB_CAP+1];
+};
+static struct saved_job job __attribute__((section(".job")));
+_Static_assert(sizeof(struct saved_job)<=0x340,"job checkpoint overflow");
+static SCRIPT int job_valid(void);
+static SCRIPT void batch_start(char *p);
+static SCRIPT void resume_job(void);
+static SCRIPT void job_prepare(char *p,int meta);
+static SCRIPT int pending_control(void);
+
 static const char *script_args;
 static SCRIPT void script_run(const volatile u8 *src);
 static void transcript(const volatile u8 *src);
@@ -100,7 +117,7 @@ static __attribute__((noinline)) struct entry* find(struct entry *t,const char *
  }
  if(create&&free){copy(free->name,name,NAMELEN);return free;}return 0;
 }
-static void listing(void){
+static SCRIPT void listing(void){
  int any=0;
  for(struct file *f=files;f<files+FSLOTS;f++)if(f->name[0]){
   if(any)putc(' ');puts0(f->name);any=1;
@@ -339,7 +356,7 @@ static void launch(char *p){
   u32 j=0;while(j<8&&name[j]&&name[j]==a->name[j])j++;
   if(j<8&&!name[j]&&!a->name[j]&&j){
    u32 entry=a->entry;
-   if(entry&&!(entry&3)&&(entry<0x2780||(entry>=0x6000&&entry<0x7000))){last_status=call_app((RiscEntry)entry,p);return;}
+   if(entry&&!(entry&3)&&(entry<0x2780||(entry>=0x6000&&entry<0x7800))){last_status=call_app((RiscEntry)entry,p);return;}
   }
  }
  if(launch_named(name,p))return;
@@ -418,12 +435,15 @@ static __attribute__((noinline)) void command(char *p){
   if(eq(cmd,"echo")){if(script_mode)unquote(p);line(p);return;}
   if(eq(cmd,"exec")){exec_image(p);return;}
   break;
+ case 'b':
+  if(eq(cmd,"batch")){batch_start(p);return;}
+  break;
  case 'h':
-  if(eq(cmd,"help")){line("ECHO SUM SET GET WRITE CAT LS RM");line("PROGRAMS RUN LOAD UNLOAD EXEC");line("WRITELN WC HEAD GREP < > >> |");line("SOURCE TRUE FALSE $VAR && ||");return;}
+  if(eq(cmd,"help")){line("ECHO SUM SET GET WRITE CAT LS RM");line("PROGRAMS RUN LOAD UNLOAD EXEC");line("WRITELN WC HEAD GREP < > >> |");line("BATCH SOURCE TRUE FALSE && ||");return;}
   if(eq(cmd,"head")){filter_command('h',p);return;}
   break;
  case 'l':
-  if(eq(cmd,"load")){load_image(p);return;}
+  if(eq(cmd,"load")){if(job_mode){last_status=2;line("JOB CMD");}else load_image(p);return;}
   if(eq(cmd,"ls")){listing();return;}
   break;
  case 'u':
@@ -488,7 +508,8 @@ static int restore_state(void){
  if(flag==3){ /* Legacy wire format: old header and entire 1 KiB image. */
   if(state.magic!=LEGACY_MAGIC||state.version!=1)return 0;
   images.legacy_size=loaded_entry?IMAGE_MAX:0;
- }else if(flag!=1||state.magic!=SESSION_MAGIC||state.version!=SESSION_VERSION)return 0;
+ }else if(flag==4){if(state.magic!=SESSION_MAGIC||state.version!=2)return 0;}
+ else if(flag!=1||state.magic!=SESSION_MAGIC||state.version!=SESSION_VERSION||!job_valid())return 0;
  if(loaded_entry){
   if(loaded_entry<EXEC_BASE||!valid_image(images.legacy_size,state.text,loaded_entry-EXEC_BASE))return 0;
  }else if(state.text||images.legacy_size)return 0;
@@ -531,6 +552,7 @@ static int parse_stage(char *p,struct stage *s){
  *end=0;return 1;
 }
 static __attribute__((noinline)) void dispatch(char *p,int meta){
+ if(job_mode){job_prepare(p,meta);return;}
  if(!meta){command(p);return;}
  struct stage st[MAX_STAGES];u32 count=0;
  char *next=p;
@@ -572,7 +594,7 @@ static __attribute__((noinline)) void transcript(const volatile u8 *src){
   u8 c=*src++;
   if(!c||c==';'||c=='\n'){
    *p=0;if(p!=buf)dispatch(buf,meta);
-   if(!c)break;p=buf;meta=0;start=src;
+   if(job.active||!c)break;p=buf;meta=0;start=src;
   }else{
    u8 f=lexflags[c];
    if(f){if(f==2||(f==3&&*src=='|')){script_run(start);return;}meta=1;}*p++=(char)c;
@@ -617,11 +639,13 @@ static const u8 script_special[128]={
  [0]=1,[';']=1,['\n']=1,['&']=1,['|']=1,['<']=1,['>']=1,['"']=1,['\'']=1,['$']=1,['\\']=1,['\t']=1
 };
 static SCRIPT void script_run(const volatile u8 *src){
- char buf[129];u32 n=0,opened=0;u8 quote=0;
+ char local[129],*buf=job_mode?job.cmd:local;u32 n=0,opened=0;u8 quote=0;
  int meta=0,active=1,need=0,had=0;
+ if(job_mode){need=job.link;active=need==1?last_status==0:need==2?last_status!=0:1;}
  u32 old_mode=script_mode;protected_args=0;
  for(;;){
   u8 c=*src++;
+  if(c>127)goto syntax;
   if(!quote&&!script_special[c]){
    if(c!=' ')had=1;
    if(active){if(n==128)goto syntax;buf[n++]=(char)c;}
@@ -635,13 +659,14 @@ static SCRIPT void script_run(const volatile u8 *src){
    if(!c||c==';'||c=='\n'||link){
     if(!had&&(link||need))goto syntax;
     if(had&&active){while(n&&buf[n-1]==' ')n--;buf[n]=0;script_mode=protected_args;dispatch(buf,meta);}
-    if(!c)break;
+    if(job_mode){job.pos=(u32)(src-job.text)-(!c);if(!c&&job.pos!=job.len)goto syntax;job.link=(u32)link;script_mode=old_mode;return;}
+    if(job.active||!c)break;
     active=link==1?last_status==0:link==2?last_status!=0:1;
     need=link;n=0;meta=0;had=0;protected_args=0;continue;
    }
   }
   if(c=='\\'&&quote!='\''){
-   c=*src++;if(!c)goto syntax;
+   c=*src++;if(!c||c>127)goto syntax;
    had=1;if(active&&!emit_literal(buf,&n,c))goto syntax;continue;
   }
   if(c=='"'||c=='\''){
@@ -661,11 +686,11 @@ static SCRIPT void script_run(const volatile u8 *src){
  }
  script_mode=old_mode;return;
 syntax:
- script_mode=old_mode;last_status=2;line("SCRIPT ERR");
+ script_mode=old_mode;if(job_mode){job.active=job.count=job.next=0;}last_status=2;line("SCRIPT ERR");
 }
 static SCRIPT void source_file(char *p){
  char *name=token(&p);
- if(source_depth||redirect_file||stdin_file||*p){last_status=2;line("SCRIPT ERR");return;}
+ if(job_mode||source_depth||redirect_file||stdin_file||*p){last_status=2;line("SCRIPT ERR");return;}
  struct file *f=file_find(name,0);
  if(!f){last_status=1;line("ERR");return;}
  u8 buf[129];u32 n=f->len;
@@ -675,7 +700,115 @@ static SCRIPT void source_file(char *p){
  transcript(buf);
  source_depth=0;script_mode=old;
 }
+/* Checkpoint validation uses bounded lengths and no persisted pointers.
+   Source bytes are checked when installed, and the lexer rechecks bytes as
+   it consumes them (even if a checkpoint is modified externally). */
+static SCRIPT int job_valid(void){
+ if(!job.len)return !(job.active|job.pos|job.count|job.next|job.link|job.protected|job.pipe.len|job.text[0]);
+ if(job.len>JOB_CAP||job.pos>job.len||job.text[job.len]||job.active>1||job.link>2||
+    job.count>MAX_STAGES||job.protected>1||job.pipe.len>R_FILE_CAPACITY)return 0;
+ if(!job.active)return !job.count&&!job.next;
+ if(!job.count)return !job.next;
+ if(job.next>=job.count)return 0;
+ for(u32 i=job.next;i<job.count;i++){
+  struct saved_stage *a=&job.stage[i];
+  if(a->off>=sizeof(job.cmd)||!validstr(job.cmd+a->off,sizeof(job.cmd)-a->off)||
+     a->append>1||(a->in[0]&&(!validname(a->in)||i))||
+     (a->out[0]&&(!validname(a->out)||i+1<job.count)))return 0;
+ }
+ return 1;
+}
+static SCRIPT int text_valid(const u8 *p,u32 n){
+ /* ASCII, without NUL. Aligned bulk check avoids a byte-at-a-time loop. */
+ if(!((u32)p&3)){
+  while(n>=4){
+   u32 w=*(const aliasword*)p;
+   if((w|((w-0x01010101u)&~w))&0x80808080u)return 0;
+   p+=4;n-=4;
+  }
+ }
+ while(n--){u8 c=*p++;if(!c||c>127)return 0;}
+ return 1;
+}
+/* batch FILE snapshots an existing guest file. batch (no name) snapshots
+   a raw ASCII script from the payload transport; batch - reruns saved text.
+   Setup commits separately, so even a large script uses a safe first yield. */
+static SCRIPT void batch_start(char *p){
+ if(job_mode||job.active||source_depth||redirect_file||stdin_file){last_status=2;line("JOB CMD");return;}
+ char *name=token(&p);if(*p)goto bad;
+ const u8 *data=0;u32 n=0;
+ if(name[0]=='-'&&!name[1]){if(!job.len)goto bad;}
+ else {
+  if(*name){struct file *f=file_find(name,0);if(!f)goto bad;data=f->data;n=f->len;}
+  else{data=(const u8*)(PAYLOAD+1);n=PAYLOAD[0];}
+  if(!n||n>JOB_CAP||!text_valid(data,n))goto bad;
+  bytes_copy(job.text,data,n);job.text[n]=0;job.len=n;
+ }
+ job.pos=job.link=job.count=job.next=job.protected=job.pipe.len=0;
+ job.active=1;last_status=0;line("JOB READY");return;
+bad:
+ last_status=2;line("JOB ERR");
+}
+/* Parse the expanded command on one render, then execute one whole stage on
+   each subsequent render. Strings/offsets, never addresses, cross the boundary. */
+static SCRIPT void job_prepare(char *p,int meta){
+ u32 count=0;char *next=p;
+ job.count=job.next=job.pipe.len=0;job.protected=script_mode;
+ for(;;){
+  struct stage st;
+  char *q=next;while(*q&&*q!='|')q++;
+  int more=*q!=0;*q=0;
+  if(count==MAX_STAGES||!parse_stage(next,&st))goto bad;
+  if((count&&st.in[0])||(more&&st.out[0]))goto bad;
+  struct saved_stage *a=&job.stage[count];
+  a->off=(u32)(st.cmd-job.cmd);copy(a->in,st.in,8);copy(a->out,st.out,8);a->append=st.append;
+  count++;if(!more)break;next=q+1;
+ }
+ job.count=count;return;
+bad:
+ last_status=1;line("REDIR ERR");
+}
+static SCRIPT void job_stage(void){
+ u32 i=job.next,count=job.count;
+ struct saved_stage *a=&job.stage[i];struct file *f=0;
+ stdin_pos=0;stdin_file=i?&job.pipe:(a->in[0]?file_find(a->in,0):0);
+ if(a->in[0]&&!stdin_file)goto bad;
+ if(i+1<count){f=&pipes[0];f->len=0;}
+ else if(a->out[0]){
+  f=file_find(a->out,1);if(!f)goto bad;
+  if(!a->append)f->len=0;
+ }
+ script_mode=job.protected;redirect_error=0;redirect_file=f;
+ command(job.cmd+a->off);redirect_file=stdin_file=0;script_mode=0;
+ if(redirect_error){line(i+1<count?"PIPE FULL":"REDIR FULL");last_status=1;goto end;}
+ if(i+1<count){
+  bytes_copy(job.pipe.data,f->data,f->len);job.pipe.len=f->len;job.next=i+1;return;
+ }
+ goto end;
+bad:
+ stdin_file=0;last_status=1;line("REDIR ERR");
+end:
+ job.count=job.next=job.pipe.len=0;
+}
+static SCRIPT void resume_job(void){
+ job_mode=1;
+ if(job.count)job_stage();else script_run(job.text+job.pos);
+ job_mode=0;
+ if(job.active&&!job.count&&job.pos==job.len&&!job.link)job.active=0;
+}
+/* Transport control tokens: import/probe is empty and never advances;
+   resume advances exactly one guest-owned boundary; cancel abandons the
+   remaining work, not already committed earlier effects. */
+static SCRIPT int pending_control(void){
+ if(!job.active)return 0;
+ const char *p=(const char*)INPUT;
+ if(!*p)return 1;
+ if(eq(p,"resume")){resume_job();return 1;}
+ if(eq(p,"cancel")){job.active=job.count=job.next=job.pipe.len=0;last_status=130;line("CANCELLED");return 1;}
+ line("JOB BUSY");return 1;
+}
 void shell(void){
  if(!restore_state()){line("BAD STATE");return;}
- transcript(INPUT);SESSION_COMMIT=1;
+ if(!pending_control())transcript(INPUT);
+ SESSION_COMMIT=job.active?2:job.len?1:3;
 }

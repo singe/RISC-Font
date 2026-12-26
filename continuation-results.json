@@ -1,0 +1,1185 @@
+[
+  {
+    "cmd": "",
+    "steps": 589,
+    "out": "",
+    "pending": false,
+    "sha256": "7183fd85c764b84daea7a62b6dfe3a2afdaf01df4ea3eac57d701baacb878b40"
+  },
+  {
+    "cmd": "writeln s 'rcat demo | rgrep \"$x\" | rwc'",
+    "steps": 3746,
+    "out": "",
+    "pending": false,
+    "sha256": "c0f58e04d2026f934952b2be214409e96b1c5554b5a58943adc429f4b9951dc7"
+  },
+  {
+    "cmd": "writeln s 'false || echo DONE'",
+    "steps": 3001,
+    "out": "",
+    "pending": false,
+    "sha256": "0ca3dc72d4b44296c25a6db4d6335c6087e2ddf02532da0476715604bc7ae954"
+  },
+  {
+    "cmd": "batch s",
+    "steps": 1392,
+    "out": "JOB READY\n",
+    "pending": true,
+    "sha256": "6f5c8c7e92ab25a869dfa3f3e7ef290aba46b35c5698fc1fe1e04fcf2eea37e3"
+  },
+  {
+    "cmd": "resume",
+    "steps": 2716,
+    "out": "",
+    "pending": true,
+    "sha256": "60b74c8d46c138980aedd606303cb15c389a6280fd8ee4c22b578dc3b676d0a8"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1706,
+    "out": "",
+    "pending": true,
+    "sha256": "81824a69eec4c7414923c8db131df92e16576be4e30e3c0b93e252fd379bfdbd"
+  },
+  {
+    "cmd": "",
+    "steps": 760,
+    "out": "",
+    "pending": true,
+    "sha256": "81824a69eec4c7414923c8db131df92e16576be4e30e3c0b93e252fd379bfdbd"
+  },
+  {
+    "cmd": "echo NO",
+    "steps": 854,
+    "out": "JOB BUSY\n",
+    "pending": true,
+    "sha256": "81824a69eec4c7414923c8db131df92e16576be4e30e3c0b93e252fd379bfdbd"
+  },
+  {
+    "cmd": "cancel",
+    "steps": 907,
+    "out": "CANCELLED\n",
+    "pending": false,
+    "sha256": "5552dc43477a842eba05ad4c473826f61dddf4f1e5088e62c3d7a73e1d89288d"
+  },
+  {
+    "cmd": "status",
+    "steps": 1083,
+    "out": "130\n",
+    "pending": false,
+    "sha256": "5552dc43477a842eba05ad4c473826f61dddf4f1e5088e62c3d7a73e1d89288d"
+  },
+  {
+    "cmd": "",
+    "steps": 760,
+    "out": "",
+    "pending": true,
+    "sha256": "81824a69eec4c7414923c8db131df92e16576be4e30e3c0b93e252fd379bfdbd"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1714,
+    "out": "",
+    "pending": true,
+    "sha256": "f17e0ef673a90ef688eaf77ce72b5192bebdae6713515b293f3dbcde4e5b7a42"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1452,
+    "out": "1 1 6\n",
+    "pending": true,
+    "sha256": "9b599a7415b674fc629ccf42c2e7c62962a03dd1c4a3832030f315b47d029d6e"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1261,
+    "out": "",
+    "pending": true,
+    "sha256": "5439a0c2863e9350eaca12118adc59c181433f39ed56593da115891b43c632e5"
+  },
+  {
+    "cmd": "resume",
+    "steps": 978,
+    "out": "",
+    "pending": true,
+    "sha256": "eb7a385139b45e135ba993e5c54656fe8cf7dcabeb847e686a833fbecdbc26b5"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1424,
+    "out": "",
+    "pending": true,
+    "sha256": "021febb55788cab77206a347e25d326276c4e51aa021869da67504934d9c1fea"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1035,
+    "out": "DONE\n",
+    "pending": false,
+    "sha256": "82a8f5fabcb49e2f9e3c0b23a676d32485bd6410728e19cbdc6bc0056afffd66"
+  },
+  {
+    "cmd": "batch -",
+    "steps": 1116,
+    "out": "JOB READY\n",
+    "pending": true,
+    "sha256": "9a51822e4a767f0a62935abdb043bf91cf15bf6fc6da15906ee8fc6c5f4fbb5d"
+  },
+  {
+    "cmd": "resume",
+    "steps": 2716,
+    "out": "",
+    "pending": true,
+    "sha256": "9001149ef0917e5d8c92f71c3bab017041395b35bbdda5510a7c3dddd888edad"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1706,
+    "out": "",
+    "pending": true,
+    "sha256": "81824a69eec4c7414923c8db131df92e16576be4e30e3c0b93e252fd379bfdbd"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1714,
+    "out": "",
+    "pending": true,
+    "sha256": "f17e0ef673a90ef688eaf77ce72b5192bebdae6713515b293f3dbcde4e5b7a42"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1452,
+    "out": "1 1 6\n",
+    "pending": true,
+    "sha256": "9b599a7415b674fc629ccf42c2e7c62962a03dd1c4a3832030f315b47d029d6e"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1261,
+    "out": "",
+    "pending": true,
+    "sha256": "5439a0c2863e9350eaca12118adc59c181433f39ed56593da115891b43c632e5"
+  },
+  {
+    "cmd": "resume",
+    "steps": 978,
+    "out": "",
+    "pending": true,
+    "sha256": "eb7a385139b45e135ba993e5c54656fe8cf7dcabeb847e686a833fbecdbc26b5"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1424,
+    "out": "",
+    "pending": true,
+    "sha256": "021febb55788cab77206a347e25d326276c4e51aa021869da67504934d9c1fea"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1035,
+    "out": "DONE\n",
+    "pending": false,
+    "sha256": "82a8f5fabcb49e2f9e3c0b23a676d32485bd6410728e19cbdc6bc0056afffd66"
+  },
+  {
+    "cmd": "batch",
+    "steps": 2468,
+    "out": "JOB READY\n",
+    "pending": true,
+    "sha256": "c559067a729e639668e016bf741ad6dc16ee8ad20b3f7a9be59182d006b512dd"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1259,
+    "out": "",
+    "pending": true,
+    "sha256": "d551928a163cb32f6fdfc6d5ff5a2b8f3f7a60b376ed826a21754e0a7c72b89f"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1003,
+    "out": "X\n",
+    "pending": true,
+    "sha256": "d855b8e3bc122a61d1528fb2981962373d7d62be97db9be5cbf7a323201c1fba"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1259,
+    "out": "",
+    "pending": true,
+    "sha256": "b894822faab8076e7987c894653e75f32fd90e519103a84a0e3a7e255d44364f"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1003,
+    "out": "X\n",
+    "pending": true,
+    "sha256": "68a3f5590af00df567dfcd0fd31db4bcb4e544a55cf3f738e74747173f9fef3c"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1259,
+    "out": "",
+    "pending": true,
+    "sha256": "dde4c3dff7ece0ab3003a460e9a2996457d3b6101a96bd1b4b0eae7fec7d8c66"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1003,
+    "out": "X\n",
+    "pending": true,
+    "sha256": "cbe372362c5bbcaf4f95c5590886d1e06886b856a1009d51bdf55d7fe206fb89"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1259,
+    "out": "",
+    "pending": true,
+    "sha256": "ab96892f3fb75a3f4991d0102c9f0248c702ef83f8feec2ef081e2127af6304b"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1003,
+    "out": "X\n",
+    "pending": true,
+    "sha256": "d60b2fda976620d7b6cb2eff6e4b594fb27092123731c6b23fabbe8d446375aa"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1259,
+    "out": "",
+    "pending": true,
+    "sha256": "09537d0939e6ec41ece9a80fd33b6c100449ed9ae872d866c9ad44829779c4ba"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1003,
+    "out": "X\n",
+    "pending": true,
+    "sha256": "117e82d4901e91090346aafdb9664b15358d78853be597d92a65d70c7aaeb6c1"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1259,
+    "out": "",
+    "pending": true,
+    "sha256": "1572c0e575fe5aa66c1f3c0cabd1f94d03ea653282d475e6c04082edd26745b4"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1003,
+    "out": "X\n",
+    "pending": true,
+    "sha256": "b86dc214f6e333ca3264feeaad047e54c9f065cd5ef29fe62f340266d94f23ff"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1259,
+    "out": "",
+    "pending": true,
+    "sha256": "a29768597c76b376eeda920c5e6ae1804ce55cb7530b107b354cb94a0fb8d816"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1003,
+    "out": "X\n",
+    "pending": true,
+    "sha256": "e5db9ca287d105da13dd37fb34ebc023482d709ad05f4fed5c2e865541c40e17"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1259,
+    "out": "",
+    "pending": true,
+    "sha256": "07df31727108f1e1e3d6ce88761db1f28e2ec9aa3c429eb1efae4e98b9ea72ca"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1003,
+    "out": "X\n",
+    "pending": true,
+    "sha256": "e501d1370bdfa97d67777c2916cda441303bc614b7a7c352a92464c19a3421b1"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1259,
+    "out": "",
+    "pending": true,
+    "sha256": "b3b1e60cd668cf686b3852d45e41be0bee48e0fec4fc3a34ecfde958ce5f11aa"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1003,
+    "out": "X\n",
+    "pending": true,
+    "sha256": "bbcd40d9090609c718b49d6c96f82deac762042e74b3226d7cc77128c6126abc"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1259,
+    "out": "",
+    "pending": true,
+    "sha256": "8469d506e5a616232bd621e4e617f3ffeafca40bba1876fa4f172f48e3af30eb"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1003,
+    "out": "X\n",
+    "pending": true,
+    "sha256": "446bea8d2dc4cd9bf65f9a4de8a66f7de1639cda20dd2ec266123110d6a283c3"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1259,
+    "out": "",
+    "pending": true,
+    "sha256": "a4904bd892baf9e5c4dc86643bfa6cacea15d1af86c345bc21f610c13b0d005d"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1003,
+    "out": "X\n",
+    "pending": true,
+    "sha256": "b1f6eb4c462265cb17d5bb6dff8033712926152f38980f1c258516989bc4e64a"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1259,
+    "out": "",
+    "pending": true,
+    "sha256": "ef9179af74d7f7be45b00465634da6d387e0b25ab4c175291fe0643a0f265d1f"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1003,
+    "out": "X\n",
+    "pending": true,
+    "sha256": "3737a2f7ce45497c0053cf3c38090f2fe64eb4d5c730e243088b00e4591f4ac2"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1259,
+    "out": "",
+    "pending": true,
+    "sha256": "2c1b07d8f0f5f0fcd9432b866c2e63d68c718bf45951b49f71fb6c60c9b5f227"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1003,
+    "out": "X\n",
+    "pending": true,
+    "sha256": "30cb068a8f762609ad13fca9278bc07f354fb331ddf735665cadbe0e57705b25"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1259,
+    "out": "",
+    "pending": true,
+    "sha256": "20861b1d2e48a7b97a64fb06ccb1ba054d264908ba1a2861e20d45e37953fc21"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1003,
+    "out": "X\n",
+    "pending": true,
+    "sha256": "738a1fd5d361084db0cbeaa6cc77ca988f355dc61f371cba3e29f0f84e4da724"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1259,
+    "out": "",
+    "pending": true,
+    "sha256": "d9991f6e06d72a6261ae661fd963d744325ebe7926b30c512fd6168b5bd05bbb"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1003,
+    "out": "X\n",
+    "pending": true,
+    "sha256": "7cba30674f9facc530253c715135bb17dad2e24128f1ea82b0aa0862b80a12b3"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1259,
+    "out": "",
+    "pending": true,
+    "sha256": "e493b9556c82cc5d74aa1cceef84717e72203fc6e221e28049fca94b9e2104f1"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1003,
+    "out": "X\n",
+    "pending": true,
+    "sha256": "62531848f7ae6ba2249e2abf54825d3ee0e621ac67a35e977e276ab93870101f"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1259,
+    "out": "",
+    "pending": true,
+    "sha256": "c4f9de7774f68f34db4a1940b383713c64a5f6da453a679b6815b5ce63b2244c"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1003,
+    "out": "X\n",
+    "pending": true,
+    "sha256": "dc8d9a3d301e8d2aed6c7ecd3b247ff1a67afa06fdab40a35f188d18540e0d00"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1259,
+    "out": "",
+    "pending": true,
+    "sha256": "587f70ae275c5363a9865403915bc0d5f0d4229d2d8afe50a56ae21d92114488"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1003,
+    "out": "X\n",
+    "pending": true,
+    "sha256": "9ed99eecd39966ea4b9665fed46473e63a22b32f3cac1341e367d50c0bbc3429"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1259,
+    "out": "",
+    "pending": true,
+    "sha256": "d3a6ee563e21f162be886104d2a4e661dbf4f5ce8c0d4c7409eedadd73e84920"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1003,
+    "out": "X\n",
+    "pending": true,
+    "sha256": "10550ab405d43acb028cf9ea9ab8f31dd9768f71c82fdcef5b32f395c37d8a80"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1259,
+    "out": "",
+    "pending": true,
+    "sha256": "3a435b7601eb29a54ba3c2c927de4ee11ef636fb5647216e4654062180e4ee91"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1003,
+    "out": "X\n",
+    "pending": true,
+    "sha256": "1ae0e24f45d3015118331b37471ef9b7d60099398a40bcd7daa21cb6f1a0c8b0"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1259,
+    "out": "",
+    "pending": true,
+    "sha256": "76bf9bba703f98d6a1cc8e642b395497bdec83865f16d81008f130d87cdc357d"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1003,
+    "out": "X\n",
+    "pending": true,
+    "sha256": "a33a27169357c614d170fe647c238d1d0b279d8faeb9373f71426bbbb7f14294"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1259,
+    "out": "",
+    "pending": true,
+    "sha256": "09a28345940eb878d26a40efa46c56ad3db8c3ae558950214a30d3ab6fc4cc6e"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1003,
+    "out": "X\n",
+    "pending": true,
+    "sha256": "2a8d5addcffb6610b4f7c04da5b55b3fef09638a40368c93a7d680a3a34c2cd5"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1259,
+    "out": "",
+    "pending": true,
+    "sha256": "eb768b5c1d3e8737621072f7b32e7f85de162be32d40140343b362a47ab59a15"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1003,
+    "out": "X\n",
+    "pending": true,
+    "sha256": "82d18811429b8687a9a336dc8a0f6d63a29556ae515c2f5c6aa7a6d803e4adb7"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1259,
+    "out": "",
+    "pending": true,
+    "sha256": "cfddf8e24a26e416d9975cf4e033b22c0f6db82c26452f5d79a5321fdeca31da"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1003,
+    "out": "X\n",
+    "pending": true,
+    "sha256": "8addc0666b7b860d302193aa11be64a4c20f134db97cf0c4b5e27a8ebc2697e0"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1259,
+    "out": "",
+    "pending": true,
+    "sha256": "0708da381357546f3f33bdb680a2229abd5a6ea18efc6fcd15458807a17a6ddf"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1003,
+    "out": "X\n",
+    "pending": true,
+    "sha256": "3de9cfc36b0cca4e83b79a1370e08850f0614fed5a31e67e1498caa9a9b2d736"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1259,
+    "out": "",
+    "pending": true,
+    "sha256": "88e3029099338d12691563b6994763e129ebf3f141ed2c7ae3782936b268d25c"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1003,
+    "out": "X\n",
+    "pending": true,
+    "sha256": "072ff6bfc74c62e03060f6668f9bf32da3bd886aeb4e01ca1c07a2fb316d2e2d"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1259,
+    "out": "",
+    "pending": true,
+    "sha256": "537933ce95b0b385ae1e65b719c0511412fbf87efce526ae3be1ac06cc002b9b"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1003,
+    "out": "X\n",
+    "pending": true,
+    "sha256": "0e883394b86ddbb1b3ea56327553329205e31960bccd6df48edd83e877550a19"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1259,
+    "out": "",
+    "pending": true,
+    "sha256": "41caa127d319f24c91016211fcc00cd98d9739b4b82018590f0670a83c3e612f"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1003,
+    "out": "X\n",
+    "pending": true,
+    "sha256": "78973ac5d2f6d7006b87a230200189c4b5870c49156c4f829c5bbdf3c9aeee0c"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1259,
+    "out": "",
+    "pending": true,
+    "sha256": "961471c20a42969178c9e408272a34b0409a7d0d925a7817a4b3a358e0ccc5fa"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1003,
+    "out": "X\n",
+    "pending": true,
+    "sha256": "dbb33bfafc56e3bc9f357d519b63dac10ee9d422875d39423fd0a09c5b70983b"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1259,
+    "out": "",
+    "pending": true,
+    "sha256": "fcd13d5141c149f0a156bce0a7b9cd369090953bca45f2ed5237c8c147ce0cc5"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1003,
+    "out": "X\n",
+    "pending": true,
+    "sha256": "d38e1d5a9693f16d7b74b33ccfd4db07bc9cfbe3526c2848b726d4f7bd12a4d9"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1259,
+    "out": "",
+    "pending": true,
+    "sha256": "d74489f76d131f52eb6b144022b37ed6fe2d5bb45d67d2171cde38153ad4d470"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1003,
+    "out": "X\n",
+    "pending": true,
+    "sha256": "56cff448c51cc5c3a49a19d9b00f156a3b95e777f931a03fe9a4197e7f7d024a"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1259,
+    "out": "",
+    "pending": true,
+    "sha256": "bd2e40d78206d5e28b7245daed1ab2c3f6038847692cb5bfeff71dc466eb7f6c"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1003,
+    "out": "X\n",
+    "pending": true,
+    "sha256": "57cf8de34fe4b8a29931c96a6960f93cf5988bab6004d97c7f8882c9139cb2ab"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1259,
+    "out": "",
+    "pending": true,
+    "sha256": "8b3b8d6ddf38ef6fe23a29d7f02d2bb9f310f343a6d866176bfbdbf4f2855fd0"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1003,
+    "out": "X\n",
+    "pending": true,
+    "sha256": "0d38fab3e6f935ccf452ac0ed6bae8d7d00b335355bc5ed89a5d5fe192047181"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1259,
+    "out": "",
+    "pending": true,
+    "sha256": "a2e3c94844c8279cc4724cb10589a28ad80fb981756e1745a81418baf458a0bc"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1003,
+    "out": "X\n",
+    "pending": true,
+    "sha256": "282b718edfedacc515281c3554288f460fe6d962391b1bfe2d6fc1ff57d3fac3"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1259,
+    "out": "",
+    "pending": true,
+    "sha256": "7841c7aeeb13f4fcfb8f8326eae6a96aa98f23d21d8a753aecce6533024af4c9"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1003,
+    "out": "X\n",
+    "pending": true,
+    "sha256": "0948b9f0ccc8cdefa525ac5f6dd482ae67dfbe8cf2d8e109f8ffd30d88013a80"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1259,
+    "out": "",
+    "pending": true,
+    "sha256": "9323744dd7949a2465e0634eccaf20da426f99a478e53d71f8a0e40a67a7df98"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1003,
+    "out": "X\n",
+    "pending": true,
+    "sha256": "162dd2fb236ffacf21c1922cb102d0081a3c2004411adfc79a29b39fac183900"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1259,
+    "out": "",
+    "pending": true,
+    "sha256": "d56c30f38adea8e8ea658c584eda7aed994754bb1f43f7f54565ef136c583f78"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1003,
+    "out": "X\n",
+    "pending": true,
+    "sha256": "a41dae9714248c116ef852fe63fca55d6708d48e4ba2dbe09d0a3e89d302b7c7"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1259,
+    "out": "",
+    "pending": true,
+    "sha256": "79f341ca1a93028de54b2296e0b2bcfd01d605e36d505f7caaa544ddca64fd27"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1003,
+    "out": "X\n",
+    "pending": true,
+    "sha256": "b6c1e667d46fc29b21bea9420c0c211e1c01ebdfb23d3a4e729be48269cbe1e8"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1259,
+    "out": "",
+    "pending": true,
+    "sha256": "7f3789df91675387363e1eb4a2f2adb5dcdcd9a59678793499e6de89a2ba8898"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1003,
+    "out": "X\n",
+    "pending": true,
+    "sha256": "345b59b1498e3d8726b5a69c5721ef31a67e7b9b2f6bbd0f90a08c9bf477968b"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1259,
+    "out": "",
+    "pending": true,
+    "sha256": "9a0dc3e84130135714ac21d4dd40e18d1d0e9b8cd24a9a90c1ae86e5d0d0a64f"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1003,
+    "out": "X\n",
+    "pending": true,
+    "sha256": "cf884542c8a9bf18080ac16ac333117d4e2e2b1d139e0e41fd0bd80719ef760b"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1259,
+    "out": "",
+    "pending": true,
+    "sha256": "cf357e77a968561c274e78cf6c41af16b4f678a8c8712a401529294953863f0b"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1003,
+    "out": "X\n",
+    "pending": true,
+    "sha256": "8c843e6e118cfadca033ae6cda97aba75f922f041e4f2c77d60dc5701156f8a3"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1259,
+    "out": "",
+    "pending": true,
+    "sha256": "3186f11d08509b7a56eefcaf0c170c47a243c8515a4f9b9737cb248c0f9c7859"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1003,
+    "out": "X\n",
+    "pending": true,
+    "sha256": "848e48171cc3863e41f8eadf26ee8eb2d3b8e667fdf75495ff39dbcfdcef2c69"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1259,
+    "out": "",
+    "pending": true,
+    "sha256": "c07c237cf61cc463f31861af566f68d4c274480fdda89e62044bbaecfa61dc18"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1003,
+    "out": "X\n",
+    "pending": true,
+    "sha256": "4649e4e91413d6501ccbddeb89a46a695141ac3e552f1c97f62dc82d4c053135"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1259,
+    "out": "",
+    "pending": true,
+    "sha256": "d5501f0771d297273b031b0b2c8d20a240c04366e95af54d1360aded24c9cf99"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1003,
+    "out": "X\n",
+    "pending": true,
+    "sha256": "f1756f0abf7af60fb5adfa8e87c82ce03b5756619b9cc9e2194c705269bd93f2"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1259,
+    "out": "",
+    "pending": true,
+    "sha256": "ba8f6e6291f8d6dcc2c08d254d8d197612c86e070725e54990ae82dcbd63fafd"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1003,
+    "out": "X\n",
+    "pending": true,
+    "sha256": "b4f778c1f3e4e2f41c2c2ea92e1d1f62fa04ee906a0db5c83965b33c6c971055"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1259,
+    "out": "",
+    "pending": true,
+    "sha256": "711e9c8d31061a59dc7cc034aee79ae54d8afe1841297c0fbe602db4a7d178d4"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1003,
+    "out": "X\n",
+    "pending": true,
+    "sha256": "2480bc9a2bf84d0733c302fea5c764f0da63c438b40fd636c3ad01788a345073"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1259,
+    "out": "",
+    "pending": true,
+    "sha256": "0f9a1395ee138f6705fade18a82ca531acf10e123b32671dfa35d739e37555cf"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1003,
+    "out": "X\n",
+    "pending": true,
+    "sha256": "962563208d9a442826b63dfe15919782f60061a25b77d37df4f8c4b95b528880"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1259,
+    "out": "",
+    "pending": true,
+    "sha256": "c15241f5baf424619403cfc6d7e0fd3fbccfccee73fe73f646dc4673b872ccaa"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1003,
+    "out": "X\n",
+    "pending": true,
+    "sha256": "3d5ddd8c90ab7188852a124888e634bb0d67dd5df0b8aa068430a3a8e8b946a6"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1259,
+    "out": "",
+    "pending": true,
+    "sha256": "a926432baf8874fd64f4eeefa4f33d52aa65c7c2060e6596789d43acfd289b8a"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1003,
+    "out": "X\n",
+    "pending": true,
+    "sha256": "bf885c4b8467b24672bd5b2fd6d4dc1f6b08237441203516463147832a31c3dc"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1259,
+    "out": "",
+    "pending": true,
+    "sha256": "f31223e6f82fccc3fd336a3624117a59f31bd7c49db53275cb9cc0643912766c"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1003,
+    "out": "X\n",
+    "pending": true,
+    "sha256": "4f9faa403672ac1ea00dd8d3fa6f9d097ee2bd8e6007050467c15a31d058faa4"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1259,
+    "out": "",
+    "pending": true,
+    "sha256": "21cb3ea0a9ff9e944f5fa5471487dc9f2a3bd245515fcf81f27452d8144b1d3d"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1003,
+    "out": "X\n",
+    "pending": true,
+    "sha256": "f1a5c5bbfd4731b242285e1f3fa57b3668ca1df73d9b81436088c94e75b3b706"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1259,
+    "out": "",
+    "pending": true,
+    "sha256": "fdffc7fd46390f1488db6c0e2d65e9df9edd6394e79a6e9ea4b7aad7a1d70478"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1003,
+    "out": "X\n",
+    "pending": true,
+    "sha256": "c8628f2d6beb06624fc0bc67583f5ffe1dd544cc422b5aa7b16e85476346dc7c"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1259,
+    "out": "",
+    "pending": true,
+    "sha256": "07f87db016af250c28c8d7724d8b258e6e0b479843d0dbf8a3707569872cde99"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1003,
+    "out": "X\n",
+    "pending": true,
+    "sha256": "1fdf191c2ee1c80d57a30072a819d7ffd307fb697bd6e11ef4961e6d765e98c2"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1259,
+    "out": "",
+    "pending": true,
+    "sha256": "6a4bd2f182d1ca5595ead45976928921b8a706d3e1b5319425084acfaffe6c88"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1003,
+    "out": "X\n",
+    "pending": true,
+    "sha256": "7681e70e54d74d792d1c29de0066cf90942561ab283bd6d9ba5339b243b0a245"
+  },
+  {
+    "cmd": "resume",
+    "steps": 826,
+    "out": "",
+    "pending": true,
+    "sha256": "4071654f0453ccaa39e034c8a163fe518168fb5f79000390479eecd92c5ff5e1"
+  },
+  {
+    "cmd": "resume",
+    "steps": 826,
+    "out": "",
+    "pending": true,
+    "sha256": "6f668df537f059bb81385fe77fdddb901eab38f4ca95be9c888420c350069c19"
+  },
+  {
+    "cmd": "resume",
+    "steps": 826,
+    "out": "",
+    "pending": true,
+    "sha256": "28353ccf4342642aed84d77eafd82d80e5f0b54263780dc17fc641433c4291c2"
+  },
+  {
+    "cmd": "resume",
+    "steps": 826,
+    "out": "",
+    "pending": true,
+    "sha256": "1fb0aaa6ff75ed133447a936d8e952fad848b5056b15590f6c98c4bb2fb24f90"
+  },
+  {
+    "cmd": "resume",
+    "steps": 826,
+    "out": "",
+    "pending": true,
+    "sha256": "6598186b5be4e15784156cea580b53b8e118c6b30ca42f940952f601a1cf9537"
+  },
+  {
+    "cmd": "resume",
+    "steps": 828,
+    "out": "",
+    "pending": false,
+    "sha256": "bd877881da5c243c5f3bb9736783f450470d7addae680a6312652ee987d94f85"
+  },
+  {
+    "cmd": "batch",
+    "steps": 1062,
+    "out": "JOB ERR\n",
+    "pending": false,
+    "sha256": "6c6b96afc56c2d7b25b6b7a7ff6bba20a6cf58993cc94ebafbe07b0b8c2879e1"
+  },
+  {
+    "cmd": "batch",
+    "steps": 1102,
+    "out": "JOB ERR\n",
+    "pending": false,
+    "sha256": "6c6b96afc56c2d7b25b6b7a7ff6bba20a6cf58993cc94ebafbe07b0b8c2879e1"
+  },
+  {
+    "cmd": "batch",
+    "steps": 1076,
+    "out": "JOB ERR\n",
+    "pending": false,
+    "sha256": "6c6b96afc56c2d7b25b6b7a7ff6bba20a6cf58993cc94ebafbe07b0b8c2879e1"
+  },
+  {
+    "cmd": "batch",
+    "steps": 1241,
+    "out": "JOB READY\n",
+    "pending": true,
+    "sha256": "1e985ca394fc20ef9c3daa05091676fd23d37a3de777e83dd67f3d1295b7ce5e"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1345,
+    "out": "",
+    "pending": true,
+    "sha256": "82283662dd7fee06dc42e035432d414edce75bd8ec723d9fdf6e99172c123329"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1133,
+    "out": "SCRIPT ERR\n",
+    "pending": true,
+    "sha256": "1bdde7a3db24e120ff9b615f6949181862828a70e4e96622dd612307a8e8a8fa"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1261,
+    "out": "",
+    "pending": true,
+    "sha256": "30f58d58df0ead0b090758cc218b70a27dac830a420aa6f0fa484b1d080325fb"
+  },
+  {
+    "cmd": "resume",
+    "steps": 978,
+    "out": "",
+    "pending": true,
+    "sha256": "e51acadf63114edadac32286fd9414e42b4bc61de5ff613244e50eacd3e59f86"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1424,
+    "out": "",
+    "pending": true,
+    "sha256": "e81ab1a2d8561200b8a287f42e37501de25e5c731e4837b50f54f6dc0d421f02"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1035,
+    "out": "NEXT\n",
+    "pending": false,
+    "sha256": "343847976cd608934b4017738f66d247e57a0ec35364b70ad8f32d14570063f0"
+  },
+  {
+    "cmd": "load rsort",
+    "steps": 791,
+    "out": "LOADED\n",
+    "pending": false,
+    "sha256": "5e952a1230a97215612b9089fc560ffc2ba013afcea2797c855494faa91b1fbd"
+  },
+  {
+    "cmd": "load runiq",
+    "steps": 1053,
+    "out": "LOADED\n",
+    "pending": false,
+    "sha256": "c2a0cae317f2dff502700ac88965c89a5220ba6d7b0c7c71a8b8fece74aeb6fd"
+  },
+  {
+    "cmd": "load rtr",
+    "steps": 1094,
+    "out": "LOADED\n",
+    "pending": false,
+    "sha256": "ad433233d8a0e526f0563e34b84f5633a1df0d7d5e5fe8e559b907f661650222"
+  },
+  {
+    "cmd": "writeln a B",
+    "steps": 1182,
+    "out": "",
+    "pending": false,
+    "sha256": "4fc17dd52dac2e4fa3ca09715928ee411ff68efb74ef3ca976cca16723c843fd"
+  },
+  {
+    "cmd": "writeln a A",
+    "steps": 1136,
+    "out": "",
+    "pending": false,
+    "sha256": "d02a3c83e26ba8caa2420ccf1ba17cf95b3173faad0e9c24376d840269cf7bd3"
+  },
+  {
+    "cmd": "writeln a A",
+    "steps": 1136,
+    "out": "",
+    "pending": false,
+    "sha256": "909301ad70cf4b1bbcdadfefa6be9a9e3e18b6d8110d7a6192c75ea1b8af1a54"
+  },
+  {
+    "cmd": "batch",
+    "steps": 1120,
+    "out": "JOB READY\n",
+    "pending": true,
+    "sha256": "1f427d73e9e7588a384fc44ed05b977a7f54897611cc6beb28441518bf6ad63b"
+  },
+  {
+    "cmd": "resume",
+    "steps": 2216,
+    "out": "",
+    "pending": true,
+    "sha256": "a50ef0c20b2d56098bdaacf636875ea97543b4eac3013cde8cbf60e061ee7e75"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1926,
+    "out": "",
+    "pending": true,
+    "sha256": "2180bfec7ef35a2ea2e41d159228e776c33b177b289a083b86f1b26a658824c3"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1614,
+    "out": "",
+    "pending": true,
+    "sha256": "682055417c6149dd95a481be463c5a83c40b22c15fca5305e9127ef04cc0cdf7"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1377,
+    "out": "X\nB\n",
+    "pending": false,
+    "sha256": "da6326b64beef7796b8cc0cfac4d1c472440cda55d715c6bafef2c077623ee87"
+  },
+  {
+    "cmd": "load",
+    "steps": 996,
+    "out": "LOADED\n",
+    "pending": false,
+    "sha256": "92c5a0713ce5f1150e094f5a67507933e43810a2ee6d8887a98e8ab4caf86f47"
+  },
+  {
+    "cmd": "batch",
+    "steps": 1158,
+    "out": "JOB READY\n",
+    "pending": true,
+    "sha256": "61f033bab2b0b7f66b4db913872c88623bc8ed4e6e711e9d1c49184eabdd7af8"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1581,
+    "out": "",
+    "pending": true,
+    "sha256": "bf774cf7d86f2bb182f6ede50a3b6ac3f2341bfb1727f7c79bc0e03da22e8585"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1374,
+    "out": "",
+    "pending": true,
+    "sha256": "f1949d552e536fdec5e296c65a7b04ced7b4b4c717a4b6cd8ce64e7af8d25973"
+  },
+  {
+    "cmd": "resume",
+    "steps": 1147,
+    "out": "",
+    "pending": true,
+    "sha256": "f440fbb499da32e014aee36daefca4a7013c7a2e8765faeed81236d7eef6412f"
+  },
+  {
+    "cmd": "cancel",
+    "steps": 802,
+    "out": "CANCELLED\n",
+    "pending": false,
+    "sha256": "14db23f773f06efc4d0e22750df92448ecece5fa4fcbe47b14e2bc4a94287396"
+  },
+  {
+    "cmd": "cat keep",
+    "steps": 1223,
+    "out": "SAFE\n",
+    "pending": false,
+    "sha256": "da339c396d18056a965f67c3da38695ba2dc28a7ba2ce25d6cfbc5c8db2a6025"
+  }
+]

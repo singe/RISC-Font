@@ -10,7 +10,7 @@ from session_tests import oracle
 from rfxpack import compile_payload
 from runtime_tests import wrap
 ROOT=Path(__file__).resolve().parent
-FONT=ROOT/'RISC-Font-v09.ttf'
+FONT=ROOT/'RISC-Font-v10.ttf'
 sha=lambda b:hashlib.sha256(b).hexdigest()
 def main():
  tests=[];faults=[];cp=None
@@ -77,7 +77,7 @@ def main():
   tx(cmd,b'SCRIPT ERR\n');tx('status',b'2\n')
  # Genuine saved v0.8 checkpoint, no conversion by host, full catalogue.
  old=(ROOT/'fixtures/v08-session.bin').read_bytes()
- restored=tx('',b'',old=old);assert restored==old
+ restored=tx('',b'',old=old);assert restored[:4]==old[:4] and restored[4:8]==struct.pack('<I',3) and restored[8:5504]==old[8:] and restored[5504:]==bytes(832)
  tx('programs',b'fib wc calc cp rcat rgrep rwc\n')
  tx('rcat demo | rgrep FIRST | rwc',b'1 1 6\n')
  tx('set x FIRST',b'')

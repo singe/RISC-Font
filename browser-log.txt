@@ -1,0 +1,7 @@
+Scripting demo FreeType raster · 22.1 ms · 82 / 4,480 lit dots
+Legacy named pipeline PASS
+Continuation demo FreeType raster · 16.6 ms · 69 / 4,480 lit dots 8 resumes
+Pause/step/export/reset/import/resume PASS FreeType raster · 16.2 ms · 13 / 4,480 lit dots
+Long-script start/cancel PASS
+Legacy v0.9 import PASS
+Browser PASS, no page errors, hint-disabled control blank

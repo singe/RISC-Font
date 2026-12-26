@@ -1,0 +1,19 @@
+RISC.ttf v1.0 | Persistent font-only RV32I guest
+128 ASCII bytes per render; no transcript replay. Up to 3 pipeline stages; 3 named executable slots plus an unnamed image.
+Guest scripting: quotes, $name, $?, &&, ||, source FILE; 128-byte transcript and bounded execution.
+Guest jobs: batch FILE, batch -, resume, cancel; 384-byte script payload.
+Host controls: :script PATH, :step, :continue, :cancel, :payload PATH, :save PATH, :restore PATH, :reset, :quit
+risc> JOB READY
+[17.9 ms | 6336 checkpoint bytes | pending job]
+risc> [19.1 ms | 6336 checkpoint bytes | pending job]
+risc> Saved 6336 opaque bytes.
+risc> Session reset.
+risc> Session restored. Pending job; :continue or :step.
+risc> HELLO
+[14.6 ms | 6336 checkpoint bytes | pending job]
+[14.4 ms | 6336 checkpoint bytes | pending job]
+[13.8 ms | 6336 checkpoint bytes | pending job]
+[15.1 ms | 6336 checkpoint bytes | pending job]
+DONE
+[14.3 ms | 6336 checkpoint bytes]
+risc> 

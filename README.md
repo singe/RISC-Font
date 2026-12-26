@@ -1,4 +1,4 @@
-# RISC.ttf v0.9 — a scriptable RISC-V shell in a TrueType font
+# RISC.ttf v1.0 — a scriptable RISC-V shell in a TrueType font
 
 A genuine runtime-programmable RV32I emulator, freestanding C shell, bounded
 filesystem, pipelines, script interpreter and executable loader implemented
@@ -13,22 +13,24 @@ install it system-wide.** It is not a sandbox/security boundary, POSIX
 operating system, or host OS shell. Only load trusted RFX4 images and
 checkpoints. The import format is neither encrypted nor authenticated.
 
-## v0.9 highlights
+## v1.0 — release milestone
 
-- Quoted arguments, backslash escaping, scalar variable and status expansion,
-  short-circuit AND/OR lists, and guest-file script execution.
-- New optional guest syscall RS_ARGS and quote-aware argc/argv startup.
-  An independently compiled `args` application demonstrates exact argument
-  boundaries (including empty arguments), without changing the RFX4 ABI.
-- Read-only 4 KiB firmware extension at 0x6000. The original RFX4 link
-  address, persistent banks, checkpoint header and wire length are unchanged.
-- Compact bulk TrueType preparation table and operand-specific dispatch:
-  the font is almost half the size of v0.8 despite additional functionality.
-- **Native Chromium CSS rendering now works**: eight commands, including
-  loading and executing a runtime RFX4 image, matched all 4,480 expected
-  screen dots. No WebAssembly used in that separate stateless test.
-- The browser's persistent terminal still uses stock FreeType 2.13.3
-  compiled to WebAssembly, and supports v0.8 checkpoint import unchanged.
+- Guest-controlled resumable scripts and pipelines: `batch FILE` snapshots
+  a file, bare `batch` snapshots up to 384 raw ASCII bytes from the
+  payload channel, and `batch -` reruns the saved script.
+- Each `resume` commits a guest-selected parse/command or whole
+  pipeline-stage boundary. The host never splits scripts or expands
+  variables. A pending commit marker tells the host whether to continue.
+- Pause, step, export/import and cancel in the web terminal; equivalent
+  CLI controls. A fault preserves the last successful checkpoint, not
+  an all-job transaction. A single stage cannot yield mid-instruction.
+- Three new independent RFX4 utilities: `rsort` (up to eight lines),
+  `runiq` (adjacent duplicates) and `rtr FROM TO [FILE]` (single-byte
+  translation); no change to the existing RFX4/guest syscall ABI.
+- Native Chromium CSS stateless rendering remains functional. Persistent
+  execution uses stock FreeType; no interpreter protections changed.
+- Checkpoint format version 3, 6,336 bytes; genuine v0.6–v0.9 imports
+  tested. Backward *export* to a prior version is not supported.
 
 ## Quick start: browser
 
@@ -38,26 +40,29 @@ attachment preview:
 
     python3 -m http.server 8000 --bind 127.0.0.1
 
-Open http://localhost:8000/demo.html in a browser. Start with **Run
-scripting demo**. It explicitly resets to a fresh guest session, installs
-the independent args program, clears the payload input, then demonstrates
-quoted values, variable expansion, argv, conditionals, and a saved script.
-The final glyph shows SAVED. Every demo step is a genuine glyph render;
-a multi-command script is passed unchanged to the font as one transcript.
+Open http://localhost:8000/demo.html in a browser. Click **Run
+continuation demo** and accept the fresh-session confirmation. This
+installs independently compiled rcat/rgrep/rwc, clears the payload,
+writes a two-line file, sets x=FIRST, and saves this script in guest
+file s:
 
-The script editor accepts an ASCII transcript of up to 128 bytes, including
-newlines. **Run script** sends the complete text in one render, never
-splits it into host-side commands. The **Run named-program demo** from
-v0.8 is also included: it installs rcat, rgrep and rwc, clears the payload
-transport, writes a two-line file and runs the three-stage pipeline
-`rcat demo | rgrep FIRST | rwc`, producing `1 1 6`.
+    rcat demo | rgrep "$x" | rwc
+    false || echo DONE
+
+The page sends `batch s` and eight identical `resume` commands,
+driven by the guest's pending marker. History displays 1 1 6 and
+DONE as actual glyphs. Uncheck Auto-resume to step, or Pause while
+running; Export state then Import state restores a pending job.
+The script editor accepts up to 384 ASCII bytes for **Run as job**.
+**Run in one glyph** retains the 128-byte immediate transcript path.
+The scripting and named-program demos from earlier releases remain.
 
 Expand **Native browser font test (experimental)** to try direct CSS
 rendering, independently of the WASM terminal. Set the transcript to:
 
     false || echo YES
 
-Click **Load / render native glyph**. On the tested Chromium 156 Linux
+Click **Load / render native glyph**. On the tested Chromium Linux
 build, the font loads and the actual glyph displays YES. Try `run calc 4+5`
 or `set x 7;echo $x`. Select the bundled payloads/hello.rfx and enter
 `load;exec NATIVE` to demonstrate native runtime RISC-V instruction decoding.
@@ -103,12 +108,31 @@ Try:
     3:XYZ
     risc> :save state.bin
 
-Resume with `python terminal.py --state state.bin`. v0.8 (5,504-byte)
-checkpoints import without conversion. v0.6/v0.7 (2,304-byte) checkpoints
+Resume with `python terminal.py --state state.bin`. v0.8/v0.9 (5,504-byte)
+checkpoints and v0.6/v0.7 (2,304-byte) checkpoints
 are upgraded by the guest. The host never parses the checkpoint.
 
 Host commands: `:payload PATH`, `:payload -`, `:save PATH`,
 `:restore PATH`, `:reset`, `:quit`. Other input is guest input.
+
+## Resumable CLI jobs
+
+    printf 'echo FIRST;false || echo DONE' > script.txt
+    python terminal.py --step
+    risc> :script script.txt
+    risc> :step
+    risc> :save paused.bin
+    risc> :reset
+    risc> :restore paused.bin
+    risc> :continue
+
+Without --step, newly started jobs auto-resume. :cancel abandons pending
+work, :step requests one boundary, :continue runs until complete, fault,
+interruption or a 1,024-boundary host guard. The CLI uses a new FreeType
+face per render, like the browser bridge. Guest commands batch/resume/cancel
+work without the convenience controls. The empty input probes a checkpoint
+without advancing a job. While pending, other commands return JOB BUSY.
+Resume/cancel must be sent as standalone literal transcripts.
 
 ## Shell language and limits
 
@@ -127,7 +151,9 @@ Host commands: `:payload PATH`, `:payload -`, `:save PATH`,
 | A \| B [\| C] | Up to three sequential buffered stages; last stage's status |
 | COMMAND < FILE; > FILE; >> FILE | Stdin; stdout replace/append |
 | A && B; A \|\| B | Short circuit based on last exit status; left associative |
-| source FILE | Execute a copy of a stored ASCII script in the guest |
+| source FILE | Execute a copy of a stored ASCII script in a single render |
+| batch [FILE or -] | Snapshot and start a resumable guest job (raw payload, file, or saved script) |
+| resume; cancel | Advance one guest boundary; cancel remaining work |
 
 Semicolons and line feeds separate commands outside quotes. Single
 quotes inhibit expansion; double quotes permit it. Backslash protects the
@@ -159,12 +185,17 @@ The renderer has a 4,096 guest-instruction budget per render and 1,536
 dynamic instruction budget. No stock TrueType safeguards were raised.
 A VM fault, budget limit, rejected checkpoint or native failure publishes
 no commit, so the host preserves the previous state. Ordinary command
-errors commit status and completed effects. Small scripts and two-stage
-external pipelines with variable expansion pass. The exact same
-three-stage external pipeline with a variable-expanded pattern can
-exceed the guest budget; split the work into separate commands. A larger
-experimental budget hit the stock opcode cap; extending execution via
-guest-managed continuation is a future milestone, not implemented here.
+errors commit status and completed effects. Immediate pipelines still
+work within the same renderer budgets, but their cost depends on the
+state and expansion; an immediate command may hit a stock interpreter
+limit (including FreeType error 0x8b). Use a batch job for longer pipelines.
+A larger script is not a larger CPU slice: a single over-budget stage
+still cannot finish; cancel the pending job and reduce its workload.
+Completed prior stages are durable, while a failing stage has no commit.
+The guest stores expanded pipeline commands and offset descriptors plus
+a 128-byte intermediate buffer, not CPU registers, a stack or pointers.
+Nested batch/source and installing code with load during a job are
+not supported. Script parsing and all stage selections remain guest-owned.
 
 ## Executable catalogue and compatible SDK
 
@@ -211,19 +242,19 @@ rcat/rgrep/rwc retain the fast v0.8 raw ABI.
 
 ## Resource and address map
 
-| Resource | v0.8 | v0.9 |
+| Resource | v0.9 | v1.0 |
 |---|---:|---:|
-| Read-only ROM available | 10 KiB | 14 KiB (2 segments) |
+| Read-only ROM available | 14 KiB | 16 KiB (2 segments) |
 | RAM | 10 KiB | 10 KiB |
 | Executable overlay | 1 KiB | 1 KiB |
 | Persistent image banks | 4 | 4 |
-| Wire checkpoint | 5,504 B | 5,504 B |
-| Variation axes | 3,811 | 3,811 |
-| Outline points | 23,426 | 23,426 |
+| Wire checkpoint | 5,504 B | 6,336 B |
+| Variation axes | 3,811 | 4,287 |
+| Outline points | 23,426 | 24,258 |
 | Guest instruction budget | 4,096 | 4,096 |
 | Dynamic instruction budget | 1,536 | 1,536 |
-| Prep table | 274,032 B | 79,643 B |
-| Font file | 399,760 B | 207,124 B |
+| Prep table | 79,643 B | 92,864 B |
+| Font file | 207,124 B | 230,724 B |
 
 | Address range | Purpose |
 |---|---|
@@ -233,51 +264,42 @@ rcat/rgrep/rwc retain the fast v0.8 raw ABI.
 | 0x3100–0x34ff | Unnamed executable bank |
 | 0x3500–0x357f | Catalogue metadata |
 | 0x3580–0x417f | Three named executable banks |
-| 0x4180–0x4fff | Volatile BSS, buffers and stack (initial SP 0x5000) |
+| 0x4180–0x44bf | Persistent job descriptor, text, stage data and buffered pipe |
+| 0x44c0–0x4fff | Volatile BSS, buffers and stack (initial SP 0x5000) |
 | 0x5400–0x5480 | Read-only command bytes and NUL |
 | 0x5500 | Read-only checkpoint input flag |
 | 0x5600–0x5a13 | Payload transport |
 | 0x5c00/04/08/0c/10 | UART/exec gate/install DMA/commit/activate DMA |
-| 0x6000–0x6fff | Read-only script and software extension ROM |
+| 0x6000–0x77ff | Read-only script and software extension ROM |
 
-The v0.8 wire format (RSC8 version 2, 5,504 bytes starting at 0x2c00)
-is unchanged. The v0.6/v0.7 format (RSC6 version 1, 2,304 bytes) is
-accepted and migrated. Variation axes pack pairs of 7-bit ASCII bytes,
-or seven bytes per four 14-bit values for binary payload/checkpoint data.
-Commit markers are exact outline Y coordinates (173,82), followed by
-5,504 byte-valued coordinates. It remains a command-boundary checkpoint,
-not a CPU snapshot. Raw memory access is not an isolation boundary.
+The wire format is RSC8 version 3, 6,336 bytes starting at 0x2c00.
+The RSC8 version 2 and RSC6 version 1 formats are accepted and migrated
+by the guest. Variation axes pack two 7-bit command bytes, or seven
+binary bytes per four 14-bit values. Wire axes are C000–C063 (64), B000–
+B595 (596), PLEN, S000–SE27 (3,624, hexadecimal), SLEN and SENA. Binary blocks
+are zero-padded to 1,043 and 6,342 bytes respectively. The logical
+4,480 screen dots occupy the first 17,920 outline points; the next two
+points are exact commit marker Y coordinates (173,82) for complete or
+(173,83) for pending. The next 6,336 Y coordinates are opaque bytes.
+No marker means no commit. A pending marker is the only scheduling
+signal; the saved state is not a CPU snapshot.
 
-Compact prep encoding groups unsigned 16-bit initialization data into
-standard NPUSHB/NPUSHW records with short, unrolled FDEF stores. This
-replaces repeated individual address/data pushes and avoids excess LOOPCALL
-iterations in prep. Immutable primary/extension ROM data and 8-word
-decode records are mapped to disjoint storage regions. maxStorage is
-60,800 slots (<65,536). Stock TrueType handler dispatch now fetches
-only the operands used by each instruction, saving work on loads,
-jumps and immediates. No interpreter settings were changed. The
-unhinted negative control remains blank.
+The TrueType prep table remains below the previously observed 120 KiB
+Chromium threshold. Extension ROM packs two bytes per storage slot,
+and bulk/sparse checkpoint export avoids excessive redundant hint
+instructions. maxStorage is 63,864 slots. Budget and opcode limits are
+unmodified. The unhinted negative control remains blank.
 
 ## Rebuild and verify
 
+The ZIP ships prebuilt font, WASM, RFX4 payloads, source, SDK, test
+oracles, migration fixtures and results. With Python dependencies
+installed, LLVM 19 Clang/LLD, and a native C compiler:
+
     ./build_guest.sh
     python build_font.py
-    python rfxpack.py --crt --source named/args.c --output named/args.rfx --keep-elf named/args.elf
     python web/build_web.py
-
-The archive includes the self-contained demo, exact TTF, sources, compiled
-RFX4s, SDK, separate reference core, and test logs. The ROM packer can
-relink separately compiled ROM applications while reusing the identical
-firmware ELF. Guest firmware is RV32I, Clang/LLD 19.1.7. The native oracle
-uses the upstream mini-rv32ima custom-memory-bus hooks for the unchanged
-MMIO addresses. Native FreeType is not patched. The browser bridge binary
-is unchanged from v0.8 since axis/outline/checkpoint dimensions are unchanged.
-To rebuild the stock WASM renderer from sources, see web/build_freetype_wasm.sh;
-it accepts absolute FT_SOURCE, WASI_SYSROOT and WASM_BUILTINS paths.
-Third-party license notices are embedded in demo.html and included in
-LICENSE-mini-rv32ima.
-
-    python verify.py
+    python verify.py --existing-font
     python isa_tests.py
     python runtime_tests.py
     python repack_test.py
@@ -286,43 +308,44 @@ LICENSE-mini-rv32ima.
     python pipe_tests.py
     python catalogue_tests.py
     python script_tests.py
+    python continuation_tests.py
     python bench.py
 
-Final SHA-256:
-`41777f4cb2e7d937e99077019d1ca869a672dc3a172fa3e6123b361a505ad625`
+Rebuild the WASM bridge using web/build_freetype_wasm.sh, with unmodified
+FreeType 2.13.3, LLVM 19, WASI libc and compiler runtime. Then regenerate
+the HTML with web/build_web.py. `node web/test_wasm.cjs > wasm-results.json`
+and `python web/compare_wasm.py` compare WebAssembly and native results.
+See web/test_native_css.cjs for native Chromium capture; native results
+were compared to expected screen dots, not merely a successful load.
 
-Observed on stock Linux FreeType 2.13.3:
+Final font SHA-256:
+`c0a442a4dfbcc77f8104fe734d5a97065c7b6839132ca51150eb1017c177eadc`.
+The font builder generated the same hash twice from the same ROM.
 
-- 168 ROM and 168 dynamically decoded RAM ISA checks (44 independent images).
-  24 payload/validation checks, 12 faults/budgets, six same-face swaps.
-- 58 shell cases, 20 repeats, ten same-face replays, four ROM repack cases.
-  17 runtime filesystem/utility cases, 122 previous pipeline transactions
-  (one v0.8 invalid || case was transferred to the v0.9 scripting suite),
-  74 checkpoint transactions, 45 catalogue transactions.
-- 78 new script/argv/compatibility differential transactions and two
-  boundedness/fault probes. Covers quotes, expansion without injection,
-  status, short circuits, source, script mutation, fresh C argv app,
-  both ordinary and variable-expanded external pipelines, and real v0.8
-  image migration (byte-for-byte on a non-mutating blank render).
-- 21 embedded WASM renders exactly matched native Linux FreeType's raster,
-  all outline dots, and all 5,504 checkpoint bytes (wasm-render-results.json).
-- Real Chromium 156 HTTP browser: script demo, multiline input, named
-  pipeline, checkpoint export/reset/import/rerun, v0.7 migration, and
-  no-hint negative control passed. Eight **native CSS** tests matched all
-  4,480 expected glyph dots at 40 px including `load;exec NATIVE` with the
-  independent hello RFX4. See native-css-results.json. The native path
-  is stateless; browser WASM is still required for the persistent terminal.
+### Verification on Linux (stock FreeType 2.13.3)
 
-## Next milestone — v1.0
+- All previous shell, ISA, runtime, filesystem, repack, pipeline,
+  session, catalogue and script test suites passed on the final font.
+- 169 continuation differential transactions against mini-rv32ima:
+  saved script, branch a pending checkpoint, probe, cancel, import and
+  resume, rerun, maximum-size 384-byte script (54 echo outputs over 114
+  resume renders), malformed script/state rejection, three new utilities,
+  and no commit on a faulting stage.
+- 29 exact native/WASM raster, outline and checkpoint comparisons,
+  including batch and resume, and an unhinted blank/no-commit control.
+  An immediate variable-expanded pipeline in one heavily populated
+  checkpoint hit the native FreeType opcode limit; batch mode is the
+  supported way to span those budgets.
+- HTTP-served Chromium: legacy and continuation demos, manual step,
+  paused export/reset/import/resume, long-script cancel, v0.9 migration,
+  no-hint comparison, no JavaScript errors. All eight native CSS tests
+  matched 4,480 screen dots; includes runtime payload load/exec.
+- CLI: paused checkpoint export, reset, import and continuation passed.
 
-The proof of feasibility is strong: a real runtime-programmable RISC-V
-guest, shell and independently compiled apps run in an ordinary font,
-including native CSS. v1.0 should focus on reproducibility, portability
-(FreeType versions / platforms and native browser engines), a stable
-documented SDK/checkpoint format, a measured execution-budget profile,
-and user-facing diagnostics. Guest-managed command-boundary continuation
-is a promising next step for larger scripts/pipelines, but is not part
-of this release. Avoid bypassing stock interpreter safeguards.
+This is a v1.0 **research proof of concept**, not POSIX, Linux, a
+production sandbox or a general preemptive emulator. Other browsers and
+platforms have not been certified. The native CSS path remains stateless;
+persistent operation uses the thin stock FreeType bridge.
 
 ## Third-party code
 

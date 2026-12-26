@@ -1,8 +1,0 @@
-FreeType 2.13.3 / WASM FreeType raster · 100.1 ms · 179 / 4,480 lit dots
-Scripting demo: FreeType raster · 22.1 ms · 82 / 4,480 lit dots
-Multiline script: PASS
-Named demo: FreeType raster · 26.2 ms · 36 / 4,480 lit dots Checkpoint: 5,504 B 0 / 1040 B
-Export/import/re-run: PASS
-Native test: Font loaded; inspect glyph
-Legacy checkpoint import render: FreeType raster · 40.7 ms · 53 / 4,480 lit dots
-Browser: PASS

@@ -3,7 +3,7 @@ import argparse, hashlib, json, os, re, shutil, struct, subprocess
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parent
-CAT=0x2780; EXT=0x6000; END=0x7000; MAGIC=0x33505352; MAX_APPS=4
+CAT=0x2780; EXT=0x6000; END=0x7800; MAGIC=0x33505352; MAX_APPS=4
 CC=os.environ.get('RV_CLANG','clang'); LD=os.environ.get('RV_LLD','ld.lld')
 FLAGS=['--target=riscv32-unknown-elf','-march=rv32i','-mabi=ilp32','-Oz','-ffreestanding','-fno-builtin','-fno-stack-protector','-msmall-data-limit=0']
 def call(*args):subprocess.run([str(a) for a in args],check=True)
@@ -34,7 +34,7 @@ def pack(out,apps,firmware=None):
     def add(path,name,base,fw=False):
         entry,sections=elf(path);end=base;ex=[]
         for sec,typ,flags,addr,size,data in sections:
-            if fw and typ==8 and flags&1 and ((0x2c00<=addr and addr+size<=0x3100) or (0x3500<=addr and addr+size<=0x3580) or (0x4180<=addr and addr+size<=0x4980)):continue
+            if fw and typ==8 and flags&1 and ((0x2c00<=addr and addr+size<=0x3100) or (0x3500<=addr and addr+size<=0x3580) or (0x4180<=addr and addr+size<=0x4a80)):continue
             if flags&1 or typ!=1:raise ValueError(f'unsupported allocated section {name}:{sec}')
             if not ((base<=addr and addr+size<=CAT) or (EXT<=addr and addr+size<=END)):raise ValueError(f'ROM full: {name}:{sec} @ {addr:#x}+{size:#x}')
             if any(i in occupied for i in range(addr,addr+size)):raise ValueError('overlapping ROM sections')

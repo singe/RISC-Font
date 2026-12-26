@@ -1,0 +1,6 @@
+{
+  "font_sha256": "41777f4cb2e7d937e99077019d1ca869a672dc3a172fa3e6123b361a505ad625",
+  "checkpoint_sha256": "89f869bd2e0a9429f6ddad4c77d8daec233fe5793b50053fe493006d5316fec1",
+  "bytes": 5504,
+  "description": "Actual v0.9 checkpoint with three installed programs, variable x and demo file"
+}

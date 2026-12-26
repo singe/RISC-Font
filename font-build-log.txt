@@ -1,0 +1,2 @@
+ROM 30636 text 15276 regions [(0, 9256), (24576, 4924), (29500, 340), (29848, 112), (29976, 448), (30432, 196)] opcodes {'LUI': 223, 'AUIPC': 232, 'JALR': 315, 'EBREAK': 1, 'SW': 319, 'LBU': 126, 'BEQ': 299, 'ADD': 1252, 'LW': 426, 'BGEU': 31, 'BNE': 158, 'SLTU': 30, 'SLL': 29, 'OR': 22, 'JAL': 148, 'SRL': 10, 'BLTU': 68, 'SB': 55, 'AND': 35, 'XOR': 5, 'BLT': 8, 'BGE': 6, 'SUB': 17, 'LB': 4}
+bytecode fpgm/prep/glyph 12443 92864 4986 file 230724 budget 4096

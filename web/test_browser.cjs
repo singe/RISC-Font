@@ -1,0 +1,22 @@
+const {chromium}=require('playwright'),assert=require('assert'),http=require('http'),fs=require('fs'),path=require('path'),os=require('os');
+const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'risc-font-test-'));
+(async()=>{
+ const file=path.join(__dirname,'../demo.html');
+ const server=http.createServer((req,res)=>{res.setHeader('Content-Type','text/html; charset=utf-8');res.end(fs.readFileSync(file));});await new Promise(r=>server.listen(0,'127.0.0.1',r));
+ const browser=await chromium.launch({headless:true,...(process.env.RISC_CHROMIUM?{executablePath:process.env.RISC_CHROMIUM}:{})});const page=await browser.newPage({viewport:{width:1120,height:1000},acceptDownloads:true});let errors=[];
+ page.on('pageerror',e=>errors.push(e.message));page.on('dialog',d=>d.accept());await page.goto('http://127.0.0.1:'+server.address().port+'/');await page.waitForFunction(()=>document.querySelector('#engineBadge').classList.contains('ready'),{},{timeout:15000});
+ const status=()=>page.locator('#message').textContent(),render=()=>page.locator('#renderStats').textContent();
+ await page.locator('#scriptDemo').click();await page.waitForFunction(()=>document.querySelector('#message').textContent.includes('Scripting demo finished'));console.log('Scripting demo',await render());
+ await page.locator('#namedDemo').click();await page.waitForFunction(()=>document.querySelector('#message').textContent.includes('Three-program demo finished'));assert((await render()).includes('36 / 4,480'));console.log('Legacy named pipeline PASS');
+ await page.locator('#jobDemo').click();await page.waitForFunction(()=>document.querySelector('#message').textContent.includes('Job complete'),{},{timeout:15000});
+ let h=await page.locator('#history .cmd').allTextContents();console.log('Continuation demo',await render(),h.filter(x=>x==='resume').length,'resumes');assert(h.includes('batch s'));assert(h.filter(x=>x==='resume').length>5);assert.equal(await page.locator('#payloadMeta').textContent(),'0 / 1040 B');
+ await page.locator('#jobAuto').uncheck();await page.locator('#scriptText').fill('echo A; echo B; echo C');await page.locator('#jobRun').click();assert((await page.locator('#jobStatus').textContent()).includes('paused'));
+ await page.locator('#jobStep').click();let download=page.waitForEvent('download');await page.locator('#saveState').click();await (await download).saveAs(path.join(tmp,'paused.bin'));assert.equal(fs.statSync(path.join(tmp,'paused.bin')).size,6336);
+ await page.locator('#reset').click();await page.locator('#stateFile').setInputFiles(path.join(tmp,'paused.bin'));await page.waitForFunction(()=>document.querySelector('#message').textContent.includes('Pending job restored'));
+ await page.locator('#jobContinue').click();await page.waitForFunction(()=>document.querySelector('#message').textContent.includes('Job complete'));console.log('Pause/step/export/reset/import/resume PASS',await render());
+ await page.locator('#scriptText').fill('echo AB;'.repeat(30));await page.locator('#jobRun').click();assert((await page.locator('#jobStatus').textContent()).includes('paused'));await page.locator('#jobCancel').click();assert((await page.locator('#jobStatus').textContent()).startsWith('No pending'));console.log('Long-script start/cancel PASS');
+ await page.locator('#stateFile').setInputFiles(path.join(__dirname,'../fixtures/v09-session.bin'));await page.waitForFunction(()=>document.querySelector('#message').textContent.includes('Checkpoint accepted'));console.log('Legacy v0.9 import PASS');
+ await page.locator('#command').fill('echo HELLO');await page.locator('#run').click();await page.locator('details').filter({hasText:'Execution proof & font download'}).locator('summary').click();await page.locator('#compare').click();assert((await page.locator('#controlStats').textContent()).includes('0 / 4,480'));assert.equal(errors.length,0);
+ await page.setViewportSize({width:390,height:844});
+ console.log('Browser PASS, no page errors, hint-disabled control blank');await browser.close();server.close();fs.rmSync(tmp,{recursive:true,force:true});
+})().catch(e=>{console.error(e);process.exit(1)});

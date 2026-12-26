@@ -1,58 +1,50 @@
 [
   {
     "command": "echo HELLO",
-    "payload": null,
     "expected": "HELLO\n",
-    "matched_dots": 4480,
-    "lit_dots": 73
+    "lit_dots": 73,
+    "matched": 4480
   },
   {
     "command": "echo NATIVE",
-    "payload": null,
     "expected": "NATIVE\n",
-    "matched_dots": 4480,
-    "lit_dots": 88
+    "lit_dots": 88,
+    "matched": 4480
   },
   {
     "command": "run calc 4+5",
-    "payload": null,
     "expected": "9\n",
-    "matched_dots": 4480,
-    "lit_dots": 16
+    "lit_dots": 16,
+    "matched": 4480
   },
   {
     "command": "false || echo YES",
-    "payload": null,
     "expected": "YES\n",
-    "matched_dots": 4480,
-    "lit_dots": 43
+    "lit_dots": 43,
+    "matched": 4480
   },
   {
     "command": "set x 7;echo $x",
-    "payload": null,
     "expected": "7\n",
-    "matched_dots": 4480,
-    "lit_dots": 11
+    "lit_dots": 11,
+    "matched": 4480
   },
   {
     "command": "echo \"A;B | C\"",
-    "payload": null,
     "expected": "A;B | C\n",
-    "matched_dots": 4480,
-    "lit_dots": 66
+    "lit_dots": 66,
+    "matched": 4480
   },
   {
     "command": "echo FIRST;echo SECOND",
-    "payload": null,
     "expected": "FIRST\nSECOND\n",
-    "matched_dots": 4480,
-    "lit_dots": 166
+    "lit_dots": 166,
+    "matched": 4480
   },
   {
     "command": "load;exec NATIVE",
-    "payload": "payloads/hello.rfx",
     "expected": "LOADED\nHELLO NATIVE\n",
-    "matched_dots": 4480,
-    "lit_dots": 260
+    "lit_dots": 260,
+    "matched": 4480
   }
 ]

@@ -1,0 +1,6 @@
+Saved script, pipeline checkpoint branching, cancel and resume: 6 remaining renders b'1 1 6\nDONE\n'
+Rerun saved script: 8 renders
+384-byte script: 114 resume renders, 54 outputs
+Independent sorted/unique/translated pipeline: 4 resumes b'X\nB\n'
+Fault during stage leaves prior checkpoint usable
+PASS 169 continuation transactions

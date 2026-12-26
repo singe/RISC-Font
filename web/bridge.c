@@ -6,7 +6,7 @@
 #include FT_FREETYPE_H
 #include FT_MULTIPLE_MASTERS_H
 
-enum { AXES=3811, PIXELS=4480, CHECKPOINT=5504, POINTS=23426, SCREEN_POINTS=17920 };
+enum { AXES=4287, PIXELS=4480, CHECKPOINT=6336, POINTS=24258, SCREEN_POINTS=17920 };
 static FT_Library library;
 static FT_Long font_length;
 static unsigned char font_data[1048576], screen[PIXELS], checkpoint[CHECKPOINT], bitmap[1048576];
@@ -47,13 +47,13 @@ int draw_font(int hint){
   for(int j=1;j<4;j++){FT_Pos y=o->points[i*4+j].y;if(y<lo)lo=y;if(y>hi)hi=y;}
   screen[i]=hi>lo;
  }
- if(hint&&o->points[SCREEN_POINTS].y==173&&o->points[SCREEN_POINTS+1].y==82){
+ if(hint&&o->points[SCREEN_POINTS].y==173&&(o->points[SCREEN_POINTS+1].y==82||o->points[SCREEN_POINTS+1].y==83)){
   for(int i=0;i<CHECKPOINT;i++){
    FT_Pos v=o->points[SCREEN_POINTS+2+i].y;
    if(v<0||v>255){err=-3;goto out;}
    checkpoint[i]=(unsigned char)v;
   }
-  committed=1;
+  committed=(o->points[SCREEN_POINTS+1].y==83)?2:1;
  }
  err=FT_Render_Glyph(face->glyph,FT_RENDER_MODE_NORMAL);if(err)goto out;
  FT_Bitmap *b=&face->glyph->bitmap;

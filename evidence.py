@@ -12,13 +12,13 @@ def main():
     sans=typ('DejaVuSans.ttf',20);bold=typ('DejaVuSans-Bold.ttf',32);mono=typ('DejaVuSansMono.ttf',21);small=typ('DejaVuSans.ttf',17)
     W=1050;bg='#101815';fg='#ddf4e3';muted='#a4bdb0';green='#bcffcd'
     canvas=Image.new('RGB',(W,1390),bg);d=ImageDraw.Draw(canvas)
-    d.text((30,22),'RISC.ttf v0.9',font=bold,fill=fg)
+    d.text((30,22),'RISC.ttf v1.0',font=bold,fill=fg)
     d.text((30,66),'Guest scripting and independent programs • stock TrueType interpreter',font=sans,fill=muted)
     state=None;frames=[];version=None
     def tx(cmd,payload=b'',label=None):
         nonlocal state,version
         out,steps,want=oracle(cmd,payload,state)
-        with Session(ROOT/'RISC-Font-v09.ttf') as f:im,lit,ms,ver,n=f.exchange(cmd,payload,state)
+        with Session(ROOT/'RISC-Font-v10.ttf') as f:im,lit,ms,ver,n=f.exchange(cmd,payload,state)
         assert n==want and lit==expected_pixels(out)
         state=n;version=ver
         if label:frames.append((cmd,label,im,ms))

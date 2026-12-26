@@ -11,7 +11,7 @@ const out=process.argv[2];if(!out)throw Error('Usage: node web/test_native_css.c
   if(i===7)await page.locator('#payloadSelect').selectOption('payloads/hello.rfx');
   await page.locator('#nativeInput').fill(cases[i]);await page.locator('#nativeRun').click();
   await page.waitForFunction(()=>document.querySelector('#nativeStatus').textContent.startsWith('Font loaded'));
-  await page.locator('#nativeglyph').screenshot({path:path.join(out,'native-v09-'+i+'.png')});
+  await page.locator('#nativeglyph').screenshot({path:path.join(out,'native-v10-'+i+'.png')});
   console.log(i,cases[i]);
  }
  await browser.close();server.close();

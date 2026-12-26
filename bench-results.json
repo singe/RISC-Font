@@ -1,59 +1,59 @@
 {
-  "font_sha256": "41777f4cb2e7d937e99077019d1ca869a672dc3a172fa3e6123b361a505ad625",
+  "font_sha256": "c0a442a4dfbcc77f8104fe734d5a97065c7b6839132ca51150eb1017c177eadc",
   "comparisons": [
     {
       "iterations": 100,
       "runtime_steps": 203,
-      "total_guest_steps": 1469,
+      "total_guest_steps": 1514,
       "cached": {
-        "median_ms": 13.355,
-        "min_ms": 6.664,
-        "max_ms": 17.116,
+        "median_ms": 10.176,
+        "min_ms": 8.012,
+        "max_ms": 18.816,
         "runs": 10
       },
       "uncached": {
-        "median_ms": 8.164,
-        "min_ms": 7.28,
-        "max_ms": 14.212,
+        "median_ms": 7.9,
+        "min_ms": 7.66,
+        "max_ms": 13.295,
         "runs": 10
       },
-      "speedup": 0.611
+      "speedup": 0.776
     },
     {
       "iterations": 300,
       "runtime_steps": 603,
-      "total_guest_steps": 1869,
+      "total_guest_steps": 1914,
       "cached": {
-        "median_ms": 8.16,
-        "min_ms": 7.449,
-        "max_ms": 9.894,
+        "median_ms": 10.507,
+        "min_ms": 7.41,
+        "max_ms": 13.627,
         "runs": 10
       },
       "uncached": {
-        "median_ms": 9.971,
-        "min_ms": 9.237,
-        "max_ms": 14.751,
+        "median_ms": 9.447,
+        "min_ms": 9.41,
+        "max_ms": 11.059,
         "runs": 10
       },
-      "speedup": 1.222
+      "speedup": 0.899
     },
     {
       "iterations": 600,
       "runtime_steps": 1203,
-      "total_guest_steps": 2469,
+      "total_guest_steps": 2514,
       "cached": {
-        "median_ms": 9.978,
-        "min_ms": 8.833,
-        "max_ms": 12.609,
+        "median_ms": 8.954,
+        "min_ms": 8.57,
+        "max_ms": 9.779,
         "runs": 10
       },
       "uncached": {
-        "median_ms": 14.032,
-        "min_ms": 12.626,
-        "max_ms": 19.995,
+        "median_ms": 14.359,
+        "min_ms": 12.889,
+        "max_ms": 15.959,
         "runs": 10
       },
-      "speedup": 1.406
+      "speedup": 1.604
     }
   ]
 }

@@ -1,4 +1,4 @@
-"""RISC.ttf v0.9: compiler-generated RV32I guest, stock TT interpreter.
+"""RISC.ttf v1.0: compiler-generated RV32I guest, stock TT interpreter.
 
 ROM instructions are mechanically predecoded at font-build time. Executable RAM
 instructions are fetched and decoded at render time by TrueType bytecode. The VM alone branches,
@@ -17,11 +17,11 @@ from bits import rows
 COLS,ROWS=32,4
 NOUT=COLS*ROWS
 MAX_INPUT=128
-ROM_END=0x2800; EXT_BASE=0x6000; EXT_END=0x7000; RAM_START=0x2800; RAM_END=0x5000
+ROM_END=0x2800; EXT_BASE=0x6000; EXT_END=0x7800; RAM_START=0x2800; RAM_END=0x5000
 INPUT=0x5400; PAYLOAD=0x5600; UART=0x5c00; GATE=0x5c04; DMA=0x5c08; COMMIT=0x5c0c; ACTIVATE=0x5c10; STATE_FLAG=0x5500
 EXEC_BASE=0x2800; EXEC_MAX=1024; PAYLOAD_MAX=16+EXEC_MAX; GROUPS=(PAYLOAD_MAX+6)//7; DYN_BUDGET=1536
-STATE_BASE=0x2c00; STATE_SIZE=0x1580; LEGACY_SIZE=0x900; STATE_GROUPS=(STATE_SIZE+6)//7
-LEGACY_BANK=0x3100; NAMED_BANKS=0x3580; CATALOGUE_END=0x4180
+STATE_BASE=0x2c00; STATE_SIZE=0x18c0; PREV_SIZE=0x1580; LEGACY_SIZE=0x900; STATE_GROUPS=(STATE_SIZE+6)//7
+LEGACY_BANK=0x3100; NAMED_BANKS=0x3580; CATALOGUE_END=0x44c0
 SCREEN_POINTS=NOUT*35*4
 MEM=256; DECODE=24000; STRIDE=8; BITMAP=44500; LUT=45500; MAP=46300; CACHE=46400
 OUT=128
@@ -31,7 +31,7 @@ OPID,D0,D1,D2,D3,F3,F7,OPCODE,EXEC_LEN,DYN_COUNT=range(102,112)
 DYNAMIC_LEN,PACK_PTR,COPY_PTR,CACHE_PTR,CACHE_MISS=range(112,117)
 PACK_BASE,PACK_MAX,STATE_MODE,COMMITTED,EXPORT_PTR=range(117,122)
 COPY_SRC,COPY_DST,BANK_PTR=range(122,125)
-EXT_MEM=48500; EXT_DECODE=52600; SLOT_MAX=60800
+EXT_MEM=48500; EXT_DECODE=51572; SLOT_MAX=63864
 STEP=1; BLOCK=2; CLEAR64=3; PIXEL=4; PAINTCELL=5; BITS=6; SH_ONE=7; DYNDECODE=8; UNPACK=9; COPY4=10; CLEAR_CACHE=11; EXPORT16=12; INIT=13; INIT_ONE=14
 OP_NAMES='ILLEGAL ADD SUB SLL SLT SLTU XOR SRL SRA OR AND LUI AUIPC JAL JALR BEQ BNE BLT BGE BLTU BGEU LB LH LW LBU LHU SB SH SW FENCE EBREAK'.split()
 OPS={name:16+i for i,name in enumerate(OP_NAMES)}
@@ -78,7 +78,7 @@ parser.add_argument('--manifest',type=Path,help='ROM manifest with executable ra
 parser.add_argument('--text-size',type=int)
 parser.add_argument('--budget',type=int,default=4096)
 parser.add_argument('--no-cache',action='store_true',help='benchmark runtime decode without lazy cache')
-parser.add_argument('--output',default='RISC-Font-v09.ttf')
+parser.add_argument('--output',default='RISC-Font-v10.ttf')
 args=parser.parse_args()
 GUEST=Path(args.guest).read_bytes(); BUDGET=args.budget
 assert 0<len(GUEST)<=EXT_END and (len(GUEST)<ROM_END or len(GUEST)>EXT_BASE) and 1<=BUDGET<=8192
@@ -188,14 +188,28 @@ def loadop(n,signed=False):
     if n==1:regions=regions.or_(read(ADR).eq(STATE_FLAG))
     valid=read(ADH).eq(0)
     if n>1:valid=valid.and_(read(ADR).mod(n).eq(0))
-    def body(base=MEM):
-        e.ws(VL,read(base+read(ADR)));e.ws(VH,0)
-        if n>=2:e.ws(VL,read(VL)+read(base+read(ADR)+1).mul(256))
-        if n==4:e.ws(VH,read(base+read(ADR)+2)+read(base+read(ADR)+3).mul(256))
+    def extend():
         if signed and n==1:e.iff(read(VL).ge(128),lambda:(e.ws(VL,read(VL)+65280),e.ws(VH,65535)))
         if signed and n==2:e.iff(read(VL).ge(32768),lambda:e.ws(VH,65535))
         wb()
-    e.iff(valid,lambda:e.iff(read(ADR).lt(RAM_END-n+1),body,lambda:e.iff(regions,body,lambda:e.iff(read(ADR).ge(EXT_BASE).and_(read(ADR).lt(EXT_END-n+1)),lambda:body(EXT_MEM-EXT_BASE),stop))),stop)
+    def body():
+        e.ws(VL,read(MEM+read(ADR)));e.ws(VH,0)
+        if n>=2:e.ws(VL,read(VL)+read(MEM+read(ADR)+1).mul(256))
+        if n==4:e.ws(VH,read(MEM+read(ADR)+2)+read(MEM+read(ADR)+3).mul(256))
+        extend()
+    def wordrom(base,origin):
+        ptr=base+(read(ADR)-origin).q(2)
+        e.ws(VL,read(ptr));e.ws(VH,0)
+        if n==1:
+            e.iff(read(ADR).mod(2).eq(0),lambda:e.ws(VL,read(VL).mod(256)),lambda:e.ws(VL,read(VL).q(256)))
+        if n==4:e.ws(VH,read(ptr+1))
+        extend()
+    def memory():
+        e.iff(read(ADR).lt(RAM_END-n+1),body,
+              lambda:e.iff(regions,body,
+              lambda:e.iff(read(ADR).ge(EXT_BASE).and_(read(ADR).lt(EXT_END-n+1)),lambda:wordrom(EXT_MEM,EXT_BASE),stop)))
+    e.iff(valid,memory,stop)
+
 def uart():
     # newline advances to the beginning of the next row. Outside the display
     # the VM continues (screen output is clipped, not executed by host).
@@ -211,7 +225,7 @@ def storeop(n):
     valid=read(ADR).ge(RAM_START).and_(read(ADR).lt(RAM_END-n+1))
     valid=valid.and_(read(EXEC_LEN).eq(0).or_(read(ADR).lt(EXEC_BASE-n+1)).or_(read(ADR).ge(EXEC_BASE+EXEC_MAX)))
     # Dynamic applications cannot modify installed image banks or metadata.
-    valid=valid.and_(read(PC).lt(ROM_END).or_(read(ADR).lt(LEGACY_BANK-n+1)).or_(read(ADR).ge(CATALOGUE_END)))
+    valid=valid.and_(read(PC).lt(ROM_END).or_(read(PC).ge(EXT_BASE)).or_(read(ADR).lt(LEGACY_BANK-n+1)).or_(read(ADR).ge(CATALOGUE_END)))
     def body():
         e.ws(MEM+read(ADR),read(BL).mod(256))
         if n>=2:e.ws(MEM+read(ADR)+1,read(BL).q(256))
@@ -243,7 +257,7 @@ def storeop(n):
                     valid=valid.and_(count.eq(read(BL)+16))
                 e.iff(valid,copy,stop)
             def control():
-                e.cases(read(ADR),[(GATE,gate),(DMA,lambda:transfer(True)),(ACTIVATE,lambda:transfer(False)),(COMMIT,lambda:e.iff(read(BH).eq(0).and_(read(BL).eq(1)),lambda:e.ws(COMMITTED,1),stop))],stop)
+                e.cases(read(ADR),[(GATE,gate),(DMA,lambda:transfer(True)),(ACTIVATE,lambda:transfer(False)),(COMMIT,lambda:e.iff(read(BH).eq(0).and_(read(BL).ge(1).and_(read(BL).lt(4))),lambda:e.ws(COMMITTED,read(BL)),stop))],stop)
             e.iff(read(ADH).eq(0).and_(read(PC).lt(ROM_END)),control,stop)
         else:stop()
     e.iff(aligned,lambda:e.iff(read(ADR).ge(CATALOGUE_END).and_(read(ADR).lt(RAM_END-n+1)),body,lambda:e.iff(valid,body,notram)),stop)
@@ -328,7 +342,10 @@ def step():
               lambda:e.iff(read(PC).ge(EXT_BASE).and_(read(PC).lt(EXT_END)),
               lambda:e.ws(PTR,EXT_DECODE+(read(PC)-EXT_BASE).mul(2)),stop)))
         def decoded():
-            e.ws(OPID,field(0));e.iff(read(OPID).ge(min(OPS.values())).and_(read(OPID).lt(max(OPS.values())+1)),execute,stop)
+            # Only the generator and the fixed TT decoder can populate these
+            # storage records: zero is the sole non-executable sentinel.
+            # Every nonzero record is one of OPS; ILLEGAL is a trapping FDEF.
+            e.ws(OPID,field(0));e.iff(read(OPID).ne(0),execute,stop)
         e.iff(read(STOP).eq(0),decoded)
     e.iff(read(STOP).eq(0),lambda:e.iff(read(PC).ge(0),aligned,stop))
 def block():e.iff(read(STOP).eq(0),lambda:e.loop(128,STEP))
@@ -344,9 +361,9 @@ def copy4():
 def unpack():
     # Four 14-bit coordinates -> seven arbitrary bytes (little-endian).
     def used():
-        for slot in (D3,D2,D1,D0):e.put(slot,'SWAP','WS')
         # RAM/input were cleared first; skip decoding all-zero packed groups.
         def nonzero():
+            for slot in (D3,D2,D1,D0):e.put(slot,'SWAP','WS')
             # Mask each coordinate to 14 bits, including externally set max axes.
             for slot in (D0,D1,D2,D3):e.ws(slot,read(slot).mod(16384))
             elems=(read(D0).mod(256),read(D0).q(256)+read(D1).mod(4).mul(64),
@@ -357,14 +374,15 @@ def unpack():
             def last():
                 for i,x in enumerate(elems):e.iff((read(PACK_PTR)+i).lt(read(PACK_MAX)),lambda i=i,x=x:e.ws(read(PACK_BASE)+read(PACK_PTR)+i,x))
             e.iff((read(PACK_PTR)+6).lt(read(PACK_MAX)),full,last)
-        e.iff((read(D0)+read(D1)+read(D2)+read(D3)).ne(0),nonzero)
+        e.put('DUP',3,'CINDEX','ADD',4,'CINDEX','ADD',5,'CINDEX','ADD','IF');nonzero();e.put('ELSE','POP','POP','POP','POP','EIF')
     e.iff(read(PACK_PTR).lt(read(DYNAMIC_LEN)),used,lambda:e.put('POP','POP','POP','POP'))
     e.ws(PACK_PTR,read(PACK_PTR)-7)
 def export16():
-    # The state contours start flat at y=0. Only nonzero bytes need movement.
+    # Keep byte on the TT stack, rather than round-tripping through storage.
+    # IF consumes the duplicated nonzero value. Zero bytes leave points flat.
     for i in range(16):
-        e.ws(T0,read(MEM+STATE_BASE+read(EXPORT_PTR)+i))
-        e.iff(read(T0).ne(0),lambda i=i:e.put(SCREEN_POINTS+2+read(EXPORT_PTR)+i,read(T0),'SCFS'))
+        e.put(read(MEM+STATE_BASE+read(EXPORT_PTR)+i),'DUP','IF',
+              SCREEN_POINTS+2+read(EXPORT_PTR)+i,'SWAP','SCFS','ELSE','POP','EIF')
     e.ws(EXPORT_PTR,read(EXPORT_PTR)+16)
 def pixel():
     def light():
@@ -429,8 +447,11 @@ def init_bulk(start,values):
         for _ in range(len(chunk)//16):prep.call(INIT)
         for _ in range(len(chunk)%16):prep.call(INIT_ONE)
         prep.put('POP')
+def packed_words(data):
+    data=data+b'\0'*(len(data)%2)
+    return (int.from_bytes(data[i:i+2],'little') for i in range(0,len(data),2))
 init_bulk(MEM,GUEST[:ROM_END])
-if len(GUEST)>EXT_BASE:init_bulk(EXT_MEM,GUEST[EXT_BASE:])
+if len(GUEST)>EXT_BASE:init_bulk(EXT_MEM,packed_words(GUEST[EXT_BASE:]))
 def init_decode(base,lo,hi):
     recs=[]
     for addr in range(lo,hi,4):
@@ -465,7 +486,7 @@ g.put(T0,'SWAP','WS');g.ws(STATE_MODE,read(T0).eq(1))
 g.put(T0,'SWAP','WS');g.ws(DYNAMIC_LEN,0);g.ws(MEM+STATE_FLAG,0)
 def state_input():
     def present():
-        g.iff(read(T0).eq(STATE_SIZE),lambda:(g.ws(DYNAMIC_LEN,STATE_SIZE),g.ws(MEM+STATE_FLAG,1)),lambda:g.iff(read(T0).eq(LEGACY_SIZE),lambda:(g.ws(DYNAMIC_LEN,LEGACY_SIZE),g.ws(MEM+STATE_FLAG,3)),lambda:g.ws(MEM+STATE_FLAG,2)))
+        g.iff(read(T0).eq(STATE_SIZE),lambda:(g.ws(DYNAMIC_LEN,STATE_SIZE),g.ws(MEM+STATE_FLAG,1)),lambda:g.iff(read(T0).eq(PREV_SIZE),lambda:(g.ws(DYNAMIC_LEN,PREV_SIZE),g.ws(MEM+STATE_FLAG,4)),lambda:g.iff(read(T0).eq(LEGACY_SIZE),lambda:(g.ws(DYNAMIC_LEN,LEGACY_SIZE),g.ws(MEM+STATE_FLAG,3)),lambda:g.ws(MEM+STATE_FLAG,2))))
     g.iff(read(T0).ne(0),present)
 g.iff(read(STATE_MODE).eq(1),state_input)
 g.ws(PACK_BASE,MEM+STATE_BASE);g.ws(PACK_MAX,read(DYNAMIC_LEN))
@@ -501,9 +522,10 @@ g.put(0,'SCANCTRL');g.put(PIX,'MPPEM',327680,'MUL',64000,'DIV','WS');g.ws(CELL,0
 # Two exact-coordinate commit markers, then one y-coordinate per opaque byte.
 # Checkpoint contours are vertical zero-area lines, not visible screen pixels.
 def export_state():
-    g.put(SCREEN_POINTS,173,'SCFS');g.put(SCREEN_POINTS+1,82,'SCFS')
-    g.ws(EXPORT_PTR,0);g.loop(STATE_SIZE//16,EXPORT16)
-g.iff(read(STATE_MODE).eq(1).and_(read(COMMITTED).eq(1)).and_(read(STATUS).eq(1)),export_state)
+    g.put(SCREEN_POINTS,173,'SCFS');g.put(SCREEN_POINTS+1,82+read(COMMITTED).eq(2),'SCFS')
+    g.ws(EXPORT_PTR,0);g.loop(PREV_SIZE//16,EXPORT16)
+    g.iff(read(COMMITTED).ne(3),lambda:g.loop((STATE_SIZE-PREV_SIZE)//16,EXPORT16))
+g.iff(read(STATE_MODE).eq(1).and_(read(COMMITTED).ne(0)).and_(read(STATUS).eq(1)),export_state)
 
 def rect(p,x,y,w=80,h=80):
     p.moveTo((x,y));p.lineTo((x+w,y));p.lineTo((x+w,y+h));p.lineTo((x,y+h));p.closePath()
@@ -550,7 +572,7 @@ for c in range(32,127):
 fb=FontBuilder(1000,isTTF=True)
 fb.setupGlyphOrder(list(glyphs));fb.setupCharacterMap(cmap);fb.setupGlyf(glyphs)
 fb.setupHorizontalMetrics(metrics);fb.setupHorizontalHeader(ascent=3300,descent=-200)
-fb.setupNameTable({'familyName':'RISC Font v09','styleName':'Regular','uniqueFontIdentifier':'RISCFont-v09','fullName':'RISC Font v09','psName':'RISCFont-v09'})
+fb.setupNameTable({'familyName':'RISC Font v10','styleName':'Regular','uniqueFontIdentifier':'RISCFont-v10','fullName':'RISC Font v10','psName':'RISCFont-v10'})
 fb.setupOS2(sTypoAscender=3300,sTypoDescender=-200,usWinAscent=3300,usWinDescent=200)
 fb.setupPost();fb.setupMaxp()
 fb.setupFvar([(f'C{i:03}',0,0,16384,'Input pair') for i in range(MAX_INPUT//2)]+[(f'B{i:03}',0,0,16384,'Packed payload') for i in range(GROUPS*4)]+[('PLEN',0,0,16384,'Payload length')]+[(f'S{i:03X}',0,0,16384,'Checkpoint data') for i in range(STATE_GROUPS*4)]+[('SLEN',0,0,16384,'Checkpoint length'),('SENA',0,0,16384,'Checkpoint enable')],[])
@@ -558,7 +580,7 @@ fb.setupGvar({})
 for tag,em in [('fpgm',e),('prep',prep)]:
     t=newTable(tag);t.program=em.program();fb.font[tag]=t
 maxp=fb.font['maxp'];maxp.maxStorage=SLOT_MAX;maxp.maxFunctionDefs=max(OPS.values())+1
-maxp.maxStackElements=4096;maxp.maxZones=2;maxp.maxTwilightPoints=0;maxp.maxInstructionDefs=0;maxp.maxSizeOfInstructions=len(g.code)
+maxp.maxStackElements=4608;maxp.maxZones=2;maxp.maxTwilightPoints=0;maxp.maxInstructionDefs=0;maxp.maxSizeOfInstructions=len(g.code)
 fb.font.recalcTimestamp=False
 fb.font['head'].created=fb.font['head'].modified=3860000000
 fb.save(args.output)
