@@ -1,0 +1,6 @@
+$echo abc def | grep bc; 104 23782 'ABC DEF'
+$echo acb def | grep bc; 101 13630 ''
+$echo abc def | grep bc; 104 23782 'ABC DEF'
+$echo abc def | grep bd; 98 3478 ''
+$echo abc def | grep bc; 104 23782 'ABC DEF'
+$echo abc def | grep bj; 104 23782 'ABC DEF'
