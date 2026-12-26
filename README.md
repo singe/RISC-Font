@@ -1,5 +1,7 @@
 # RISC Font | Editor experiments
 
+**v1.6 Déjà Vu** — [automatic writer selection, independent reader checks and the 100-command experiment](dejavu/README.md). This research build can still display a previous result.
+
 Start with [Twilight](twilight/README.md) for the font-only experiment. The original shell terminal is still in demo.html. These experiments use separate fonts. Select the matching font and instructions for each one.
 
 | Git tag | What to try |

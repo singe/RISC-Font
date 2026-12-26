@@ -12,7 +12,7 @@ here=Path(__file__).resolve().parent
 sys.path.insert(0,str(here.parent))
 from ttasm import Emitter,Expr,read
 
-T,P,B,H=24,12,11,211
+T,P,B,H=24,12,16,59
 stride=T+P+1
 alphabet=''.join(chr(i) for i in range(32,127) if chr(i) not in ';|')
 base=TTFont(here.parent/'editor/RISC-Font-v1.4.ttf')
@@ -104,7 +104,7 @@ fb.setupNameTable(dict(familyName='RISC Font Deja Vu',styleName='Regular',
     fullName='RISC Font Deja Vu Regular',uniqueFontIdentifier='RISCFontDejaVu-v16',
     psName='RISCFontDejaVu-Regular',version='Version 1.600'))
 fb.setupOS2(sTypoAscender=900,sTypoDescender=-200,usWinAscent=900,usWinDescent=200)
-fb.setupPost()
+fb.setupPost(keepGlyphNames=False)
 fb.setupMaxp()
 f=fb.font
 f['prep']=base['prep']
@@ -158,7 +158,8 @@ finish=single([end],[hashes[0]])
 chain([rule([raw]*i+[states[0]],end,[],finish) for i in range(10,T+P+9)])
 # Independent fingerprints. Prefix walks forward, semicolon walks backward.
 steps={}
-for symbols,modulus,multiplier,reverse in [(states,B,3,False),(hashes,H,17,True)]:
+PERM=[6,11,0,4,13,3,15,8,9,1,10,12,5,14,2,7]
+for symbols,modulus,multiplier,reverse in [(states,B,5,False),(hashes,H,17,True)]:
     if reverse:
         for i in range(T+P+8):
             for scale in (10,1):
@@ -175,11 +176,11 @@ for symbols,modulus,multiplier,reverse in [(states,B,3,False),(hashes,H,17,True)
                 chain([rule([raw]*i+[group],symbols,[],idx) for group,idx in transitions])
         continue
     transitions=[]
-    for j in range(min(modulus,127)):
+    for j in range(modulus):
         group=seq(''.join(c for c in alphabet+'|' if ord(c)%modulus==j))
         if j==32%modulus:group.append(sep)
         if group:
-            idx=single(symbols,[symbols[(multiplier*k+j)%modulus] for k in range(modulus)])
+            idx=single(symbols,[symbols[PERM[k]^j] for k in range(modulus)])
             transitions.append((group,idx))
     for i in range(T+P+8):
         ctx=[raw]*i
@@ -202,9 +203,5 @@ f.recalcTimestamp=False
 f['head'].fontRevision=1.6
 f['head'].created=f['head'].modified=base['head'].created
 path=here/'DejaVu16.ttf'
-print("packing",flush=True)
-from io import BytesIO
-f.getTableData("GSUB")
-print("GSUB ready",flush=True)
 fb.save(path)
 print(len(glyphs),'glyphs,',path.stat().st_size,'bytes',len(lookups),'lookups')
