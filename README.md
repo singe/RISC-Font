@@ -1,6 +1,18 @@
-**v1.5 Twilight** — [variable-length echo and grep in a stock Qt widget](twilight/README.md). Use a fresh prefix per command.
+# RISC Font | Editor experiments
 
-**Track A v1.4** — [standalone editor font and testing instructions](editor/README.md). The main terminal below remains v1.0.
+Start with [Twilight](twilight/README.md) for the font-only experiment. The original shell terminal is still in demo.html. These experiments use separate fonts. Select the matching font and instructions for each one.
+
+| Git tag | What to try |
+|---|---|
+| v1.1 | Ten fixed Fibonacci commands |
+| v1.2 | A catalogue of 488 command spellings |
+| v1.3 | Per-character echo and a separate Qt input bridge |
+| v1.4 | [Composite glyphs and echo through wc](editor/README.md) |
+| v1.4-twilight-probe | [Fixed-length experiment and stale cache control](twilight-probe/README.md) |
+| v1.5-twilight | [Variable-length echo through grep with GSUB and hinting](twilight/README.md) |
+| v1.5-wasm | [Whole-buffer shaper using the optional Wasm table](shaper/README.md) |
+
+Both v1.5 builds descend directly from v1.4. The main branch retains both trees. Use a separate worktree to try an older build, for example `git worktree add --detach ../fib v1.1`. See [checkpoint verification](docs/EDITOR-HISTORY.md).
 
 # RISC.ttf v1.0 — a scriptable RISC-V shell in a TrueType font
 
