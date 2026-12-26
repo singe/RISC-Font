@@ -1,0 +1,22 @@
+# Local Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
+node_modules/
+
+# Local compilation intermediates (released ELF/RFX4/TTF/WASM stay tracked)
+*.o
+/web/objects/
+/reference
+
+# Fresh test outputs; the original release results are under evidence/
+/*-results.json
+/results.json
+/*-log.txt
+/compiler.txt
+/render-output.png
+/execution-evidence.png
+/test-state.png

@@ -1,0 +1,11 @@
+# Keep versioned runnable artifacts; avoid nonsensical line diffs.
+*.ttf binary
+*.elf binary
+*.bin binary
+*.rfx binary
+*.wasm binary
+*.png binary
+*.o binary
+# The standalone page embeds large base64 assets. Review web/page.template.html instead.
+demo.html -diff linguist-generated=true
+# Documentation, firmware and the font generator retain normal text diffs.
