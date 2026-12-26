@@ -11,11 +11,12 @@ def u(n):return n&0xffffffff
 def s(n):return n-2**32 if n&0x80000000 else n
 def li(r,n):return f'li {r}, {s(u(n))}'
 class Test:
- def __init__(self,name):self.name=name;self.lines=['.section .text.start,"ax"','.globl _start','_start:','li t4,0x4100'];self.labels=[];self.cases=[]
+ def __init__(self,name):self.name=name;self.lines=['.section .text.start,"ax"','.globl _start','_start:','li t4,0x4400'];self.labels=[];self.cases=[];self.blocks=[]
  def add(self,desc,asm,expected=None):
     k=len(self.cases);assert k<90
-    self.cases.append(desc);self.lines += [li('a2',33+k)]+asm
-    if expected is not None:self.lines += [li('t5',expected),'bne t2,t5,fail']
+    self.cases.append(desc);block=[li('a2',33+k)]+asm
+    if expected is not None:block += [li('t5',expected),'bne t2,t5,fail']
+    self.lines += block;self.blocks.append(block)
  def finish(self):
     def printstr(txt):
       return [i for c in txt for i in [li('t0',ord(c)),'sb t0,0(t4)']]
@@ -52,12 +53,12 @@ def shifts():
  return t
 def mem_cases():
  t=Test('memory')
- t.add('SW+LW roundtrip',['li t0,0x1000',li('t1',0x80ff7f01),'sw t1,0(t0)','lw t2,0(t0)'],0x80ff7f01)
+ t.add('SW+LW roundtrip',['li t0,0x1800',li('t1',0x80ff7f01),'sw t1,0(t0)','lw t2,0(t0)'],0x80ff7f01)
  for name,idx,val in [('lb',0,1),('lb',1,127),('lb',2,-1),('lb',3,-128),('lbu',2,255),('lbu',3,128),('lh',0,0x7f01),('lh',2,0xffff80ff),('lhu',2,0x80ff)]:
-   t.add(f'{name} {idx}',['li t0,0x1000',f'{name} t2,{idx}(t0)'],val)
- t.add('SB narrow store',['li t0,0x1000',li('t1',0x12345678),'sb t1,1(t0)','lw t2,0(t0)'],0x80ff7801)
- t.add('SH narrow store',['li t0,0x1000',li('t1',0xabcd1234),'sh t1,2(t0)','lw t2,0(t0)'],0x12347801)
- t.add('zeroed high RAM',['li t0,0x2ffc','lw t2,0(t0)'],0)
+   t.add(f'{name} {idx}',['li t0,0x1800',f'{name} t2,{idx}(t0)'],val)
+ t.add('SB narrow store',['li t0,0x1800',li('t1',0x12345678),'sb t1,1(t0)','lw t2,0(t0)'],0x80ff7801)
+ t.add('SH narrow store',['li t0,0x1800',li('t1',0xabcd1234),'sh t1,2(t0)','lw t2,0(t0)'],0x12347801)
+ t.add('zeroed high RAM',['li t0,0x37fc','lw t2,0(t0)'],0)
  return t
 def control():
  t=Test('control')
@@ -79,7 +80,7 @@ if __name__=='__main__':
     asm=d/'probe.S';asm.write_text(t.finish())
     subprocess.run([cc,'--target=riscv32-unknown-elf','-march=rv32i','-mabi=ilp32','-c',str(asm),'-o',str(d/'probe.o')],check=True)
     subprocess.run([ld,'--no-relax','-T','link.ld','--oformat=binary','-o',str(d/'probe.bin'),str(d/'probe.o')],check=True)
-    b=d/'probe.bin';f=d/'probe.ttf';build(b,b.stat().st_size,4096,f)
+    b=d/'probe.bin';f=d/'probe.ttf';build(b,b.stat().st_size,3072,f)
     try:
         r=trial('',font=f,guest=b,expected=b'PASS')
     except Exception:

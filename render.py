@@ -35,7 +35,7 @@ def check(code):
  if code:raise RuntimeError(f'FreeType error {code:#x}')
 class Session:
  """A real FreeType face, reused to test deterministic transcript rendering."""
- def __init__(self,font='RISC-Font-v03.ttf',px=40):
+ def __init__(self,font='RISC-Font-v04.ttf',px=40):
   self.lib=P();self.face=P();check(init(C.byref(self.lib)))
   try:
    check(newface(self.lib,str(Path(font)).encode(),0,C.byref(self.face)))
@@ -49,12 +49,14 @@ class Session:
   if self.lib:donelib(self.lib);self.lib=P()
  def __enter__(self):return self
  def __exit__(self,*args):self.close()
- def draw(self,command,hint=True):
+ def draw(self,command,hint=True,payload=b""):
   raw=command.encode('ascii')
   if len(raw)>64 or b"\0" in raw:raise ValueError('transcript must be at most 64 ASCII bytes and contain no NUL')
   raw=raw.ljust(64,b'\0')
-  coords=(C.c_long*32)(*[(raw[i]*128+raw[i+1])*65536 for i in range(0,64,2)])
-  check(var(self.face,32,coords))
+  if len(payload)>208:raise ValueError('payload exceeds 208 bytes')
+  values=[raw[i]*128+raw[i+1] for i in range(0,64,2)]+[len(payload)]+list(payload.ljust(208,b'\0'))
+  coords=(C.c_long*len(values))(*(v*65536 for v in values))
+  check(var(self.face,len(values),coords))
   t=time.perf_counter();check(load(self.face,0xe000,128 | (0 if hint else 2)));ms=(time.perf_counter()-t)*1000
   rec=C.cast(self.face,C.POINTER(FaceRec)).contents
   slot=C.cast(rec.glyph,C.POINTER(Slot)).contents
@@ -67,17 +69,18 @@ class Session:
   im=Image.frombytes('L',(bm.width,bm.rows),rawpixels)
   return im,lit,ms,self.version
 
-def run(command,font='RISC-Font-v03.ttf',hint=True,px=40):
- with Session(font,px) as session:return session.draw(command,hint)
+def run(command,font='RISC-Font-v04.ttf',hint=True,px=40,payload=b''):
+ with Session(font,px) as session:return session.draw(command,hint,payload)
 if __name__=='__main__':
  import argparse
  parser=argparse.ArgumentParser()
  parser.add_argument('command',nargs='?',default='programs;run fib 8')
- parser.add_argument('--font',default='RISC-Font-v03.ttf')
+ parser.add_argument('--font',default='RISC-Font-v04.ttf')
  parser.add_argument('--out',default='render-output.png')
+ parser.add_argument('--payload',type=Path,help='raw RFX image, passed as bytes without host decoding')
  parser.add_argument('--no-hint',action='store_true')
  args=parser.parse_args()
- im,lit,ms,ver=run(args.command,font=args.font,hint=not args.no_hint)
+ im,lit,ms,ver=run(args.command,font=args.font,hint=not args.no_hint,payload=args.payload.read_bytes() if args.payload else b"")
  print(f'FreeType {ver} | {ms:.2f}ms | {sum(lit)}/{len(lit)} lit pixels')
  for y in range(4):
   for r in range(7):

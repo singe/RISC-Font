@@ -16,13 +16,15 @@ def expected_pixels(out):
 def visible(lit):
     inv={tuple(bool(r&(1<<(4-k))) for r in rows(i) for k in range(5)):chr(i).upper() for i in map(ord,PAT)}
     return [''.join(inv.get(tuple(lit[(row*COLS+x)*35:(row*COLS+x+1)*35]),'?') for x in range(COLS)).rstrip() for row in range(ROWS)]
-def native(c,guest='rom.bin'):
-    p=subprocess.run([str(ROOT/'reference'),c,str(guest)],capture_output=True,check=True)
+def native(c,guest='rom.bin',payload=b''):
+    with tempfile.NamedTemporaryFile() as f:
+        f.write(payload);f.flush()
+        p=subprocess.run([str(ROOT/'reference'),c,str(guest),f.name],capture_output=True,check=True)
     return p.stdout,int(p.stderr.decode().strip().split('=')[-1])
-def trial(command,font='RISC-Font-v03.ttf',guest='rom.bin',expected=None):
-    out,steps=native(command,guest)
+def trial(command,font='RISC-Font-v04.ttf',guest='rom.bin',expected=None,payload=b''):
+    out,steps=native(command,guest,payload)
     if expected is not None:assert out==expected,(command,out,expected)
-    im,lit,ms,ft=run(command,font=font)
+    im,lit,ms,ft=run(command,font=font,payload=payload)
     assert lit==expected_pixels(out),(command,out,visible(lit))
     return dict(command=command,reference=out.decode(),guest_steps=steps,render_ms=round(ms,3),freetype=ft)
 cases=[
@@ -40,7 +42,7 @@ cases=[
 ('write a HI;write a NEW;cat a',b'NEW\n'),
 ('write a HI;rm a;write b BYE;ls;cat b',b'b\nBYE\n'),
 ('cat missing',b'ERR\n'),('bogus',b'ERR\n'),
-('help',b'ECHO SUM SET GET WRITE CAT LS RM\nPROGRAMS RUN STATUS\n'),
+('help',b'ECHO SUM SET GET WRITE CAT LS RM\nPROGRAMS RUN STATUS LOAD EXEC\n'),
 ('echo '+'A'*59,b'A'*59+b'\n'),
 ('set toolongname YES;get x',b'ERR\nERR\n'),
 ('write a '+('Q'*24),b'ERR\n'),
@@ -56,6 +58,8 @@ cases=[
 ('run wc missing;status',b'ERR\n1\n'),
 ('run missing;status',b'NO APP\n127\n'),
 ('run;status',b'NO APP\n127\n'),
+('load;status',b'BAD IMAGE\n2\n'),
+('exec;status',b'NO IMAGE\n127\n'),
 ('run fib 3;echo BACK;run calc 2+3;status',b'0 1 1\nBACK\n5\n0\n'),
 ('write a HI;run cp a b;cat b;ls;status',b'HI\na b\n0\n'),
 ('run cp a b;status',b'ERR\n1\n'),
@@ -71,7 +75,7 @@ def benchmark():
     stats=[]
     with tempfile.TemporaryDirectory() as d:
         p=Path(d);b=p/'loop.bin';b.write_bytes(struct.pack('<I',0x00000063)) # BEQ x0,x0,0
-        for budget in [128,512,1024,2048,4096,8192]:
+        for budget in [128,512,1024,2048,3072,3840,4096,8192]:
             f=p/'loop.ttf';build(b,4,budget,f)
             try:
                 times=[]

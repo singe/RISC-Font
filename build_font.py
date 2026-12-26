@@ -1,7 +1,7 @@
-"""RISC.ttf v0.3: compiler-generated RV32I guest, stock TT interpreter.
+"""RISC.ttf v0.4: compiler-generated RV32I guest, stock TT interpreter.
 
-Immutable instructions are mechanically predecoded at font-build time. The guest
-binary remains mapped as ROM for reads. At render time the VM alone branches,
+ROM instructions are mechanically predecoded at font-build time. Executable RAM
+instructions are fetched and decoded at render time by TrueType bytecode. The VM alone branches,
 updates registers and memory, and operates the virtual UART. No shell parsing,
 guest execution, or output computation happens in the font builder or renderer.
 """
@@ -17,14 +17,16 @@ from bits import rows
 COLS,ROWS=32,4
 NOUT=COLS*ROWS
 MAX_INPUT=64
-ROM_END=0x1000; RAM_START=0x1000; RAM_END=0x3000
-INPUT=0x4000; UART=0x4100
-MEM=256; DECODE=17000; STRIDE=7; BITMAP=24200; LUT=25200
+ROM_END=0x1800; RAM_START=0x1800; RAM_END=0x3800
+INPUT=0x4000; PAYLOAD=0x4200; UART=0x4400; GATE=0x4404
+EXEC_BASE=0x2800; EXEC_MAX=192; PAYLOAD_MAX=16+EXEC_MAX; DYN_BUDGET=1024
+MEM=256; DECODE=18000; STRIDE=7; BITMAP=29000; LUT=30000; MAP=30800
 OUT=128
 # Two 16-bit limbs per 32-bit register. 0..31 low, 32..63 high.
 PC,STOP,STATUS,CYCLES,NEXT,PTR,RD,R1,R2,IL,IH,OFF,AL,AH,BL,BH,VL,VH,ADR,ADH,T0,T1,T2,MODE,BITBASE,BITA,BITB,BITRES,BITMUL,CURSOR,CELL,ROWIDX,PIX,POINT,CHAR,ROWVAL,CLEARPTR,SHIFT=range(64,102)
-SLOT_MAX=26000
-STEP=1; BLOCK=2; CLEAR64=3; PIXEL=4; PAINTCELL=5; BITS=6; SH_ONE=7
+OPID,D0,D1,D2,D3,F3,F7,OPCODE,EXEC_LEN,DYN_COUNT=range(102,112)
+SLOT_MAX=31000
+STEP=1; BLOCK=2; CLEAR64=3; PIXEL=4; PAINTCELL=5; BITS=6; SH_ONE=7; DYNDECODE=8
 OP_NAMES='ILLEGAL ADD SUB SLL SLT SLTU XOR SRL SRA OR AND LUI AUIPC JAL JALR BEQ BNE BLT BGE BLTU BGEU LB LH LW LBU LHU SB SH SW FENCE EBREAK'.split()
 OPS={name:16+i for i,name in enumerate(OP_NAMES)}
 F3_ALU={0:'ADD',1:'SLL',2:'SLT',3:'SLTU',4:'XOR',5:'SRL',6:'OR',7:'AND'}
@@ -68,8 +70,8 @@ parser=argparse.ArgumentParser()
 parser.add_argument('--guest',default='rom.bin');parser.add_argument('--elf',default='shell.elf')
 parser.add_argument('--manifest',type=Path,help='ROM manifest with executable ranges (default rom-manifest.json for shipped ROM)')
 parser.add_argument('--text-size',type=int)
-parser.add_argument('--budget',type=int,default=4096)
-parser.add_argument('--output',default='RISC-Font-v03.ttf')
+parser.add_argument('--budget',type=int,default=3072)
+parser.add_argument('--output',default='RISC-Font-v04.ttf')
 args=parser.parse_args()
 GUEST=Path(args.guest).read_bytes(); BUDGET=args.budget
 assert 0<len(GUEST)<ROM_END and 1<=BUDGET<=8192
@@ -155,7 +157,7 @@ def branch(cond):
 def loadop(n,signed=False):
     address()
     valid=(read(ADH).eq(0).and_(
-        read(ADR).lt(ROM_END-n+1).or_(read(ADR).ge(RAM_START).and_(read(ADR).lt(RAM_END-n+1))).or_(read(ADR).ge(INPUT).and_(read(ADR).lt(INPUT+MAX_INPUT+2-n)))))
+        read(ADR).lt(ROM_END-n+1).or_(read(ADR).ge(RAM_START).and_(read(ADR).lt(RAM_END-n+1))).or_(read(ADR).ge(INPUT).and_(read(ADR).lt(INPUT+MAX_INPUT+2-n))).or_(read(ADR).ge(PAYLOAD).and_(read(ADR).lt(PAYLOAD+4+PAYLOAD_MAX-n+1)))))
     if n>1:valid=valid.and_(read(ADR).mod(n).eq(0))
     def body():
         e.ws(VL,read(MEM+read(ADR)));e.ws(VH,0)
@@ -176,6 +178,9 @@ def uart():
 def storeop(n):
     address()
     valid=read(ADH).eq(0).and_(read(ADR).ge(RAM_START)).and_(read(ADR).lt(RAM_END-n+1))
+    # The entire payload window is writable while unsealed, read-only while
+    # executable. This is a bounded guest mechanism, not process isolation.
+    valid=valid.and_(read(EXEC_LEN).eq(0).or_(read(ADR).lt(EXEC_BASE-n+1)).or_(read(ADR).ge(EXEC_BASE+EXEC_MAX)))
     if n>1:valid=valid.and_(read(ADR).mod(n).eq(0))
     def body():
         e.ws(MEM+read(ADR),read(BL).mod(256))
@@ -184,23 +189,90 @@ def storeop(n):
             e.ws(MEM+read(ADR)+2,read(BH).mod(256));e.ws(MEM+read(ADR)+3,read(BH).q(256))
     def notram():
         if n==1:e.iff(read(ADH).eq(0).and_(read(ADR).eq(UART)),uart,stop)
+        elif n==4:
+            def gate():
+                e.iff(read(BH).eq(0).and_(read(BL).lt(EXEC_MAX+1)).and_(read(BL).mod(4).eq(0)),
+                      lambda:e.ws(EXEC_LEN,read(BL)),stop)
+            e.iff(read(ADH).eq(0).and_(read(ADR).eq(GATE)).and_(read(PC).lt(ROM_END)),gate,stop)
         else:stop()
     e.iff(valid,body,notram)
+# Runtime decoder. Fetch four *guest RAM bytes*, extract instruction fields
+# with standard TT integer arithmetic, and dispatch only fixed FDEF handlers.
+# No mutable decode table or host-side interpretation of supplied payloads.
+def dyn_decode():
+    for i,slot in enumerate((D0,D1,D2,D3)):
+        e.ws(slot,read(MEM+read(PC)+i))
+    e.ws(OPCODE,read(D0).mod(128))
+    e.ws(RD,read(D0).q(128)+read(D1).mod(16).mul(2))
+    e.ws(F3,read(D1).q(16).mod(8))
+    e.ws(R1,read(D1).q(128)+read(D2).mod(16).mul(2))
+    e.ws(R2,read(D2).q(16)+read(D3).mod(2).mul(16))
+    e.ws(F7,read(D3).q(2))
+    e.ws(OPID,OPS['ILLEGAL']);e.ws(IL,0);e.ws(IH,0);e.ws(MODE,0)
+    def op(name):e.ws(OPID,OPS[name])
+    def table(n):e.ws(OPID,read(MAP+n*8+read(F3)))
+    def sign(bits):
+        e.iff(read(IL).ge(1<<(bits-1)),lambda:(e.ws(IL,read(IL)+65536-(1<<bits)),e.ws(IH,65535)))
+    def itype():
+        e.ws(IL,read(D2).q(16)+read(D3).mul(16));sign(12)
+    def alu_imm():
+        e.ws(MODE,1);table(0)
+        def shiftimm():
+            e.ws(IL,read(R2))
+            e.iff(read(F7).eq(32).and_(read(F3).eq(5)),lambda:op('SRA'),
+                  lambda:e.iff(read(F7).ne(0),lambda:op('ILLEGAL')))
+        e.iff(read(F3).eq(1).or_(read(F3).eq(5)),shiftimm,itype)
+    def alu_reg():
+        table(0)
+        def alt():
+            e.cases(read(F3),[(0,lambda:op('SUB')),(5,lambda:op('SRA'))],lambda:op('ILLEGAL'))
+        e.iff(read(F7).eq(32),alt,lambda:e.iff(read(F7).ne(0),lambda:op('ILLEGAL')))
+    def upper(name):
+        op(name);e.ws(IL,read(D1).q(16).mul(4096));e.ws(IH,read(D2)+read(D3).mul(256))
+    def jtype():
+        op('JAL')
+        e.ws(IL,read(D1).q(16).mul(4096)+read(D2).q(4*4).mod(2).mul(2048)
+             +read(D2).q(32).mul(2)+read(D3).mod(128).mul(16))
+        e.ws(IH,read(D2).mod(16)+read(D3).q(128).mul(16))
+        e.iff(read(IH).ge(16),lambda:e.ws(IH,read(IH)+65504))
+    def jalrtype():e.iff(read(F3).eq(0),lambda:(op('JALR'),itype()))
+    def btype():
+        table(1)
+        e.ws(IL,read(D0).q(128).mul(2048)+read(D1).mod(16).mul(2)
+             +read(F7).mod(64).mul(32)+read(D3).q(128).mul(4096));sign(13)
+    def loads():table(2);itype()
+    def stores():
+        table(3);e.ws(IL,read(RD)+read(F7).mul(32));sign(12)
+    def fence():e.iff(read(F3).eq(0),lambda:op('FENCE'))
+    def system():
+        e.iff(read(D0).eq(0x73).and_(read(D1).eq(0)).and_(read(D2).eq(0x10)).and_(read(D3).eq(0)),lambda:op('EBREAK'))
+    e.cases(read(OPCODE),[(0x13,alu_imm),(0x33,alu_reg),(0x37,lambda:upper('LUI')),
+      (0x17,lambda:upper('AUIPC')),(0x6f,jtype),(0x67,jalrtype),(0x63,btype),
+      (3,loads),(35,stores),(15,fence),(0x73,system)],lambda:None)
+
+def execute():
+    e.ws(CYCLES,read(CYCLES)+1)
+    e.ws(AL,read(read(R1)));e.ws(AH,read(32+read(R1)))
+    def imm():e.ws(BL,read(IL));e.ws(BH,read(IH))
+    def reg():e.ws(BL,read(read(R2)));e.ws(BH,read(32+read(R2)))
+    e.iff(read(MODE).eq(1),imm,reg)
+    e.ws(NEXT,read(PC)+4)
+    e.call(read(OPID))
+    e.ws(PC,read(NEXT))
+
 def step():
-    def execute():
-        e.ws(CYCLES,read(CYCLES)+1)
-        for i,s in [(1,RD),(2,R1),(3,R2),(4,IL),(5,IH),(6,MODE)]:e.ws(s,read(read(PTR)+i))
-        e.ws(AL,read(read(R1)));e.ws(AH,read(32+read(R1)))
-        def imm():e.ws(BL,read(IL));e.ws(BH,read(IH))
-        def reg():e.ws(BL,read(read(R2)));e.ws(BH,read(32+read(R2)))
-        e.iff(read(MODE).eq(1),imm,reg)
-        e.ws(NEXT,read(PC)+4)
-        e.call(read(read(PTR))) # dispatch only to statically decoded opcode handler
-        e.ws(PC,read(NEXT))
-    def valid():
+    def rom():
         e.ws(PTR,DECODE+read(PC).q(4).mul(STRIDE))
-        e.iff(read(read(PTR)).ge(min(OPS.values())).and_(read(read(PTR)).lt(max(OPS.values())+1)),execute,stop)
-    e.iff(read(STOP).eq(0),lambda:e.iff(read(PC).ge(0).and_(read(PC).lt(ROM_END)).and_(read(PC).mod(4).eq(0)),valid,stop))
+        e.ws(OPID,read(read(PTR)))
+        for i,s in [(1,RD),(2,R1),(3,R2),(4,IL),(5,IH),(6,MODE)]:e.ws(s,read(read(PTR)+i))
+    def ram():
+        def fetch():
+            e.iff(read(DYN_COUNT).lt(DYN_BUDGET),lambda:(e.ws(DYN_COUNT,read(DYN_COUNT)+1),e.call(DYNDECODE)),lambda:stop(3))
+        e.iff(read(PC).ge(EXEC_BASE).and_((read(PC)+4).lt(EXEC_BASE+read(EXEC_LEN)+1)),fetch,stop)
+    def aligned():
+        e.iff(read(PC).lt(ROM_END),rom,ram)
+        e.iff(read(STOP).eq(0),lambda:e.iff(read(OPID).ge(min(OPS.values())).and_(read(OPID).lt(max(OPS.values())+1)),execute,stop))
+    e.iff(read(STOP).eq(0),lambda:e.iff(read(PC).ge(0).and_(read(PC).mod(4).eq(0)),aligned,stop))
 def block():e.iff(read(STOP).eq(0),lambda:e.loop(128,STEP))
 def clear64():
     for i in range(64):e.ws(read(CLEARPTR)+i,0)
@@ -219,7 +291,7 @@ def paintcell():
         for col in range(5):e.call(PIXEL)
     e.ws(CELL,read(CELL)+1)
 
-for n,func in [(STEP,step),(BLOCK,block),(CLEAR64,clear64),(PIXEL,pixel),(PAINTCELL,paintcell),(BITS,bit_chunk),(SH_ONE,shift_one)]:
+for n,func in [(STEP,step),(BLOCK,block),(CLEAR64,clear64),(PIXEL,pixel),(PAINTCELL,paintcell),(BITS,bit_chunk),(SH_ONE,shift_one),(DYNDECODE,dyn_decode)]:
     e.fdef(n,func)
 funcs={'ILLEGAL':stop,'ADD':add,'SUB':sub,'SLL':lambda:shift(0),'SLT':lambda:cmp(slt),'SLTU':lambda:cmp(ult),'XOR':lambda:bitop(1),
 'SRL':lambda:shift(1),'SRA':lambda:shift(2),'OR':lambda:bitop(2),'AND':lambda:bitop(0),'LUI':lui,'AUIPC':auipc,'JAL':jal,'JALR':jalr,
@@ -243,12 +315,24 @@ for j,fn in enumerate([lambda a,b:a&b,lambda a,b:a^b,lambda a,b:a|b]):
     for a in range(16):
         for b in range(16):prep.ws(LUT+j*256+a*16+b,fn(a,b))
 
+maps=[F3_ALU,{0:'BEQ',1:'BNE',4:'BLT',5:'BGE',6:'BLTU',7:'BGEU'},
+      {0:'LB',1:'LH',2:'LW',4:'LBU',5:'LHU'},{0:'SB',1:'SH',2:'SW'}]
+for i,m in enumerate(maps):
+    for j in range(8):prep.ws(MAP+i*8+j,OPS[m.get(j,'ILLEGAL')])
 g=Emitter()
 for i in range(128+NOUT):g.ws(i,0)
 g.ws(CLEARPTR,MEM+RAM_START);g.loop((RAM_END-RAM_START)//64,CLEAR64)
 # 32 normalized F2DOT14 coordinates, each containing two seven-bit ASCII bytes.
 # Axes have range 0..16384, so packed coordinate is literally the 14-bit integer.
 g.code.append(0x91)
+# Payload axes follow command axes: one length and one coordinate per raw byte.
+for i in reversed(range(PAYLOAD_MAX)):
+    g.put(T0,'SWAP','WS')
+    g.ws(MEM+PAYLOAD+4+i,read(T0).mod(256))
+g.put(T0,'SWAP','WS')
+g.ws(MEM+PAYLOAD,0)
+g.iff(read(T0).lt(PAYLOAD_MAX+1),lambda:g.ws(MEM+PAYLOAD,read(T0)))
+for i in range(1,4):g.ws(MEM+PAYLOAD+i,0)
 for i in reversed(range(MAX_INPUT//2)):
     g.put(T0,'SWAP','WS')
     g.ws(T1,read(T0).q(128))
@@ -303,14 +387,14 @@ for c in range(32,127):
 fb=FontBuilder(1000,isTTF=True)
 fb.setupGlyphOrder(list(glyphs));fb.setupCharacterMap(cmap);fb.setupGlyf(glyphs)
 fb.setupHorizontalMetrics(metrics);fb.setupHorizontalHeader(ascent=3300,descent=-200)
-fb.setupNameTable({'familyName':'RISC Font v03','styleName':'Regular','uniqueFontIdentifier':'RISCFont-v03','fullName':'RISC Font v03','psName':'RISCFont-v03'})
+fb.setupNameTable({'familyName':'RISC Font v04','styleName':'Regular','uniqueFontIdentifier':'RISCFont-v04','fullName':'RISC Font v04','psName':'RISCFont-v04'})
 fb.setupOS2(sTypoAscender=3300,sTypoDescender=-200,usWinAscent=3300,usWinDescent=200)
 fb.setupPost();fb.setupMaxp()
-fb.setupFvar([(f'C{i:03}',0,0,16384,f'Input pair {i}') for i in range(MAX_INPUT//2)],[])
+fb.setupFvar([(f'C{i:03}',0,0,16384,f'Input pair {i}') for i in range(MAX_INPUT//2)]+[('PLEN',0,0,16384,'Payload length')]+[(f'B{i:03}',0,0,16384,f'Payload byte {i}') for i in range(PAYLOAD_MAX)],[])
 fb.setupGvar({})
 for tag,em in [('fpgm',e),('prep',prep)]:
     t=newTable(tag);t.program=em.program();fb.font[tag]=t
 maxp=fb.font['maxp'];maxp.maxStorage=SLOT_MAX;maxp.maxFunctionDefs=max(OPS.values())+1
-maxp.maxStackElements=256;maxp.maxZones=2;maxp.maxTwilightPoints=0;maxp.maxInstructionDefs=0;maxp.maxSizeOfInstructions=len(g.code)
+maxp.maxStackElements=512;maxp.maxZones=2;maxp.maxTwilightPoints=0;maxp.maxInstructionDefs=0;maxp.maxSizeOfInstructions=len(g.code)
 fb.save(args.output)
 print('bytecode fpgm/prep/glyph',len(e.code),len(prep.code),len(g.code),'file',Path(args.output).stat().st_size,'budget',BUDGET)

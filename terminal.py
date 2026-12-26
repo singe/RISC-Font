@@ -8,8 +8,14 @@ def show(lit):
     for r in range(ROWS):
         print(''.join(PATTERNS.get(tuple(lit[(r*COLS+c)*35:(r*COLS+c+1)*35]),'?') for c in range(COLS)).rstrip())
 def main():
-    print('RISC.ttf v0.3  |  Font-only RV32I guest')
+    print('RISC.ttf v0.4  |  Font-only RV32I guest')
     print('Enter guest commands. Host controls: :reset or :quit. Replay limit: 64 ASCII bytes.')
+    import argparse
+    from pathlib import Path
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--payload',type=Path)
+    a=p.parse_args();payload=a.payload.read_bytes() if a.payload else b''
+    if len(payload)>208:p.error('payload exceeds 208 bytes')
+    print('Payload:',str(a.payload) if a.payload else 'none (use :payload PATH)')
     transcript=''
     with Session() as font:
         while True:
@@ -17,13 +23,19 @@ def main():
             except (EOFError,KeyboardInterrupt):print();break
             if cmd==':quit':break
             if cmd==':reset':transcript='';print('Transcript reset.');continue
+            if cmd.startswith(':payload '):
+                try:
+                    new=Path(cmd[9:].strip()).read_bytes()
+                    if len(new)>208:raise ValueError('payload exceeds 208 bytes')
+                except (OSError,ValueError) as e:print(e);continue
+                payload=new;transcript='';print(f'Payload set: {len(new)} bytes; transcript reset.');continue
             if not cmd:continue
             proposed=(transcript+';' if transcript else '')+cmd
             try:encoded=proposed.encode('ascii')
             except UnicodeError:print('ASCII only.');continue
             if len(encoded)>64:print('64-byte transcript limit; :reset to begin a new guest session.');continue
             try:
-                _,lit,ms,v=font.draw(proposed)
+                _,lit,ms,v=font.draw(proposed,payload=payload)
             except Exception as ex:print('Renderer rejected input:',ex);continue
             transcript=proposed
             print('--- replayed guest screen ---')

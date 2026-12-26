@@ -1,0 +1,986 @@
+{
+  "font_sha256_before": "85de2fd99728b2ab2d13d02f85a7ffd8985220b9286c3231d5274166322961ea",
+  "font_sha256_after": "85de2fd99728b2ab2d13d02f85a7ffd8985220b9286c3231d5274166322961ea",
+  "application_tests": [
+    {
+      "payload": "hello",
+      "command": "load;exec WORLD;status",
+      "reference": "LOADED\nHELLO WORLD\n23\n",
+      "guest_steps": 1259,
+      "render_ms": 8.948,
+      "freetype": "2.13.3"
+    },
+    {
+      "payload": "hello",
+      "command": "load;exec ONE;exec TWO;status",
+      "reference": "LOADED\nHELLO ONE\nHELLO TWO\n23\n",
+      "guest_steps": 1577,
+      "render_ms": 5.711,
+      "freetype": "2.13.3"
+    },
+    {
+      "payload": "hello",
+      "command": "exec WHAT;status",
+      "reference": "NO IMAGE\n127\n",
+      "guest_steps": 793,
+      "render_ms": 4.871,
+      "freetype": "2.13.3"
+    },
+    {
+      "payload": "sum",
+      "command": "load;exec 9;status",
+      "reference": "LOADED\n45\n0\n",
+      "guest_steps": 1342,
+      "render_ms": 5.489,
+      "freetype": "2.13.3"
+    },
+    {
+      "payload": "sum",
+      "command": "load;exec 0;status",
+      "reference": "LOADED\n0\n0\n",
+      "guest_steps": 1204,
+      "render_ms": 5.245,
+      "freetype": "2.13.3"
+    },
+    {
+      "payload": "sum",
+      "command": "load;exec x;status",
+      "reference": "LOADED\n2\n",
+      "guest_steps": 1132,
+      "render_ms": 4.915,
+      "freetype": "2.13.3"
+    },
+    {
+      "payload": "save",
+      "command": "load;exec HI THERE;cat note;status",
+      "reference": "LOADED\nHI THERE\n0\n",
+      "guest_steps": 1966,
+      "render_ms": 7.404,
+      "freetype": "2.13.3"
+    },
+    {
+      "payload": "read",
+      "command": "write a DATA;load;exec a;status",
+      "reference": "LOADED\nDATA\n0\n",
+      "guest_steps": 1862,
+      "render_ms": 6.116,
+      "freetype": "2.13.3"
+    },
+    {
+      "payload": "read",
+      "command": "load;exec missing;status",
+      "reference": "LOADED\n1\n",
+      "guest_steps": 1216,
+      "render_ms": 5.691,
+      "freetype": "2.13.3"
+    },
+    {
+      "payload": "hello",
+      "command": "load;exec X;run calc 2+7;status",
+      "reference": "LOADED\nHELLO X\n9\n0\n",
+      "guest_steps": 1886,
+      "render_ms": 6.208,
+      "freetype": "2.13.3"
+    },
+    {
+      "payload": "hello",
+      "command": "load;load;exec AGAIN;status",
+      "reference": "LOADED\nLOADED\nHELLO AGAIN\n23\n",
+      "guest_steps": 1712,
+      "render_ms": 5.734,
+      "freetype": "2.13.3"
+    },
+    {
+      "payload": "invalid ",
+      "command": "load;exec;status",
+      "reference": "BAD IMAGE\nNO IMAGE\n127\n",
+      "guest_steps": 1003,
+      "render_ms": 4.411,
+      "freetype": "2.13.3"
+    },
+    {
+      "payload": "invalid 52465834",
+      "command": "load;exec;status",
+      "reference": "BAD IMAGE\nNO IMAGE\n127\n",
+      "guest_steps": 1006,
+      "render_ms": 4.447,
+      "freetype": "2.13.3"
+    },
+    {
+      "payload": "invalid 4e4f5045700000006800000000000000",
+      "command": "load;exec;status",
+      "reference": "BAD IMAGE\nNO IMAGE\n127\n",
+      "guest_steps": 1003,
+      "render_ms": 4.593,
+      "freetype": "2.13.3"
+    },
+    {
+      "payload": "invalid 52465834700000006800000000000000",
+      "command": "load;exec;status",
+      "reference": "BAD IMAGE\nNO IMAGE\n127\n",
+      "guest_steps": 1010,
+      "render_ms": 4.496,
+      "freetype": "2.13.3"
+    },
+    {
+      "payload": "invalid 52465834c40000000400000000000000",
+      "command": "load;exec;status",
+      "reference": "BAD IMAGE\nNO IMAGE\n127\n",
+      "guest_steps": 1006,
+      "render_ms": 4.436,
+      "freetype": "2.13.3"
+    },
+    {
+      "payload": "invalid 52465834040000000800000000000000",
+      "command": "load;exec;status",
+      "reference": "BAD IMAGE\nNO IMAGE\n127\n",
+      "guest_steps": 1013,
+      "render_ms": 4.429,
+      "freetype": "2.13.3"
+    },
+    {
+      "payload": "invalid 52465834040000000400000002000000",
+      "command": "load;exec;status",
+      "reference": "BAD IMAGE\nNO IMAGE\n127\n",
+      "guest_steps": 1018,
+      "render_ms": 4.764,
+      "freetype": "2.13.3"
+    },
+    {
+      "payload": "invalid 52465834040000000400000004000000",
+      "command": "load;exec;status",
+      "reference": "BAD IMAGE\nNO IMAGE\n127\n",
+      "guest_steps": 1016,
+      "render_ms": 4.72,
+      "freetype": "2.13.3"
+    },
+    {
+      "payload": "invalid 52465834040000000000000000000000",
+      "command": "load;exec;status",
+      "reference": "BAD IMAGE\nNO IMAGE\n127\n",
+      "guest_steps": 1012,
+      "render_ms": 4.686,
+      "freetype": "2.13.3"
+    },
+    {
+      "payload": "invalid 52465834040000000200000000000000",
+      "command": "load;exec;status",
+      "reference": "BAD IMAGE\nNO IMAGE\n127\n",
+      "guest_steps": 1012,
+      "render_ms": 4.744,
+      "freetype": "2.13.3"
+    },
+    {
+      "payload": "fresh (compiled after font build)",
+      "command": "load;exec CODE;status",
+      "reference": "LOADED\nFRESH CODE\n37\n",
+      "guest_steps": 1249,
+      "render_ms": 5.075,
+      "freetype": "2.13.3"
+    },
+    {
+      "payload": "maximum-size image, final byte 0xff",
+      "command": "load;exec;status",
+      "reference": "LOADED\n255\n",
+      "guest_steps": 1271,
+      "render_ms": 5.272,
+      "freetype": "2.13.3"
+    },
+    {
+      "payload": "nonzero entry offset",
+      "command": "load;exec;status",
+      "reference": "LOADED\n73\n",
+      "guest_steps": 982,
+      "render_ms": 4.406,
+      "freetype": "2.13.3"
+    }
+  ],
+  "runtime_isa_tests": [
+    {
+      "command": "load;exec;status",
+      "reference": "LOADED\n0\n",
+      "guest_steps": 1104,
+      "render_ms": 5.357,
+      "freetype": "2.13.3",
+      "group": "arithmetic",
+      "cases": 4,
+      "descriptions": [
+        "add ffffffff 00000001",
+        "add 7fffffff 00000001",
+        "add 80000000 00000001",
+        "add 00000000 00000001"
+      ],
+      "image_bytes": 124
+    },
+    {
+      "command": "load;exec;status",
+      "reference": "LOADED\n0\n",
+      "guest_steps": 1118,
+      "render_ms": 4.908,
+      "freetype": "2.13.3",
+      "group": "arithmetic",
+      "cases": 4,
+      "descriptions": [
+        "add 1234ffff 98760001",
+        "add ffffffff ffffffff",
+        "sub ffffffff 00000001",
+        "sub 7fffffff 00000001"
+      ],
+      "image_bytes": 132
+    },
+    {
+      "command": "load;exec;status",
+      "reference": "LOADED\n0\n",
+      "guest_steps": 1118,
+      "render_ms": 5.01,
+      "freetype": "2.13.3",
+      "group": "arithmetic",
+      "cases": 4,
+      "descriptions": [
+        "sub 80000000 00000001",
+        "sub 00000000 00000001",
+        "sub 1234ffff 98760001",
+        "sub ffffffff ffffffff"
+      ],
+      "image_bytes": 132
+    },
+    {
+      "command": "load;exec;status",
+      "reference": "LOADED\n0\n",
+      "guest_steps": 1097,
+      "render_ms": 4.835,
+      "freetype": "2.13.3",
+      "group": "arithmetic",
+      "cases": 4,
+      "descriptions": [
+        "slt ffffffff 00000001",
+        "slt 7fffffff 00000001",
+        "slt 80000000 00000001",
+        "slt 00000000 00000001"
+      ],
+      "image_bytes": 120
+    },
+    {
+      "command": "load;exec;status",
+      "reference": "LOADED\n0\n",
+      "guest_steps": 1111,
+      "render_ms": 5.077,
+      "freetype": "2.13.3",
+      "group": "arithmetic",
+      "cases": 4,
+      "descriptions": [
+        "slt 1234ffff 98760001",
+        "slt ffffffff ffffffff",
+        "sltu ffffffff 00000001",
+        "sltu 7fffffff 00000001"
+      ],
+      "image_bytes": 128
+    },
+    {
+      "command": "load;exec;status",
+      "reference": "LOADED\n0\n",
+      "guest_steps": 1104,
+      "render_ms": 5.601,
+      "freetype": "2.13.3",
+      "group": "arithmetic",
+      "cases": 4,
+      "descriptions": [
+        "sltu 80000000 00000001",
+        "sltu 00000000 00000001",
+        "sltu 1234ffff 98760001",
+        "sltu ffffffff ffffffff"
+      ],
+      "image_bytes": 124
+    },
+    {
+      "command": "load;exec;status",
+      "reference": "LOADED\n0\n",
+      "guest_steps": 1062,
+      "render_ms": 5.154,
+      "freetype": "2.13.3",
+      "group": "arithmetic",
+      "cases": 4,
+      "descriptions": [
+        "addi 00000000 2047",
+        "slti 00000000 2047",
+        "sltiu 00000000 2047",
+        "addi 00000000 -2048"
+      ],
+      "image_bytes": 100
+    },
+    {
+      "command": "load;exec;status",
+      "reference": "LOADED\n0\n",
+      "guest_steps": 1076,
+      "render_ms": 4.814,
+      "freetype": "2.13.3",
+      "group": "arithmetic",
+      "cases": 4,
+      "descriptions": [
+        "slti 00000000 -2048",
+        "sltiu 00000000 -2048",
+        "addi 7fffffff 1",
+        "slti 7fffffff 1"
+      ],
+      "image_bytes": 108
+    },
+    {
+      "command": "load;exec;status",
+      "reference": "LOADED\n0\n",
+      "guest_steps": 1076,
+      "render_ms": 5.063,
+      "freetype": "2.13.3",
+      "group": "arithmetic",
+      "cases": 4,
+      "descriptions": [
+        "sltiu 7fffffff 1",
+        "addi 80000000 -1",
+        "slti 80000000 -1",
+        "sltiu 80000000 -1"
+      ],
+      "image_bytes": 108
+    },
+    {
+      "command": "load;exec;status",
+      "reference": "LOADED\n0\n",
+      "guest_steps": 1027,
+      "render_ms": 4.816,
+      "freetype": "2.13.3",
+      "group": "arithmetic",
+      "cases": 3,
+      "descriptions": [
+        "addi ffffffff 1",
+        "slti ffffffff 1",
+        "sltiu ffffffff 1"
+      ],
+      "image_bytes": 80
+    },
+    {
+      "command": "load;exec;status",
+      "reference": "LOADED\n0\n",
+      "guest_steps": 1132,
+      "render_ms": 7.535,
+      "freetype": "2.13.3",
+      "group": "bitwise",
+      "cases": 4,
+      "descriptions": [
+        "and 12345678 89abcdef",
+        "and ffffffff 0f0f0f0f",
+        "and 80000000 7fffffff",
+        "and 00000000 ffffffff"
+      ],
+      "image_bytes": 140
+    },
+    {
+      "command": "load;exec;status",
+      "reference": "LOADED\n0\n",
+      "guest_steps": 1174,
+      "render_ms": 5.498,
+      "freetype": "2.13.3",
+      "group": "bitwise",
+      "cases": 4,
+      "descriptions": [
+        "and f9f261dc 28faa026",
+        "and a68b93d3 b4986e55",
+        "and d9e4b341 c72816d2",
+        "and ce530ed5 1c1ab701"
+      ],
+      "image_bytes": 164
+    },
+    {
+      "command": "load;exec;status",
+      "reference": "LOADED\n0\n",
+      "guest_steps": 1104,
+      "render_ms": 5.005,
+      "freetype": "2.13.3",
+      "group": "bitwise",
+      "cases": 4,
+      "descriptions": [
+        "andi 12345678 -2048",
+        "andi 98765432 2047",
+        "andi ffffffff -1",
+        "or 12345678 89abcdef"
+      ],
+      "image_bytes": 124
+    },
+    {
+      "command": "load;exec;status",
+      "reference": "LOADED\n0\n",
+      "guest_steps": 1125,
+      "render_ms": 5.481,
+      "freetype": "2.13.3",
+      "group": "bitwise",
+      "cases": 4,
+      "descriptions": [
+        "or ffffffff 0f0f0f0f",
+        "or 80000000 7fffffff",
+        "or 00000000 ffffffff",
+        "or f9f261dc 28faa026"
+      ],
+      "image_bytes": 136
+    },
+    {
+      "command": "load;exec;status",
+      "reference": "LOADED\n0\n",
+      "guest_steps": 1153,
+      "render_ms": 5.154,
+      "freetype": "2.13.3",
+      "group": "bitwise",
+      "cases": 4,
+      "descriptions": [
+        "or a68b93d3 b4986e55",
+        "or d9e4b341 c72816d2",
+        "or ce530ed5 1c1ab701",
+        "ori 12345678 -2048"
+      ],
+      "image_bytes": 152
+    },
+    {
+      "command": "load;exec;status",
+      "reference": "LOADED\n0\n",
+      "guest_steps": 1125,
+      "render_ms": 4.902,
+      "freetype": "2.13.3",
+      "group": "bitwise",
+      "cases": 4,
+      "descriptions": [
+        "ori 98765432 2047",
+        "ori ffffffff -1",
+        "xor 12345678 89abcdef",
+        "xor ffffffff 0f0f0f0f"
+      ],
+      "image_bytes": 136
+    },
+    {
+      "command": "load;exec;status",
+      "reference": "LOADED\n0\n",
+      "guest_steps": 1139,
+      "render_ms": 8.158,
+      "freetype": "2.13.3",
+      "group": "bitwise",
+      "cases": 4,
+      "descriptions": [
+        "xor 80000000 7fffffff",
+        "xor 00000000 ffffffff",
+        "xor f9f261dc 28faa026",
+        "xor a68b93d3 b4986e55"
+      ],
+      "image_bytes": 144
+    },
+    {
+      "command": "load;exec;status",
+      "reference": "LOADED\n0\n",
+      "guest_steps": 1146,
+      "render_ms": 4.894,
+      "freetype": "2.13.3",
+      "group": "bitwise",
+      "cases": 4,
+      "descriptions": [
+        "xor d9e4b341 c72816d2",
+        "xor ce530ed5 1c1ab701",
+        "xori 12345678 -2048",
+        "xori 98765432 2047"
+      ],
+      "image_bytes": 148
+    },
+    {
+      "command": "load;exec;status",
+      "reference": "LOADED\n0\n",
+      "guest_steps": 957,
+      "render_ms": 6.48,
+      "freetype": "2.13.3",
+      "group": "bitwise",
+      "cases": 1,
+      "descriptions": [
+        "xori ffffffff -1"
+      ],
+      "image_bytes": 40
+    },
+    {
+      "command": "load;exec;status",
+      "reference": "LOADED\n0\n",
+      "guest_steps": 1125,
+      "render_ms": 4.857,
+      "freetype": "2.13.3",
+      "group": "shifts",
+      "cases": 4,
+      "descriptions": [
+        "sll 80000001 0",
+        "sll 80000001 1",
+        "sll 80000001 15",
+        "sll 80000001 16"
+      ],
+      "image_bytes": 136
+    },
+    {
+      "command": "load;exec;status",
+      "reference": "LOADED\n0\n",
+      "guest_steps": 1125,
+      "render_ms": 4.907,
+      "freetype": "2.13.3",
+      "group": "shifts",
+      "cases": 4,
+      "descriptions": [
+        "sll 80000001 31",
+        "sll 7fffffff 0",
+        "sll 7fffffff 1",
+        "sll 7fffffff 15"
+      ],
+      "image_bytes": 136
+    },
+    {
+      "command": "load;exec;status",
+      "reference": "LOADED\n0\n",
+      "guest_steps": 1132,
+      "render_ms": 5.11,
+      "freetype": "2.13.3",
+      "group": "shifts",
+      "cases": 4,
+      "descriptions": [
+        "sll 7fffffff 16",
+        "sll 7fffffff 31",
+        "sll a5a55a5a 0",
+        "sll a5a55a5a 1"
+      ],
+      "image_bytes": 140
+    },
+    {
+      "command": "load;exec;status",
+      "reference": "LOADED\n0\n",
+      "guest_steps": 1118,
+      "render_ms": 4.986,
+      "freetype": "2.13.3",
+      "group": "shifts",
+      "cases": 4,
+      "descriptions": [
+        "sll a5a55a5a 15",
+        "sll a5a55a5a 16",
+        "sll a5a55a5a 31",
+        "slli 0"
+      ],
+      "image_bytes": 132
+    },
+    {
+      "command": "load;exec;status",
+      "reference": "LOADED\n0\n",
+      "guest_steps": 1104,
+      "render_ms": 4.905,
+      "freetype": "2.13.3",
+      "group": "shifts",
+      "cases": 4,
+      "descriptions": [
+        "slli 1",
+        "slli 16",
+        "slli 31",
+        "sll count mask"
+      ],
+      "image_bytes": 124
+    },
+    {
+      "command": "load;exec;status",
+      "reference": "LOADED\n0\n",
+      "guest_steps": 1125,
+      "render_ms": 4.968,
+      "freetype": "2.13.3",
+      "group": "shifts",
+      "cases": 4,
+      "descriptions": [
+        "srl 80000001 0",
+        "srl 80000001 1",
+        "srl 80000001 15",
+        "srl 80000001 16"
+      ],
+      "image_bytes": 136
+    },
+    {
+      "command": "load;exec;status",
+      "reference": "LOADED\n0\n",
+      "guest_steps": 1139,
+      "render_ms": 4.847,
+      "freetype": "2.13.3",
+      "group": "shifts",
+      "cases": 4,
+      "descriptions": [
+        "srl 80000001 31",
+        "srl 7fffffff 0",
+        "srl 7fffffff 1",
+        "srl 7fffffff 15"
+      ],
+      "image_bytes": 144
+    },
+    {
+      "command": "load;exec;status",
+      "reference": "LOADED\n0\n",
+      "guest_steps": 1139,
+      "render_ms": 4.925,
+      "freetype": "2.13.3",
+      "group": "shifts",
+      "cases": 4,
+      "descriptions": [
+        "srl 7fffffff 16",
+        "srl 7fffffff 31",
+        "srl a5a55a5a 0",
+        "srl a5a55a5a 1"
+      ],
+      "image_bytes": 144
+    },
+    {
+      "command": "load;exec;status",
+      "reference": "LOADED\n0\n",
+      "guest_steps": 1132,
+      "render_ms": 5.075,
+      "freetype": "2.13.3",
+      "group": "shifts",
+      "cases": 4,
+      "descriptions": [
+        "srl a5a55a5a 15",
+        "srl a5a55a5a 16",
+        "srl a5a55a5a 31",
+        "srli 0"
+      ],
+      "image_bytes": 140
+    },
+    {
+      "command": "load;exec;status",
+      "reference": "LOADED\n0\n",
+      "guest_steps": 1111,
+      "render_ms": 4.869,
+      "freetype": "2.13.3",
+      "group": "shifts",
+      "cases": 4,
+      "descriptions": [
+        "srli 1",
+        "srli 16",
+        "srli 31",
+        "srl count mask"
+      ],
+      "image_bytes": 128
+    },
+    {
+      "command": "load;exec;status",
+      "reference": "LOADED\n0\n",
+      "guest_steps": 1125,
+      "render_ms": 6.085,
+      "freetype": "2.13.3",
+      "group": "shifts",
+      "cases": 4,
+      "descriptions": [
+        "sra 80000001 0",
+        "sra 80000001 1",
+        "sra 80000001 15",
+        "sra 80000001 16"
+      ],
+      "image_bytes": 136
+    },
+    {
+      "command": "load;exec;status",
+      "reference": "LOADED\n0\n",
+      "guest_steps": 1139,
+      "render_ms": 6.453,
+      "freetype": "2.13.3",
+      "group": "shifts",
+      "cases": 4,
+      "descriptions": [
+        "sra 80000001 31",
+        "sra 7fffffff 0",
+        "sra 7fffffff 1",
+        "sra 7fffffff 15"
+      ],
+      "image_bytes": 144
+    },
+    {
+      "command": "load;exec;status",
+      "reference": "LOADED\n0\n",
+      "guest_steps": 1139,
+      "render_ms": 4.922,
+      "freetype": "2.13.3",
+      "group": "shifts",
+      "cases": 4,
+      "descriptions": [
+        "sra 7fffffff 16",
+        "sra 7fffffff 31",
+        "sra a5a55a5a 0",
+        "sra a5a55a5a 1"
+      ],
+      "image_bytes": 144
+    },
+    {
+      "command": "load;exec;status",
+      "reference": "LOADED\n0\n",
+      "guest_steps": 1132,
+      "render_ms": 7.991,
+      "freetype": "2.13.3",
+      "group": "shifts",
+      "cases": 4,
+      "descriptions": [
+        "sra a5a55a5a 15",
+        "sra a5a55a5a 16",
+        "sra a5a55a5a 31",
+        "srai 0"
+      ],
+      "image_bytes": 140
+    },
+    {
+      "command": "load;exec;status",
+      "reference": "LOADED\n0\n",
+      "guest_steps": 1111,
+      "render_ms": 4.843,
+      "freetype": "2.13.3",
+      "group": "shifts",
+      "cases": 4,
+      "descriptions": [
+        "srai 1",
+        "srai 16",
+        "srai 31",
+        "sra count mask"
+      ],
+      "image_bytes": 128
+    },
+    {
+      "command": "load;exec;status",
+      "reference": "LOADED\n0\n",
+      "guest_steps": 1118,
+      "render_ms": 5.021,
+      "freetype": "2.13.3",
+      "group": "memory",
+      "cases": 4,
+      "descriptions": [
+        "SW+LW roundtrip",
+        "lb 0",
+        "lb 1",
+        "lb 2"
+      ],
+      "image_bytes": 132
+    },
+    {
+      "command": "load;exec;status",
+      "reference": "LOADED\n0\n",
+      "guest_steps": 1097,
+      "render_ms": 4.859,
+      "freetype": "2.13.3",
+      "group": "memory",
+      "cases": 4,
+      "descriptions": [
+        "lb 3",
+        "lbu 2",
+        "lbu 3",
+        "lh 0"
+      ],
+      "image_bytes": 120
+    },
+    {
+      "command": "load;exec;status",
+      "reference": "LOADED\n0\n",
+      "guest_steps": 1160,
+      "render_ms": 6.853,
+      "freetype": "2.13.3",
+      "group": "memory",
+      "cases": 4,
+      "descriptions": [
+        "lh 2",
+        "lhu 2",
+        "SB narrow store",
+        "SH narrow store"
+      ],
+      "image_bytes": 156
+    },
+    {
+      "command": "load;exec;status",
+      "reference": "LOADED\n0\n",
+      "guest_steps": 992,
+      "render_ms": 4.576,
+      "freetype": "2.13.3",
+      "group": "memory",
+      "cases": 1,
+      "descriptions": [
+        "zeroed high RAM"
+      ],
+      "image_bytes": 60
+    },
+    {
+      "command": "load;exec;status",
+      "reference": "LOADED\n0\n",
+      "guest_steps": 1180,
+      "render_ms": 5.111,
+      "freetype": "2.13.3",
+      "group": "control",
+      "cases": 4,
+      "descriptions": [
+        "beq ffffffff 00000001",
+        "beq 00000001 ffffffff",
+        "beq 00000000 00000000",
+        "bne ffffffff 00000001"
+      ],
+      "image_bytes": 172
+    },
+    {
+      "command": "load;exec;status",
+      "reference": "LOADED\n0\n",
+      "guest_steps": 1180,
+      "render_ms": 4.974,
+      "freetype": "2.13.3",
+      "group": "control",
+      "cases": 4,
+      "descriptions": [
+        "bne 00000001 ffffffff",
+        "bne 00000000 00000000",
+        "blt ffffffff 00000001",
+        "blt 00000001 ffffffff"
+      ],
+      "image_bytes": 172
+    },
+    {
+      "command": "load;exec;status",
+      "reference": "LOADED\n0\n",
+      "guest_steps": 1180,
+      "render_ms": 5.386,
+      "freetype": "2.13.3",
+      "group": "control",
+      "cases": 4,
+      "descriptions": [
+        "blt 00000000 00000000",
+        "bge ffffffff 00000001",
+        "bge 00000001 ffffffff",
+        "bge 00000000 00000000"
+      ],
+      "image_bytes": 172
+    },
+    {
+      "command": "load;exec;status",
+      "reference": "LOADED\n0\n",
+      "guest_steps": 1180,
+      "render_ms": 5.255,
+      "freetype": "2.13.3",
+      "group": "control",
+      "cases": 4,
+      "descriptions": [
+        "bltu ffffffff 00000001",
+        "bltu 00000001 ffffffff",
+        "bltu 00000000 00000000",
+        "bgeu ffffffff 00000001"
+      ],
+      "image_bytes": 172
+    },
+    {
+      "command": "load;exec;status",
+      "reference": "LOADED\n0\n",
+      "guest_steps": 1122,
+      "render_ms": 9.894,
+      "freetype": "2.13.3",
+      "group": "control",
+      "cases": 4,
+      "descriptions": [
+        "bgeu 00000001 ffffffff",
+        "bgeu 00000000 00000000",
+        "JAL/JALR return",
+        "AUIPC address"
+      ],
+      "image_bytes": 136
+    },
+    {
+      "command": "load;exec;status",
+      "reference": "LOADED\n0\n",
+      "guest_steps": 1032,
+      "render_ms": 4.727,
+      "freetype": "2.13.3",
+      "group": "control",
+      "cases": 3,
+      "descriptions": [
+        "LUI high word",
+        "FENCE",
+        "x0 immutable"
+      ],
+      "image_bytes": 84
+    }
+  ],
+  "runtime_isa_count": 168,
+  "fault_tests": [
+    {
+      "case": "illegal",
+      "result": "FAULT 2804",
+      "render_ms": 3.837
+    },
+    {
+      "case": "unsupported M",
+      "result": "FAULT 2804",
+      "render_ms": 3.965
+    },
+    {
+      "case": "ECALL",
+      "result": "FAULT 2804",
+      "render_ms": 3.539
+    },
+    {
+      "case": "reserved shift",
+      "result": "FAULT 2804",
+      "render_ms": 3.539
+    },
+    {
+      "case": "jump to rodata",
+      "result": "FAULT 2804",
+      "render_ms": 3.619
+    },
+    {
+      "case": "unaligned jump",
+      "result": "FAULT 2802",
+      "render_ms": 3.506
+    },
+    {
+      "case": "sealed image write",
+      "result": "FAULT 280C",
+      "render_ms": 3.641
+    },
+    {
+      "case": "gate write from RAM",
+      "result": "FAULT 280C",
+      "render_ms": 3.647
+    },
+    {
+      "case": "input-device write",
+      "result": "FAULT 280C",
+      "render_ms": 3.696
+    },
+    {
+      "case": "exec outside window",
+      "result": "FAULT 2000",
+      "render_ms": 3.586
+    },
+    {
+      "case": "RAM infinite loop",
+      "result": "LIMIT 2800",
+      "render_ms": 8.852
+    }
+  ],
+  "same_face_payload_swaps": [
+    {
+      "command": "load;exec A;status",
+      "output": "LOADED\nHELLO A\n23\n",
+      "render_ms": 4.782
+    },
+    {
+      "command": "load;exec 9;status",
+      "output": "LOADED\n45\n0\n",
+      "render_ms": 4.648
+    },
+    {
+      "command": "exec;status",
+      "output": "NO IMAGE\n127\n",
+      "render_ms": 2.887
+    },
+    {
+      "command": "load;exec SECOND;status",
+      "output": "LOADED\nFRESH SECOND\n37\n",
+      "render_ms": 4.019
+    },
+    {
+      "command": "load;exec B;status",
+      "output": "LOADED\nHELLO B\n23\n",
+      "render_ms": 3.825
+    },
+    {
+      "command": "load;status",
+      "output": "BAD IMAGE\n2\n",
+      "render_ms": 2.829
+    }
+  ]
+}

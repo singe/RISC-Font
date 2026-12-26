@@ -3,414 +3,439 @@
     {
       "command": "",
       "reference": "",
-      "guest_steps": 27,
-      "render_ms": 7.98,
+      "guest_steps": 28,
+      "render_ms": 6.422,
       "freetype": "2.13.3"
     },
     {
       "command": "echo HI",
       "reference": "HI\n",
-      "guest_steps": 242,
-      "render_ms": 2.679,
+      "guest_steps": 243,
+      "render_ms": 3.059,
       "freetype": "2.13.3"
     },
     {
       "command": "echo Hello World!",
       "reference": "Hello World!\n",
-      "guest_steps": 412,
-      "render_ms": 3.434,
+      "guest_steps": 413,
+      "render_ms": 3.351,
       "freetype": "2.13.3"
     },
     {
       "command": "echo ABC;echo DEF",
       "reference": "ABC\nDEF\n",
-      "guest_steps": 504,
-      "render_ms": 2.678,
+      "guest_steps": 505,
+      "render_ms": 3.501,
       "freetype": "2.13.3"
     },
     {
       "command": "echo ONE\necho TWO",
       "reference": "ONE\nTWO\n",
-      "guest_steps": 503,
-      "render_ms": 2.667,
+      "guest_steps": 504,
+      "render_ms": 3.431,
       "freetype": "2.13.3"
     },
     {
       "command": "sum 0",
       "reference": "0\n",
-      "guest_steps": 338,
-      "render_ms": 2.698,
+      "guest_steps": 366,
+      "render_ms": 3.284,
       "freetype": "2.13.3"
     },
     {
       "command": "sum 1",
       "reference": "1\n",
-      "guest_steps": 353,
-      "render_ms": 2.783,
+      "guest_steps": 381,
+      "render_ms": 3.266,
       "freetype": "2.13.3"
     },
     {
       "command": "sum 2",
       "reference": "3\n",
-      "guest_steps": 375,
-      "render_ms": 2.914,
+      "guest_steps": 403,
+      "render_ms": 3.519,
       "freetype": "2.13.3"
     },
     {
       "command": "sum 3",
       "reference": "6\n",
-      "guest_steps": 404,
-      "render_ms": 2.837,
+      "guest_steps": 432,
+      "render_ms": 3.548,
       "freetype": "2.13.3"
     },
     {
       "command": "sum 4",
       "reference": "10\n",
-      "guest_steps": 380,
-      "render_ms": 2.848,
+      "guest_steps": 408,
+      "render_ms": 3.772,
       "freetype": "2.13.3"
     },
     {
       "command": "sum 5",
       "reference": "15\n",
-      "guest_steps": 423,
-      "render_ms": 2.911,
+      "guest_steps": 451,
+      "render_ms": 3.537,
       "freetype": "2.13.3"
     },
     {
       "command": "sum 6",
       "reference": "21\n",
-      "guest_steps": 410,
-      "render_ms": 2.873,
+      "guest_steps": 438,
+      "render_ms": 3.447,
       "freetype": "2.13.3"
     },
     {
       "command": "sum 7",
       "reference": "28\n",
-      "guest_steps": 467,
-      "render_ms": 3.195,
+      "guest_steps": 495,
+      "render_ms": 4.019,
       "freetype": "2.13.3"
     },
     {
       "command": "sum 8",
       "reference": "36\n",
-      "guest_steps": 468,
-      "render_ms": 3.061,
+      "guest_steps": 496,
+      "render_ms": 3.658,
       "freetype": "2.13.3"
     },
     {
       "command": "sum 9",
       "reference": "45\n",
-      "guest_steps": 476,
-      "render_ms": 2.957,
+      "guest_steps": 504,
+      "render_ms": 3.469,
       "freetype": "2.13.3"
     },
     {
       "command": "sum 10",
       "reference": "ERR\n",
-      "guest_steps": 304,
-      "render_ms": 2.546,
+      "guest_steps": 331,
+      "render_ms": 3.189,
       "freetype": "2.13.3"
     },
     {
       "command": "sum x",
       "reference": "ERR\n",
-      "guest_steps": 290,
-      "render_ms": 2.507,
+      "guest_steps": 317,
+      "render_ms": 3.214,
       "freetype": "2.13.3"
     },
     {
       "command": "set x 7;get x;write a HI;cat a",
       "reference": "7\nHI\n",
-      "guest_steps": 1890,
-      "render_ms": 4.613,
+      "guest_steps": 1995,
+      "render_ms": 5.981,
       "freetype": "2.13.3"
     },
     {
       "command": "set x abc;set y xyz;get x;get y",
       "reference": "abc\nxyz\n",
-      "guest_steps": 1927,
-      "render_ms": 4.749,
+      "guest_steps": 2032,
+      "render_ms": 6.466,
       "freetype": "2.13.3"
     },
     {
       "command": "set x A;set x B;get x",
       "reference": "B\n",
-      "guest_steps": 1342,
-      "render_ms": 3.885,
+      "guest_steps": 1421,
+      "render_ms": 4.985,
       "freetype": "2.13.3"
     },
     {
       "command": "set x A;get x;get y",
       "reference": "A\nERR\n",
-      "guest_steps": 1338,
-      "render_ms": 3.95,
+      "guest_steps": 1417,
+      "render_ms": 5.067,
       "freetype": "2.13.3"
     },
     {
       "command": "get x",
       "reference": "ERR\n",
-      "guest_steps": 444,
-      "render_ms": 2.733,
+      "guest_steps": 471,
+      "render_ms": 3.407,
       "freetype": "2.13.3"
     },
     {
       "command": "write a HELLO;write b WORLD;ls;cat a;cat b",
       "reference": "a b\nHELLO\nWORLD\n",
-      "guest_steps": 2458,
-      "render_ms": 8.25,
+      "guest_steps": 2597,
+      "render_ms": 7.147,
       "freetype": "2.13.3"
     },
     {
       "command": "write a.txt DATA;ls;cat a.txt",
       "reference": "a.txt\nDATA\n",
-      "guest_steps": 1552,
-      "render_ms": 4.263,
+      "guest_steps": 1639,
+      "render_ms": 7.771,
       "freetype": "2.13.3"
     },
     {
       "command": "write a HI;rm a;cat a",
       "reference": "ERR\n",
-      "guest_steps": 1396,
-      "render_ms": 3.956,
+      "guest_steps": 1475,
+      "render_ms": 5.304,
       "freetype": "2.13.3"
     },
     {
       "command": "write a HI;write a NEW;cat a",
       "reference": "NEW\n",
-      "guest_steps": 1559,
-      "render_ms": 4.581,
+      "guest_steps": 1638,
+      "render_ms": 5.758,
       "freetype": "2.13.3"
     },
     {
       "command": "write a HI;rm a;write b BYE;ls;cat b",
       "reference": "b\nBYE\n",
-      "guest_steps": 2220,
-      "render_ms": 5.228,
+      "guest_steps": 2359,
+      "render_ms": 6.722,
       "freetype": "2.13.3"
     },
     {
       "command": "cat missing",
       "reference": "ERR\n",
-      "guest_steps": 579,
-      "render_ms": 2.9,
+      "guest_steps": 606,
+      "render_ms": 3.564,
       "freetype": "2.13.3"
     },
     {
       "command": "bogus",
       "reference": "ERR\n",
-      "guest_steps": 351,
-      "render_ms": 2.698,
+      "guest_steps": 378,
+      "render_ms": 3.128,
       "freetype": "2.13.3"
     },
     {
       "command": "help",
-      "reference": "ECHO SUM SET GET WRITE CAT LS RM\nPROGRAMS RUN STATUS\n",
-      "guest_steps": 482,
-      "render_ms": 3.316,
+      "reference": "ECHO SUM SET GET WRITE CAT LS RM\nPROGRAMS RUN STATUS LOAD EXEC\n",
+      "guest_steps": 533,
+      "render_ms": 3.633,
       "freetype": "2.13.3"
     },
     {
       "command": "echo AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
       "reference": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\n",
-      "guest_steps": 1209,
-      "render_ms": 3.97,
+      "guest_steps": 1210,
+      "render_ms": 4.681,
       "freetype": "2.13.3"
     },
     {
       "command": "set toolongname YES;get x",
       "reference": "ERR\nERR\n",
-      "guest_steps": 1051,
-      "render_ms": 3.988,
+      "guest_steps": 1104,
+      "render_ms": 4.52,
       "freetype": "2.13.3"
     },
     {
       "command": "write a QQQQQQQQQQQQQQQQQQQQQQQQ",
       "reference": "ERR\n",
-      "guest_steps": 838,
-      "render_ms": 4.218,
+      "guest_steps": 865,
+      "render_ms": 3.967,
       "freetype": "2.13.3"
     },
     {
       "command": "programs",
       "reference": "fib wc calc cp\n",
-      "guest_steps": 435,
-      "render_ms": 3.221,
+      "guest_steps": 461,
+      "render_ms": 3.458,
       "freetype": "2.13.3"
     },
     {
       "command": "run fib 8",
       "reference": "0 1 1 2 3 5 8 13\n",
-      "guest_steps": 1267,
-      "render_ms": 4.025,
+      "guest_steps": 1303,
+      "render_ms": 5.074,
       "freetype": "2.13.3"
     },
     {
       "command": "run fib 15",
       "reference": "0 1 1 2 3 5 8 13 21 34 55 89 144 233 377\n",
-      "guest_steps": 2409,
-      "render_ms": 5.877,
+      "guest_steps": 2452,
+      "render_ms": 7.513,
       "freetype": "2.13.3"
     },
     {
       "command": "run fib 0;status",
       "reference": "ERR\n2\n",
-      "guest_steps": 797,
-      "render_ms": 3.289,
+      "guest_steps": 852,
+      "render_ms": 4.144,
       "freetype": "2.13.3"
     },
     {
       "command": "run calc 4+5",
       "reference": "9\n",
-      "guest_steps": 719,
-      "render_ms": 3.091,
+      "guest_steps": 748,
+      "render_ms": 3.83,
       "freetype": "2.13.3"
     },
     {
       "command": "run calc 99+99;status",
       "reference": "198\n0\n",
-      "guest_steps": 1180,
-      "render_ms": 3.803,
+      "guest_steps": 1236,
+      "render_ms": 4.683,
       "freetype": "2.13.3"
     },
     {
       "command": "run calc 2 - 7;status",
       "reference": "-5\n0\n",
-      "guest_steps": 1066,
-      "render_ms": 3.667,
+      "guest_steps": 1122,
+      "render_ms": 4.456,
       "freetype": "2.13.3"
     },
     {
       "command": "run calc nope;status",
       "reference": "ERR\n2\n",
-      "guest_steps": 868,
-      "render_ms": 3.371,
+      "guest_steps": 923,
+      "render_ms": 4.229,
       "freetype": "2.13.3"
     },
     {
       "command": "write a HELLO;run wc a;echo AFTER",
       "reference": "5 bytes\nAFTER\n",
-      "guest_steps": 1561,
-      "render_ms": 4.269,
+      "guest_steps": 1616,
+      "render_ms": 5.351,
       "freetype": "2.13.3"
     },
     {
       "command": "run wc missing;status",
       "reference": "ERR\n1\n",
-      "guest_steps": 878,
-      "render_ms": 3.257,
+      "guest_steps": 933,
+      "render_ms": 4.22,
       "freetype": "2.13.3"
     },
     {
       "command": "run missing;status",
       "reference": "NO APP\n127\n",
-      "guest_steps": 866,
-      "render_ms": 3.279,
+      "guest_steps": 919,
+      "render_ms": 4.249,
       "freetype": "2.13.3"
     },
     {
       "command": "run;status",
       "reference": "NO APP\n127\n",
-      "guest_steps": 742,
-      "render_ms": 3.115,
+      "guest_steps": 795,
+      "render_ms": 5.812,
+      "freetype": "2.13.3"
+    },
+    {
+      "command": "load;status",
+      "reference": "BAD IMAGE\n2\n",
+      "guest_steps": 666,
+      "render_ms": 8.297,
+      "freetype": "2.13.3"
+    },
+    {
+      "command": "exec;status",
+      "reference": "NO IMAGE\n127\n",
+      "guest_steps": 733,
+      "render_ms": 8.688,
       "freetype": "2.13.3"
     },
     {
       "command": "run fib 3;echo BACK;run calc 2+3;status",
       "reference": "0 1 1\nBACK\n5\n0\n",
-      "guest_steps": 1969,
-      "render_ms": 4.915,
+      "guest_steps": 2055,
+      "render_ms": 6.977,
       "freetype": "2.13.3"
     },
     {
       "command": "write a HI;run cp a b;cat b;ls;status",
       "reference": "HI\na b\n0\n",
-      "guest_steps": 2365,
-      "render_ms": 5.487,
+      "guest_steps": 2506,
+      "render_ms": 7.177,
       "freetype": "2.13.3"
     },
     {
       "command": "run cp a b;status",
       "reference": "ERR\n1\n",
-      "guest_steps": 892,
-      "render_ms": 3.45,
+      "guest_steps": 947,
+      "render_ms": 4.321,
       "freetype": "2.13.3"
     },
     {
       "command": "write a HI;run cp a b c;ls;status",
       "reference": "ERR\na\n1\n",
-      "guest_steps": 1845,
-      "render_ms": 4.576,
+      "guest_steps": 1960,
+      "render_ms": 5.93,
       "freetype": "2.13.3"
     },
     {
       "command": "write a HI;run cp a toolongname;ls;status",
       "reference": "ERR\na\n1\n",
-      "guest_steps": 1932,
-      "render_ms": 4.834,
+      "guest_steps": 2047,
+      "render_ms": 6.228,
       "freetype": "2.13.3"
     },
     {
       "command": "write a HI;write b BYE;run cp a b;cat b",
       "reference": "HI\n",
-      "guest_steps": 2327,
-      "render_ms": 5.59,
+      "guest_steps": 2433,
+      "render_ms": 7.166,
       "freetype": "2.13.3"
     },
     {
       "command": "write a HI;write b BYE;run cp a c;status",
       "reference": "ERR\n1\n",
-      "guest_steps": 2213,
-      "render_ms": 5.173,
+      "guest_steps": 2320,
+      "render_ms": 7.049,
       "freetype": "2.13.3"
     },
     {
       "command": "write a HELLO;run cp a b;rm a;run wc b",
       "reference": "5 bytes\n",
-      "guest_steps": 2494,
-      "render_ms": 5.563,
+      "guest_steps": 2602,
+      "render_ms": 7.949,
       "freetype": "2.13.3"
     }
   ],
   "unhinted_pixels": 4480,
   "repeat_count": 20,
-  "median_repeat_ms": 3.474,
-  "max_repeat_ms": 4.019,
+  "median_repeat_ms": 4.527,
+  "max_repeat_ms": 4.847,
   "budgets": [
     {
       "budget": 128,
-      "median_ms": 1.891,
-      "min_ms": 1.867,
-      "max_ms": 4.031,
+      "median_ms": 2.484,
+      "min_ms": 2.317,
+      "max_ms": 2.723,
       "result": "bounded LIMIT"
     },
     {
       "budget": 512,
-      "median_ms": 2.359,
-      "min_ms": 2.29,
-      "max_ms": 2.384,
+      "median_ms": 3.189,
+      "min_ms": 2.846,
+      "max_ms": 4.438,
       "result": "bounded LIMIT"
     },
     {
       "budget": 1024,
-      "median_ms": 3.142,
-      "min_ms": 2.978,
-      "max_ms": 3.16,
+      "median_ms": 3.844,
+      "min_ms": 3.716,
+      "max_ms": 3.914,
       "result": "bounded LIMIT"
     },
     {
       "budget": 2048,
-      "median_ms": 4.233,
-      "min_ms": 4.121,
-      "max_ms": 6.323,
+      "median_ms": 5.197,
+      "min_ms": 4.936,
+      "max_ms": 5.236,
+      "result": "bounded LIMIT"
+    },
+    {
+      "budget": 3072,
+      "median_ms": 7.015,
+      "min_ms": 6.684,
+      "max_ms": 7.587,
+      "result": "bounded LIMIT"
+    },
+    {
+      "budget": 3840,
+      "median_ms": 7.815,
+      "min_ms": 7.513,
+      "max_ms": 9.076,
       "result": "bounded LIMIT"
     },
     {
       "budget": 4096,
-      "median_ms": 6.521,
-      "min_ms": 6.257,
-      "max_ms": 7.217,
-      "result": "bounded LIMIT"
+      "result": "FreeType error 0x8b"
     },
     {
       "budget": 8192,
@@ -421,52 +446,52 @@
     {
       "command": "write a HI;cat a",
       "expected": "HI\n",
-      "render_ms": 3.897
+      "render_ms": 5.342
     },
     {
       "command": "cat a",
       "expected": "ERR\n",
-      "render_ms": 2.313
+      "render_ms": 2.561
     },
     {
       "command": "write a HI;cat a",
       "expected": "HI\n",
-      "render_ms": 5.018
+      "render_ms": 3.918
     },
     {
       "command": "set x 8;get x",
       "expected": "8\n",
-      "render_ms": 4.972
+      "render_ms": 3.27
     },
     {
       "command": "get x",
       "expected": "ERR\n",
-      "render_ms": 4.321
+      "render_ms": 2.589
     },
     {
       "command": "set x 8;get x",
       "expected": "8\n",
-      "render_ms": 2.921
+      "render_ms": 3.264
     },
     {
       "command": "set x 8;get x",
       "expected": "8\n",
-      "render_ms": 2.995
+      "render_ms": 3.369
     },
     {
       "command": "run calc bad;status",
       "expected": "ERR\n2\n",
-      "render_ms": 2.849
+      "render_ms": 3.265
     },
     {
       "command": "status",
       "expected": "0\n",
-      "render_ms": 2.132
+      "render_ms": 2.3
     },
     {
       "command": "run calc 1+2",
       "expected": "3\n",
-      "render_ms": 2.654
+      "render_ms": 2.918
     }
   ]
 }

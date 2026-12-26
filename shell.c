@@ -1,17 +1,22 @@
 /* Freestanding, genuine RV32I guest command monitor. No host dependencies. */
 #include "api.h"
 #define INPUT ((volatile const u8*)0x4000)
-#define UART (*(volatile u8*)0x4100)
+#define UART (*(volatile u8*)0x4400)
 #define SLOTS 2
 #define NAMELEN 8
 #define DATALEN 24
 struct entry {char name[NAMELEN];char value[DATALEN];};
 static struct entry vars[SLOTS],files[SLOTS];
-static u32 last_status;
+static u32 last_status, loaded_entry;
+#define PAYLOAD ((volatile const u32*)0x4200)
+#define EXEC_BASE 0x2800u
+#define EXEC_GATE (*(volatile u32*)0x4404)
+#define IMAGE_MAGIC 0x34584652u /* RFX4 */
+#define IMAGE_MAX 192u
 #define CATALOG_MAGIC 0x33505352u
 struct app_record {char name[8];u32 entry;u32 text_size;};
 struct catalog {u32 magic,count;struct app_record apps[4];};
-#define CATALOG ((const volatile struct catalog*)0xf80)
+#define CATALOG ((const volatile struct catalog*)0x1780)
 
 static void putc(char c){UART=(u8)c;}
 static __attribute__((noinline)) void puts0(const char *s){while(*s)putc(*s++);}
@@ -68,6 +73,24 @@ static int write_file(const char *name,const char *data){
  copy(e->value,data,DATALEN);return 0;
 }
 static const struct RiscAPI api={RISC_API_VERSION,putc,puts0,putu,read_file,write_file};
+/* Input device: byte length, then RFX4 header (magic, size, text size,
+   entry offset), then a padded flat RV32I image linked at EXEC_BASE.
+   The guest copies bytes into RAM and seals only the text range for fetch. */
+static __attribute__((noinline)) void load_image(void){
+ loaded_entry=0;EXEC_GATE=0;
+ u32 len=PAYLOAD[0],size=PAYLOAD[2],text=PAYLOAD[3],entry=PAYLOAD[4];
+ if(PAYLOAD[1]!=IMAGE_MAGIC||size<4||size>IMAGE_MAX||(size&3)||
+    len!=size+16||text<4||text>size||(text&3)||entry>=text||(entry&3)){
+  last_status=2;line("BAD IMAGE");return;
+ }
+ volatile u32 *dst=(volatile u32*)EXEC_BASE;
+ for(u32 i=0;i<size/4;i++)dst[i]=PAYLOAD[5+i];
+ EXEC_GATE=text;loaded_entry=EXEC_BASE+entry;last_status=0;line("LOADED");
+}
+static void exec_image(const char *args){
+ if(!loaded_entry){last_status=127;line("NO IMAGE");return;}
+ last_status=(u32)((RiscEntry)loaded_entry)(&api,args)&255;
+}
 static u32 app_count(void){
  u32 n=CATALOG->count;
  return CATALOG->magic==CATALOG_MAGIC&&n<=4?n:0;
@@ -87,7 +110,7 @@ static void launch(char *p){
   u32 j=0;while(j<8&&name[j]&&name[j]==a->name[j])j++;
   if(j<8&&!name[j]&&!a->name[j]&&j){
    u32 entry=a->entry;
-   if(entry&&entry<0xf80&&!(entry&3)){last_status=(u32)((RiscEntry)entry)(&api,p)&255;return;}
+   if(entry&&entry<0x1780&&!(entry&3)){last_status=(u32)((RiscEntry)entry)(&api,p)&255;return;}
   }
  }
  last_status=127;line("NO APP");
@@ -96,7 +119,9 @@ static __attribute__((noinline)) void command(char *p){
  char *cmd=token(&p);
  if(!*cmd)return;
  if(eq(cmd,"echo")){line(p);return;}
- if(eq(cmd,"help")){line("ECHO SUM SET GET WRITE CAT LS RM");line("PROGRAMS RUN STATUS");return;}
+ if(eq(cmd,"help")){line("ECHO SUM SET GET WRITE CAT LS RM");line("PROGRAMS RUN STATUS LOAD EXEC");return;}
+ if(eq(cmd,"load")){load_image();return;}
+ if(eq(cmd,"exec")){exec_image(p);return;}
  if(eq(cmd,"run")){launch(p);return;}
  if(eq(cmd,"programs")){programs();return;}
  if(eq(cmd,"status")){putu(last_status);putc('\n');return;}
