@@ -6,14 +6,31 @@
 #define NAMELEN 8
 #define DATALEN 24
 struct entry {char name[NAMELEN];char value[DATALEN];};
-static struct entry vars[SLOTS];
+
 #define FSLOTS 8
 #define FDS 4
 struct file {char name[NAMELEN];u32 len;u8 data[R_FILE_CAPACITY];};
 struct fd {struct file *file;u32 pos,mode,pad;};
-static struct file files[FSLOTS];
+/* Persistent data is deliberately contiguous with the loaded image.
+   It is restored only at a command boundary, never as a live CPU stack. */
+#define SESSION_MAGIC 0x36435352u /* RSC6 */
+#define SESSION_VERSION 1u
+#define SESSION_FLAG (*(volatile const u8*)0x4100)
+#define SESSION_COMMIT (*(volatile u32*)0x480c)
+struct session_state {
+ u32 magic,version,status,entry,text;
+ struct entry vars[SLOTS];
+ struct file files[FSLOTS];
+};
+static struct session_state state __attribute__((section(".session")));
+_Static_assert(sizeof(struct session_state)<=0x500,"session header overlaps executable");
+#define vars (state.vars)
+#define files (state.files)
+#define last_status (state.status)
+#define loaded_entry (state.entry)
 static struct fd descriptors[FDS];
-static u32 last_status, loaded_entry;
+static struct file *redirect_file;
+static u32 redirect_error;
 #define PAYLOAD ((volatile const u32*)0x4200)
 #define EXEC_BASE 0x2800u
 #define EXEC_GATE (*(volatile u32*)0x4804)
@@ -23,10 +40,19 @@ static u32 last_status, loaded_entry;
 #define CATALOG_MAGIC 0x33505352u
 struct app_record {char name[8];u32 entry;u32 text_size;};
 struct catalog {u32 magic,count;struct app_record apps[4];};
-#define CATALOG ((const volatile struct catalog*)0x1780)
+#define CATALOG ((const volatile struct catalog*)0x1b80)
 
-static void putc(char c){UART=(u8)c;}
-static __attribute__((noinline)) void puts0(const char *s){while(*s)putc(*s++);}
+static void putc(char c){
+ if(!redirect_file){UART=(u8)c;return;}
+ if(redirect_file->len<R_FILE_CAPACITY)redirect_file->data[redirect_file->len++]=(u8)c;
+ else redirect_error=1;
+}
+static __attribute__((noinline)) void puts0(const char *s){
+ struct file *f=redirect_file;
+ if(!f){while(*s)UART=(u8)*s++;return;}
+ u32 pos=f->len;while(*s&&pos<R_FILE_CAPACITY)f->data[pos++]=(u8)*s++;
+ f->len=pos;if(*s)redirect_error=1;
+}
 static void line(const char *s){puts0(s);putc('\n');}
 static __attribute__((noinline)) int eq(const char*a,const char*b){
  while(*a&&*a==*b){a++;b++;}return *a==*b;
@@ -58,11 +84,13 @@ static void listing(void){
 }
 static __attribute__((noinline)) void putu(u32 n){
  if(n>65535){putc('?');return;}
- static const u32 powers[]={10000,1000,100,10,1};u32 seen=0;
+ if(n<10){putc('0'+n);return;}
+ static const u32 powers[]={10000,1000,100,10,1};
+ u32 start=n>=10000?0:n>=1000?1:n>=100?2:3;
  volatile u32 v=n;
- for(u32 i=0;i<5;i++){
+ for(u32 i=start;i<5;i++){
   u32 p=powers[i],d=0;while(v>=p){v-=p;d++;}
-  if(d||seen||i==4){putc('0'+d);seen=1;}
+  putc('0'+d);
  }
 }
 static int validstr(const char *s,u32 cap){
@@ -112,7 +140,7 @@ static void close_all(void){
  for(struct fd *d=descriptors;d<descriptors+FDS;d++)d->file=0;
 }
 static int unlink_file(const char *name){
- struct file *f=file_find(name,0);if(!f)return -1;
+ struct file *f=file_find(name,0);if(!f||f==redirect_file)return -1;
  for(struct fd *d=descriptors;d<descriptors+FDS;d++)if(d->file==f)return -1;
  f->name[0]=0;f->len=0;return 0;
 }
@@ -131,7 +159,8 @@ static __attribute__((noinline)) int fs_call(u32 op,u32 a,u32 b,u32 c){
  if(op==RS_UNLINK)return unlink_file((const char*)a);
  if(op==RS_WRITE&&(a==1||a==2)){
   if(c>R_FILE_CAPACITY)return -1;
-  for(u32 i=0;i<c;i++)putc(((const char*)b)[i]);return (int)c;
+  if(a==1&&redirect_file&&c>R_FILE_CAPACITY-redirect_file->len){redirect_error=1;return -1;}
+  for(u32 i=0;i<c;i++){char ch=((const char*)b)[i];if(a==1)putc(ch);else UART=(u8)ch;}return (int)c;
  }
  if(a<3||a>=3+FDS)return -1;
  struct fd *d=&descriptors[a-3];struct file *f=d->file;
@@ -161,14 +190,14 @@ static const struct RiscAPI api={RISC_API_VERSION,putc,puts0,putu,read_file,writ
    entry offset), then a padded flat RV32I image linked at EXEC_BASE.
    The guest copies bytes into RAM and seals only the text range for fetch. */
 static __attribute__((noinline)) void load_image(void){
- loaded_entry=0;EXEC_GATE=0;
+ loaded_entry=0;state.text=0;EXEC_GATE=0;
  u32 len=PAYLOAD[0],size=PAYLOAD[2],text=PAYLOAD[3],entry=PAYLOAD[4];
  if(PAYLOAD[1]!=IMAGE_MAGIC||size<4||size>IMAGE_MAX||(size&3)||
     len!=size+16||text<4||text>size||(text&3)||entry>=text||(entry&3)){
   last_status=2;line("BAD IMAGE");return;
  }
  IMAGE_DMA=size;
- EXEC_GATE=text;loaded_entry=EXEC_BASE+entry;last_status=0;line("LOADED");
+ EXEC_GATE=text;state.text=text;loaded_entry=EXEC_BASE+entry;last_status=0;line("LOADED");
 }
 static void exec_image(const char *args){
  if(!loaded_entry){last_status=127;line("NO IMAGE");return;}
@@ -193,7 +222,7 @@ static void launch(char *p){
   u32 j=0;while(j<8&&name[j]&&name[j]==a->name[j])j++;
   if(j<8&&!name[j]&&!a->name[j]&&j){
    u32 entry=a->entry;
-   if(entry&&entry<0x1780&&!(entry&3)){close_all();last_status=(u32)((RiscEntry)entry)(&api,p)&255;close_all();return;}
+   if(entry&&entry<0x1b80&&!(entry&3)){close_all();last_status=(u32)((RiscEntry)entry)(&api,p)&255;close_all();return;}
   }
  }
  last_status=127;line("NO APP");
@@ -206,7 +235,7 @@ static __attribute__((noinline)) void command(char *p){
   if(eq(cmd,"exec")){exec_image(p);return;}
   break;
  case 'h':
-  if(eq(cmd,"help")){line("ECHO SUM SET GET WRITE CAT LS RM");line("PROGRAMS RUN STATUS LOAD EXEC");line("WRITELN");return;}
+  if(eq(cmd,"help")){line("ECHO SUM SET GET WRITE CAT LS RM");line("PROGRAMS RUN STATUS LOAD EXEC");line("WRITELN  >  >>");return;}
   break;
  case 'l':
   if(eq(cmd,"load")){load_image();return;}
@@ -257,16 +286,49 @@ static __attribute__((noinline)) void command(char *p){
  }
  line("ERR");
 }
+/* Only validated command-boundary state may become executable again. */
+static int restore_state(void){
+ if(!SESSION_FLAG){state.magic=SESSION_MAGIC;state.version=SESSION_VERSION;return 1;}
+ if(SESSION_FLAG!=1||state.magic!=SESSION_MAGIC||state.version!=SESSION_VERSION||last_status>255)return 0;
+ if(state.text>IMAGE_MAX||(state.text&3))return 0;
+ if(loaded_entry){
+  if(!state.text||loaded_entry<EXEC_BASE||loaded_entry>=EXEC_BASE+state.text||(loaded_entry&3))return 0;
+ }else if(state.text)return 0;
+ for(struct entry *v=vars;v<vars+SLOTS;v++)
+  if(v->name[0]&&(!validname(v->name)||!validstr(v->value,DATALEN)))return 0;
+ for(struct file *f=files;f<files+FSLOTS;f++)
+  if(f->len>R_FILE_CAPACITY||(f->name[0]&&!validname(f->name)))return 0;
+ if(state.text)EXEC_GATE=state.text;
+ return 1;
+}
+static __attribute__((noinline)) void dispatch(char *p,char *op){
+ /* Minimal unquoted shell output redirection. It is guest-side, not parsed
+    or emulated by the renderer. Only one redirect per command. */
+ if(!op){command(p);return;}
+ char *end=op;*op++=0;int append=(*op=='>');if(append)op++;
+ while(end>p&&end[-1]==' ')*--end=0;
+ char *name=token(&op);
+ for(char *s=name;*s;s++)if(*s=='>'){line("REDIR ERR");last_status=1;return;}
+ if(!*p||*op||!validname(name)){line("REDIR ERR");last_status=1;return;}
+ struct file *f=file_find(name,1);
+ if(!f){line("REDIR ERR");last_status=1;return;}
+ if(!append)f->len=0;
+ redirect_error=0;redirect_file=f;command(p);redirect_file=0;
+ if(redirect_error){line("REDIR FULL");last_status=1;}
+}
 void shell(void){
- char buf[129];u32 n=0;
- /* Copy the transcript from the virtual input device into writable guest RAM.
-    A semicolon or LF delimits commands. All state is private to this boot. */
- while(n<128){u8 c=INPUT[n];if(!c)break;buf[n++]=(char)c;}
- buf[n]=0;
- char*p=buf;
- while(*p){
-  char*next=p;while(*next&&*next!=';'&&*next!='\n')next++;
-  if(*next){*next++=0;command(p);p=next;}
-  else{command(p);break;}
+ if(!restore_state()){line("BAD STATE");return;}
+ char buf[129],*p=buf,*op=0;
+ /* Split commands and identify redirection during the single input copy. */
+ for(u32 n=0;n<=128;n++){
+  u8 c=INPUT[n];
+  if(!c||c==';'||c=='\n'){
+   *p=0;if(p!=buf)dispatch(buf,op);
+   if(!c)break;p=buf;op=0;
+  }else{
+   if(c=='>'&&!op)op=p;
+   *p++=(char)c;
+  }
  }
+ SESSION_COMMIT=1;
 }

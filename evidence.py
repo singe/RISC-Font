@@ -1,33 +1,49 @@
-"""Montage from actual stock FreeType screen glyphs running external utilities."""
+"""Produce an annotated montage of real FreeType raster output (not simulated text)."""
 from pathlib import Path
 from PIL import Image,ImageDraw,ImageFont
-import hashlib
-from render import run
-from verify import expected_pixels,native
-cases=[
- ('wc','writeln a ONE TWO;load;exec a','Line, word, byte counts through descriptor API'),
- ('head','writeln a FIRST;writeln a SECOND;load;exec -n 1 a','Argument parsing and line selection'),
- ('stat','write a HELLO;load;exec a;status','Size and return status through guest ABI'),
- ('copy','write a HELLO;load;exec a b;cat b;status','External utility copies a guest RAM file'),
-]
-regular='/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
-mono='/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf'
-bold='/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
-def font(p,size):return ImageFont.truetype(p,size)
-canvas=Image.new('RGB',(1320,1240),'#101916');draw=ImageDraw.Draw(canvas)
-draw.text((38,26),'RISC.ttf / v0.5',font=font(bold,37),fill='#beffd1')
-draw.text((40,81),'One font. Four independently compiled C utilities. Stock FreeType 2.13.3.',font=font(regular,21),fill='#a0b6a8')
-f=Path('RISC-Font-v05.ttf');sha=hashlib.sha256(f.read_bytes()).hexdigest()
-draw.text((40,110),'Font SHA-256: '+sha[:24]+'…',font=font(mono,17),fill='#8ebca2')
-for i,(n,cmd,label) in enumerate(cases):
-    y=160+i*259;payload=Path(f'utilities/{n}.rfx').read_bytes()
-    bm,lit,ms,v=run(cmd,px=48,payload=payload)
-    output,steps=native(cmd,payload=payload);assert lit==expected_pixels(output)
-    draw.rounded_rectangle((30,y,1290,y+242),radius=12,fill='#1b2921',outline='#395344')
-    draw.text((48,y+13),f'{n}.rfx ({len(payload)} bytes) — {label}',font=font(regular,20),fill='#cdedda')
-    draw.text((48,y+45),'$ '+cmd,font=font(mono,18),fill='#8ebca2')
-    draw.rounded_rectangle((48,y+78,1272,y+238),radius=6,fill='#07140b')
-    fg=Image.new('RGB',bm.size,'#b7ffcb');canvas.paste(fg,(63,y+81),bm)
-assert hashlib.sha256(f.read_bytes()).hexdigest()==sha
-draw.text((40,1207),'Green pixel output: actual hinted glyph rasterization. Captions are annotations.',font=font(regular,15),fill='#a0b6a8')
-canvas.save('execution-evidence.png')
+from render import Session
+from verify import expected_pixels
+from session_tests import oracle,sha
+ROOT=Path(__file__).resolve().parent
+def main():
+    def typ(name,n):
+        try:return ImageFont.truetype(name,n)
+        except OSError:return ImageFont.load_default()
+    sans=typ('DejaVuSans.ttf',20);bold=typ('DejaVuSans-Bold.ttf',30);mono=typ('DejaVuSansMono.ttf',20);small=typ('DejaVuSans.ttf',17)
+    W=1030;bg='#101815';fg='#ddf4e3';muted='#a4bdb0';green='#bcffcd'
+    canvas=Image.new('RGB',(W,1012),bg);d=ImageDraw.Draw(canvas)
+    d.text((30,23),'RISC.ttf v0.6',font=bold,fill=fg)
+    d.text((30,64),'Persistent RV32I state through TrueType glyph geometry',font=sans,fill=muted)
+    state=None;frames=[];version=None
+    def tx(cmd,payload=b'',label=None):
+        nonlocal state,version
+        out,steps,expected=oracle(cmd,payload,state)
+        with Session(ROOT/'RISC-Font-v06.ttf') as f:im,lit,ms,ver,n=f.exchange(cmd,payload,state)
+        assert n==expected and lit==expected_pixels(out)
+        state=n;version=ver
+        if label:frames.append((cmd,label,im,ms))
+    tx('writeln a FIRST');tx('writeln a SECOND')
+    tx('cat a',label='New face • file created in the previous two renders')
+    tx('load',(ROOT/'utilities/wc.rfx').read_bytes())
+    tx('exec a',label='New face • no payload supplied • loaded wc survives')
+    tx('load',(ROOT/'utilities/head.rfx').read_bytes())
+    tx('exec -n 1 a > b',label='New face • head output redirected into guest file b')
+    tx('cat b',label='New face • redirected file persisted')
+    tx('echo MORE >> b')
+    tx('cat b',label='New face • guest stdout append persisted')
+    top=110
+    for command,desc,im,ms in frames:
+        d.rounded_rectangle((27,top,1003,top+156),radius=12,fill='#19251e')
+        d.text((45,top+11),'risc> '+command,font=mono,fill=green)
+        d.text((45,top+41),desc,font=small,fill=muted)
+        d.text((985,top+12),f'{ms:.1f} ms',font=small,anchor='ra',fill=muted)
+        # Preserve the actual rendered glyph pixels; recolor only for display.
+        bbox=im.getbbox()
+        height=max(37,min(im.height,(bbox[3]+2) if bbox else 37))
+        crop=im.crop((0,0,im.width,height))
+        screen=Image.new('RGB',crop.size,'#07100b');screen.paste(green,(0,0,*crop.size),crop)
+        canvas.paste(screen,(45,top+69))
+        top+=169
+    d.text((30,965),'FreeType '+version+'  |  2,304 bytes returned and re-imported each time  |  No transcript replay',font=small,fill=muted)
+    canvas.save(ROOT.parent/'RISC-Font-v0.6-Execution-Evidence.png')
+if __name__=='__main__':main()

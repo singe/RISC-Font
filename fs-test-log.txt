@@ -1,18 +1,18 @@
-{'command': 'writeln a ONE TWO;load;exec a', 'reference': 'LOADED\n1 2 8\n', 'guest_steps': 2032, 'render_ms': 15.198, 'freetype': '2.13.3', 'case': 'wc', 'image_bytes': 600}
-{'command': 'writeln a FIRST;writeln a SECOND;load;exec -n 1 a', 'reference': 'LOADED\nFIRST\n', 'guest_steps': 2504, 'render_ms': 10.198, 'freetype': '2.13.3', 'case': 'head', 'image_bytes': 748}
-{'command': 'write a HELLO;load;exec a;status', 'reference': 'LOADED\n5\n0\n', 'guest_steps': 1920, 'render_ms': 7.972, 'freetype': '2.13.3', 'case': 'stat', 'image_bytes': 440}
-{'command': 'write a HELLO;load;exec a b;cat b;status', 'reference': 'LOADED\nHELLO\n0\n', 'guest_steps': 2613, 'render_ms': 9.976, 'freetype': '2.13.3', 'case': 'copy', 'image_bytes': 524}
-{'command': 'load;exec missing;status', 'reference': 'LOADED\n1\n', 'guest_steps': 1290, 'render_ms': 6.645, 'freetype': '2.13.3', 'case': 'wc', 'image_bytes': 600}
-{'command': 'load;exec -n X a;status', 'reference': 'LOADED\n2\n', 'guest_steps': 1135, 'render_ms': 6.26, 'freetype': '2.13.3', 'case': 'head', 'image_bytes': 748}
-{'command': 'write a ABC;load;exec -n 0 a;status', 'reference': 'LOADED\n0\n', 'guest_steps': 2069, 'render_ms': 8.945, 'freetype': '2.13.3', 'case': 'head', 'image_bytes': 748}
-{'command': 'load;exec;status', 'reference': 'LOADED\n2\n', 'guest_steps': 896, 'render_ms': 5.349, 'freetype': '2.13.3', 'case': 'stat', 'image_bytes': 440}
-{'command': 'load;exec 123 test;status', 'reference': 'LOADED\ntest\n0\n', 'guest_steps': 1582, 'render_ms': 7.883, 'freetype': '2.13.3', 'case': 'crtcheck', 'image_bytes': 844}
-{'command': 'load;exec 65536 test;status', 'reference': 'LOADED\n2\n', 'guest_steps': 1259, 'render_ms': 6.811, 'freetype': '2.13.3', 'case': 'crtcheck', 'image_bytes': 844}
-{'command': 'load;exec;status', 'reference': 'LOADED\n0\n', 'guest_steps': 1766, 'render_ms': 7.919, 'freetype': '2.13.3', 'case': 'binary roundtrip and EOF', 'image_bytes': 448}
-{'command': 'load;exec;status', 'reference': 'LOADED\n0\n', 'guest_steps': 1725, 'render_ms': 7.835, 'freetype': '2.13.3', 'case': 'full 128-byte binary file', 'image_bytes': 472}
-{'command': 'load;exec;ls;status', 'reference': 'LOADED\na b c d e f g h\n0\n', 'guest_steps': 3078, 'render_ms': 10.864, 'freetype': '2.13.3', 'case': 'eight files and ninth rejection', 'image_bytes': 156}
-{'command': 'load;exec;status', 'reference': 'LOADED\n0\n', 'guest_steps': 1888, 'render_ms': 8.64, 'freetype': '2.13.3', 'case': 'four descriptors, reuse and exhaustion', 'image_bytes': 276}
-{'command': 'load;exec;status', 'reference': 'LOADED\n0\n', 'guest_steps': 1510, 'render_ms': 7.104, 'freetype': '2.13.3', 'case': 'access modes and invalid seek', 'image_bytes': 324}
-{'command': 'load;exec;status', 'reference': 'LOADED\n0\n', 'guest_steps': 1562, 'render_ms': 7.714, 'freetype': '2.13.3', 'case': 'unlink and open-handle rejection', 'image_bytes': 276}
-{'command': 'load;exec;exec;status', 'reference': 'LOADED\n3\n', 'guest_steps': 1442, 'render_ms': 7.715, 'freetype': '2.13.3', 'case': 'descriptors closed at application return', 'image_bytes': 32}
+{'command': 'writeln a ONE TWO;load;exec a', 'reference': 'LOADED\n1 2 8\n', 'guest_steps': 1924, 'render_ms': 11.23, 'freetype': '2.13.3', 'case': 'wc', 'image_bytes': 600}
+{'command': 'writeln a FIRST;writeln a SECOND;load;exec -n 1 a', 'reference': 'LOADED\nFIRST\n', 'guest_steps': 3163, 'render_ms': 29.619, 'freetype': '2.13.3', 'stateless_result': 'FreeType error 0x8b', 'mode': 'separate checkpoint transactions', 'transaction_count': 4, 'case': 'head', 'image_bytes': 748}
+{'command': 'write a HELLO;load;exec a;status', 'reference': 'LOADED\n5\n0\n', 'guest_steps': 1931, 'render_ms': 10.054, 'freetype': '2.13.3', 'case': 'stat', 'image_bytes': 440}
+{'command': 'write a HELLO;load;exec a b;cat b;status', 'reference': 'LOADED\nHELLO\n0\n', 'guest_steps': 3414, 'render_ms': 34.032, 'freetype': '2.13.3', 'stateless_result': 'FreeType error 0x8b', 'mode': 'separate checkpoint transactions', 'transaction_count': 5, 'case': 'copy', 'image_bytes': 524}
+{'command': 'load;exec missing;status', 'reference': 'LOADED\n1\n', 'guest_steps': 1350, 'render_ms': 8.034, 'freetype': '2.13.3', 'case': 'wc', 'image_bytes': 600}
+{'command': 'load;exec -n X a;status', 'reference': 'LOADED\n2\n', 'guest_steps': 1186, 'render_ms': 8.204, 'freetype': '2.13.3', 'case': 'head', 'image_bytes': 748}
+{'command': 'write a ABC;load;exec -n 0 a;status', 'reference': 'LOADED\n0\n', 'guest_steps': 2179, 'render_ms': 11.029, 'freetype': '2.13.3', 'case': 'head', 'image_bytes': 748}
+{'command': 'load;exec;status', 'reference': 'LOADED\n2\n', 'guest_steps': 940, 'render_ms': 7.285, 'freetype': '2.13.3', 'case': 'stat', 'image_bytes': 440}
+{'command': 'load;exec 123 test;status', 'reference': 'LOADED\ntest\n0\n', 'guest_steps': 1655, 'render_ms': 9.974, 'freetype': '2.13.3', 'case': 'crtcheck', 'image_bytes': 844}
+{'command': 'load;exec 65536 test;status', 'reference': 'LOADED\n2\n', 'guest_steps': 1314, 'render_ms': 8.535, 'freetype': '2.13.3', 'case': 'crtcheck', 'image_bytes': 844}
+{'command': 'load;exec;status', 'reference': 'LOADED\n0\n', 'guest_steps': 1849, 'render_ms': 10.334, 'freetype': '2.13.3', 'case': 'binary roundtrip and EOF', 'image_bytes': 448}
+{'command': 'load;exec;status', 'reference': 'LOADED\n0\n', 'guest_steps': 1802, 'render_ms': 9.976, 'freetype': '2.13.3', 'case': 'full 128-byte binary file', 'image_bytes': 472}
+{'command': 'load;exec;ls;status', 'reference': 'LOADED\na b c d e f g h\n0\n', 'guest_steps': 3897, 'render_ms': 28.436, 'freetype': '2.13.3', 'stateless_result': 'FreeType error 0x8b', 'mode': 'separate checkpoint transactions', 'transaction_count': 4, 'case': 'eight files and ninth rejection', 'image_bytes': 156}
+{'command': 'load;exec;status', 'reference': 'LOADED\n0\n', 'guest_steps': 1953, 'render_ms': 12.645, 'freetype': '2.13.3', 'case': 'four descriptors, reuse and exhaustion', 'image_bytes': 276}
+{'command': 'load;exec;status', 'reference': 'LOADED\n0\n', 'guest_steps': 1584, 'render_ms': 9.974, 'freetype': '2.13.3', 'case': 'access modes and invalid seek', 'image_bytes': 324}
+{'command': 'load;exec;status', 'reference': 'LOADED\n0\n', 'guest_steps': 1676, 'render_ms': 9.501, 'freetype': '2.13.3', 'case': 'unlink and open-handle rejection', 'image_bytes': 276}
+{'command': 'load;exec;exec;status', 'reference': 'LOADED\n3\n', 'guest_steps': 1504, 'render_ms': 9.784, 'freetype': '2.13.3', 'case': 'descriptors closed at application return', 'image_bytes': 32}
 PASS 17 runtime C utility/filesystem tests with untouched font

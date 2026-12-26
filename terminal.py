@@ -1,44 +1,56 @@
-"""Interactive transcript replay frontend; interprets only 5x7 pixel patterns,
-not commands. All guest code, mutable state and display originate in the font."""
+"""Checkpoint transport terminal: all guest commands execute in the font."""
 from render import Session
 from bits import rows,PAT
+from pathlib import Path
+import argparse
 COLS,ROWS=32,4
 PATTERNS={tuple(bool(r&(1<<(4-k))) for r in rows(c) for k in range(5)):chr(c).upper() for c in map(ord,PAT)}
 def show(lit):
     for r in range(ROWS):
-        print(''.join(PATTERNS.get(tuple(lit[(r*COLS+c)*35:(r*COLS+c+1)*35]),'?') for c in range(COLS)).rstrip())
+        line=''.join(PATTERNS.get(tuple(lit[(r*COLS+c)*35:(r*COLS+c+1)*35]),'?') for c in range(COLS)).rstrip()
+        if line:print(line)
 def main():
-    print('RISC.ttf v0.5  |  Font-only RV32I guest')
-    print('Enter guest commands. Host controls: :reset or :quit. Replay limit: 128 ASCII bytes.')
-    import argparse
-    from pathlib import Path
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--payload',type=Path)
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--payload',type=Path);p.add_argument('--state',type=Path)
     a=p.parse_args();payload=a.payload.read_bytes() if a.payload else b''
     if len(payload)>1040:p.error('payload exceeds 1040 bytes')
-    print('Payload:',str(a.payload) if a.payload else 'none (use :payload PATH)')
-    transcript=''
+    checkpoint=None
+    print('RISC.ttf v0.6 | Persistent font-only RV32I guest')
+    print('128 ASCII bytes per render; no transcript replay.')
+    print('Host controls: :payload PATH, :save PATH, :restore PATH, :reset, :quit')
     with Session() as font:
+        if a.state:
+            _,lit,_,_,checkpoint=font.exchange('',checkpoint=a.state.read_bytes())
+            if checkpoint is None:
+                show(lit);p.error('guest rejected checkpoint')
         while True:
             try:cmd=input('risc> ')
             except (EOFError,KeyboardInterrupt):print();break
             if cmd==':quit':break
-            if cmd==':reset':transcript='';print('Transcript reset.');continue
+            if cmd==':reset':checkpoint=None;print('Session reset.');continue
             if cmd.startswith(':payload '):
                 try:
                     new=Path(cmd[9:].strip()).read_bytes()
                     if len(new)>1040:raise ValueError('payload exceeds 1040 bytes')
                 except (OSError,ValueError) as e:print(e);continue
-                payload=new;transcript='';print(f'Payload set: {len(new)} bytes; transcript reset.');continue
+                payload=new;print(f'Payload selected: {len(new)} bytes. Session preserved; use load to replace the executable.');continue
+            if cmd.startswith(':save '):
+                if checkpoint is None:print('No committed checkpoint.');continue
+                try:Path(cmd[6:].strip()).write_bytes(checkpoint);print(f'Saved {len(checkpoint)} opaque bytes.')
+                except OSError as e:print(e)
+                continue
+            if cmd.startswith(':restore '):
+                try:
+                    _,lit,_,_,new=font.exchange('',checkpoint=Path(cmd[9:].strip()).read_bytes())
+                    if new is None:show(lit);print('Checkpoint rejected; previous session preserved.')
+                    else:checkpoint=new;print('Session restored.')
+                except (OSError,ValueError,RuntimeError) as e:print('Restore rejected:',e)
+                continue
             if not cmd:continue
-            proposed=(transcript+';' if transcript else '')+cmd
-            try:encoded=proposed.encode('ascii')
-            except UnicodeError:print('ASCII only.');continue
-            if len(encoded)>128:print('128-byte transcript limit; :reset to begin a new guest session.');continue
-            try:
-                _,lit,ms,v=font.draw(proposed,payload=payload)
-            except Exception as ex:print('Renderer rejected input:',ex);continue
-            transcript=proposed
-            print('--- replayed guest screen ---')
+            try:_,lit,ms,v,new=font.exchange(cmd,payload=payload,checkpoint=checkpoint)
+            except (UnicodeError,ValueError,RuntimeError) as ex:print('Renderer rejected input; session preserved:',ex);continue
             show(lit)
-            print(f'[{len(encoded)}/128 input bytes | FreeType {ms:.1f} ms]')
+            if new is None:print('No checkpoint committed; previous session preserved.')
+            else:checkpoint=new
+            print(f'[{ms:.1f} ms | {len(checkpoint or b"")} checkpoint bytes]')
 if __name__=='__main__':main()

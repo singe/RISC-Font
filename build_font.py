@@ -1,4 +1,4 @@
-"""RISC.ttf v0.5: compiler-generated RV32I guest, stock TT interpreter.
+"""RISC.ttf v0.6: compiler-generated RV32I guest, stock TT interpreter.
 
 ROM instructions are mechanically predecoded at font-build time. Executable RAM
 instructions are fetched and decoded at render time by TrueType bytecode. The VM alone branches,
@@ -17,17 +17,20 @@ from bits import rows
 COLS,ROWS=32,4
 NOUT=COLS*ROWS
 MAX_INPUT=128
-ROM_END=0x1800; RAM_START=0x1800; RAM_END=0x3800
-INPUT=0x4000; PAYLOAD=0x4200; UART=0x4800; GATE=0x4804; DMA=0x4808
+ROM_END=0x1c00; RAM_START=0x1c00; RAM_END=0x3c00
+INPUT=0x4000; PAYLOAD=0x4200; UART=0x4800; GATE=0x4804; DMA=0x4808; COMMIT=0x480c; STATE_FLAG=0x4100
 EXEC_BASE=0x2800; EXEC_MAX=1024; PAYLOAD_MAX=16+EXEC_MAX; GROUPS=(PAYLOAD_MAX+6)//7; DYN_BUDGET=1536
-MEM=256; DECODE=19000; STRIDE=7; BITMAP=30000; LUT=31000; MAP=31800; CACHE=32000
+STATE_BASE=0x2300; STATE_SIZE=0x900; STATE_GROUPS=(STATE_SIZE+6)//7
+SCREEN_POINTS=NOUT*35*4
+MEM=256; DECODE=19000; STRIDE=7; BITMAP=32000; LUT=33000; MAP=33800; CACHE=34000
 OUT=128
 # Two 16-bit limbs per 32-bit register. 0..31 low, 32..63 high.
 PC,STOP,STATUS,CYCLES,NEXT,PTR,RD,R1,R2,IL,IH,OFF,AL,AH,BL,BH,VL,VH,ADR,ADH,T0,T1,T2,MODE,BITBASE,BITA,BITB,BITRES,BITMUL,CURSOR,CELL,ROWIDX,PIX,POINT,CHAR,ROWVAL,CLEARPTR,SHIFT=range(64,102)
 OPID,D0,D1,D2,D3,F3,F7,OPCODE,EXEC_LEN,DYN_COUNT=range(102,112)
 DYNAMIC_LEN,PACK_PTR,COPY_PTR,CACHE_PTR,CACHE_MISS=range(112,117)
-SLOT_MAX=34000
-STEP=1; BLOCK=2; CLEAR64=3; PIXEL=4; PAINTCELL=5; BITS=6; SH_ONE=7; DYNDECODE=8; UNPACK=9; COPY4=10; CLEAR_CACHE=11
+PACK_BASE,PACK_MAX,STATE_MODE,COMMITTED,EXPORT_PTR=range(117,122)
+SLOT_MAX=36000
+STEP=1; BLOCK=2; CLEAR64=3; PIXEL=4; PAINTCELL=5; BITS=6; SH_ONE=7; DYNDECODE=8; UNPACK=9; COPY4=10; CLEAR_CACHE=11; EXPORT16=12
 OP_NAMES='ILLEGAL ADD SUB SLL SLT SLTU XOR SRL SRA OR AND LUI AUIPC JAL JALR BEQ BNE BLT BGE BLTU BGEU LB LH LW LBU LHU SB SH SW FENCE EBREAK'.split()
 OPS={name:16+i for i,name in enumerate(OP_NAMES)}
 F3_ALU={0:'ADD',1:'SLL',2:'SLT',3:'SLTU',4:'XOR',5:'SRL',6:'OR',7:'AND'}
@@ -73,7 +76,7 @@ parser.add_argument('--manifest',type=Path,help='ROM manifest with executable ra
 parser.add_argument('--text-size',type=int)
 parser.add_argument('--budget',type=int,default=3584)
 parser.add_argument('--no-cache',action='store_true',help='benchmark runtime decode without lazy cache')
-parser.add_argument('--output',default='RISC-Font-v05.ttf')
+parser.add_argument('--output',default='RISC-Font-v06.ttf')
 args=parser.parse_args()
 GUEST=Path(args.guest).read_bytes(); BUDGET=args.budget
 assert 0<len(GUEST)<ROM_END and 1<=BUDGET<=8192
@@ -158,8 +161,11 @@ def branch(cond):
     e.iff(cond(),take)
 def loadop(n,signed=False):
     address()
-    valid=(read(ADH).eq(0).and_(
-        read(ADR).lt(ROM_END-n+1).or_(read(ADR).ge(RAM_START).and_(read(ADR).lt(RAM_END-n+1))).or_(read(ADR).ge(INPUT).and_(read(ADR).lt(INPUT+MAX_INPUT+2-n))).or_(read(ADR).ge(PAYLOAD).and_(read(ADR).lt(PAYLOAD+4+PAYLOAD_MAX-n+1)))))
+    # Contiguous read-only ROM and writable RAM; all multi-byte accesses
+    # are aligned, so none can straddle the aligned ROM/RAM boundary.
+    regions=read(ADR).lt(RAM_END-n+1).or_(read(ADR).ge(INPUT).and_(read(ADR).lt(INPUT+MAX_INPUT+2-n))).or_(read(ADR).ge(PAYLOAD).and_(read(ADR).lt(PAYLOAD+4+PAYLOAD_MAX-n+1)))
+    if n==1:regions=regions.or_(read(ADR).eq(STATE_FLAG))
+    valid=read(ADH).eq(0).and_(regions)
     if n>1:valid=valid.and_(read(ADR).mod(n).eq(0))
     def body():
         e.ws(VL,read(MEM+read(ADR)));e.ws(VH,0)
@@ -208,7 +214,7 @@ def storeop(n):
                       .and_(read(BL).lt(EXEC_MAX+1)).and_(read(BL).mod(4).eq(0))
                       .and_(count.eq(read(BL)+16)),copy,stop)
             def control():
-                e.cases(read(ADR),[(GATE,gate),(DMA,dma)],stop)
+                e.cases(read(ADR),[(GATE,gate),(DMA,dma),(COMMIT,lambda:e.iff(read(BH).eq(0).and_(read(BL).eq(1)),lambda:e.ws(COMMITTED,1),stop))],stop)
             e.iff(read(ADH).eq(0).and_(read(PC).lt(ROM_END)),control,stop)
         else:stop()
     e.iff(valid,body,notram)
@@ -313,14 +319,25 @@ def unpack():
     # Four 14-bit coordinates -> seven arbitrary bytes (little-endian).
     def used():
         for slot in (D3,D2,D1,D0):e.put(slot,'SWAP','WS')
-        # Mask each coordinate to 14 bits, including externally set max axes.
-        for slot in (D0,D1,D2,D3):e.ws(slot,read(slot).mod(16384))
-        for i,x in enumerate((read(D0).mod(256),read(D0).q(256)+read(D1).mod(4).mul(64),
-          read(D1).q(4).mod(256),read(D1).q(1024)+read(D2).mod(16).mul(16),
-          read(D2).q(16).mod(256),read(D2).q(4096)+read(D3).mod(64).mul(4),read(D3).q(64))):
-            e.ws(MEM+PAYLOAD+4+read(PACK_PTR)+i,x)
+        # RAM/input were cleared first; skip decoding all-zero packed groups.
+        def nonzero():
+            # Mask each coordinate to 14 bits, including externally set max axes.
+            for slot in (D0,D1,D2,D3):e.ws(slot,read(slot).mod(16384))
+            elems=(read(D0).mod(256),read(D0).q(256)+read(D1).mod(4).mul(64),
+              read(D1).q(4).mod(256),read(D1).q(1024)+read(D2).mod(16).mul(16),
+              read(D2).q(16).mod(256),read(D2).q(4096)+read(D3).mod(64).mul(4),read(D3).q(64))
+            def full():
+                for i,x in enumerate(elems):e.ws(read(PACK_BASE)+read(PACK_PTR)+i,x)
+            def last():
+                for i,x in enumerate(elems):e.iff((read(PACK_PTR)+i).lt(read(PACK_MAX)),lambda i=i,x=x:e.ws(read(PACK_BASE)+read(PACK_PTR)+i,x))
+            e.iff((read(PACK_PTR)+6).lt(read(PACK_MAX)),full,last)
+        e.iff((read(D0)+read(D1)+read(D2)+read(D3)).ne(0),nonzero)
     e.iff(read(PACK_PTR).lt(read(DYNAMIC_LEN)),used,lambda:e.put('POP','POP','POP','POP'))
     e.ws(PACK_PTR,read(PACK_PTR)-7)
+def export16():
+    for i in range(16):
+        e.put(SCREEN_POINTS+2+read(EXPORT_PTR)+i,read(MEM+STATE_BASE+read(EXPORT_PTR)+i),'SCFS')
+    e.ws(EXPORT_PTR,read(EXPORT_PTR)+16)
 def pixel():
     def hide():
         e.put(read(POINT)+2,read(POINT),Expr([0x46]),'SCFS')
@@ -335,7 +352,7 @@ def paintcell():
         for col in range(5):e.call(PIXEL)
     e.ws(CELL,read(CELL)+1)
 
-for n,func in [(STEP,step),(BLOCK,block),(CLEAR64,clear64),(PIXEL,pixel),(PAINTCELL,paintcell),(BITS,bit_chunk),(SH_ONE,shift_one),(DYNDECODE,dyn_decode),(UNPACK,unpack),(COPY4,copy4),(CLEAR_CACHE,clear_cache)]:
+for n,func in [(STEP,step),(BLOCK,block),(CLEAR64,clear64),(PIXEL,pixel),(PAINTCELL,paintcell),(BITS,bit_chunk),(SH_ONE,shift_one),(DYNDECODE,dyn_decode),(UNPACK,unpack),(COPY4,copy4),(CLEAR_CACHE,clear_cache),(EXPORT16,export16)]:
     e.fdef(n,func)
 funcs={'ILLEGAL':stop,'ADD':add,'SUB':sub,'SLL':lambda:shift(0),'SLT':lambda:cmp(slt),'SLTU':lambda:cmp(ult),'XOR':lambda:bitop(1),
 'SRL':lambda:shift(1),'SRA':lambda:shift(2),'OR':lambda:bitop(2),'AND':lambda:bitop(0),'LUI':lui,'AUIPC':auipc,'JAL':jal,'JALR':jalr,
@@ -371,11 +388,23 @@ g.ws(CLEARPTR,MEM+RAM_START);g.loop((RAM_END-RAM_START)//64,CLEAR64)
 g.ws(CLEARPTR,MEM+PAYLOAD);g.loop((4+GROUPS*7+63)//64,CLEAR64)
 g.ws(CACHE_PTR,CACHE);g.loop(EXEC_MAX//64,CLEAR_CACHE)
 g.code.append(0x91)
-# Length is the last coordinate, popped before packed binary groups.
+# Checkpoint input follows the payload coordinates. Mode and length are
+# popped first. The snapshot is copied directly into a bounded RAM region.
+g.put(T0,'SWAP','WS');g.ws(STATE_MODE,read(T0).eq(1))
+g.put(T0,'SWAP','WS');g.ws(DYNAMIC_LEN,0);g.ws(MEM+STATE_FLAG,0)
+def state_input():
+    def present():
+        g.iff(read(T0).eq(STATE_SIZE),lambda:(g.ws(DYNAMIC_LEN,STATE_SIZE),g.ws(MEM+STATE_FLAG,1)),lambda:g.ws(MEM+STATE_FLAG,2))
+    g.iff(read(T0).ne(0),present)
+g.iff(read(STATE_MODE).eq(1),state_input)
+g.ws(PACK_BASE,MEM+STATE_BASE);g.ws(PACK_MAX,STATE_SIZE)
+g.ws(PACK_PTR,(STATE_GROUPS-1)*7);g.loop(STATE_GROUPS,UNPACK)
+# Payload length, then packed binary groups.
 g.put(T0,'SWAP','WS')
 g.ws(DYNAMIC_LEN,0)
 g.iff(read(T0).lt(PAYLOAD_MAX+1),lambda:g.ws(DYNAMIC_LEN,read(T0)))
 g.ws(MEM+PAYLOAD,read(DYNAMIC_LEN).mod(256));g.ws(MEM+PAYLOAD+1,read(DYNAMIC_LEN).q(256))
+g.ws(PACK_BASE,MEM+PAYLOAD+4);g.ws(PACK_MAX,PAYLOAD_MAX)
 g.ws(PACK_PTR,(GROUPS-1)*7);g.loop(GROUPS,UNPACK)
 for i in reversed(range(MAX_INPUT//2)):
     g.put(T0,'SWAP','WS')
@@ -398,6 +427,12 @@ def diagnostic():
 g.iff(read(STATUS).ne(1),diagnostic)
 g.code.append(0x00) # SVTCA[y]; hint movement along vertical axis is supported.
 g.put(0,'SCANCTRL');g.ws(CELL,0);g.ws(POINT,0);g.loop(NOUT,PAINTCELL)
+# Two exact-coordinate commit markers, then one y-coordinate per opaque byte.
+# Checkpoint contours are vertical zero-area lines, not visible screen pixels.
+def export_state():
+    g.put(SCREEN_POINTS,173,'SCFS');g.put(SCREEN_POINTS+1,82,'SCFS')
+    g.ws(EXPORT_PTR,0);g.loop(STATE_SIZE//16,EXPORT16)
+g.iff(read(STATE_MODE).eq(1).and_(read(COMMITTED).eq(1)).and_(read(STATUS).eq(1)),export_state)
 
 def rect(p,x,y,w=80,h=80):
     p.moveTo((x,y));p.lineTo((x+w,y));p.lineTo((x+w,y+h));p.lineTo((x,y+h));p.closePath()
@@ -410,18 +445,25 @@ def make_row():
                 rect(p,x,y)
     return p.glyph()
 rowglyph=make_row()
+def make_state():
+    p=TTGlyphPen(None)
+    for i in range((STATE_SIZE+2)//2):
+        p.moveTo((0,0));p.lineTo((0,10));p.closePath()
+    return p.glyph()
+stateglyph=make_state()
 def make_screen():
     # Composite of four genuine row outlines. FreeType limits a simple outline
     # to <4095 contours; separate components are the ordinary TrueType way to
     # assemble repeated artwork. Parent instructions apply to all row points.
-    p=TTGlyphPen({'row':rowglyph})
+    p=TTGlyphPen({'row':rowglyph,'state':stateglyph})
     for i in range(ROWS):p.addComponent('row',(1,0,0,1,0,(ROWS-1-i)*800))
+    p.addComponent('state',(1,0,0,1,0,0))
     glyph=p.glyph();glyph.program=g.program();return glyph
 # Real printable ASCII glyphs provide a normal bitmap font alphabet alongside
 # the dedicated PUA screen glyph, not placeholder glyphs.
-glyphs={'.notdef':TTGlyphPen(None).glyph(),'row':rowglyph,'screen':make_screen()}
+glyphs={'.notdef':TTGlyphPen(None).glyph(),'row':rowglyph,'state':stateglyph,'screen':make_screen()}
 cmap={0xe000:'screen'}
-metrics={'.notdef':(600,0),'row':(COLS*600+20,20),'screen':(COLS*600+20,20)}
+metrics={'.notdef':(600,0),'row':(COLS*600+20,20),'state':(0,0),'screen':(COLS*600+20,20)}
 for c in range(32,127):
     pen=TTGlyphPen(None)
     for r,mask in enumerate(rows(c)):
@@ -431,14 +473,16 @@ for c in range(32,127):
 fb=FontBuilder(1000,isTTF=True)
 fb.setupGlyphOrder(list(glyphs));fb.setupCharacterMap(cmap);fb.setupGlyf(glyphs)
 fb.setupHorizontalMetrics(metrics);fb.setupHorizontalHeader(ascent=3300,descent=-200)
-fb.setupNameTable({'familyName':'RISC Font v05','styleName':'Regular','uniqueFontIdentifier':'RISCFont-v05','fullName':'RISC Font v05','psName':'RISCFont-v05'})
+fb.setupNameTable({'familyName':'RISC Font v06','styleName':'Regular','uniqueFontIdentifier':'RISCFont-v06','fullName':'RISC Font v06','psName':'RISCFont-v06'})
 fb.setupOS2(sTypoAscender=3300,sTypoDescender=-200,usWinAscent=3300,usWinDescent=200)
 fb.setupPost();fb.setupMaxp()
-fb.setupFvar([(f'C{i:03}',0,0,16384,f'Input pair {i}') for i in range(MAX_INPUT//2)]+[(f'B{i:03}',0,0,16384,f'Packed payload part {i}') for i in range(GROUPS*4)]+[('PLEN',0,0,16384,'Payload length')],[])
+fb.setupFvar([(f'C{i:03}',0,0,16384,f'Input pair {i}') for i in range(MAX_INPUT//2)]+[(f'B{i:03}',0,0,16384,f'Packed payload part {i}') for i in range(GROUPS*4)]+[('PLEN',0,0,16384,'Payload length')]+[(f'S{i:03X}',0,0,16384,f'S{i:03X}') for i in range(STATE_GROUPS*4)]+[('SLEN',0,0,16384,'Checkpoint length'),('SENA',0,0,16384,'Checkpoint enable')],[])
 fb.setupGvar({})
 for tag,em in [('fpgm',e),('prep',prep)]:
     t=newTable(tag);t.program=em.program();fb.font[tag]=t
 maxp=fb.font['maxp'];maxp.maxStorage=SLOT_MAX;maxp.maxFunctionDefs=max(OPS.values())+1
-maxp.maxStackElements=1024;maxp.maxZones=2;maxp.maxTwilightPoints=0;maxp.maxInstructionDefs=0;maxp.maxSizeOfInstructions=len(g.code)
+maxp.maxStackElements=4096;maxp.maxZones=2;maxp.maxTwilightPoints=0;maxp.maxInstructionDefs=0;maxp.maxSizeOfInstructions=len(g.code)
+fb.font.recalcTimestamp=False
+fb.font['head'].created=fb.font['head'].modified=3860000000
 fb.save(args.output)
 print('bytecode fpgm/prep/glyph',len(e.code),len(prep.code),len(g.code),'file',Path(args.output).stat().st_size,'budget',BUDGET)

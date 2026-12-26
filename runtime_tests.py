@@ -7,7 +7,7 @@ from isa_tests import alu_cases,bit_cases,shifts,mem_cases,control
 from verify import trial,visible,expected_pixels
 from render import run,Session
 
-FONT=ROOT/'RISC-Font-v05.ttf'
+FONT=ROOT/'RISC-Font-v06.ttf'
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def wrap(raw,text=None,entry=0):
     assert len(raw)<=1024 and len(raw)%4==0
@@ -34,7 +34,7 @@ def verify_ram_isa(p):
                 for b in t.blocks[i:i+n]:lines+=b
                 lines+=['li a0,0','jalr zero,0(t3)','fail:','mv a0,a2','jalr zero,0(t3)']+t.labels
                 # The probe runs within live shell RAM, rather than at reset.
-                body='\n'.join(lines).replace('0x1800','0x2000').replace('0x37fc','0x27fc')
+                body='\n'.join(lines).replace('0x1c00','0x2000').replace('0x3bfc','0x20fc')
                 try:payload=asm_payload(body,p);break
                 except ValueError as ex:
                     if n==1:raise

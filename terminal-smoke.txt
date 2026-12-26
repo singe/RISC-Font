@@ -1,0 +1,23 @@
+RISC.ttf v0.6 | Persistent font-only RV32I guest
+128 ASCII bytes per render; no transcript replay.
+Host controls: :payload PATH, :save PATH, :restore PATH, :reset, :quit
+risc> [18.3 ms | 2304 checkpoint bytes]
+risc> [5.6 ms | 2304 checkpoint bytes]
+risc> LOADED
+[5.0 ms | 2304 checkpoint bytes]
+risc> 2 2 13
+[7.1 ms | 2304 checkpoint bytes]
+risc> Payload selected: 764 bytes. Session preserved; use load to replace the executable.
+risc> LOADED
+[4.7 ms | 2304 checkpoint bytes]
+risc> [8.3 ms | 2304 checkpoint bytes]
+risc> FIRST
+[5.3 ms | 2304 checkpoint bytes]
+risc> Saved 2304 opaque bytes.
+risc> Session reset.
+risc> ERR
+[6.8 ms | 2304 checkpoint bytes]
+risc> Session restored.
+risc> FIRST
+[4.8 ms | 2304 checkpoint bytes]
+risc> 

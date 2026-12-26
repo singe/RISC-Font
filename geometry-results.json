@@ -1,0 +1,38 @@
+[
+  {
+    "command": "",
+    "same_raster": true,
+    "size": [
+      765,
+      122
+    ],
+    "checkpoint_bytes": 2304
+  },
+  {
+    "command": "echo TEST",
+    "same_raster": true,
+    "size": [
+      765,
+      125
+    ],
+    "checkpoint_bytes": 2304
+  },
+  {
+    "command": "programs",
+    "same_raster": true,
+    "size": [
+      765,
+      125
+    ],
+    "checkpoint_bytes": 2304
+  },
+  {
+    "command": "write a HELLO;cat a",
+    "same_raster": true,
+    "size": [
+      765,
+      125
+    ],
+    "checkpoint_bytes": 2304
+  }
+]

@@ -2,13 +2,28 @@
 import hashlib,json,tempfile
 from pathlib import Path
 from rfxpack import compile_payload
-from verify import trial,native,visible
-from render import run
+from verify import trial,native,visible,expected_pixels
+from render import run,Session
+from session_tests import oracle
 ROOT=Path(__file__).resolve().parent
-FONT=ROOT/'RISC-Font-v05.ttf'
+FONT=ROOT/'RISC-Font-v06.ttf'
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def verify(name,command,expected,payload):
-    r=trial(command,expected=expected,payload=payload)
+    try:r=trial(command,expected=expected,payload=payload)
+    except RuntimeError as e:
+        # Long combined v0.5-style transcripts can exceed the native cap.
+        # Test the identical commands at separate v0.6 checkpoint boundaries;
+        # keep the stateless regression visible in the report.
+        if str(e)!='FreeType error 0x8b':raise
+        state=None;out=b'';steps=0;timings=[]
+        for cmd in command.split(';'):
+            expected_out,n,want=oracle(cmd,payload,state)
+            with Session(FONT) as f:_,lit,ms,ver,new=f.exchange(cmd,payload,state)
+            assert lit==expected_pixels(expected_out),(name,cmd,visible(lit),expected_out)
+            assert new==want,(name,cmd,'checkpoint mismatch')
+            out+=expected_out;steps+=n;timings.append(ms);state=new
+        assert out==expected,(name,out,expected)
+        r=dict(command=command,reference=out.decode(),guest_steps=steps,render_ms=round(sum(timings),3),freetype=ver,stateless_result=str(e),mode='separate checkpoint transactions',transaction_count=len(timings))
     r.update(case=name,image_bytes=len(payload)-16);print(r);return r
 def main():
     before=sha(FONT);report=[]
