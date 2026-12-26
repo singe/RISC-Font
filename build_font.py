@@ -1,4 +1,4 @@
-"""RISC.ttf v0.6: compiler-generated RV32I guest, stock TT interpreter.
+"""RISC.ttf v0.7: compiler-generated RV32I guest, stock TT interpreter.
 
 ROM instructions are mechanically predecoded at font-build time. Executable RAM
 instructions are fetched and decoded at render time by TrueType bytecode. The VM alone branches,
@@ -17,19 +17,19 @@ from bits import rows
 COLS,ROWS=32,4
 NOUT=COLS*ROWS
 MAX_INPUT=128
-ROM_END=0x1c00; RAM_START=0x1c00; RAM_END=0x3c00
+ROM_END=0x2300; RAM_START=0x2300; RAM_END=0x3c00
 INPUT=0x4000; PAYLOAD=0x4200; UART=0x4800; GATE=0x4804; DMA=0x4808; COMMIT=0x480c; STATE_FLAG=0x4100
 EXEC_BASE=0x2800; EXEC_MAX=1024; PAYLOAD_MAX=16+EXEC_MAX; GROUPS=(PAYLOAD_MAX+6)//7; DYN_BUDGET=1536
 STATE_BASE=0x2300; STATE_SIZE=0x900; STATE_GROUPS=(STATE_SIZE+6)//7
 SCREEN_POINTS=NOUT*35*4
-MEM=256; DECODE=19000; STRIDE=7; BITMAP=32000; LUT=33000; MAP=33800; CACHE=34000
+MEM=256; DECODE=19000; STRIDE=7; BITMAP=35000; LUT=36000; MAP=36800; CACHE=37000
 OUT=128
 # Two 16-bit limbs per 32-bit register. 0..31 low, 32..63 high.
 PC,STOP,STATUS,CYCLES,NEXT,PTR,RD,R1,R2,IL,IH,OFF,AL,AH,BL,BH,VL,VH,ADR,ADH,T0,T1,T2,MODE,BITBASE,BITA,BITB,BITRES,BITMUL,CURSOR,CELL,ROWIDX,PIX,POINT,CHAR,ROWVAL,CLEARPTR,SHIFT=range(64,102)
 OPID,D0,D1,D2,D3,F3,F7,OPCODE,EXEC_LEN,DYN_COUNT=range(102,112)
 DYNAMIC_LEN,PACK_PTR,COPY_PTR,CACHE_PTR,CACHE_MISS=range(112,117)
 PACK_BASE,PACK_MAX,STATE_MODE,COMMITTED,EXPORT_PTR=range(117,122)
-SLOT_MAX=36000
+SLOT_MAX=39000
 STEP=1; BLOCK=2; CLEAR64=3; PIXEL=4; PAINTCELL=5; BITS=6; SH_ONE=7; DYNDECODE=8; UNPACK=9; COPY4=10; CLEAR_CACHE=11; EXPORT16=12
 OP_NAMES='ILLEGAL ADD SUB SLL SLT SLTU XOR SRL SRA OR AND LUI AUIPC JAL JALR BEQ BNE BLT BGE BLTU BGEU LB LH LW LBU LHU SB SH SW FENCE EBREAK'.split()
 OPS={name:16+i for i,name in enumerate(OP_NAMES)}
@@ -76,7 +76,7 @@ parser.add_argument('--manifest',type=Path,help='ROM manifest with executable ra
 parser.add_argument('--text-size',type=int)
 parser.add_argument('--budget',type=int,default=3584)
 parser.add_argument('--no-cache',action='store_true',help='benchmark runtime decode without lazy cache')
-parser.add_argument('--output',default='RISC-Font-v06.ttf')
+parser.add_argument('--output',default='RISC-Font-v07.ttf')
 args=parser.parse_args()
 GUEST=Path(args.guest).read_bytes(); BUDGET=args.budget
 assert 0<len(GUEST)<ROM_END and 1<=BUDGET<=8192
@@ -473,7 +473,7 @@ for c in range(32,127):
 fb=FontBuilder(1000,isTTF=True)
 fb.setupGlyphOrder(list(glyphs));fb.setupCharacterMap(cmap);fb.setupGlyf(glyphs)
 fb.setupHorizontalMetrics(metrics);fb.setupHorizontalHeader(ascent=3300,descent=-200)
-fb.setupNameTable({'familyName':'RISC Font v06','styleName':'Regular','uniqueFontIdentifier':'RISCFont-v06','fullName':'RISC Font v06','psName':'RISCFont-v06'})
+fb.setupNameTable({'familyName':'RISC Font v07','styleName':'Regular','uniqueFontIdentifier':'RISCFont-v07','fullName':'RISC Font v07','psName':'RISCFont-v07'})
 fb.setupOS2(sTypoAscender=3300,sTypoDescender=-200,usWinAscent=3300,usWinDescent=200)
 fb.setupPost();fb.setupMaxp()
 fb.setupFvar([(f'C{i:03}',0,0,16384,f'Input pair {i}') for i in range(MAX_INPUT//2)]+[(f'B{i:03}',0,0,16384,f'Packed payload part {i}') for i in range(GROUPS*4)]+[('PLEN',0,0,16384,'Payload length')]+[(f'S{i:03X}',0,0,16384,f'S{i:03X}') for i in range(STATE_GROUPS*4)]+[('SLEN',0,0,16384,'Checkpoint length'),('SENA',0,0,16384,'Checkpoint enable')],[])

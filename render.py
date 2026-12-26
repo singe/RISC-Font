@@ -35,7 +35,7 @@ def check(code):
  if code:raise RuntimeError(f'FreeType error {code:#x}')
 class Session:
  """A real FreeType face; sessions persist only through explicit checkpoint transport."""
- def __init__(self,font='RISC-Font-v06.ttf',px=40):
+ def __init__(self,font='RISC-Font-v07.ttf',px=40):
   self.lib=P();self.face=P();check(init(C.byref(self.lib)))
   try:
    check(newface(self.lib,str(Path(font)).encode(),0,C.byref(self.face)))
@@ -88,13 +88,13 @@ class Session:
   im=Image.frombytes('L',(bm.width,bm.rows),rawpixels)
   return im,lit,ms,self.version,state
 
-def run(command,font='RISC-Font-v06.ttf',hint=True,px=40,payload=b''):
+def run(command,font='RISC-Font-v07.ttf',hint=True,px=40,payload=b''):
  with Session(font,px) as session:return session.draw(command,hint,payload)
 if __name__=='__main__':
  import argparse
  parser=argparse.ArgumentParser()
  parser.add_argument('command',nargs='?',default='programs;run fib 8')
- parser.add_argument('--font',default='RISC-Font-v06.ttf')
+ parser.add_argument('--font',default='RISC-Font-v07.ttf')
  parser.add_argument('--out',default='render-output.png')
  parser.add_argument('--payload',type=Path,help='raw RFX image, passed as bytes without host decoding')
  parser.add_argument('--state-in',type=Path)

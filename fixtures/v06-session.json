@@ -1,0 +1,10 @@
+{
+  "source_font": "RISC-Font-v06.ttf",
+  "font_sha256": "aabe5e2c8c9215c911b809879736bf1b1ee8465fa355bafb1663cc709848129c",
+  "checkpoint_sha256": "d4c810e6d3bf86044c406cd03115ec46378b16b2e2d0a701df656297eac6c969",
+  "commands": [
+    "write old HELLO WORLD",
+    "set x SEVEN",
+    "load utilities/wc.rfx (v0.6)"
+  ]
+}

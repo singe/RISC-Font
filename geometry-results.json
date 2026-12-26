@@ -27,7 +27,7 @@
     "checkpoint_bytes": 2304
   },
   {
-    "command": "write a HELLO;cat a",
+    "command": "echo HELLO | wc",
     "same_raster": true,
     "size": [
       765,

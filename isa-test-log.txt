@@ -1,6 +1,6 @@
-{'command': '', 'reference': 'PASS', 'guest_steps': 250, 'render_ms': 4.954, 'freetype': '2.13.3', 'group': 'arithmetic', 'cases': 39, 'binary_bytes': 1040}
-{'command': '', 'reference': 'PASS', 'guest_steps': 262, 'render_ms': 5.122, 'freetype': '2.13.3', 'group': 'bitwise', 'cases': 33, 'binary_bytes': 1088}
-{'command': '', 'reference': 'PASS', 'guest_steps': 449, 'render_ms': 5.798, 'freetype': '2.13.3', 'group': 'shifts', 'cases': 60, 'binary_bytes': 1836}
-{'command': '', 'reference': 'PASS', 'guest_steps': 104, 'render_ms': 4.358, 'freetype': '2.13.3', 'group': 'memory', 'cases': 13, 'binary_bytes': 456}
-{'command': '', 'reference': 'PASS', 'guest_steps': 171, 'render_ms': 5.035, 'freetype': '2.13.3', 'group': 'control', 'cases': 23, 'binary_bytes': 832}
+{'command': '', 'reference': 'PASS', 'guest_steps': 250, 'render_ms': 5.207, 'freetype': '2.13.3', 'group': 'arithmetic', 'cases': 39, 'binary_bytes': 1040}
+{'command': '', 'reference': 'PASS', 'guest_steps': 262, 'render_ms': 18.024, 'freetype': '2.13.3', 'group': 'bitwise', 'cases': 33, 'binary_bytes': 1088}
+{'command': '', 'reference': 'PASS', 'guest_steps': 449, 'render_ms': 7.908, 'freetype': '2.13.3', 'group': 'shifts', 'cases': 60, 'binary_bytes': 1836}
+{'command': '', 'reference': 'PASS', 'guest_steps': 104, 'render_ms': 4.793, 'freetype': '2.13.3', 'group': 'memory', 'cases': 13, 'binary_bytes': 456}
+{'command': '', 'reference': 'PASS', 'guest_steps': 171, 'render_ms': 4.967, 'freetype': '2.13.3', 'group': 'control', 'cases': 23, 'binary_bytes': 832}
 PASS 168 independent architectural checks across 5 guest programs

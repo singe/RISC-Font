@@ -3,7 +3,7 @@ import argparse, hashlib, json, os, re, shutil, struct, subprocess
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parent
-CAT=0x1b80; MAGIC=0x33505352; MAX_APPS=4
+CAT=0x2280; MAGIC=0x33505352; MAX_APPS=4
 CC=os.environ.get('RV_CLANG','clang'); LD=os.environ.get('RV_LLD','ld.lld')
 FLAGS=['--target=riscv32-unknown-elf','-march=rv32i','-mabi=ilp32','-Oz','-ffreestanding','-fno-builtin','-fno-stack-protector','-msmall-data-limit=0']
 def call(*args):subprocess.run([str(a) for a in args],check=True)
@@ -34,7 +34,7 @@ def pack(out,apps,firmware=None):
     def add(path,name,base,fw=False):
         entry,sections=elf(path);end=base;ex=[]
         for sec,typ,flags,addr,size,data in sections:
-            if fw and typ==8 and flags&1 and 0x1c00<=addr and addr+size<=0x2800:continue
+            if fw and typ==8 and flags&1 and ((0x2300<=addr and addr+size<=0x2800) or (0x2c00<=addr and addr+size<=0x3400)):continue
             if flags&1 or typ!=1:raise ValueError(f'unsupported allocated section {name}:{sec}')
             if not base<=addr or addr+size>CAT:raise ValueError(f'ROM full: {name}:{sec} @ {addr:#x}+{size:#x}')
             if any(i in occupied for i in range(addr,addr+size)):raise ValueError('overlapping ROM sections')
@@ -66,7 +66,7 @@ def pack(out,apps,firmware=None):
     (out/'rom-manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
     (out/'compiler.txt').write_text(subprocess.check_output([CC,'--version'],text=True).splitlines()[0]+'\n')
     print(f'firmware {len(fw)} bytes; apps '+', '.join(f"{e['name']}={e['size']} @ {e['base']:#x}" for e in entries))
-    print(f'ROM {len(rom)} / 7168 bytes, {CAT-next_addr} bytes free before catalogue')
+    print(f'ROM {len(rom)} / 8960 bytes, {CAT-next_addr} bytes free before catalogue')
     return manifest
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)

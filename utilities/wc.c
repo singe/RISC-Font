@@ -1,10 +1,9 @@
 /* Small original Unix-style wc: counts lines, words, bytes in one guest file. */
-#include "../minicrt.h"
+#include "stream.h"
 int risc_main(const struct RiscAPI *a,int argc,char **argv){
- if(argc!=2)return 2;
- int fd=r_open(a,argv[1],R_O_RDONLY);if(fd<0)return 1;
+ if(argc>2)return 2;
  char buf[R_FILE_CAPACITY];
- int n=r_read(a,fd,buf,sizeof(buf));r_close(a,fd);if(n<0)return 1;
+ int n=read_source(a,argc==2?argv[1]:0,buf,sizeof(buf));if(n<0)return 1;
  u32 lines=0,words=0,in=0;
  for(int i=0;i<n;i++){
   char c=buf[i];if(c=='\n')lines++;

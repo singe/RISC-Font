@@ -1,85 +1,85 @@
 {
-  "firmware_sha256": "0cc6903e2f48bf9aa4c67031b49bc335c2ace1084d63826b37818410d3be7a3f",
-  "firmware_elf_sha256": "9330f0acf067be2550a69eb6d6da536823c30a217d17d0e5c64309a86f59f455",
+  "firmware_sha256": "e57dc11dcc4b425f2dcc037803d9a8993099ce41398da9e64c774b6067e52dfb",
+  "firmware_elf_sha256": "8115f4166e528a9e22320e4cbfac0bec40ff46d26b68a5faa76e3fac762b8f51",
   "original_apps": [
     {
       "name": "fib",
-      "base": 5444,
-      "entry": 5444,
+      "base": 7468,
+      "entry": 7468,
       "size": 345,
       "text_size": 340,
-      "sha256": "1e7b9d7c1759f1564c4d9b9a96a3be55d06d5fdf54270b3b5053c9c7ec3d737a"
+      "sha256": "5ab50d43e398096d95d7a68faccdac8f7c1025845315be04e42ce8bc3713c550"
     },
     {
       "name": "wc",
-      "base": 5792,
-      "entry": 5792,
+      "base": 7816,
+      "entry": 7816,
       "size": 125,
       "text_size": 112,
-      "sha256": "0449f6df2c333ea685085d7e8fd24412e66c5be9ed32fb88d5ca9e66d2de009a"
+      "sha256": "01c7b52d625e71bcf193a265b00e174958d0712caad83c5e6fec94d62fee5fd0"
     },
     {
       "name": "calc",
-      "base": 5920,
-      "entry": 5920,
+      "base": 7944,
+      "entry": 7944,
       "size": 453,
       "text_size": 448,
-      "sha256": "9ef3085600162a72e4f85ee72ca2b8f25e6e56947c3a2042dc57bff1f49be80e"
+      "sha256": "1de7cf796cae6b5bdd505ce1205c7ca1b9f2d50861c05f5011de19f4e7e697f8"
     },
     {
       "name": "cp",
-      "base": 6376,
-      "entry": 6376,
+      "base": 8400,
+      "entry": 8400,
       "size": 201,
       "text_size": 196,
-      "sha256": "c103cb92599d6ac6025d1c2d9e57011062c3e9dfede838b0acfb2a605fd936b2"
+      "sha256": "77d538169c0a864318e774668869d9777dd952711ee0b8ea829001e76c638f6d"
     }
   ],
   "repacked_apps": [
     {
       "name": "probe",
-      "base": 5444,
-      "entry": 5444,
+      "base": 7468,
+      "entry": 7468,
       "size": 109,
       "text_size": 104,
-      "sha256": "db569da24168d5728ad5ec1d2cdcb0fabc3957e3e41f1ab56f0ac2457d2125c0"
+      "sha256": "3b1292cb43e8bb8b091d427068c1359fc8f67a8347db0156ebd51096e4813d59"
     },
     {
       "name": "calc",
-      "base": 5556,
-      "entry": 5556,
+      "base": 7580,
+      "entry": 7580,
       "size": 453,
       "text_size": 448,
-      "sha256": "5dbe4aabcadab02d5b72b13911bb712c51b92e5ade8e355620d32757d6f181a1"
+      "sha256": "f39b4e87b2cff05c0a64934e4c84f5433087505d2bfa949d9bac30b6ef60c5af"
     }
   ],
   "tests": [
     {
       "command": "programs",
       "reference": "probe calc\n",
-      "guest_steps": 500,
-      "render_ms": 10.234,
+      "guest_steps": 523,
+      "render_ms": 11.294,
       "freetype": "2.13.3"
     },
     {
       "command": "run probe hello;status",
       "reference": "NEW hello\n23\n",
-      "guest_steps": 992,
-      "render_ms": 7.945,
+      "guest_steps": 1030,
+      "render_ms": 9.856,
       "freetype": "2.13.3"
     },
     {
       "command": "run calc 8+9;run probe OK;status",
       "reference": "17\nNEW OK\n23\n",
-      "guest_steps": 1687,
-      "render_ms": 9.279,
+      "guest_steps": 1740,
+      "render_ms": 11.03,
       "freetype": "2.13.3"
     },
     {
       "command": "run fib 8;status",
       "reference": "NO APP\n127\n",
-      "guest_steps": 841,
-      "render_ms": 6.627,
+      "guest_steps": 880,
+      "render_ms": 9.047,
       "freetype": "2.13.3"
     }
   ]

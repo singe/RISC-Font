@@ -1,11 +1,13 @@
-# RISC.ttf v0.6 — persistent guest shell sessions
+# RISC.ttf v0.7 — guest-native stdin and pipelines
 
 A runtime-programmable RV32I emulator made of ordinary TrueType hint instructions.
 The C guest shell and independently compiled RV32I applications run entirely in
-stock FreeType's TrueType interpreter. v0.6 adds command-boundary checkpoints,
-persistent files and variables, executable persistence, switching programs without
-losing state, and guest-side stdout redirection. No native RISC-V emulator runs
-in the production terminal.
+stock FreeType's TrueType interpreter. v0.7 extends v0.6's persistent shell
+with guest-native file descriptor 0, input redirection, two/three-stage
+buffered pipelines, and directly invocable cat, head, grep and wc filters.
+Updated RFX4 utilities also consume the guest stdin stream. No host shell
+parser, pipeline, filesystem implementation or RISC-V emulator runs in the
+production terminal.
 
 **Use this experimental font only with the provided renderer in a test
 environment. Do not install it system-wide.** This is a bounded emulator
@@ -20,39 +22,46 @@ No RV32 compiler is needed to execute them. On macOS, install FreeType
     python3 -m venv .venv
     source .venv/bin/activate
     pip install -r requirements.txt
-    python terminal.py --payload utilities/wc.rfx
+    python terminal.py
 
-Example interactive session (each prompt is a new glyph execution):
+Example interactive session (each prompt is a new glyph execution; a full
+pipeline is parsed and executed in one render, not split by the host):
 
     risc> writeln a FIRST
     risc> writeln a SECOND
-    risc> load
-    LOADED
-    risc> exec a
+    risc> cat a | grep FIRST
+    FIRST
+    risc> head -n 2 a | wc
     2 2 13
-    risc> :payload utilities/head.rfx
+    risc> cat a | grep FIRST | wc
+    1 1 6
+    risc> grep SECOND < a > b
+    risc> cat b
+    SECOND
+    risc> :payload utilities/grep.rfx
     risc> load
     LOADED
-    risc> exec -n 1 a > b
-    risc> :payload utilities/copy.rfx
-    risc> load
-    LOADED
-    risc> exec b c
-    risc> cat c
-    FIRST
-    risc> echo MORE >> c
-    risc> cat c
-    FIRST
-    MORE
+    risc> :payload -
+    risc> cat a | exec FIRST | wc
+    1 1 6
     risc> :save session.bin
     risc> :quit
 
-Resume using `python terminal.py --state session.bin`, then `cat c` or
-`exec b c` (the actual loaded copy executable is in the checkpoint).
+The first pipelines consist of ROM filters; the last pipeline includes an
+independently compiled RV32I RFX4 application in the middle. Use
+`python terminal.py --state session.bin` to resume. A saved v0.6 checkpoint
+can be used unchanged (including its loaded image), as tested with the
+included fixture. The RFX4 executable address and session wire format remain
+identical; this is compatibility, not an emulation of an old interpreter.
 
 The only host commands are `:payload PATH` (select input bytes without loading),
+`:payload -` (clear the input transport while preserving the loaded image),
 `:save PATH`, `:restore PATH`, `:reset`, and `:quit`. They are transport and
 session-management operations. All other input is passed unchanged to the font.
+For heavier pipelines, clear the selected payload after a successful load using
+`:payload -`; the executable remains in the checkpoint. Redundant payload
+transport consumes native interpreter budget, and can make a pipeline that
+works without it hit FreeType error 0x8b.
 `:reset` discards the session, but keeps the selected payload. The latest
 committed checkpoint remains unchanged on a guest fault, timeout, rejected
 checkpoint or FreeType error.
@@ -73,20 +82,26 @@ CSS cannot read the checkpoint outline.
 
 ## Resource changes
 
-| Resource | v0.5 | v0.6 |
+| Resource | v0.6 | v0.7 |
 |---|---:|---:|
-| Input bytes | 128 per transcript | 128 per transaction |
-| Checkpoint | None | 2,304 bytes |
-| ROM | 6 KiB | 7 KiB |
-| RAM | 8 KiB | 8 KiB |
+| Input bytes | 128 per transaction | 128 per transaction |
+| Checkpoint | 2,304 B | 2,304 B (unchanged) |
+| ROM | 7 KiB | 8.75 KiB |
+| RAM | 8 KiB | 6.25 KiB |
 | Runtime executable window | 1,024 B | 1,024 B |
-| File capacity | 8 x 128 B | 8 x 128 B, persistent |
-| Variable-font axes | 661 | 1,983 |
-| Glyph points | 17,920 | 20,226 |
+| File capacity | 8 x 128 B | 8 x 128 B |
+| Pipe buffers | None | 2 x 128 B, transient |
+| Pipeline stages | None | Up to 3 |
+| Variable-font axes | 1,983 | 1,983 |
+| Glyph points | 20,226 | 20,226 |
 | Guest budget | 3,584 | 3,584 |
 | Runtime-decoded budget | 1,536 | 1,536 |
-| Redirection | None | stdout > and >> |
-| Loaded program | One per replay | One at a time, persistent |
+| Redirection | stdout > and >> | stdin <, stdout > and >> |
+| Loaded program | One, persistent | One, persistent |
+
+ROM grew into the old transient RAM region; BSS moved above the executable
+window. The persistent state and executable addresses are unchanged. This
+reduces general RAM, but still leaves room for two pipe buffers and stack.
 
 ## Checkpoint protocol
 
@@ -105,7 +120,7 @@ address, executable text length, two variable slots and eight file slots.
 The next 1,024 bytes are the actual runtime image, not the host's selected
 payload. The C guest validates the state header, entry/text range, file
 lengths and names before executing commands, and reseals the executable
-window. Descriptors, stack, registers and transient redirect state reset.
+window. Descriptors, stack, registers, stdin cursor, pipe buffers and transient redirect state reset.
 The checkpoint is not a mid-instruction CPU snapshot.
 
 The guest ROM writes 1 to the commit register after reaching a command
@@ -135,35 +150,73 @@ contain data and code, including previous bytes in unused file/image slots.
 | set NAME VALUE / get NAME | Two variables (1–7-byte names, up to 23-byte values) |
 | write NAME TEXT | Create or replace file |
 | writeln NAME TEXT | Append text and LF |
-| cat NAME | Print file (add LF if missing) |
+| cat [FILE] | Copy a file or stdin; binary-exact when piped/redirected |
+| head [-n N] [FILE] | First N lines, default 10, N=0..128 |
+| grep PATTERN [FILE] | Literal case-sensitive line substring filter |
+| wc [FILE] | Line, word, byte counts |
 | ls / rm NAME | List/delete files |
 | programs | List immutable ROM apps (fib wc calc cp) |
 | run NAME ARGS | Execute ROM app |
 | load | Validate and replace loaded runtime executable |
 | exec ARGS | Execute current runtime image |
-| status | Last app/load status, or redirection error |
+| status | Last filter/app/load or pipeline status, or redirection error |
 | help | List commands |
 | COMMAND > NAME | Create or truncate NAME and route stdout to it |
 | COMMAND >> NAME | Create or append NAME and route stdout to it |
+| COMMAND < NAME | Read file bytes via stdin |
+| A \| B [\| C] | Sequential buffered pipeline (use the literal pipe operator) |
 
-Redirection applies to ROM built-ins and API putc/puts/putu and descriptor
-1 writes. Descriptor 2 still goes to the display. One redirect per command,
-no quotes, no stdin redirection or pipes. Full-file stdout byte writes
-can retain the prefix that fits; numbered bulk writes fail if they would
-overflow; REDIR FULL and status 1 report the failure. REDIR ERR denotes a
-bad target or exhausted file slots. Semicolons and LF still delimit
-commands within a transaction. A long command or computationally expensive
-application can hit the guest or native engine limit; keep transactions
-small. The display is 32 x 4 characters, clipped, uppercase glyph patterns.
+### Pipeline and input semantics
+
+- All syntax is parsed by the emulated RV32I guest. The host transports raw
+  ASCII, opaque payload/checkpoint bytes and glyph geometry only.
+- Up to three sequential stages. Each non-final stage runs to completion with
+  stdout captured in an unnamed, 128-byte binary buffer. The next stage reads
+  it through fd 0; two alternating buffers prevent read/write aliasing.
+  These buffers are in transient guest BSS, never in the eight persistent
+  file slots or checkpoint. No process creation, scheduling, simultaneous
+  execution, backpressure, or concurrent producer/consumer.
+- Optional < FILE on the first stage, > FILE or >> FILE on the final stage;
+  a single-stage command can have both (in either order). Spaces around
+  operators are optional. Reject duplicate/misplaced redirects, empty
+  stages, more than three stages and invalid filenames before dispatch.
+  Names are 1–7 bytes; no quoting, escapes, regex, globbing, subshells,
+  environment expansion or &&/||.
+- cat/head/wc/grep accept a file or stdin (no filename or '-' selects stdin).
+  Direct `wc` is line/word/byte counting; `run wc` remains the legacy ROM
+  byte-count app. `grep` selects matching lines, preserving exact bytes and
+  missing final LF, with exit 0 match, 1 no match, 2 usage error.
+  For compatibility, direct `cat FILE` on the visible terminal adds LF when
+  missing; pipe/redirect output and stdin cat are byte-exact.
+- fd 0 is readable with a per-stage cursor. Repeated reads exhaust it, a
+  zero-length read returns zero, and unconnected stdin is EOF. Seek/write/
+  close on fd 0 are rejected. File descriptor 1 writes use the same stream
+  sink as putc/puts/putu; fd 2 goes straight to the display. Some historical
+  ROM apps still print their own diagnostics via stdout.
+- Pipe overflow aborts the remaining pipeline with PIPE FULL and status 1,
+  rather than silently truncating the stream. Final-file overflow produces
+  REDIR FULL. Individual byte writes can retain the prefix that fits;
+  numbered bulk writes fail without partial transfer. Ordinary command
+  errors commit the state reached (side effects from earlier stages can
+  persist). A VM FAULT, LIMIT or native FreeType rejection commits nothing.
+  No automatic rollback for ordinary nonzero application statuses.
+- Final-stage status is used (no pipefail). Legacy builtins that don't set
+  status still behave as before when used standalone; pipeline stages
+  reset status to zero before dispatch. Semicolon and LF delimit transactions
+  of commands, each render still limited to 128 ASCII bytes. Computationally
+  expensive inputs may exceed either the guest or the native interpreter
+  budget even before a 128-byte buffer fills. The screen remains a clipped
+  32 x 4 character glyph; case is visually uppercase.
 
 ## Address map and guest ABI
 
 | Addresses | Meaning |
 |---|---|
-| 0x0000–0x1bff | 7 KiB ROM, catalogue 0x1b80 |
-| 0x1c00–0x3bff | 8 KiB guest RAM; stack begins 0x3c00 |
+| 0x0000–0x22ff | 8.75 KiB ROM, catalogue 0x2280 |
+| 0x2300–0x3bff | 6.25 KiB guest RAM; stack begins 0x3c00 |
 | 0x2300–0x27ff | Persistent session structure and padding |
 | 0x2800–0x2bff | Persistent 1 KiB executable window |
+| 0x2c00 onward | Volatile BSS: descriptors, stdin state, two pipe buffers |
 | 0x4000–0x4080 | Read-only ASCII input with trailing NUL |
 | 0x4100 | Read-only state input flag (0 fresh, 1 restored, 2 bad length) |
 | 0x4200–0x4203 | Read-only RFX4 transport length |
@@ -197,11 +250,14 @@ extension is a guest-to-guest indirect C call, not an OS syscall.
 | 7 | RS_SIZE | fd, 0, 0 | size or -1 |
 
 Flags RDONLY=0, WRONLY=1, RDWR=2, CREAT=0x100, TRUNC=0x200. Seek within
-file only, SET/CUR/END=0/1/2. Descriptors close on each app return. No fd 0,
-directories, permissions, heap, general libc, user/kernel isolation or
-host syscall forwarding. The original runtime wc, head, stat, copy and
-crtcheck utilities are included as source, ELF and RFX4; ROM wc is the
-older byte-count app. ROM cp is text-oriented; runtime copy is binary-safe.
+file only, SET/CUR/END=0/1/2. Descriptors close on each app return. v0.7 adds stdin read on fd 0 without
+changing the existing v1 prefix, syscall numbers or fs_version=2. Older RFX4
+images remain compatible, but stdin-aware images need v0.7 for fd 0.
+No directories, permissions, heap, general libc, user/kernel isolation or
+host syscall forwarding. The original runtime wc, head, cat, grep, stat,
+copy and crtcheck utilities are included as source, ELF and RFX4. wc/head/
+cat/grep now support a filename or fd 0 via utilities/stream.h. ROM cp is
+text-oriented; runtime copy is binary-safe.
 
 Compile a new app using a RISC-V Clang/LLD toolchain (tested Clang 19.1.7).
 RV_CLANG and RV_LLD can select custom paths:
@@ -227,6 +283,7 @@ The production terminal never invokes the reference emulator.
     python runtime_tests.py
     python fs_tests.py
     python session_tests.py
+    python pipe_tests.py
     python bench.py
 
 session_tests.py checks actual rendered pixels and compares every committed
@@ -237,36 +294,45 @@ fault rollback and a saved state restored on a newly created face. No host
 command implementation is involved. See JSON reports and logs for timing,
 hashes, test outcomes and native-limit behavior.
 
-### Observed results (stock FreeType 2.13.3, Linux)
+### Observed results
 
-- 74 differential checkpoint transactions: 68 committed snapshots matching the
-  native oracle byte-for-byte, six malformed snapshots rejected without export.
-  Median glyph-load time 6.59 ms across all transactions.
-- Two fault/budget rollback probes (FAULT after a write and LIMIT on an infinite
-  loop), 58 shell/ROM command cases, 20 repeated renders and ten same-face replays.
-- 168 ROM ISA checks, 168 RAM ISA checks across 44 independent images, 24 runtime
-  payload/validation cases, 12 runtime fault/budget probes and six same-face swaps.
-- 17 utility/descriptor scenarios, including three formerly combined transcripts
-  (head, copy, eight-file test) that hit FreeType's native 0x8b limit in one render.
-  Their identical commands pass as separate checkpoint transactions; this
-  regression is explicitly recorded in fs-results.json.
-- The maximum 1,024-byte runtime image survives restore, including its final
-  byte and dense binary data. Four raster comparisons confirmed state contours
-  make no visible change for the same output.
-- ROM loop stress passed through a 3,840-step experimental budget; 4,096 and
-  8,192 hit the native limit. The shipped cap stays at 3,584. No native safety
-  protections were relaxed.
+On stock FreeType 2.13.3, Linux, final font SHA-256 `445cdfcec70643a9597af2d1311518bba51ff9ea536d5cfbb8d21bb1c3086449`:
 
-Font SHA-256: `aabe5e2c8c9215c911b809879736bf1b1ee8465fa355bafb1663cc709848129c`.
+- 123 differential stdin/pipeline transactions, each with a complete 2,304-byte
+  checkpoint matching the native emulator byte-for-byte; median glyph-load
+  time 7.00 ms. One pipeline fault rollback probe.
+- 74 checkpoint regression transactions (68 committed, six malformed
+  rejected), two additional fault/limit rollback probes.
+- 58 shell/ROM cases, 20 repeated renders and ten same-face replays.
+- 168 ROM ISA and 168 RAM ISA checks (44 independent dynamic images),
+  24 runtime payload/validation cases, 12 fault/budget probes, six same-face
+  payload swaps, and four ROM repack cases.
+- 17 filesystem/utility scenarios. As in v0.6, three older combined
+  transcripts (head, copy, eight-file probe) hit native FreeType 0x8b in
+  a single render; all pass as separate checkpoint transactions.
+- Four raster comparisons proved checkpoint export makes no visible
+  difference for the same output. Full 128-byte binary pipe transfer,
+  overflow, EOF and real saved-state migration all passed.
+- ROM loop tests capped at the unchanged 3,584-step shipping budget.
+  Experimental 4,096 and 8,192-step settings hit the native 0x8b limit.
+  No native protections were disabled.
+
+See the included results and logs for exact measurements and compatibility
+limits. pipe_tests.py performs native differential verification of rendered
+pixels and opaque checkpoint bytes, including direct and external pipelines,
+fd 0 chunk/EOF behavior, binary streams, syntax failures, stderr, capacity
+limits, fault rollback, full file slots and a genuine v0.6 checkpoint.
 
 ## Next milestone
 
-v0.7 should add stdin and bounded pipes (initially sequential buffered pipelines),
-then multi-program executable storage or a relocatable loader. This is a
-persistent command-boundary shell, not a multitasking operating system. No
-pipes, input redirection, arbitrary ELF loading, or CPU suspend/resume yet.
-The larger variation-axis count and cost of state transfer may challenge
-other engines. Never bypass the native interpreter's safety limits.
+v0.8 should enable multiple named independently compiled executable images
+to coexist in guest storage, so pipelines can launch different loaded
+programs without host payload selection or built-in filters. A bounded
+executable catalogue/relocating loader and larger program/data transport
+are natural next steps; actual concurrent processes are not needed for
+this milestone. The project is a persistent command-boundary shell, not
+a multitasking or POSIX operating system. Never bypass native interpreter
+safety limits.
 
 ## Third-party code
 

@@ -6,13 +6,13 @@ from verify import trial,native,visible,expected_pixels
 from render import run,Session
 from session_tests import oracle
 ROOT=Path(__file__).resolve().parent
-FONT=ROOT/'RISC-Font-v06.ttf'
+FONT=ROOT/'RISC-Font-v07.ttf'
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def verify(name,command,expected,payload):
     try:r=trial(command,expected=expected,payload=payload)
     except RuntimeError as e:
         # Long combined v0.5-style transcripts can exceed the native cap.
-        # Test the identical commands at separate v0.6 checkpoint boundaries;
+        # Test the identical commands at separate v0.7 checkpoint boundaries;
         # keep the stateless regression visible in the report.
         if str(e)!='FreeType error 0x8b':raise
         state=None;out=b'';steps=0;timings=[]

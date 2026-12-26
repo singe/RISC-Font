@@ -15,7 +15,7 @@ int main(int argc,char**argv){
  if(argc<2||strlen(argv[1])>128)return 2;
  static uint8_t image[MINI_RV32_RAM_SIZE];
  FILE*f=fopen(argc>2?argv[2]:"rom.bin","rb");if(!f)return 3;
- size_t n=fread(image,1,7168,f);fclose(f);if(!n||n==7168)return 4;
+ size_t n=fread(image,1,8960,f);fclose(f);if(!n||n==8960)return 4;
  memcpy(image+0x4000,argv[1],strlen(argv[1]));
  if(argc>3){
   f=fopen(argv[3],"rb");if(!f)return 6;

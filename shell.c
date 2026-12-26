@@ -29,7 +29,11 @@ _Static_assert(sizeof(struct session_state)<=0x500,"session header overlaps exec
 #define last_status (state.status)
 #define loaded_entry (state.entry)
 static struct fd descriptors[FDS];
-static struct file *redirect_file;
+/* Volatile stdio streams, never included in the opaque checkpoint. */
+static struct file *redirect_file,*stdin_file;
+static u32 stdin_pos;
+static struct file pipes[2];
+#define MAX_STAGES 3
 static u32 redirect_error;
 #define PAYLOAD ((volatile const u32*)0x4200)
 #define EXEC_BASE 0x2800u
@@ -40,7 +44,7 @@ static u32 redirect_error;
 #define CATALOG_MAGIC 0x33505352u
 struct app_record {char name[8];u32 entry;u32 text_size;};
 struct catalog {u32 magic,count;struct app_record apps[4];};
-#define CATALOG ((const volatile struct catalog*)0x1b80)
+#define CATALOG ((const volatile struct catalog*)0x2280)
 
 static void putc(char c){
  if(!redirect_file){UART=(u8)c;return;}
@@ -121,6 +125,14 @@ static __attribute__((noinline)) void bytes_copy(u8 *d,const u8 *s,u32 n){
  }
  while(n--)*d++=*s++;
 }
+/* Binary-safe stdout: a numbered write either fits in full or fails. */
+static __attribute__((noinline)) int stream_write(const u8 *data,u32 n){
+ struct file *f=redirect_file;
+ if(n>R_FILE_CAPACITY)return -1;
+ if(!f){for(u32 i=0;i<n;i++)UART=data[i];return (int)n;}
+ if(n>R_FILE_CAPACITY-f->len){redirect_error=1;return -1;}
+ bytes_copy(f->data+f->len,data,n);f->len+=n;return (int)n;
+}
 static int read_file(const char *name,char *dst,u32 cap){
  struct file *f=file_find(name,0);if(!f||f->len>=cap)return -1;
  bytes_copy((u8*)dst,f->data,f->len);dst[f->len]=0;return (int)f->len;
@@ -140,7 +152,7 @@ static void close_all(void){
  for(struct fd *d=descriptors;d<descriptors+FDS;d++)d->file=0;
 }
 static int unlink_file(const char *name){
- struct file *f=file_find(name,0);if(!f||f==redirect_file)return -1;
+ struct file *f=file_find(name,0);if(!f||f==redirect_file||f==stdin_file)return -1;
  for(struct fd *d=descriptors;d<descriptors+FDS;d++)if(d->file==f)return -1;
  f->name[0]=0;f->len=0;return 0;
 }
@@ -157,10 +169,15 @@ static __attribute__((noinline)) int fs_call(u32 op,u32 a,u32 b,u32 c){
   d->file=f;d->mode=mode;d->pos=0;return (int)(d-descriptors)+3;
  }
  if(op==RS_UNLINK)return unlink_file((const char*)a);
- if(op==RS_WRITE&&(a==1||a==2)){
+ if(op==RS_READ&&a==0){
+  if(!stdin_file||stdin_pos>=stdin_file->len)return 0;
+  u32 n=stdin_file->len-stdin_pos;if(c<n)n=c;
+  bytes_copy((u8*)b,stdin_file->data+stdin_pos,n);stdin_pos+=n;return (int)n;
+ }
+ if(op==RS_WRITE&&a==1)return stream_write((const u8*)b,c);
+ if(op==RS_WRITE&&a==2){
   if(c>R_FILE_CAPACITY)return -1;
-  if(a==1&&redirect_file&&c>R_FILE_CAPACITY-redirect_file->len){redirect_error=1;return -1;}
-  for(u32 i=0;i<c;i++){char ch=((const char*)b)[i];if(a==1)putc(ch);else UART=(u8)ch;}return (int)c;
+  for(u32 i=0;i<c;i++)UART=((const u8*)b)[i];return (int)c;
  }
  if(a<3||a>=3+FDS)return -1;
  struct fd *d=&descriptors[a-3];struct file *f=d->file;
@@ -222,10 +239,75 @@ static void launch(char *p){
   u32 j=0;while(j<8&&name[j]&&name[j]==a->name[j])j++;
   if(j<8&&!name[j]&&!a->name[j]&&j){
    u32 entry=a->entry;
-   if(entry&&entry<0x1b80&&!(entry&3)){close_all();last_status=(u32)((RiscEntry)entry)(&api,p)&255;close_all();return;}
+   if(entry&&entry<0x2280&&!(entry&3)){close_all();last_status=(u32)((RiscEntry)entry)(&api,p)&255;close_all();return;}
   }
  }
  last_status=127;line("NO APP");
+}
+/* Small ROM filters accept a named file or fd 0's bounded stream.
+   The existing run wc ROM app retains its historical byte-count behavior. */
+static int stream_source(char *p,const u8 **data,u32 *n){
+ char *name=token(&p);
+ if(*p)return 2;
+ int named=*name&&!(name[0]=='-'&&!name[1]);
+ struct file *f=named?file_find(name,0):stdin_file;
+ if(!f&&named)return 1;
+ *data=f?f->data:0;*n=f?f->len:0;return 0;
+}
+static int number(const char *p,u32 *n){
+ volatile u32 v=0;if(!*p)return 0;
+ while(*p){u32 d=(u8)*p++-'0';if(d>9||v>128)return 0;v=(v<<3)+(v<<1)+d;}
+ if(v>128)return 0;*n=v;return 1;
+}
+static __attribute__((noinline)) int filter(char kind,char *p){
+ const u8 *data;u32 n,lines=10;char *pat=0;
+ if(kind=='h'&&p[0]=='-'&&p[1]=='n'&&(p[2]==' '||!p[2])){
+  token(&p);if(!number(token(&p),&lines))return 2;
+ }
+ if(kind=='g'){pat=token(&p);if(!*pat)return 2;}
+ int err=stream_source(p,&data,&n);if(err)return err==1?3:err;
+ if(kind=='c'){
+  if(stream_write(data,n)<0)return 1;
+  /* Preserve the v0.6 display-only cat FILE line ending. Pipes and
+     redirects are always byte-exact, including missing final LF/NUL. */
+  if(*p&&!(p[0]=='-'&&!p[1])&&!redirect_file&&(!n||data[n-1]!='\n'))putc('\n');
+  return 0;
+ }
+ if(kind=='h'){
+  u32 i=0;while(i<n&&lines){if(data[i++]=='\n')lines--;}
+  return stream_write(data,i)<0?1:0;
+ }
+ if(kind=='w'){
+  u32 l=0,w=0,in=0;
+  for(u32 i=0;i<n;i++){
+   u8 c=data[i];if(c=='\n')l++;
+   if(c==' '||c=='\n'||c=='\r'||c=='\t')in=0;
+   else if(!in){w++;in=1;}
+  }
+  putu(l);putc(' ');putu(w);putc(' ');putu(n);putc('\n');return 0;
+ }
+ /* Literal case-sensitive grep. No regular expressions or quoting. */
+ u32 match=0;
+ for(u32 start=0;start<n;){
+  u32 end=start;while(end<n&&data[end]!='\n')end++;
+  u32 next=end+(end<n);
+  for(u32 j=start;j<end;j++){
+   u32 k=0;while(j+k<end&&pat[k]&&(u8)pat[k]==data[j+k])k++;
+   if(!pat[k]){
+    if(stream_write(data+start,next-start)<0)return 2;
+    match=1;break;
+   }
+  }
+  start=next;
+ }
+ return match?0:1;
+}
+static void filter_command(char kind,char *p){
+ int rc=filter(kind,p);last_status=rc==3?1:(u32)rc;
+ if(rc==2||rc==3||(rc==1&&kind!='g'&&!redirect_error)){
+  /* Diagnostics are stderr, never piped or redirected as file data. */
+  UART='E';UART='R';UART='R';UART='\n';
+ }
 }
 static __attribute__((noinline)) void command(char *p){
  char *cmd=token(&p);if(!*cmd)return;
@@ -235,7 +317,8 @@ static __attribute__((noinline)) void command(char *p){
   if(eq(cmd,"exec")){exec_image(p);return;}
   break;
  case 'h':
-  if(eq(cmd,"help")){line("ECHO SUM SET GET WRITE CAT LS RM");line("PROGRAMS RUN STATUS LOAD EXEC");line("WRITELN  >  >>");return;}
+  if(eq(cmd,"help")){line("ECHO SUM SET GET WRITE CAT LS RM");line("PROGRAMS RUN STATUS LOAD EXEC");line("WRITELN WC HEAD GREP < > >> |");return;}
+  if(eq(cmd,"head")){filter_command('h',p);return;}
   break;
  case 'l':
   if(eq(cmd,"load")){load_image();return;}
@@ -263,12 +346,14 @@ static __attribute__((noinline)) void command(char *p){
   }
   break;
  case 'g':
+  if(eq(cmd,"grep")){filter_command('g',p);return;}
   if(eq(cmd,"get")){
    char *name=token(&p);struct entry *v=find(vars,name,0);
    if(!v)line("ERR");else line(v->value);return;
   }
   break;
  case 'w': {
+  if(eq(cmd,"wc")){filter_command('w',p);return;}
   int nl=eq(cmd,"writeln");
   if(nl||eq(cmd,"write")){
    char *name=token(&p);if(write_text(name,p,nl))line("ERR");return;
@@ -276,15 +361,10 @@ static __attribute__((noinline)) void command(char *p){
   break;
  }
  case 'c':
-  if(eq(cmd,"cat")){
-   struct file *f=file_find(token(&p),0);
-   if(!f){line("ERR");return;}
-   for(u32 i=0;i<f->len;i++)putc((char)f->data[i]);
-   if(!f->len||f->data[f->len-1]!='\n')putc('\n');return;
-  }
+  if(eq(cmd,"cat")){filter_command('c',p);return;}
   break;
  }
- line("ERR");
+ UART='E';UART='R';UART='R';UART='\n';last_status=127;
 }
 /* Only validated command-boundary state may become executable again. */
 static int restore_state(void){
@@ -301,32 +381,70 @@ static int restore_state(void){
  if(state.text)EXEC_GATE=state.text;
  return 1;
 }
-static __attribute__((noinline)) void dispatch(char *p,char *op){
- /* Minimal unquoted shell output redirection. It is guest-side, not parsed
-    or emulated by the renderer. Only one redirect per command. */
- if(!op){command(p);return;}
- char *end=op;*op++=0;int append=(*op=='>');if(append)op++;
- while(end>p&&end[-1]==' ')*--end=0;
- char *name=token(&op);
- for(char *s=name;*s;s++)if(*s=='>'){line("REDIR ERR");last_status=1;return;}
- if(!*p||*op||!validname(name)){line("REDIR ERR");last_status=1;return;}
- struct file *f=file_find(name,1);
- if(!f){line("REDIR ERR");last_status=1;return;}
- if(!append)f->len=0;
- redirect_error=0;redirect_file=f;command(p);redirect_file=0;
- if(redirect_error){line("REDIR FULL");last_status=1;}
+struct stage {char *cmd;char in[NAMELEN],out[NAMELEN];u32 append,pad[2];};
+/* Stage grammar: CMD ARGS [< FILE] [> FILE or >> FILE], in either
+   order. Split all stages and validate syntax before guest execution. */
+static int parse_stage(char *p,struct stage *s){
+ while(*p==' ')p++;s->cmd=p;s->in[0]=s->out[0]=0;s->append=0;
+ while(*p&&*p!='<'&&*p!='>')p++;
+ char *end=p;while(end>s->cmd&&end[-1]==' ')end--;
+ if(end==s->cmd)return 0;
+ while(*p){
+  char op=*p++;char *dest=op=='<'?s->in:s->out;
+  if(*dest)return 0;
+  if(op=='>'&&*p=='>'){s->append=1;p++;}
+  while(*p==' ')p++;
+  u32 n=0;
+  while(*p&&*p!=' '&&*p!='<'&&*p!='>'){
+   if(n==NAMELEN-1)return 0;dest[n++]=*p++;
+  }
+  if(!n)return 0;dest[n]=0;
+  while(*p==' ')p++;
+  if(*p&&*p!='<'&&*p!='>')return 0;
+ }
+ *end=0;return 1;
+}
+static __attribute__((noinline)) void dispatch(char *p,int meta){
+ if(!meta){command(p);return;}
+ struct stage st[MAX_STAGES];u32 count=0;
+ char *next=p;
+ for(;;){
+  char *q=next;while(*q&&*q!='|')q++;
+  int more=*q!=0;*q=0;
+  if(count==MAX_STAGES||!parse_stage(next,&st[count]))goto syntax;
+  if((count&&st[count].in[0])||(more&&st[count].out[0]))goto syntax;
+  count++;if(!more)break;next=q+1;
+ }
+ struct file *first=st[0].in[0]?file_find(st[0].in,0):0;
+ if(st[0].in[0]&&!first)goto syntax;
+ for(u32 i=0;i<count;i++){
+  stdin_file=i?(i&1?&pipes[0]:&pipes[1]):first;stdin_pos=0;
+  struct file *f=0;
+  if(i+1<count){f=(i&1?&pipes[1]:&pipes[0]);f->len=0;}
+  else if(st[i].out[0]){
+   f=file_find(st[i].out,1);if(!f){stdin_file=0;goto syntax;}
+   if(!st[i].append)f->len=0;
+  }
+  redirect_error=0;redirect_file=f;
+  if(count>1)last_status=0;
+  command(st[i].cmd);redirect_file=stdin_file=0;
+  if(redirect_error){line(i+1<count?"PIPE FULL":"REDIR FULL");last_status=1;return;}
+ }
+ return;
+syntax:
+ line("REDIR ERR");last_status=1;
 }
 void shell(void){
  if(!restore_state()){line("BAD STATE");return;}
- char buf[129],*p=buf,*op=0;
+ char buf[129],*p=buf;int meta=0;
  /* Split commands and identify redirection during the single input copy. */
  for(u32 n=0;n<=128;n++){
   u8 c=INPUT[n];
   if(!c||c==';'||c=='\n'){
-   *p=0;if(p!=buf)dispatch(buf,op);
-   if(!c)break;p=buf;op=0;
+   *p=0;if(p!=buf)dispatch(buf,meta);
+   if(!c)break;p=buf;meta=0;
   }else{
-   if(c=='>'&&!op)op=p;
+   if(c=='>'||c=='<'||c=='|')meta=1;
    *p++=(char)c;
   }
  }

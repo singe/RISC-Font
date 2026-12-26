@@ -1,50 +1,50 @@
 {
-  "font_sha256": "aabe5e2c8c9215c911b809879736bf1b1ee8465fa355bafb1663cc709848129c",
+  "font_sha256": "445cdfcec70643a9597af2d1311518bba51ff9ea536d5cfbb8d21bb1c3086449",
   "comparisons": [
     {
       "iterations": 100,
       "runtime_steps": 203,
-      "total_guest_steps": 1184,
+      "total_guest_steps": 1240,
       "cached": {
-        "median_ms": 6.346,
-        "min_ms": 6.184,
-        "max_ms": 8.514,
+        "median_ms": 6.203,
+        "min_ms": 6.181,
+        "max_ms": 6.271,
         "runs": 10
       },
       "uncached": {
-        "median_ms": 6.505,
-        "min_ms": 6.264,
-        "max_ms": 10.424,
+        "median_ms": 6.217,
+        "min_ms": 6.174,
+        "max_ms": 6.256,
         "runs": 10
       },
-      "speedup": 1.025
+      "speedup": 1.002
     },
     {
       "iterations": 300,
       "runtime_steps": 603,
-      "total_guest_steps": 1584,
+      "total_guest_steps": 1640,
       "cached": {
-        "median_ms": 7.097,
-        "min_ms": 7.036,
-        "max_ms": 7.268,
+        "median_ms": 7.222,
+        "min_ms": 6.979,
+        "max_ms": 7.498,
         "runs": 10
       },
       "uncached": {
-        "median_ms": 8.534,
-        "min_ms": 8.503,
-        "max_ms": 8.674,
+        "median_ms": 8.853,
+        "min_ms": 8.414,
+        "max_ms": 10.982,
         "runs": 10
       },
-      "speedup": 1.202
+      "speedup": 1.226
     },
     {
       "iterations": 600,
       "runtime_steps": 1203,
-      "total_guest_steps": 2184,
+      "total_guest_steps": 2240,
       "cached": {
-        "median_ms": 8.403,
-        "min_ms": 8.376,
-        "max_ms": 8.662,
+        "median_ms": 8.666,
+        "min_ms": 8.34,
+        "max_ms": 8.965,
         "runs": 10
       },
       "uncached": {

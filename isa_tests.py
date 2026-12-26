@@ -53,11 +53,11 @@ def shifts():
  return t
 def mem_cases():
  t=Test('memory')
- t.add('SW+LW roundtrip',['li t0,0x1c00',li('t1',0x80ff7f01),'sw t1,0(t0)','lw t2,0(t0)'],0x80ff7f01)
+ t.add('SW+LW roundtrip',['li t0,0x2c00',li('t1',0x80ff7f01),'sw t1,0(t0)','lw t2,0(t0)'],0x80ff7f01)
  for name,idx,val in [('lb',0,1),('lb',1,127),('lb',2,-1),('lb',3,-128),('lbu',2,255),('lbu',3,128),('lh',0,0x7f01),('lh',2,0xffff80ff),('lhu',2,0x80ff)]:
-   t.add(f'{name} {idx}',['li t0,0x1c00',f'{name} t2,{idx}(t0)'],val)
- t.add('SB narrow store',['li t0,0x1c00',li('t1',0x12345678),'sb t1,1(t0)','lw t2,0(t0)'],0x80ff7801)
- t.add('SH narrow store',['li t0,0x1c00',li('t1',0xabcd1234),'sh t1,2(t0)','lw t2,0(t0)'],0x12347801)
+   t.add(f'{name} {idx}',['li t0,0x2c00',f'{name} t2,{idx}(t0)'],val)
+ t.add('SB narrow store',['li t0,0x2c00',li('t1',0x12345678),'sb t1,1(t0)','lw t2,0(t0)'],0x80ff7801)
+ t.add('SH narrow store',['li t0,0x2c00',li('t1',0xabcd1234),'sh t1,2(t0)','lw t2,0(t0)'],0x12347801)
  t.add('zeroed high RAM',['li t0,0x3bfc','lw t2,0(t0)'],0)
  return t
 def control():

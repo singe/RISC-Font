@@ -6,7 +6,7 @@ from pathlib import Path
 from render import Session
 from verify import native,expected_pixels
 from runtime_tests import asm_payload
-ROOT=Path(__file__).resolve().parent; FONT=ROOT/'RISC-Font-v06.ttf'
+ROOT=Path(__file__).resolve().parent; FONT=ROOT/'RISC-Font-v07.ttf'
 def main():
     before=hashlib.sha256(FONT.read_bytes()).hexdigest();report=[]
     with tempfile.TemporaryDirectory() as d:

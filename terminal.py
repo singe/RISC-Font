@@ -15,9 +15,9 @@ def main():
     a=p.parse_args();payload=a.payload.read_bytes() if a.payload else b''
     if len(payload)>1040:p.error('payload exceeds 1040 bytes')
     checkpoint=None
-    print('RISC.ttf v0.6 | Persistent font-only RV32I guest')
-    print('128 ASCII bytes per render; no transcript replay.')
-    print('Host controls: :payload PATH, :save PATH, :restore PATH, :reset, :quit')
+    print('RISC.ttf v0.7 | Persistent font-only RV32I guest')
+    print('128 ASCII bytes per render; no transcript replay. Up to 3 pipeline stages.')
+    print('Host controls: :payload PATH (or - to clear), :save PATH, :restore PATH, :reset, :quit')
     with Session() as font:
         if a.state:
             _,lit,_,_,checkpoint=font.exchange('',checkpoint=a.state.read_bytes())
@@ -29,6 +29,8 @@ def main():
             if cmd==':quit':break
             if cmd==':reset':checkpoint=None;print('Session reset.');continue
             if cmd.startswith(':payload '):
+                if cmd[9:].strip()=='-':
+                    payload=b'';print('Payload input cleared. Loaded guest executable and session preserved.');continue
                 try:
                     new=Path(cmd[9:].strip()).read_bytes()
                     if len(new)>1040:raise ValueError('payload exceeds 1040 bytes')

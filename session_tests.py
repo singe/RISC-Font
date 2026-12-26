@@ -6,7 +6,7 @@ from verify import expected_pixels,visible
 from rfxpack import compile_payload
 from runtime_tests import wrap,asm_payload
 ROOT=Path(__file__).resolve().parent
-FONT=ROOT/'RISC-Font-v06.ttf'
+FONT=ROOT/'RISC-Font-v07.ttf'
 def sha(b):return hashlib.sha256(b).hexdigest()
 def oracle(command,payload,checkpoint):
     with tempfile.TemporaryDirectory() as d:
