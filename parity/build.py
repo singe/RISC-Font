@@ -15,7 +15,7 @@ from ttasm import Emitter,Expr,read
 T,P,B,H=24,12,8,167
 R=16
 Q=127
-stride=T+P+1+R
+stride=T+P+2+R
 alphabet=''.join(chr(i) for i in range(32,127) if chr(i) not in ';|')
 base=TTFont(here.parent/'editor/RISC-Font-v1.4.ttf')
 cmap={k:v for k,v in base.getBestCmap().items() if k<128}
@@ -45,6 +45,12 @@ def run():
         g.ws(BYTE,point(i))
         g.put(read(OFFSET)+i,read(BYTE).mod(256)+256,'SCFS')
     g.ws(N,point(T+P))
+    # A fresh auxiliary symbol supplies length independently of the delimiter.
+    consume(T+P+1+R)
+    def restore_length():
+        v=read(BYTE)-1+2*Q-read(EXPECTED)
+        g.ws(N,v-v.bin(Q*64,'DIV').mul(Q))
+    g.iff(read(BYTE).gt(0).and_(read(BYTE).lt(256)),restore_length)
     for j in range(R):
         consume(T+P+1+j)
         g.ws(OK+j,read(BYTE).gt(0).and_(read(BYTE).lt(256)))
@@ -133,7 +139,7 @@ def length_writer(b,n,k):
     e.put(0,'SZP2',b*stride+T+P,n,'SCFS')
     return put('length%dn%dk%d'%(b,n,k),line,e)
 divs=[[[length_writer(b,n,k) for k in range(2*P)] for n in range(1,T+1)] for b in range(B)]
-parities=[[[writer(b,T+P+1+j,c+1) for c in range(Q)] for j in range(R)] for b in range(B)]
+parities=[[[writer(b,T+P+1+j,c+1) for c in range(Q)] for j in range(R+1)] for b in range(B)]
 readers=[[[reader(b,m,h) for h in range(H)] for m in range(1,P+1)] for b in range(B)]
 fb=FontBuilder(1000,isTTF=True)
 fb.setupGlyphOrder(list(glyphs))
@@ -266,6 +272,12 @@ for j in range(R):
                     transitions.append(rule([],par,[seeds,states]+[payload]*i+[group],adds[delta]))
             chain(transitions)
     chain([rule([],par,[seeds,states[b]],single(par,parities[b][j])) for b in range(B)])
+# Mirror the text length, offset by the reader key modulo 127.
+lookup([multiple({x:[par[h%Q],x] for h,x in enumerate(seeds)})],True)
+for n in range(1,T+1):
+    if n not in adds:adds[n]=single(par,[par[(v+n)%Q] for v in range(Q)])
+chain([rule([],par,[seeds,states]+[arg]*n+[markers],adds[n]) for n in range(1,T+1)])
+chain([rule([],par,[seeds,states[b]],single(par,parities[b][R])) for b in range(B)])
 for b in range(B):
     prev=states[b]
     for dest in fields[b][:T]:

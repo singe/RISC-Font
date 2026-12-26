@@ -39,7 +39,7 @@ def replay(path,seed):
     with Session(path) as session:
         for (s,p),ids in zip(cases,shapes):
             ids=json.loads(ids)
-            assert len(ids)==len(s)+len(p)+20
+            assert len(ids)==len(s)+len(p)+21
             cached=ids[-1] in seen
             for gid in ids:
                 if gid not in seen:check(load(session.face,gid,128))
@@ -68,9 +68,9 @@ def inject(path):
     expected=('echo '+s+' | grep '+p).encode()
     ids=json.loads(subprocess.check_output([here/'with-font','/usr/bin/python3',here/'shape.py',
                                            '$'+expected.decode()+';'],text=True))
-    assert len(ids)==56
-    # 16 parity glyphs, seed, bank, 24 text writers, length, 12 pattern writers, reader.
-    data=[*range(18,42),*range(43,55)]
+    assert len(ids)==57
+    # 16 parity glyphs, length mirror, seed, bank, 24 text writers, length, 12 pattern writers, reader.
+    data=[*range(19,43),*range(44,56)]
     def try_skipping(skip):
         with Session(path) as session:
             for j,gid in enumerate(ids):
@@ -79,11 +79,12 @@ def inject(path):
             points=slot.outline.points
             assert (points[86].y,points[87].y)==(1,1234)
             return bytes(points[i].y for i in range(86)).split(b'\0')[0]
+    assert try_skipping({43})==expected
     for i in data:assert try_skipping({i})==expected,i
     assert try_skipping(set(data[:16]))==expected
-    assert try_skipping({18,34})==b'echo [STALE]'
-    assert try_skipping({0,18})==b'echo [STALE]'
-    print('PASS 36 individual omissions, 16 simultaneous omissions in distinct stripes and two rejection controls')
+    assert try_skipping({19,35})==b'echo [STALE]'
+    assert try_skipping({0,19})==b'echo [STALE]'
+    print('PASS length mirror, 36 individual omissions, 16 simultaneous omissions in distinct stripes and two rejection controls')
 with tempfile.TemporaryDirectory() as d:
     path=Path(d)/'trace.ttf'
     font.save(path)
