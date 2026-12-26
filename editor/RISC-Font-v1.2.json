@@ -1,0 +1,1954 @@
+{
+  "$run fib 1;": {
+    "glyph": "cmd0000",
+    "command": "run fib 1"
+  },
+  "$fib 1;": {
+    "glyph": "cmd0000",
+    "command": "run fib 1"
+  },
+  "$run fib 1 | wc;": {
+    "glyph": "cmd0001",
+    "command": "run fib 1 | wc"
+  },
+  "$fib 1 | wc;": {
+    "glyph": "cmd0001",
+    "command": "run fib 1 | wc"
+  },
+  "$run fib 2;": {
+    "glyph": "cmd0002",
+    "command": "run fib 2"
+  },
+  "$fib 2;": {
+    "glyph": "cmd0002",
+    "command": "run fib 2"
+  },
+  "$run fib 2 | wc;": {
+    "glyph": "cmd0003",
+    "command": "run fib 2 | wc"
+  },
+  "$fib 2 | wc;": {
+    "glyph": "cmd0003",
+    "command": "run fib 2 | wc"
+  },
+  "$run fib 3;": {
+    "glyph": "cmd0004",
+    "command": "run fib 3"
+  },
+  "$fib 3;": {
+    "glyph": "cmd0004",
+    "command": "run fib 3"
+  },
+  "$run fib 3 | wc;": {
+    "glyph": "cmd0005",
+    "command": "run fib 3 | wc"
+  },
+  "$fib 3 | wc;": {
+    "glyph": "cmd0005",
+    "command": "run fib 3 | wc"
+  },
+  "$run fib 4;": {
+    "glyph": "cmd0006",
+    "command": "run fib 4"
+  },
+  "$fib 4;": {
+    "glyph": "cmd0006",
+    "command": "run fib 4"
+  },
+  "$run fib 4 | wc;": {
+    "glyph": "cmd0007",
+    "command": "run fib 4 | wc"
+  },
+  "$fib 4 | wc;": {
+    "glyph": "cmd0007",
+    "command": "run fib 4 | wc"
+  },
+  "$run fib 5;": {
+    "glyph": "cmd0008",
+    "command": "run fib 5"
+  },
+  "$fib 5;": {
+    "glyph": "cmd0008",
+    "command": "run fib 5"
+  },
+  "$run fib 5 | wc;": {
+    "glyph": "cmd0009",
+    "command": "run fib 5 | wc"
+  },
+  "$fib 5 | wc;": {
+    "glyph": "cmd0009",
+    "command": "run fib 5 | wc"
+  },
+  "$run fib 6;": {
+    "glyph": "cmd0010",
+    "command": "run fib 6"
+  },
+  "$fib 6;": {
+    "glyph": "cmd0010",
+    "command": "run fib 6"
+  },
+  "$run fib 6 | wc;": {
+    "glyph": "cmd0011",
+    "command": "run fib 6 | wc"
+  },
+  "$fib 6 | wc;": {
+    "glyph": "cmd0011",
+    "command": "run fib 6 | wc"
+  },
+  "$run fib 7;": {
+    "glyph": "cmd0012",
+    "command": "run fib 7"
+  },
+  "$fib 7;": {
+    "glyph": "cmd0012",
+    "command": "run fib 7"
+  },
+  "$run fib 7 | wc;": {
+    "glyph": "cmd0013",
+    "command": "run fib 7 | wc"
+  },
+  "$fib 7 | wc;": {
+    "glyph": "cmd0013",
+    "command": "run fib 7 | wc"
+  },
+  "$run fib 8;": {
+    "glyph": "cmd0014",
+    "command": "run fib 8"
+  },
+  "$fib 8;": {
+    "glyph": "cmd0014",
+    "command": "run fib 8"
+  },
+  "$run fib 8 | wc;": {
+    "glyph": "cmd0015",
+    "command": "run fib 8 | wc"
+  },
+  "$fib 8 | wc;": {
+    "glyph": "cmd0015",
+    "command": "run fib 8 | wc"
+  },
+  "$run fib 9;": {
+    "glyph": "cmd0016",
+    "command": "run fib 9"
+  },
+  "$fib 9;": {
+    "glyph": "cmd0016",
+    "command": "run fib 9"
+  },
+  "$run fib 9 | wc;": {
+    "glyph": "cmd0017",
+    "command": "run fib 9 | wc"
+  },
+  "$fib 9 | wc;": {
+    "glyph": "cmd0017",
+    "command": "run fib 9 | wc"
+  },
+  "$run fib 10;": {
+    "glyph": "cmd0018",
+    "command": "run fib 10"
+  },
+  "$fib 10;": {
+    "glyph": "cmd0018",
+    "command": "run fib 10"
+  },
+  "$run fib 10 | wc;": {
+    "glyph": "cmd0019",
+    "command": "run fib 10 | wc"
+  },
+  "$fib 10 | wc;": {
+    "glyph": "cmd0019",
+    "command": "run fib 10 | wc"
+  },
+  "$run fib 11;": {
+    "glyph": "cmd0020",
+    "command": "run fib 11"
+  },
+  "$fib 11;": {
+    "glyph": "cmd0020",
+    "command": "run fib 11"
+  },
+  "$run fib 11 | wc;": {
+    "glyph": "cmd0021",
+    "command": "run fib 11 | wc"
+  },
+  "$fib 11 | wc;": {
+    "glyph": "cmd0021",
+    "command": "run fib 11 | wc"
+  },
+  "$run fib 12;": {
+    "glyph": "cmd0022",
+    "command": "run fib 12"
+  },
+  "$fib 12;": {
+    "glyph": "cmd0022",
+    "command": "run fib 12"
+  },
+  "$run fib 12 | wc;": {
+    "glyph": "cmd0023",
+    "command": "run fib 12 | wc"
+  },
+  "$fib 12 | wc;": {
+    "glyph": "cmd0023",
+    "command": "run fib 12 | wc"
+  },
+  "$sum 0;": {
+    "glyph": "cmd0024",
+    "command": "sum 0"
+  },
+  "$run calc 0+0;": {
+    "glyph": "cmd0025",
+    "command": "run calc 0+0"
+  },
+  "$calc 0+0;": {
+    "glyph": "cmd0025",
+    "command": "run calc 0+0"
+  },
+  "$run calc 0+1;": {
+    "glyph": "cmd0026",
+    "command": "run calc 0+1"
+  },
+  "$calc 0+1;": {
+    "glyph": "cmd0026",
+    "command": "run calc 0+1"
+  },
+  "$run calc 0+2;": {
+    "glyph": "cmd0027",
+    "command": "run calc 0+2"
+  },
+  "$calc 0+2;": {
+    "glyph": "cmd0027",
+    "command": "run calc 0+2"
+  },
+  "$run calc 0+3;": {
+    "glyph": "cmd0028",
+    "command": "run calc 0+3"
+  },
+  "$calc 0+3;": {
+    "glyph": "cmd0028",
+    "command": "run calc 0+3"
+  },
+  "$run calc 0+4;": {
+    "glyph": "cmd0029",
+    "command": "run calc 0+4"
+  },
+  "$calc 0+4;": {
+    "glyph": "cmd0029",
+    "command": "run calc 0+4"
+  },
+  "$run calc 0+5;": {
+    "glyph": "cmd0030",
+    "command": "run calc 0+5"
+  },
+  "$calc 0+5;": {
+    "glyph": "cmd0030",
+    "command": "run calc 0+5"
+  },
+  "$run calc 0+6;": {
+    "glyph": "cmd0031",
+    "command": "run calc 0+6"
+  },
+  "$calc 0+6;": {
+    "glyph": "cmd0031",
+    "command": "run calc 0+6"
+  },
+  "$run calc 0+7;": {
+    "glyph": "cmd0032",
+    "command": "run calc 0+7"
+  },
+  "$calc 0+7;": {
+    "glyph": "cmd0032",
+    "command": "run calc 0+7"
+  },
+  "$run calc 0+8;": {
+    "glyph": "cmd0033",
+    "command": "run calc 0+8"
+  },
+  "$calc 0+8;": {
+    "glyph": "cmd0033",
+    "command": "run calc 0+8"
+  },
+  "$run calc 0+9;": {
+    "glyph": "cmd0034",
+    "command": "run calc 0+9"
+  },
+  "$calc 0+9;": {
+    "glyph": "cmd0034",
+    "command": "run calc 0+9"
+  },
+  "$run calc 0-0;": {
+    "glyph": "cmd0035",
+    "command": "run calc 0-0"
+  },
+  "$calc 0-0;": {
+    "glyph": "cmd0035",
+    "command": "run calc 0-0"
+  },
+  "$run calc 0-1;": {
+    "glyph": "cmd0036",
+    "command": "run calc 0-1"
+  },
+  "$calc 0-1;": {
+    "glyph": "cmd0036",
+    "command": "run calc 0-1"
+  },
+  "$run calc 0-2;": {
+    "glyph": "cmd0037",
+    "command": "run calc 0-2"
+  },
+  "$calc 0-2;": {
+    "glyph": "cmd0037",
+    "command": "run calc 0-2"
+  },
+  "$run calc 0-3;": {
+    "glyph": "cmd0038",
+    "command": "run calc 0-3"
+  },
+  "$calc 0-3;": {
+    "glyph": "cmd0038",
+    "command": "run calc 0-3"
+  },
+  "$run calc 0-4;": {
+    "glyph": "cmd0039",
+    "command": "run calc 0-4"
+  },
+  "$calc 0-4;": {
+    "glyph": "cmd0039",
+    "command": "run calc 0-4"
+  },
+  "$run calc 0-5;": {
+    "glyph": "cmd0040",
+    "command": "run calc 0-5"
+  },
+  "$calc 0-5;": {
+    "glyph": "cmd0040",
+    "command": "run calc 0-5"
+  },
+  "$run calc 0-6;": {
+    "glyph": "cmd0041",
+    "command": "run calc 0-6"
+  },
+  "$calc 0-6;": {
+    "glyph": "cmd0041",
+    "command": "run calc 0-6"
+  },
+  "$run calc 0-7;": {
+    "glyph": "cmd0042",
+    "command": "run calc 0-7"
+  },
+  "$calc 0-7;": {
+    "glyph": "cmd0042",
+    "command": "run calc 0-7"
+  },
+  "$run calc 0-8;": {
+    "glyph": "cmd0043",
+    "command": "run calc 0-8"
+  },
+  "$calc 0-8;": {
+    "glyph": "cmd0043",
+    "command": "run calc 0-8"
+  },
+  "$run calc 0-9;": {
+    "glyph": "cmd0044",
+    "command": "run calc 0-9"
+  },
+  "$calc 0-9;": {
+    "glyph": "cmd0044",
+    "command": "run calc 0-9"
+  },
+  "$sum 1;": {
+    "glyph": "cmd0045",
+    "command": "sum 1"
+  },
+  "$run calc 1+0;": {
+    "glyph": "cmd0046",
+    "command": "run calc 1+0"
+  },
+  "$calc 1+0;": {
+    "glyph": "cmd0046",
+    "command": "run calc 1+0"
+  },
+  "$run calc 1+1;": {
+    "glyph": "cmd0047",
+    "command": "run calc 1+1"
+  },
+  "$calc 1+1;": {
+    "glyph": "cmd0047",
+    "command": "run calc 1+1"
+  },
+  "$run calc 1+2;": {
+    "glyph": "cmd0048",
+    "command": "run calc 1+2"
+  },
+  "$calc 1+2;": {
+    "glyph": "cmd0048",
+    "command": "run calc 1+2"
+  },
+  "$run calc 1+3;": {
+    "glyph": "cmd0049",
+    "command": "run calc 1+3"
+  },
+  "$calc 1+3;": {
+    "glyph": "cmd0049",
+    "command": "run calc 1+3"
+  },
+  "$run calc 1+4;": {
+    "glyph": "cmd0050",
+    "command": "run calc 1+4"
+  },
+  "$calc 1+4;": {
+    "glyph": "cmd0050",
+    "command": "run calc 1+4"
+  },
+  "$run calc 1+5;": {
+    "glyph": "cmd0051",
+    "command": "run calc 1+5"
+  },
+  "$calc 1+5;": {
+    "glyph": "cmd0051",
+    "command": "run calc 1+5"
+  },
+  "$run calc 1+6;": {
+    "glyph": "cmd0052",
+    "command": "run calc 1+6"
+  },
+  "$calc 1+6;": {
+    "glyph": "cmd0052",
+    "command": "run calc 1+6"
+  },
+  "$run calc 1+7;": {
+    "glyph": "cmd0053",
+    "command": "run calc 1+7"
+  },
+  "$calc 1+7;": {
+    "glyph": "cmd0053",
+    "command": "run calc 1+7"
+  },
+  "$run calc 1+8;": {
+    "glyph": "cmd0054",
+    "command": "run calc 1+8"
+  },
+  "$calc 1+8;": {
+    "glyph": "cmd0054",
+    "command": "run calc 1+8"
+  },
+  "$run calc 1+9;": {
+    "glyph": "cmd0055",
+    "command": "run calc 1+9"
+  },
+  "$calc 1+9;": {
+    "glyph": "cmd0055",
+    "command": "run calc 1+9"
+  },
+  "$run calc 1-0;": {
+    "glyph": "cmd0056",
+    "command": "run calc 1-0"
+  },
+  "$calc 1-0;": {
+    "glyph": "cmd0056",
+    "command": "run calc 1-0"
+  },
+  "$run calc 1-1;": {
+    "glyph": "cmd0057",
+    "command": "run calc 1-1"
+  },
+  "$calc 1-1;": {
+    "glyph": "cmd0057",
+    "command": "run calc 1-1"
+  },
+  "$run calc 1-2;": {
+    "glyph": "cmd0058",
+    "command": "run calc 1-2"
+  },
+  "$calc 1-2;": {
+    "glyph": "cmd0058",
+    "command": "run calc 1-2"
+  },
+  "$run calc 1-3;": {
+    "glyph": "cmd0059",
+    "command": "run calc 1-3"
+  },
+  "$calc 1-3;": {
+    "glyph": "cmd0059",
+    "command": "run calc 1-3"
+  },
+  "$run calc 1-4;": {
+    "glyph": "cmd0060",
+    "command": "run calc 1-4"
+  },
+  "$calc 1-4;": {
+    "glyph": "cmd0060",
+    "command": "run calc 1-4"
+  },
+  "$run calc 1-5;": {
+    "glyph": "cmd0061",
+    "command": "run calc 1-5"
+  },
+  "$calc 1-5;": {
+    "glyph": "cmd0061",
+    "command": "run calc 1-5"
+  },
+  "$run calc 1-6;": {
+    "glyph": "cmd0062",
+    "command": "run calc 1-6"
+  },
+  "$calc 1-6;": {
+    "glyph": "cmd0062",
+    "command": "run calc 1-6"
+  },
+  "$run calc 1-7;": {
+    "glyph": "cmd0063",
+    "command": "run calc 1-7"
+  },
+  "$calc 1-7;": {
+    "glyph": "cmd0063",
+    "command": "run calc 1-7"
+  },
+  "$run calc 1-8;": {
+    "glyph": "cmd0064",
+    "command": "run calc 1-8"
+  },
+  "$calc 1-8;": {
+    "glyph": "cmd0064",
+    "command": "run calc 1-8"
+  },
+  "$run calc 1-9;": {
+    "glyph": "cmd0065",
+    "command": "run calc 1-9"
+  },
+  "$calc 1-9;": {
+    "glyph": "cmd0065",
+    "command": "run calc 1-9"
+  },
+  "$sum 2;": {
+    "glyph": "cmd0066",
+    "command": "sum 2"
+  },
+  "$run calc 2+0;": {
+    "glyph": "cmd0067",
+    "command": "run calc 2+0"
+  },
+  "$calc 2+0;": {
+    "glyph": "cmd0067",
+    "command": "run calc 2+0"
+  },
+  "$run calc 2+1;": {
+    "glyph": "cmd0068",
+    "command": "run calc 2+1"
+  },
+  "$calc 2+1;": {
+    "glyph": "cmd0068",
+    "command": "run calc 2+1"
+  },
+  "$run calc 2+2;": {
+    "glyph": "cmd0069",
+    "command": "run calc 2+2"
+  },
+  "$calc 2+2;": {
+    "glyph": "cmd0069",
+    "command": "run calc 2+2"
+  },
+  "$run calc 2+3;": {
+    "glyph": "cmd0070",
+    "command": "run calc 2+3"
+  },
+  "$calc 2+3;": {
+    "glyph": "cmd0070",
+    "command": "run calc 2+3"
+  },
+  "$run calc 2+4;": {
+    "glyph": "cmd0071",
+    "command": "run calc 2+4"
+  },
+  "$calc 2+4;": {
+    "glyph": "cmd0071",
+    "command": "run calc 2+4"
+  },
+  "$run calc 2+5;": {
+    "glyph": "cmd0072",
+    "command": "run calc 2+5"
+  },
+  "$calc 2+5;": {
+    "glyph": "cmd0072",
+    "command": "run calc 2+5"
+  },
+  "$run calc 2+6;": {
+    "glyph": "cmd0073",
+    "command": "run calc 2+6"
+  },
+  "$calc 2+6;": {
+    "glyph": "cmd0073",
+    "command": "run calc 2+6"
+  },
+  "$run calc 2+7;": {
+    "glyph": "cmd0074",
+    "command": "run calc 2+7"
+  },
+  "$calc 2+7;": {
+    "glyph": "cmd0074",
+    "command": "run calc 2+7"
+  },
+  "$run calc 2+8;": {
+    "glyph": "cmd0075",
+    "command": "run calc 2+8"
+  },
+  "$calc 2+8;": {
+    "glyph": "cmd0075",
+    "command": "run calc 2+8"
+  },
+  "$run calc 2+9;": {
+    "glyph": "cmd0076",
+    "command": "run calc 2+9"
+  },
+  "$calc 2+9;": {
+    "glyph": "cmd0076",
+    "command": "run calc 2+9"
+  },
+  "$run calc 2-0;": {
+    "glyph": "cmd0077",
+    "command": "run calc 2-0"
+  },
+  "$calc 2-0;": {
+    "glyph": "cmd0077",
+    "command": "run calc 2-0"
+  },
+  "$run calc 2-1;": {
+    "glyph": "cmd0078",
+    "command": "run calc 2-1"
+  },
+  "$calc 2-1;": {
+    "glyph": "cmd0078",
+    "command": "run calc 2-1"
+  },
+  "$run calc 2-2;": {
+    "glyph": "cmd0079",
+    "command": "run calc 2-2"
+  },
+  "$calc 2-2;": {
+    "glyph": "cmd0079",
+    "command": "run calc 2-2"
+  },
+  "$run calc 2-3;": {
+    "glyph": "cmd0080",
+    "command": "run calc 2-3"
+  },
+  "$calc 2-3;": {
+    "glyph": "cmd0080",
+    "command": "run calc 2-3"
+  },
+  "$run calc 2-4;": {
+    "glyph": "cmd0081",
+    "command": "run calc 2-4"
+  },
+  "$calc 2-4;": {
+    "glyph": "cmd0081",
+    "command": "run calc 2-4"
+  },
+  "$run calc 2-5;": {
+    "glyph": "cmd0082",
+    "command": "run calc 2-5"
+  },
+  "$calc 2-5;": {
+    "glyph": "cmd0082",
+    "command": "run calc 2-5"
+  },
+  "$run calc 2-6;": {
+    "glyph": "cmd0083",
+    "command": "run calc 2-6"
+  },
+  "$calc 2-6;": {
+    "glyph": "cmd0083",
+    "command": "run calc 2-6"
+  },
+  "$run calc 2-7;": {
+    "glyph": "cmd0084",
+    "command": "run calc 2-7"
+  },
+  "$calc 2-7;": {
+    "glyph": "cmd0084",
+    "command": "run calc 2-7"
+  },
+  "$run calc 2-8;": {
+    "glyph": "cmd0085",
+    "command": "run calc 2-8"
+  },
+  "$calc 2-8;": {
+    "glyph": "cmd0085",
+    "command": "run calc 2-8"
+  },
+  "$run calc 2-9;": {
+    "glyph": "cmd0086",
+    "command": "run calc 2-9"
+  },
+  "$calc 2-9;": {
+    "glyph": "cmd0086",
+    "command": "run calc 2-9"
+  },
+  "$sum 3;": {
+    "glyph": "cmd0087",
+    "command": "sum 3"
+  },
+  "$run calc 3+0;": {
+    "glyph": "cmd0088",
+    "command": "run calc 3+0"
+  },
+  "$calc 3+0;": {
+    "glyph": "cmd0088",
+    "command": "run calc 3+0"
+  },
+  "$run calc 3+1;": {
+    "glyph": "cmd0089",
+    "command": "run calc 3+1"
+  },
+  "$calc 3+1;": {
+    "glyph": "cmd0089",
+    "command": "run calc 3+1"
+  },
+  "$run calc 3+2;": {
+    "glyph": "cmd0090",
+    "command": "run calc 3+2"
+  },
+  "$calc 3+2;": {
+    "glyph": "cmd0090",
+    "command": "run calc 3+2"
+  },
+  "$run calc 3+3;": {
+    "glyph": "cmd0091",
+    "command": "run calc 3+3"
+  },
+  "$calc 3+3;": {
+    "glyph": "cmd0091",
+    "command": "run calc 3+3"
+  },
+  "$run calc 3+4;": {
+    "glyph": "cmd0092",
+    "command": "run calc 3+4"
+  },
+  "$calc 3+4;": {
+    "glyph": "cmd0092",
+    "command": "run calc 3+4"
+  },
+  "$run calc 3+5;": {
+    "glyph": "cmd0093",
+    "command": "run calc 3+5"
+  },
+  "$calc 3+5;": {
+    "glyph": "cmd0093",
+    "command": "run calc 3+5"
+  },
+  "$run calc 3+6;": {
+    "glyph": "cmd0094",
+    "command": "run calc 3+6"
+  },
+  "$calc 3+6;": {
+    "glyph": "cmd0094",
+    "command": "run calc 3+6"
+  },
+  "$run calc 3+7;": {
+    "glyph": "cmd0095",
+    "command": "run calc 3+7"
+  },
+  "$calc 3+7;": {
+    "glyph": "cmd0095",
+    "command": "run calc 3+7"
+  },
+  "$run calc 3+8;": {
+    "glyph": "cmd0096",
+    "command": "run calc 3+8"
+  },
+  "$calc 3+8;": {
+    "glyph": "cmd0096",
+    "command": "run calc 3+8"
+  },
+  "$run calc 3+9;": {
+    "glyph": "cmd0097",
+    "command": "run calc 3+9"
+  },
+  "$calc 3+9;": {
+    "glyph": "cmd0097",
+    "command": "run calc 3+9"
+  },
+  "$run calc 3-0;": {
+    "glyph": "cmd0098",
+    "command": "run calc 3-0"
+  },
+  "$calc 3-0;": {
+    "glyph": "cmd0098",
+    "command": "run calc 3-0"
+  },
+  "$run calc 3-1;": {
+    "glyph": "cmd0099",
+    "command": "run calc 3-1"
+  },
+  "$calc 3-1;": {
+    "glyph": "cmd0099",
+    "command": "run calc 3-1"
+  },
+  "$run calc 3-2;": {
+    "glyph": "cmd0100",
+    "command": "run calc 3-2"
+  },
+  "$calc 3-2;": {
+    "glyph": "cmd0100",
+    "command": "run calc 3-2"
+  },
+  "$run calc 3-3;": {
+    "glyph": "cmd0101",
+    "command": "run calc 3-3"
+  },
+  "$calc 3-3;": {
+    "glyph": "cmd0101",
+    "command": "run calc 3-3"
+  },
+  "$run calc 3-4;": {
+    "glyph": "cmd0102",
+    "command": "run calc 3-4"
+  },
+  "$calc 3-4;": {
+    "glyph": "cmd0102",
+    "command": "run calc 3-4"
+  },
+  "$run calc 3-5;": {
+    "glyph": "cmd0103",
+    "command": "run calc 3-5"
+  },
+  "$calc 3-5;": {
+    "glyph": "cmd0103",
+    "command": "run calc 3-5"
+  },
+  "$run calc 3-6;": {
+    "glyph": "cmd0104",
+    "command": "run calc 3-6"
+  },
+  "$calc 3-6;": {
+    "glyph": "cmd0104",
+    "command": "run calc 3-6"
+  },
+  "$run calc 3-7;": {
+    "glyph": "cmd0105",
+    "command": "run calc 3-7"
+  },
+  "$calc 3-7;": {
+    "glyph": "cmd0105",
+    "command": "run calc 3-7"
+  },
+  "$run calc 3-8;": {
+    "glyph": "cmd0106",
+    "command": "run calc 3-8"
+  },
+  "$calc 3-8;": {
+    "glyph": "cmd0106",
+    "command": "run calc 3-8"
+  },
+  "$run calc 3-9;": {
+    "glyph": "cmd0107",
+    "command": "run calc 3-9"
+  },
+  "$calc 3-9;": {
+    "glyph": "cmd0107",
+    "command": "run calc 3-9"
+  },
+  "$sum 4;": {
+    "glyph": "cmd0108",
+    "command": "sum 4"
+  },
+  "$run calc 4+0;": {
+    "glyph": "cmd0109",
+    "command": "run calc 4+0"
+  },
+  "$calc 4+0;": {
+    "glyph": "cmd0109",
+    "command": "run calc 4+0"
+  },
+  "$run calc 4+1;": {
+    "glyph": "cmd0110",
+    "command": "run calc 4+1"
+  },
+  "$calc 4+1;": {
+    "glyph": "cmd0110",
+    "command": "run calc 4+1"
+  },
+  "$run calc 4+2;": {
+    "glyph": "cmd0111",
+    "command": "run calc 4+2"
+  },
+  "$calc 4+2;": {
+    "glyph": "cmd0111",
+    "command": "run calc 4+2"
+  },
+  "$run calc 4+3;": {
+    "glyph": "cmd0112",
+    "command": "run calc 4+3"
+  },
+  "$calc 4+3;": {
+    "glyph": "cmd0112",
+    "command": "run calc 4+3"
+  },
+  "$run calc 4+4;": {
+    "glyph": "cmd0113",
+    "command": "run calc 4+4"
+  },
+  "$calc 4+4;": {
+    "glyph": "cmd0113",
+    "command": "run calc 4+4"
+  },
+  "$run calc 4+5;": {
+    "glyph": "cmd0114",
+    "command": "run calc 4+5"
+  },
+  "$calc 4+5;": {
+    "glyph": "cmd0114",
+    "command": "run calc 4+5"
+  },
+  "$run calc 4+6;": {
+    "glyph": "cmd0115",
+    "command": "run calc 4+6"
+  },
+  "$calc 4+6;": {
+    "glyph": "cmd0115",
+    "command": "run calc 4+6"
+  },
+  "$run calc 4+7;": {
+    "glyph": "cmd0116",
+    "command": "run calc 4+7"
+  },
+  "$calc 4+7;": {
+    "glyph": "cmd0116",
+    "command": "run calc 4+7"
+  },
+  "$run calc 4+8;": {
+    "glyph": "cmd0117",
+    "command": "run calc 4+8"
+  },
+  "$calc 4+8;": {
+    "glyph": "cmd0117",
+    "command": "run calc 4+8"
+  },
+  "$run calc 4+9;": {
+    "glyph": "cmd0118",
+    "command": "run calc 4+9"
+  },
+  "$calc 4+9;": {
+    "glyph": "cmd0118",
+    "command": "run calc 4+9"
+  },
+  "$run calc 4-0;": {
+    "glyph": "cmd0119",
+    "command": "run calc 4-0"
+  },
+  "$calc 4-0;": {
+    "glyph": "cmd0119",
+    "command": "run calc 4-0"
+  },
+  "$run calc 4-1;": {
+    "glyph": "cmd0120",
+    "command": "run calc 4-1"
+  },
+  "$calc 4-1;": {
+    "glyph": "cmd0120",
+    "command": "run calc 4-1"
+  },
+  "$run calc 4-2;": {
+    "glyph": "cmd0121",
+    "command": "run calc 4-2"
+  },
+  "$calc 4-2;": {
+    "glyph": "cmd0121",
+    "command": "run calc 4-2"
+  },
+  "$run calc 4-3;": {
+    "glyph": "cmd0122",
+    "command": "run calc 4-3"
+  },
+  "$calc 4-3;": {
+    "glyph": "cmd0122",
+    "command": "run calc 4-3"
+  },
+  "$run calc 4-4;": {
+    "glyph": "cmd0123",
+    "command": "run calc 4-4"
+  },
+  "$calc 4-4;": {
+    "glyph": "cmd0123",
+    "command": "run calc 4-4"
+  },
+  "$run calc 4-5;": {
+    "glyph": "cmd0124",
+    "command": "run calc 4-5"
+  },
+  "$calc 4-5;": {
+    "glyph": "cmd0124",
+    "command": "run calc 4-5"
+  },
+  "$run calc 4-6;": {
+    "glyph": "cmd0125",
+    "command": "run calc 4-6"
+  },
+  "$calc 4-6;": {
+    "glyph": "cmd0125",
+    "command": "run calc 4-6"
+  },
+  "$run calc 4-7;": {
+    "glyph": "cmd0126",
+    "command": "run calc 4-7"
+  },
+  "$calc 4-7;": {
+    "glyph": "cmd0126",
+    "command": "run calc 4-7"
+  },
+  "$run calc 4-8;": {
+    "glyph": "cmd0127",
+    "command": "run calc 4-8"
+  },
+  "$calc 4-8;": {
+    "glyph": "cmd0127",
+    "command": "run calc 4-8"
+  },
+  "$run calc 4-9;": {
+    "glyph": "cmd0128",
+    "command": "run calc 4-9"
+  },
+  "$calc 4-9;": {
+    "glyph": "cmd0128",
+    "command": "run calc 4-9"
+  },
+  "$sum 5;": {
+    "glyph": "cmd0129",
+    "command": "sum 5"
+  },
+  "$run calc 5+0;": {
+    "glyph": "cmd0130",
+    "command": "run calc 5+0"
+  },
+  "$calc 5+0;": {
+    "glyph": "cmd0130",
+    "command": "run calc 5+0"
+  },
+  "$run calc 5+1;": {
+    "glyph": "cmd0131",
+    "command": "run calc 5+1"
+  },
+  "$calc 5+1;": {
+    "glyph": "cmd0131",
+    "command": "run calc 5+1"
+  },
+  "$run calc 5+2;": {
+    "glyph": "cmd0132",
+    "command": "run calc 5+2"
+  },
+  "$calc 5+2;": {
+    "glyph": "cmd0132",
+    "command": "run calc 5+2"
+  },
+  "$run calc 5+3;": {
+    "glyph": "cmd0133",
+    "command": "run calc 5+3"
+  },
+  "$calc 5+3;": {
+    "glyph": "cmd0133",
+    "command": "run calc 5+3"
+  },
+  "$run calc 5+4;": {
+    "glyph": "cmd0134",
+    "command": "run calc 5+4"
+  },
+  "$calc 5+4;": {
+    "glyph": "cmd0134",
+    "command": "run calc 5+4"
+  },
+  "$run calc 5+5;": {
+    "glyph": "cmd0135",
+    "command": "run calc 5+5"
+  },
+  "$calc 5+5;": {
+    "glyph": "cmd0135",
+    "command": "run calc 5+5"
+  },
+  "$run calc 5+6;": {
+    "glyph": "cmd0136",
+    "command": "run calc 5+6"
+  },
+  "$calc 5+6;": {
+    "glyph": "cmd0136",
+    "command": "run calc 5+6"
+  },
+  "$run calc 5+7;": {
+    "glyph": "cmd0137",
+    "command": "run calc 5+7"
+  },
+  "$calc 5+7;": {
+    "glyph": "cmd0137",
+    "command": "run calc 5+7"
+  },
+  "$run calc 5+8;": {
+    "glyph": "cmd0138",
+    "command": "run calc 5+8"
+  },
+  "$calc 5+8;": {
+    "glyph": "cmd0138",
+    "command": "run calc 5+8"
+  },
+  "$run calc 5+9;": {
+    "glyph": "cmd0139",
+    "command": "run calc 5+9"
+  },
+  "$calc 5+9;": {
+    "glyph": "cmd0139",
+    "command": "run calc 5+9"
+  },
+  "$run calc 5-0;": {
+    "glyph": "cmd0140",
+    "command": "run calc 5-0"
+  },
+  "$calc 5-0;": {
+    "glyph": "cmd0140",
+    "command": "run calc 5-0"
+  },
+  "$run calc 5-1;": {
+    "glyph": "cmd0141",
+    "command": "run calc 5-1"
+  },
+  "$calc 5-1;": {
+    "glyph": "cmd0141",
+    "command": "run calc 5-1"
+  },
+  "$run calc 5-2;": {
+    "glyph": "cmd0142",
+    "command": "run calc 5-2"
+  },
+  "$calc 5-2;": {
+    "glyph": "cmd0142",
+    "command": "run calc 5-2"
+  },
+  "$run calc 5-3;": {
+    "glyph": "cmd0143",
+    "command": "run calc 5-3"
+  },
+  "$calc 5-3;": {
+    "glyph": "cmd0143",
+    "command": "run calc 5-3"
+  },
+  "$run calc 5-4;": {
+    "glyph": "cmd0144",
+    "command": "run calc 5-4"
+  },
+  "$calc 5-4;": {
+    "glyph": "cmd0144",
+    "command": "run calc 5-4"
+  },
+  "$run calc 5-5;": {
+    "glyph": "cmd0145",
+    "command": "run calc 5-5"
+  },
+  "$calc 5-5;": {
+    "glyph": "cmd0145",
+    "command": "run calc 5-5"
+  },
+  "$run calc 5-6;": {
+    "glyph": "cmd0146",
+    "command": "run calc 5-6"
+  },
+  "$calc 5-6;": {
+    "glyph": "cmd0146",
+    "command": "run calc 5-6"
+  },
+  "$run calc 5-7;": {
+    "glyph": "cmd0147",
+    "command": "run calc 5-7"
+  },
+  "$calc 5-7;": {
+    "glyph": "cmd0147",
+    "command": "run calc 5-7"
+  },
+  "$run calc 5-8;": {
+    "glyph": "cmd0148",
+    "command": "run calc 5-8"
+  },
+  "$calc 5-8;": {
+    "glyph": "cmd0148",
+    "command": "run calc 5-8"
+  },
+  "$run calc 5-9;": {
+    "glyph": "cmd0149",
+    "command": "run calc 5-9"
+  },
+  "$calc 5-9;": {
+    "glyph": "cmd0149",
+    "command": "run calc 5-9"
+  },
+  "$sum 6;": {
+    "glyph": "cmd0150",
+    "command": "sum 6"
+  },
+  "$run calc 6+0;": {
+    "glyph": "cmd0151",
+    "command": "run calc 6+0"
+  },
+  "$calc 6+0;": {
+    "glyph": "cmd0151",
+    "command": "run calc 6+0"
+  },
+  "$run calc 6+1;": {
+    "glyph": "cmd0152",
+    "command": "run calc 6+1"
+  },
+  "$calc 6+1;": {
+    "glyph": "cmd0152",
+    "command": "run calc 6+1"
+  },
+  "$run calc 6+2;": {
+    "glyph": "cmd0153",
+    "command": "run calc 6+2"
+  },
+  "$calc 6+2;": {
+    "glyph": "cmd0153",
+    "command": "run calc 6+2"
+  },
+  "$run calc 6+3;": {
+    "glyph": "cmd0154",
+    "command": "run calc 6+3"
+  },
+  "$calc 6+3;": {
+    "glyph": "cmd0154",
+    "command": "run calc 6+3"
+  },
+  "$run calc 6+4;": {
+    "glyph": "cmd0155",
+    "command": "run calc 6+4"
+  },
+  "$calc 6+4;": {
+    "glyph": "cmd0155",
+    "command": "run calc 6+4"
+  },
+  "$run calc 6+5;": {
+    "glyph": "cmd0156",
+    "command": "run calc 6+5"
+  },
+  "$calc 6+5;": {
+    "glyph": "cmd0156",
+    "command": "run calc 6+5"
+  },
+  "$run calc 6+6;": {
+    "glyph": "cmd0157",
+    "command": "run calc 6+6"
+  },
+  "$calc 6+6;": {
+    "glyph": "cmd0157",
+    "command": "run calc 6+6"
+  },
+  "$run calc 6+7;": {
+    "glyph": "cmd0158",
+    "command": "run calc 6+7"
+  },
+  "$calc 6+7;": {
+    "glyph": "cmd0158",
+    "command": "run calc 6+7"
+  },
+  "$run calc 6+8;": {
+    "glyph": "cmd0159",
+    "command": "run calc 6+8"
+  },
+  "$calc 6+8;": {
+    "glyph": "cmd0159",
+    "command": "run calc 6+8"
+  },
+  "$run calc 6+9;": {
+    "glyph": "cmd0160",
+    "command": "run calc 6+9"
+  },
+  "$calc 6+9;": {
+    "glyph": "cmd0160",
+    "command": "run calc 6+9"
+  },
+  "$run calc 6-0;": {
+    "glyph": "cmd0161",
+    "command": "run calc 6-0"
+  },
+  "$calc 6-0;": {
+    "glyph": "cmd0161",
+    "command": "run calc 6-0"
+  },
+  "$run calc 6-1;": {
+    "glyph": "cmd0162",
+    "command": "run calc 6-1"
+  },
+  "$calc 6-1;": {
+    "glyph": "cmd0162",
+    "command": "run calc 6-1"
+  },
+  "$run calc 6-2;": {
+    "glyph": "cmd0163",
+    "command": "run calc 6-2"
+  },
+  "$calc 6-2;": {
+    "glyph": "cmd0163",
+    "command": "run calc 6-2"
+  },
+  "$run calc 6-3;": {
+    "glyph": "cmd0164",
+    "command": "run calc 6-3"
+  },
+  "$calc 6-3;": {
+    "glyph": "cmd0164",
+    "command": "run calc 6-3"
+  },
+  "$run calc 6-4;": {
+    "glyph": "cmd0165",
+    "command": "run calc 6-4"
+  },
+  "$calc 6-4;": {
+    "glyph": "cmd0165",
+    "command": "run calc 6-4"
+  },
+  "$run calc 6-5;": {
+    "glyph": "cmd0166",
+    "command": "run calc 6-5"
+  },
+  "$calc 6-5;": {
+    "glyph": "cmd0166",
+    "command": "run calc 6-5"
+  },
+  "$run calc 6-6;": {
+    "glyph": "cmd0167",
+    "command": "run calc 6-6"
+  },
+  "$calc 6-6;": {
+    "glyph": "cmd0167",
+    "command": "run calc 6-6"
+  },
+  "$run calc 6-7;": {
+    "glyph": "cmd0168",
+    "command": "run calc 6-7"
+  },
+  "$calc 6-7;": {
+    "glyph": "cmd0168",
+    "command": "run calc 6-7"
+  },
+  "$run calc 6-8;": {
+    "glyph": "cmd0169",
+    "command": "run calc 6-8"
+  },
+  "$calc 6-8;": {
+    "glyph": "cmd0169",
+    "command": "run calc 6-8"
+  },
+  "$run calc 6-9;": {
+    "glyph": "cmd0170",
+    "command": "run calc 6-9"
+  },
+  "$calc 6-9;": {
+    "glyph": "cmd0170",
+    "command": "run calc 6-9"
+  },
+  "$sum 7;": {
+    "glyph": "cmd0171",
+    "command": "sum 7"
+  },
+  "$run calc 7+0;": {
+    "glyph": "cmd0172",
+    "command": "run calc 7+0"
+  },
+  "$calc 7+0;": {
+    "glyph": "cmd0172",
+    "command": "run calc 7+0"
+  },
+  "$run calc 7+1;": {
+    "glyph": "cmd0173",
+    "command": "run calc 7+1"
+  },
+  "$calc 7+1;": {
+    "glyph": "cmd0173",
+    "command": "run calc 7+1"
+  },
+  "$run calc 7+2;": {
+    "glyph": "cmd0174",
+    "command": "run calc 7+2"
+  },
+  "$calc 7+2;": {
+    "glyph": "cmd0174",
+    "command": "run calc 7+2"
+  },
+  "$run calc 7+3;": {
+    "glyph": "cmd0175",
+    "command": "run calc 7+3"
+  },
+  "$calc 7+3;": {
+    "glyph": "cmd0175",
+    "command": "run calc 7+3"
+  },
+  "$run calc 7+4;": {
+    "glyph": "cmd0176",
+    "command": "run calc 7+4"
+  },
+  "$calc 7+4;": {
+    "glyph": "cmd0176",
+    "command": "run calc 7+4"
+  },
+  "$run calc 7+5;": {
+    "glyph": "cmd0177",
+    "command": "run calc 7+5"
+  },
+  "$calc 7+5;": {
+    "glyph": "cmd0177",
+    "command": "run calc 7+5"
+  },
+  "$run calc 7+6;": {
+    "glyph": "cmd0178",
+    "command": "run calc 7+6"
+  },
+  "$calc 7+6;": {
+    "glyph": "cmd0178",
+    "command": "run calc 7+6"
+  },
+  "$run calc 7+7;": {
+    "glyph": "cmd0179",
+    "command": "run calc 7+7"
+  },
+  "$calc 7+7;": {
+    "glyph": "cmd0179",
+    "command": "run calc 7+7"
+  },
+  "$run calc 7+8;": {
+    "glyph": "cmd0180",
+    "command": "run calc 7+8"
+  },
+  "$calc 7+8;": {
+    "glyph": "cmd0180",
+    "command": "run calc 7+8"
+  },
+  "$run calc 7+9;": {
+    "glyph": "cmd0181",
+    "command": "run calc 7+9"
+  },
+  "$calc 7+9;": {
+    "glyph": "cmd0181",
+    "command": "run calc 7+9"
+  },
+  "$run calc 7-0;": {
+    "glyph": "cmd0182",
+    "command": "run calc 7-0"
+  },
+  "$calc 7-0;": {
+    "glyph": "cmd0182",
+    "command": "run calc 7-0"
+  },
+  "$run calc 7-1;": {
+    "glyph": "cmd0183",
+    "command": "run calc 7-1"
+  },
+  "$calc 7-1;": {
+    "glyph": "cmd0183",
+    "command": "run calc 7-1"
+  },
+  "$run calc 7-2;": {
+    "glyph": "cmd0184",
+    "command": "run calc 7-2"
+  },
+  "$calc 7-2;": {
+    "glyph": "cmd0184",
+    "command": "run calc 7-2"
+  },
+  "$run calc 7-3;": {
+    "glyph": "cmd0185",
+    "command": "run calc 7-3"
+  },
+  "$calc 7-3;": {
+    "glyph": "cmd0185",
+    "command": "run calc 7-3"
+  },
+  "$run calc 7-4;": {
+    "glyph": "cmd0186",
+    "command": "run calc 7-4"
+  },
+  "$calc 7-4;": {
+    "glyph": "cmd0186",
+    "command": "run calc 7-4"
+  },
+  "$run calc 7-5;": {
+    "glyph": "cmd0187",
+    "command": "run calc 7-5"
+  },
+  "$calc 7-5;": {
+    "glyph": "cmd0187",
+    "command": "run calc 7-5"
+  },
+  "$run calc 7-6;": {
+    "glyph": "cmd0188",
+    "command": "run calc 7-6"
+  },
+  "$calc 7-6;": {
+    "glyph": "cmd0188",
+    "command": "run calc 7-6"
+  },
+  "$run calc 7-7;": {
+    "glyph": "cmd0189",
+    "command": "run calc 7-7"
+  },
+  "$calc 7-7;": {
+    "glyph": "cmd0189",
+    "command": "run calc 7-7"
+  },
+  "$run calc 7-8;": {
+    "glyph": "cmd0190",
+    "command": "run calc 7-8"
+  },
+  "$calc 7-8;": {
+    "glyph": "cmd0190",
+    "command": "run calc 7-8"
+  },
+  "$run calc 7-9;": {
+    "glyph": "cmd0191",
+    "command": "run calc 7-9"
+  },
+  "$calc 7-9;": {
+    "glyph": "cmd0191",
+    "command": "run calc 7-9"
+  },
+  "$sum 8;": {
+    "glyph": "cmd0192",
+    "command": "sum 8"
+  },
+  "$run calc 8+0;": {
+    "glyph": "cmd0193",
+    "command": "run calc 8+0"
+  },
+  "$calc 8+0;": {
+    "glyph": "cmd0193",
+    "command": "run calc 8+0"
+  },
+  "$run calc 8+1;": {
+    "glyph": "cmd0194",
+    "command": "run calc 8+1"
+  },
+  "$calc 8+1;": {
+    "glyph": "cmd0194",
+    "command": "run calc 8+1"
+  },
+  "$run calc 8+2;": {
+    "glyph": "cmd0195",
+    "command": "run calc 8+2"
+  },
+  "$calc 8+2;": {
+    "glyph": "cmd0195",
+    "command": "run calc 8+2"
+  },
+  "$run calc 8+3;": {
+    "glyph": "cmd0196",
+    "command": "run calc 8+3"
+  },
+  "$calc 8+3;": {
+    "glyph": "cmd0196",
+    "command": "run calc 8+3"
+  },
+  "$run calc 8+4;": {
+    "glyph": "cmd0197",
+    "command": "run calc 8+4"
+  },
+  "$calc 8+4;": {
+    "glyph": "cmd0197",
+    "command": "run calc 8+4"
+  },
+  "$run calc 8+5;": {
+    "glyph": "cmd0198",
+    "command": "run calc 8+5"
+  },
+  "$calc 8+5;": {
+    "glyph": "cmd0198",
+    "command": "run calc 8+5"
+  },
+  "$run calc 8+6;": {
+    "glyph": "cmd0199",
+    "command": "run calc 8+6"
+  },
+  "$calc 8+6;": {
+    "glyph": "cmd0199",
+    "command": "run calc 8+6"
+  },
+  "$run calc 8+7;": {
+    "glyph": "cmd0200",
+    "command": "run calc 8+7"
+  },
+  "$calc 8+7;": {
+    "glyph": "cmd0200",
+    "command": "run calc 8+7"
+  },
+  "$run calc 8+8;": {
+    "glyph": "cmd0201",
+    "command": "run calc 8+8"
+  },
+  "$calc 8+8;": {
+    "glyph": "cmd0201",
+    "command": "run calc 8+8"
+  },
+  "$run calc 8+9;": {
+    "glyph": "cmd0202",
+    "command": "run calc 8+9"
+  },
+  "$calc 8+9;": {
+    "glyph": "cmd0202",
+    "command": "run calc 8+9"
+  },
+  "$run calc 8-0;": {
+    "glyph": "cmd0203",
+    "command": "run calc 8-0"
+  },
+  "$calc 8-0;": {
+    "glyph": "cmd0203",
+    "command": "run calc 8-0"
+  },
+  "$run calc 8-1;": {
+    "glyph": "cmd0204",
+    "command": "run calc 8-1"
+  },
+  "$calc 8-1;": {
+    "glyph": "cmd0204",
+    "command": "run calc 8-1"
+  },
+  "$run calc 8-2;": {
+    "glyph": "cmd0205",
+    "command": "run calc 8-2"
+  },
+  "$calc 8-2;": {
+    "glyph": "cmd0205",
+    "command": "run calc 8-2"
+  },
+  "$run calc 8-3;": {
+    "glyph": "cmd0206",
+    "command": "run calc 8-3"
+  },
+  "$calc 8-3;": {
+    "glyph": "cmd0206",
+    "command": "run calc 8-3"
+  },
+  "$run calc 8-4;": {
+    "glyph": "cmd0207",
+    "command": "run calc 8-4"
+  },
+  "$calc 8-4;": {
+    "glyph": "cmd0207",
+    "command": "run calc 8-4"
+  },
+  "$run calc 8-5;": {
+    "glyph": "cmd0208",
+    "command": "run calc 8-5"
+  },
+  "$calc 8-5;": {
+    "glyph": "cmd0208",
+    "command": "run calc 8-5"
+  },
+  "$run calc 8-6;": {
+    "glyph": "cmd0209",
+    "command": "run calc 8-6"
+  },
+  "$calc 8-6;": {
+    "glyph": "cmd0209",
+    "command": "run calc 8-6"
+  },
+  "$run calc 8-7;": {
+    "glyph": "cmd0210",
+    "command": "run calc 8-7"
+  },
+  "$calc 8-7;": {
+    "glyph": "cmd0210",
+    "command": "run calc 8-7"
+  },
+  "$run calc 8-8;": {
+    "glyph": "cmd0211",
+    "command": "run calc 8-8"
+  },
+  "$calc 8-8;": {
+    "glyph": "cmd0211",
+    "command": "run calc 8-8"
+  },
+  "$run calc 8-9;": {
+    "glyph": "cmd0212",
+    "command": "run calc 8-9"
+  },
+  "$calc 8-9;": {
+    "glyph": "cmd0212",
+    "command": "run calc 8-9"
+  },
+  "$sum 9;": {
+    "glyph": "cmd0213",
+    "command": "sum 9"
+  },
+  "$run calc 9+0;": {
+    "glyph": "cmd0214",
+    "command": "run calc 9+0"
+  },
+  "$calc 9+0;": {
+    "glyph": "cmd0214",
+    "command": "run calc 9+0"
+  },
+  "$run calc 9+1;": {
+    "glyph": "cmd0215",
+    "command": "run calc 9+1"
+  },
+  "$calc 9+1;": {
+    "glyph": "cmd0215",
+    "command": "run calc 9+1"
+  },
+  "$run calc 9+2;": {
+    "glyph": "cmd0216",
+    "command": "run calc 9+2"
+  },
+  "$calc 9+2;": {
+    "glyph": "cmd0216",
+    "command": "run calc 9+2"
+  },
+  "$run calc 9+3;": {
+    "glyph": "cmd0217",
+    "command": "run calc 9+3"
+  },
+  "$calc 9+3;": {
+    "glyph": "cmd0217",
+    "command": "run calc 9+3"
+  },
+  "$run calc 9+4;": {
+    "glyph": "cmd0218",
+    "command": "run calc 9+4"
+  },
+  "$calc 9+4;": {
+    "glyph": "cmd0218",
+    "command": "run calc 9+4"
+  },
+  "$run calc 9+5;": {
+    "glyph": "cmd0219",
+    "command": "run calc 9+5"
+  },
+  "$calc 9+5;": {
+    "glyph": "cmd0219",
+    "command": "run calc 9+5"
+  },
+  "$run calc 9+6;": {
+    "glyph": "cmd0220",
+    "command": "run calc 9+6"
+  },
+  "$calc 9+6;": {
+    "glyph": "cmd0220",
+    "command": "run calc 9+6"
+  },
+  "$run calc 9+7;": {
+    "glyph": "cmd0221",
+    "command": "run calc 9+7"
+  },
+  "$calc 9+7;": {
+    "glyph": "cmd0221",
+    "command": "run calc 9+7"
+  },
+  "$run calc 9+8;": {
+    "glyph": "cmd0222",
+    "command": "run calc 9+8"
+  },
+  "$calc 9+8;": {
+    "glyph": "cmd0222",
+    "command": "run calc 9+8"
+  },
+  "$run calc 9+9;": {
+    "glyph": "cmd0223",
+    "command": "run calc 9+9"
+  },
+  "$calc 9+9;": {
+    "glyph": "cmd0223",
+    "command": "run calc 9+9"
+  },
+  "$run calc 9-0;": {
+    "glyph": "cmd0224",
+    "command": "run calc 9-0"
+  },
+  "$calc 9-0;": {
+    "glyph": "cmd0224",
+    "command": "run calc 9-0"
+  },
+  "$run calc 9-1;": {
+    "glyph": "cmd0225",
+    "command": "run calc 9-1"
+  },
+  "$calc 9-1;": {
+    "glyph": "cmd0225",
+    "command": "run calc 9-1"
+  },
+  "$run calc 9-2;": {
+    "glyph": "cmd0226",
+    "command": "run calc 9-2"
+  },
+  "$calc 9-2;": {
+    "glyph": "cmd0226",
+    "command": "run calc 9-2"
+  },
+  "$run calc 9-3;": {
+    "glyph": "cmd0227",
+    "command": "run calc 9-3"
+  },
+  "$calc 9-3;": {
+    "glyph": "cmd0227",
+    "command": "run calc 9-3"
+  },
+  "$run calc 9-4;": {
+    "glyph": "cmd0228",
+    "command": "run calc 9-4"
+  },
+  "$calc 9-4;": {
+    "glyph": "cmd0228",
+    "command": "run calc 9-4"
+  },
+  "$run calc 9-5;": {
+    "glyph": "cmd0229",
+    "command": "run calc 9-5"
+  },
+  "$calc 9-5;": {
+    "glyph": "cmd0229",
+    "command": "run calc 9-5"
+  },
+  "$run calc 9-6;": {
+    "glyph": "cmd0230",
+    "command": "run calc 9-6"
+  },
+  "$calc 9-6;": {
+    "glyph": "cmd0230",
+    "command": "run calc 9-6"
+  },
+  "$run calc 9-7;": {
+    "glyph": "cmd0231",
+    "command": "run calc 9-7"
+  },
+  "$calc 9-7;": {
+    "glyph": "cmd0231",
+    "command": "run calc 9-7"
+  },
+  "$run calc 9-8;": {
+    "glyph": "cmd0232",
+    "command": "run calc 9-8"
+  },
+  "$calc 9-8;": {
+    "glyph": "cmd0232",
+    "command": "run calc 9-8"
+  },
+  "$run calc 9-9;": {
+    "glyph": "cmd0233",
+    "command": "run calc 9-9"
+  },
+  "$calc 9-9;": {
+    "glyph": "cmd0233",
+    "command": "run calc 9-9"
+  },
+  "$echo HI;": {
+    "glyph": "cmd0234",
+    "command": "echo HI"
+  },
+  "$echo HI | wc;": {
+    "glyph": "cmd0235",
+    "command": "echo HI | wc"
+  },
+  "$echo HI | grep HI;": {
+    "glyph": "cmd0236",
+    "command": "echo HI | grep HI"
+  },
+  "$echo HELLO;": {
+    "glyph": "cmd0237",
+    "command": "echo HELLO"
+  },
+  "$echo HELLO | wc;": {
+    "glyph": "cmd0238",
+    "command": "echo HELLO | wc"
+  },
+  "$echo HELLO | grep HELLO;": {
+    "glyph": "cmd0239",
+    "command": "echo HELLO | grep HELLO"
+  },
+  "$echo FONT;": {
+    "glyph": "cmd0240",
+    "command": "echo FONT"
+  },
+  "$echo FONT | wc;": {
+    "glyph": "cmd0241",
+    "command": "echo FONT | wc"
+  },
+  "$echo FONT | grep FONT;": {
+    "glyph": "cmd0242",
+    "command": "echo FONT | grep FONT"
+  },
+  "$echo SHELL;": {
+    "glyph": "cmd0243",
+    "command": "echo SHELL"
+  },
+  "$echo SHELL | wc;": {
+    "glyph": "cmd0244",
+    "command": "echo SHELL | wc"
+  },
+  "$echo SHELL | grep SHELL;": {
+    "glyph": "cmd0245",
+    "command": "echo SHELL | grep SHELL"
+  },
+  "$echo RISC;": {
+    "glyph": "cmd0246",
+    "command": "echo RISC"
+  },
+  "$echo RISC | wc;": {
+    "glyph": "cmd0247",
+    "command": "echo RISC | wc"
+  },
+  "$echo RISC | grep RISC;": {
+    "glyph": "cmd0248",
+    "command": "echo RISC | grep RISC"
+  },
+  "$echo HELLO WORLD;": {
+    "glyph": "cmd0249",
+    "command": "echo HELLO WORLD"
+  },
+  "$echo HELLO WORLD | wc;": {
+    "glyph": "cmd0250",
+    "command": "echo HELLO WORLD | wc"
+  },
+  "$echo HELLO WORLD | grep HELLO;": {
+    "glyph": "cmd0251",
+    "command": "echo HELLO WORLD | grep HELLO"
+  },
+  "$programs;": {
+    "glyph": "cmd0252",
+    "command": "programs"
+  },
+  "$ls;": {
+    "glyph": "cmd0253",
+    "command": "ls"
+  },
+  "$false;status;": {
+    "glyph": "cmd0254",
+    "command": "false;status"
+  },
+  "$true;status;": {
+    "glyph": "cmd0255",
+    "command": "true;status"
+  },
+  "$set x 7;get x;": {
+    "glyph": "cmd0256",
+    "command": "set x 7;get x"
+  },
+  "$write f HI;ls;": {
+    "glyph": "cmd0257",
+    "command": "write f HI;ls"
+  },
+  "$write f HI;cat f;": {
+    "glyph": "cmd0258",
+    "command": "write f HI;cat f"
+  },
+  "$write f HELLO;run wc f;": {
+    "glyph": "cmd0259",
+    "command": "write f HELLO;run wc f"
+  },
+  "$write f HI;run cp f g;cat g;": {
+    "glyph": "cmd0260",
+    "command": "write f HI;run cp f g;cat g"
+  },
+  "$write f HI;run cp f g;ls;": {
+    "glyph": "cmd0261",
+    "command": "write f HI;run cp f g;ls"
+  },
+  "$echo FONT > log;echo SHELL >> log;cat log | grep FONT;": {
+    "glyph": "cmd0262",
+    "command": "echo FONT > log;echo SHELL >> log;cat log | grep FONT"
+  },
+  "$run fib 8 > seq;cat seq | wc;": {
+    "glyph": "cmd0263",
+    "command": "run fib 8 > seq;cat seq | wc"
+  }
+}

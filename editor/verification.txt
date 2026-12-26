@@ -1,11 +1,3 @@
-PASS $run fib 1; 0
-PASS $run fib 2; 0 1
-PASS $run fib 3; 0 1 1
-PASS $run fib 4; 0 1 1 2
-PASS $run fib 5; 0 1 1 2 3
-PASS $run fib 6; 0 1 1 2 3 5
-PASS $run fib 7; 0 1 1 2 3 5 8
-PASS $run fib 8; 0 1 1 2 3 5 8 13
-PASS $run fib 9; 0 1 1 2 3 5 8 13 21
-PASS $run fib 10; 0 1 1 2 3 5 8 13 21 34
-PASS unhinted negative control and 10 backspace reversals
+PASS 488 typed triggers, result bitmaps, unchanged source and backspaces
+PASS four unsupported commands remain ordinary glyphs
+PASS hinting disabled gives blank output in three command families

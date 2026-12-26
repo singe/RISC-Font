@@ -13,7 +13,7 @@ app=QApplication([])
 def editor(hint=None):
     w=QPlainTextEdit()
     w.resize(960,130)
-    f=QFont("RISC Font Editor")
+    f=QFont("RISC Font Editor 12")
     f.setPixelSize(40)
     if hint is not None:
         f.setHintingPreference(hint)
@@ -24,42 +24,41 @@ def editor(hint=None):
     assert w.fontInfo().family()==f.family()
     return w
 
-def ink(w):
+import json
+from catalog import commands
+manifest=json.loads(Path(__file__).with_name('RISC-Font-v1.2.json').read_text())
+reference=json.loads(Path(__file__).with_name('expected.json').read_text())
+assert {k:v['command'] for k,v in manifest.items()}=={'$'+t+';':c for t,c in commands()}
+
+def pixels(w):
     app.processEvents()
     im=w.viewport().grab().toImage()
-    return {(x,y) for x in range(850) for y in range(60)
-            if im.pixelColor(x,y).lightness()<128}
-
-def read(w):
-    dots=ink(w)
-    assert dots,"Expected visible output. Check native hinting."
-    x0=min(x for x,y in dots)
-    y0=min(y for x,y in dots)
-    # The leading 0 has ink at the first column and top row.
-    digits={tuple(rows(ord(ch))):ch for ch in "0123456789 "}
-    return ''.join(digits[tuple(sum(16>>c for c in range(5)
-        if (x0+24*i+4*c+1,y0+4*r+1) in dots) for r in range(7))]
-        for i in range(32)).rstrip()
+    # Qt5 offscreen, 1x, 40 px: sample centers of the 5x7 cells.
+    assert im.devicePixelRatio()==1 and im.pixelColor(0,0).lightness()>128
+    return [[sum(16>>c for c in range(5)
+             if im.pixelColor(6+24*i+4*c,13+4*r).lightness()<128)
+             for r in range(7)] for i in range(32)]
 
 w=editor()
-a,b=0,1
-values=[]
-for n in range(1,11):
-    values.append(str(a));a,b=b,a+b
-    cmd=f"$run fib {n};"
+for trigger,item in manifest.items():
     w.clear()
-    QTest.keyClicks(w,cmd[:-1])
-    before=ink(w)
+    QTest.keyClicks(w,trigger[:-1])
+    before=pixels(w)
     QTest.keyClicks(w,';')
-    actual=read(w)
-    assert w.toPlainText()==cmd and actual==' '.join(values),(cmd,actual)
+    expected=reference[item['command']]
+    dots=[rows(ord(ch)) for ch in expected.ljust(32)]
+    assert w.toPlainText()==trigger and pixels(w)==dots,(trigger,expected,pixels(w)[:4])
     QTest.keyClick(w,Qt.Key_Backspace)
-    assert ink(w)==before and w.toPlainText()==cmd[:-1]
-    print('PASS',cmd,actual)
-w.clear()
-QTest.keyClicks(w,'$run fib 11;')
-assert ink(w)
+    assert pixels(w)==before and w.toPlainText()==trigger[:-1],trigger
+print('PASS',len(manifest),'typed triggers, result bitmaps, unchanged source and backspaces')
+for trigger in ['$run fib 13;','$calc 99+1;','$echo unknown;','$xyz;']:
+    w.clear()
+    QTest.keyClicks(w,trigger)
+    app.processEvents()
+    assert pixels(w)==[rows(ord(ch)) for ch in trigger.ljust(32)],trigger
+print('PASS four unsupported commands remain ordinary glyphs')
 w=editor(QFont.PreferNoHinting)
-QTest.keyClicks(w,'$run fib 8;')
-assert not ink(w),'Hinting-off control must be blank'
-print('PASS unhinted negative control and 10 backspace reversals')
+for c in ['$run fib 8;','$calc 3+4;','$echo HI;']:
+    w.clear();QTest.keyClicks(w,c)
+    assert pixels(w)==[[0]*7]*32,c
+print('PASS hinting disabled gives blank output in three command families')

@@ -8,10 +8,10 @@ from PyQt5.QtTest import QTest
 from PyQt5.QtCore import Qt
 app=QgsApplication([],True)
 w=QgsRichTextEditor()
-w.resize(810,250)
+w.resize(980,390)
 w.show()
 e=w.findChild(QTextEdit)
-e.setCurrentFont(QFont("RISC Font Editor",27))
+e.setCurrentFont(QFont("RISC Font Editor 12",27))
 e.setFocus()
 frame=0
 def capture(count):
@@ -35,11 +35,11 @@ QTest.keyClick(e,Qt.Key_Backspace)
 capture(12)
 type_text(';')
 capture(9)
-for n in [7,10]:
+for command in ['calc 7-9','sum 9','echo HELLO WORLD | wc','write f HI;run cp f g;ls','fib 8 | wc','programs']:
     QTest.keyClick(e,Qt.Key_Return)
-    type_text(f'$run fib {n}')
-    capture(4)
+    type_text('$'+command)
+    capture(7)
     type_text(';')
-    capture(10)
+    capture(14)
 capture(20)
 Path('document.txt').write_text(e.toPlainText())

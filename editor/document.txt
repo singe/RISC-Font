@@ -1,3 +1,7 @@
 $run fib 8;
-$run fib 7;
-$run fib 10;
+$calc 7-9;
+$sum 9;
+$echo HELLO WORLD | wc;
+$write f HI;run cp f g;ls;
+$fib 8 | wc;
+$programs;
