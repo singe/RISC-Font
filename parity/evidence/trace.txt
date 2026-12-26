@@ -1,4 +1,5 @@
-order 0 {'intact': 49, 'bytes corrected': 48, 'repaired': 29, 'rejected': 22}
-order 1 {'intact': 46, 'bytes corrected': 52, 'rejected': 24, 'repaired': 30}
-order 2 {'intact': 46, 'bytes corrected': 50, 'rejected': 25, 'repaired': 29}
-order 3 {'intact': 45, 'bytes corrected': 47, 'repaired': 28, 'rejected': 27}
+order 0 {'intact': 49, 'bytes corrected': 89, 'repaired': 48, 'rejected': 3}
+order 1 {'intact': 46, 'bytes corrected': 81, 'repaired': 38, 'rejected': 16}
+order 2 {'intact': 46, 'bytes corrected': 92, 'repaired': 40, 'rejected': 14}
+order 3 {'intact': 45, 'bytes corrected': 101, 'repaired': 43, 'rejected': 12}
+PASS 36 individual omissions, 16 simultaneous omissions in distinct stripes and two rejection controls

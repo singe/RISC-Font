@@ -14,7 +14,7 @@ with Session(here/'Parity17.ttf') as session:
     print('FreeType',session.version)
     for (s,p),ids in zip(cases,shapes):
         ids=json.loads(ids)
-        assert len(ids)==len(s)+len(p)+19
+        assert len(ids)==len(s)+len(p)+20
         for gid in ids:check(load(session.face,gid,128))
         slot=C.cast(C.cast(session.face,C.POINTER(FaceRec)).contents.glyph,C.POINTER(Slot)).contents
         pts=slot.outline.points

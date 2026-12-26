@@ -48,7 +48,7 @@ def run():
     for j in range(R):
         consume(T+P+1+j)
         g.ws(OK+j,read(BYTE).gt(0).and_(read(BYTE).lt(256)))
-        g.ws(A+j,read(BYTE).mod(256)-1+Q*4)
+        g.ws(A+j,read(BYTE).mod(256)-1+Q*5-read(EXPECTED))
         g.ws(Z+j,0)
     def collect(i,group):
         consume(i)
@@ -59,12 +59,9 @@ def run():
               lambda:g.ws(A+group,read(A+group)-read(BYTE)))
     for i in range(T):
         g.iff(read(N).gt(i),lambda:collect(i,i%R))
-    # Parity covers the original separator as well as both variable fields.
-    for j,c in enumerate(b' | grep '):
-        loc=A+(read(N)+j).mod(R)
-        g.ws(loc,read(loc)-c)
+    # A single zero-valued symbol separates text and pattern in the parity stream.
     for j in range(P):
-        g.iff(read(M).gt(j),lambda:collect(T+j,(read(N)+8+j).mod(R)))
+        g.iff(read(M).gt(j),lambda:collect(T+j,(read(N)+1+j).mod(R)))
     for j in range(R):
         def recover():
             a=read(A+j)
@@ -126,6 +123,7 @@ def reader(b,m,h):
     metrics[name]=base['hmtx']['cmd0000']
     return name
 fields=[[[writer(b,i,ord(c)) for c in alphabet] for i in range(T+P)] for b in range(B)]
+seeds=[put('seed%d'%h,blank) for h in range(H)]
 par=[put('par%d'%i,blank) for i in range(Q)]
 markers=[put('marker%d'%i,blank) for i in range(2*P)]
 def length_writer(b,n,k):
@@ -229,36 +227,51 @@ for symbols,modulus,multiplier,reverse in [(states,B,5,False),(hashes,H,17,True)
         ctx=[raw]*i
         chain([rule(ctx+[group] if reverse else [],symbols,[] if reverse else ctx+[group],idx)
                for group,idx in transitions])
-# Prefix expansion yields one extra zero-advance parity symbol at a time.
-# A pair of small decimal lookups adds one ASCII byte to its running sum.
-import_more=otb.buildMultipleSubstSubtable
+# Make an independent copy of the reverse state at the front of the run.
+# It seeds every parity writer. The semicolon already knows this value.
+multiple=otb.buildMultipleSubstSubtable
+lookup([multiple({x:[seeds[0],x] for x in states})],True)
+seed_steps={}
+for i in reversed(range(T+P+8)):
+    for scale in (10,1):
+        transitions=[]
+        for k in range(13 if scale==10 else 10):
+            part=lambda ch:ord(ch)//10 if scale==10 else ord(ch)%10
+            group=seq(''.join(c for c in alphabet+'|' if part(c)==k))
+            if k==part(' '):group.append(sep)
+            if group:
+                key=(scale,k)
+                if key not in seed_steps:
+                    seed_steps[key]=single(seeds,[seeds[((17 if scale==10 else 1)*v+scale*k)%H] for v in range(H)])
+                transitions.append(rule([],seeds,[states]+[raw]*i+[group],seed_steps[key]))
+        chain(transitions)
+# Compress the separator before striping so adjacent payloads rarely share slots.
+chain([rule([],sep,seq('| grep ')+[arg]*m+[hashes[k::2]],
+            liga([sep]+seq('| grep '),markers[2*(m-1)+k]))
+       for m in range(1,P+1) for k in range(2)])
+payload=arg+markers
 adds={}
 for j in range(R):
-    lookup([import_more({x:[par[0],x] for x in states})],True)
-    for i in range(j,T+P+8,R):
+    lookup([multiple({x:[par[h%Q],x] for h,x in enumerate(seeds)})],True)
+    for i in range(j,T+P+1,R):
         for scale in (10,1):
             transitions=[]
             for k in range(13 if scale==10 else 10):
                 part=lambda ch:ord(ch)//10 if scale==10 else ord(ch)%10
-                group=seq(''.join(c for c in alphabet+'|' if part(c)==k))
-                if k==part(' '):group.append(sep)
+                group=seq(''.join(c for c in alphabet if part(c)==k))
                 if group:
                     delta=scale*k
                     if delta not in adds:
                         adds[delta]=single(par,[par[(v+delta)%Q] for v in range(Q)])
-                    transitions.append(rule([],par,[states]+[raw]*i+[group],adds[delta]))
+                    transitions.append(rule([],par,[seeds,states]+[payload]*i+[group],adds[delta]))
             chain(transitions)
-    chain([rule([],par,[states[b]],single(par,parities[b][j])) for b in range(B)])
-# Sender for the length varies with pattern length and reader key parity.
-chain([rule([],sep,seq('| grep ')+[arg]*m+[hashes[k::2]],single([sep],[markers[2*(m-1)+k]]))
-       for m in range(1,P+1) for k in range(2)])
+    chain([rule([],par,[seeds,states[b]],single(par,parities[b][j])) for b in range(B)])
 for b in range(B):
     prev=states[b]
     for dest in fields[b][:T]:
         chain([rule([prev],arg,[],single(arg,dest))])
         prev=dest
-    chain([rule([cls],markers,[],lookup([otb.buildLigatureSubstSubtable(
-        {tuple([mark]+seq('| grep ')):name for mark,name in zip(markers,names)})]))
+    chain([rule([cls],markers,[],single(markers,names))
         for cls,names in zip(fields[b][:T],divs[b])])
     prev=sum(divs[b],[])
     for dest in fields[b][T:]:
