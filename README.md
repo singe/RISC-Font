@@ -1,3 +1,5 @@
+**v1.5 Twilight** — [variable-length echo and grep in a stock Qt widget](twilight/README.md). Use a fresh prefix per command.
+
 **Track A v1.4** — [standalone editor font and testing instructions](editor/README.md). The main terminal below remains v1.0.
 
 # RISC.ttf v1.0 — a scriptable RISC-V shell in a TrueType font
