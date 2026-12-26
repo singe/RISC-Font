@@ -21,7 +21,7 @@ def native(c,guest='rom.bin',payload=b''):
         f.write(payload);f.flush()
         p=subprocess.run([str(ROOT/'reference'),c,str(guest),f.name],capture_output=True,check=True)
     return p.stdout,int(p.stderr.decode().strip().split('=')[-1])
-def trial(command,font='RISC-Font-v04.ttf',guest='rom.bin',expected=None,payload=b''):
+def trial(command,font='RISC-Font-v05.ttf',guest='rom.bin',expected=None,payload=b''):
     out,steps=native(command,guest,payload)
     if expected is not None:assert out==expected,(command,out,expected)
     im,lit,ms,ft=run(command,font=font,payload=payload)
@@ -42,10 +42,13 @@ cases=[
 ('write a HI;write a NEW;cat a',b'NEW\n'),
 ('write a HI;rm a;write b BYE;ls;cat b',b'b\nBYE\n'),
 ('cat missing',b'ERR\n'),('bogus',b'ERR\n'),
-('help',b'ECHO SUM SET GET WRITE CAT LS RM\nPROGRAMS RUN STATUS LOAD EXEC\n'),
+('help',b'ECHO SUM SET GET WRITE CAT LS RM\nPROGRAMS RUN STATUS LOAD EXEC\nWRITELN\n'),
 ('echo '+'A'*59,b'A'*59+b'\n'),
+('echo '+'A'*123,b'A'*123+b'\n'),
+('writeln a FIRST;writeln a SECOND;cat a',b'FIRST\nSECOND\n'),
+('write a A;write b B;write c C;write d D;ls',b'a b c d\n'),
 ('set toolongname YES;get x',b'ERR\nERR\n'),
-('write a '+('Q'*24),b'ERR\n'),
+('write a '+('Q'*24),b''),
 ('programs',b'fib wc calc cp\n'),
 ('run fib 8',b'0 1 1 2 3 5 8 13\n'),
 ('run fib 15',b'0 1 1 2 3 5 8 13 21 34 55 89 144 233 377\n'),
@@ -66,7 +69,7 @@ cases=[
 ('write a HI;run cp a b c;ls;status',b'ERR\na\n1\n'),
 ('write a HI;run cp a toolongname;ls;status',b'ERR\na\n1\n'),
 ('write a HI;write b BYE;run cp a b;cat b',b'HI\n'),
-('write a HI;write b BYE;run cp a c;status',b'ERR\n1\n'),
+('write a HI;write b BYE;run cp a c;status',b'0\n'),
 ('write a HELLO;run cp a b;rm a;run wc b',b'5 bytes\n'),
 ]
 def build(guest,text_size,budget,font):
@@ -75,7 +78,7 @@ def benchmark():
     stats=[]
     with tempfile.TemporaryDirectory() as d:
         p=Path(d);b=p/'loop.bin';b.write_bytes(struct.pack('<I',0x00000063)) # BEQ x0,x0,0
-        for budget in [128,512,1024,2048,3072,3840,4096,8192]:
+        for budget in [128,512,1024,2048,3072,3584,3840,4096,8192]:
             f=p/'loop.ttf';build(b,4,budget,f)
             try:
                 times=[]

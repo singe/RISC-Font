@@ -7,10 +7,10 @@ from isa_tests import alu_cases,bit_cases,shifts,mem_cases,control
 from verify import trial,visible,expected_pixels
 from render import run,Session
 
-FONT=ROOT/'RISC-Font-v04.ttf'
+FONT=ROOT/'RISC-Font-v05.ttf'
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def wrap(raw,text=None,entry=0):
-    assert len(raw)<=192 and len(raw)%4==0
+    assert len(raw)<=1024 and len(raw)%4==0
     return struct.pack('<4sIII',b'RFX4',len(raw),len(raw) if text is None else text,entry)+raw
 def asm_payload(source,p):
     asm=p/'probe.S';obj=p/'probe.o';exe=p/'probe.elf'
@@ -23,7 +23,7 @@ def verify_ram_isa(p):
     for t in [alu_cases(),bit_cases(),shifts(),mem_cases(),control()]:
         i=0
         while i<len(t.cases):
-            # Each chunk is a separate executable image due to the 192-byte cap.
+            # Each chunk is a separate executable image due to the bounded chunk size.
             n=min(4,len(t.cases)-i)
             while True:
                 lines=['mv t3,ra']
@@ -63,7 +63,7 @@ def main():
     ]
     for n,c,e in tests:results.append(dict(payload=n,**trial(c,expected=e,payload=samples[n])))
     for bad in (b'',b'RFX4',b'NOPE'+samples['hello'][4:],samples['hello'][:-1],
-                struct.pack('<4sIII',b'RFX4',196,4,0)+bytes(192),
+                struct.pack('<4sIII',b'RFX4',1028,4,0)+bytes(1024),
                 struct.pack('<4sIII',b'RFX4',4,8,0)+bytes(4),
                 wrap(bytes(4),entry=2),wrap(bytes(4),entry=4),
                 wrap(bytes(4),text=0),wrap(bytes(4),text=2)):
@@ -79,9 +79,9 @@ def main():
         results.append(dict(payload='fresh (compiled after font build)',**trial('load;exec CODE;status',expected=b'LOADED\nFRESH CODE\n37\n',payload=fresh)))
         # Exercise the last payload axis and nonzero entry offset, not merely
         # the shorter normal examples.
-        small=asm_payload('li t0,0x28bf\nlbu a0,0(t0)\nret',p)
+        small=asm_payload('li t0,0x2bff\nlbu a0,0(t0)\nret',p)
         text=struct.unpack_from('<I',small,8)[0]
-        full=small[16:]+bytes(192-len(small[16:])-1)+b'\xff'
+        full=small[16:]+bytes(1024-len(small[16:])-1)+b'\xff'
         results.append(dict(payload='maximum-size image, final byte 0xff',**trial('load;exec;status',expected=b'LOADED\n255\n',payload=wrap(full,text=text))))
         offset_image=wrap(struct.pack('<III',0xffffffff,0x04900513,0x00008067),entry=4)
         results.append(dict(payload='nonzero entry offset',**trial('load;exec;status',expected=b'LOADED\n73\n',payload=offset_image)))
@@ -97,7 +97,8 @@ def main():
           ('jump to rodata',wrap(struct.pack('<II',0x0040006f,0x00100073),text=4)),
           ('unaligned jump',wrap(struct.pack('<I',0x0020006f))),
           ('sealed image write',asm_payload('li t0,0x2800\nsw zero,0(t0)\nret',p)),
-          ('gate write from RAM',asm_payload('li t0,0x4404\nsw zero,0(t0)\nret',p)),
+          ('gate write from RAM',asm_payload('li t0,0x4804\nsw zero,0(t0)\nret',p)),
+          ('DMA write from RAM',asm_payload('li t0,0x4808\nli t1,4\nsw t1,0(t0)\nret',p)),
           ('input-device write',asm_payload('li t0,0x4204\nsw zero,0(t0)\nret',p)),
           ('exec outside window',asm_payload('li t0,0x2000\njr t0',p)),
         ]

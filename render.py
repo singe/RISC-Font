@@ -35,7 +35,7 @@ def check(code):
  if code:raise RuntimeError(f'FreeType error {code:#x}')
 class Session:
  """A real FreeType face, reused to test deterministic transcript rendering."""
- def __init__(self,font='RISC-Font-v04.ttf',px=40):
+ def __init__(self,font='RISC-Font-v05.ttf',px=40):
   self.lib=P();self.face=P();check(init(C.byref(self.lib)))
   try:
    check(newface(self.lib,str(Path(font)).encode(),0,C.byref(self.face)))
@@ -51,10 +51,15 @@ class Session:
  def __exit__(self,*args):self.close()
  def draw(self,command,hint=True,payload=b""):
   raw=command.encode('ascii')
-  if len(raw)>64 or b"\0" in raw:raise ValueError('transcript must be at most 64 ASCII bytes and contain no NUL')
-  raw=raw.ljust(64,b'\0')
-  if len(payload)>208:raise ValueError('payload exceeds 208 bytes')
-  values=[raw[i]*128+raw[i+1] for i in range(0,64,2)]+[len(payload)]+list(payload.ljust(208,b'\0'))
+  if len(raw)>128 or b"\0" in raw:raise ValueError('transcript must be at most 128 ASCII bytes and contain no NUL')
+  raw=raw.ljust(128,b'\0')
+  if len(payload)>1040:raise ValueError('payload exceeds 1040 bytes')
+  values=[raw[i]*128+raw[i+1] for i in range(0,128,2)]
+  padded=payload.ljust(1043,b'\0')
+  for i in range(0,1043,7):
+   word=int.from_bytes(padded[i:i+7],'little')
+   values.extend((word>>(14*j))&16383 for j in range(4))
+  values.append(len(payload))
   coords=(C.c_long*len(values))(*(v*65536 for v in values))
   check(var(self.face,len(values),coords))
   t=time.perf_counter();check(load(self.face,0xe000,128 | (0 if hint else 2)));ms=(time.perf_counter()-t)*1000
@@ -69,13 +74,13 @@ class Session:
   im=Image.frombytes('L',(bm.width,bm.rows),rawpixels)
   return im,lit,ms,self.version
 
-def run(command,font='RISC-Font-v04.ttf',hint=True,px=40,payload=b''):
+def run(command,font='RISC-Font-v05.ttf',hint=True,px=40,payload=b''):
  with Session(font,px) as session:return session.draw(command,hint,payload)
 if __name__=='__main__':
  import argparse
  parser=argparse.ArgumentParser()
  parser.add_argument('command',nargs='?',default='programs;run fib 8')
- parser.add_argument('--font',default='RISC-Font-v04.ttf')
+ parser.add_argument('--font',default='RISC-Font-v05.ttf')
  parser.add_argument('--out',default='render-output.png')
  parser.add_argument('--payload',type=Path,help='raw RFX image, passed as bytes without host decoding')
  parser.add_argument('--no-hint',action='store_true')

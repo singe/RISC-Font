@@ -11,7 +11,7 @@ def u(n):return n&0xffffffff
 def s(n):return n-2**32 if n&0x80000000 else n
 def li(r,n):return f'li {r}, {s(u(n))}'
 class Test:
- def __init__(self,name):self.name=name;self.lines=['.section .text.start,"ax"','.globl _start','_start:','li t4,0x4400'];self.labels=[];self.cases=[];self.blocks=[]
+ def __init__(self,name):self.name=name;self.lines=['.section .text.start,"ax"','.globl _start','_start:','li t4,0x4800'];self.labels=[];self.cases=[];self.blocks=[]
  def add(self,desc,asm,expected=None):
     k=len(self.cases);assert k<90
     self.cases.append(desc);block=[li('a2',33+k)]+asm

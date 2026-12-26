@@ -3,7 +3,7 @@ import argparse,struct,tempfile
 from pathlib import Path
 from build_rom import elf,call,CC,LD,FLAGS,ROOT
 BASE=0x2800
-MAX_IMAGE=192
+MAX_IMAGE=1024
 MAGIC=b'RFX4'
 def encode(exe):
     entry,sections=elf(Path(exe))
@@ -22,11 +22,17 @@ def encode(exe):
     if text is None or not 0<=offset<text or offset%4:raise ValueError('invalid entry point')
     size=(end+3)&~3
     return struct.pack('<4sIII',MAGIC,size,text,offset)+image[:size]
-def compile_payload(source,exe):
+def compile_payload(source,exe,crt=False):
     with tempfile.TemporaryDirectory() as d:
         obj=Path(d)/'payload.o'
-        call(CC,*FLAGS,'-c',source,'-o',obj)
-        call(LD,'--no-relax',f'--defsym=APP_BASE={BASE}','-T',ROOT/'app.ld','-o',exe,obj)
+        opts=['-ffunction-sections','-fdata-sections']
+        call(CC,*FLAGS,*opts,'-c',source,'-o',obj)
+        objects=[obj]
+        if crt:
+            for name in ('crt0','minicrt'):
+                o=Path(d)/(name+'.o')
+                call(CC,*FLAGS,*opts,'-c',ROOT/(name+'.c'),'-o',o);objects.append(o)
+        call(LD,'--no-relax','--gc-sections',f'--defsym=APP_BASE={BASE}','-T',ROOT/'app.ld','-o',exe,*objects)
     return encode(exe)
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
@@ -34,9 +40,10 @@ if __name__=='__main__':
     group.add_argument('--source',type=Path);group.add_argument('--elf',type=Path)
     p.add_argument('--output',type=Path,required=True)
     p.add_argument('--keep-elf',type=Path)
+    p.add_argument('--crt',action='store_true',help='link argv startup and minimal C runtime for risc_main')
     a=p.parse_args()
     with tempfile.TemporaryDirectory() as d:
-        b=compile_payload(a.source,a.keep_elf or Path(d)/'payload.elf') if a.source else encode(a.elf)
+        b=compile_payload(a.source,a.keep_elf or Path(d)/'payload.elf',a.crt) if a.source else encode(a.elf)
     a.output.write_bytes(b)
     _,size,text,entry=struct.unpack('<4sIII',b[:16])
     print(f'{a.output}: {len(b)} bytes (image {size}, text {text}, entry {BASE+entry:#x})')
