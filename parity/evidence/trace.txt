@@ -1,0 +1,4 @@
+order 0 {'intact': 49, 'bytes corrected': 48, 'repaired': 29, 'rejected': 22}
+order 1 {'intact': 46, 'bytes corrected': 52, 'rejected': 24, 'repaired': 30}
+order 2 {'intact': 46, 'bytes corrected': 50, 'rejected': 25, 'repaired': 29}
+order 3 {'intact': 45, 'bytes corrected': 47, 'repaired': 28, 'rejected': 27}
