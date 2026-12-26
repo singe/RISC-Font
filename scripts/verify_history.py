@@ -7,6 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "docs/release-provenance.json"
+EDITOR = ROOT / "docs/editor-provenance.json"
 
 
 def git(*args):
@@ -15,6 +16,7 @@ def git(*args):
 
 def main():
     manifest = json.loads(MANIFEST.read_text())
+    manifest["releases"].extend(json.loads(EDITOR.read_text())["releases"])
     count = 0
     for release in manifest["releases"]:
         tag = release["tag"]
