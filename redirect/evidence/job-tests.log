@@ -1,0 +1,60 @@
+PASS 6 1524 ('cat', 'lower', 'grep absent')
+PASS 6 1524 ('pump', 'grep V', 'grep 47')
+PASS 4 16 ('pump', 'grep h', 'grep hi')
+PASS 2 5 ('lower', 'grep hello', 'wc')
+PASS 2 0 ('pump', 'grep x', 'wc')
+PASS 24 13 ('tally', 'wc')
+PASS 24 13 ('cat', 'upper', 'upper')
+PASS 24 13 ('grep h', 'grep h', 'tally')
+PASS 24 13 ('grep h', 'pump', 'pump')
+PASS 24 13 ('wc', 'lower', 'lower')
+PASS 24 13 ('wc', 'tally', 'tally')
+PASS 24 13 ('lower', 'lower', 'wc')
+PASS 24 13 ('upper', 'wc', 'cat')
+PASS 24 13 ('pump', 'cat', 'pump')
+PASS 24 13 ('pump', 'pump', 'wc')
+PASS 24 13 ('tally', 'wc', 'tally')
+PASS 12 13 ('tally', 'tally', 'wc')
+PASS 296 comparisons
+PASS 53 commands pump f | upper | upper
+PASS 53 commands upper f | tally | tally
+PASS 53 commands tally f | lower | upper
+PASS 13 commands tally f | tally | tally
+PASS 20 commands upper f
+PASS 22 commands pump f | pump
+PASS 22 commands pump f | tally
+PASS 20 commands upper f | upper
+PASS 22 commands lower f | pump
+PASS 24 commands tally f | pump
+PASS 24 commands pump f | pump | pump
+PASS 22 commands pump f | pump | tally
+PASS 20 commands pump f | upper | upper
+PASS 22 commands pump f | lower | pump
+PASS 24 commands pump f | tally | pump
+PASS 24 commands upper f | pump | pump
+PASS 22 commands upper f | pump | tally
+PASS 20 commands upper f | upper | upper
+PASS 22 commands upper f | lower | pump
+PASS 24 commands upper f | tally | pump
+PASS 24 commands lower f | pump | pump
+PASS 22 commands lower f | pump | tally
+PASS 20 commands lower f | upper | upper
+PASS 22 commands lower f | lower | pump
+PASS 24 commands lower f | tally | pump
+PASS 52 commands tally f | tally | lower
+PASS 18 commands tally f | tally | tally
+PASS 9 commands pump f | tally | tally
+PASS 24 file checkpoints, statuses and replay
+PASS pump 12
+PASS lower 12
+PASS upper 12
+PASS tally 12
+PASS cat 12
+PASS grep h 12
+PASS wc 12
+PASS rev 12
+PASS tac 12
+PASS tr h z 12
+PASS head -n 1 12
+PASS tail -n 1 12
+PASS 144 full-file pairs
