@@ -1,5 +1,7 @@
 # RISC Font | Editor experiments
 
+**v1.19 Timeslice** — [interactive shell and full-file test](timeslice/demo.html) · [design, measurements and setup](timeslice/README.md).
+
 **v1.18 Breathing Room** — [interactive shell and capacity checks](room/demo.html) · [measurements, limits and setup](room/README.md).
 
 **v1.17 BusyType** — [interactive shell and Unix checks](busytype/demo.html) · [commands, setup and test results](busytype/README.md).
