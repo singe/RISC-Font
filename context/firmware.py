@@ -1,0 +1,94 @@
+"""Two-pass assembler/linker for the RV32I resident filters. No host cross-compiler."""
+import hashlib,json,struct,subprocess,sys
+from pathlib import Path
+here=Path(__file__).resolve().parent
+root=here.parent
+reg={name:i for i,name in enumerate('zero ra sp gp tp t0 t1 t2 s0 s1 a0 a1 a2 a3 a4 a5 a6 a7 s2 s3 s4 s5 s6 s7 s8 s9 s10 s11 t3 t4 t5 t6'.split())}
+labels=dict(token=0xfa0,find=0x620,putc=0x5d8,putu=0x12ac,write=0x1a70,puts=0x56c,
+            resume=0x70c,done=0xed8)
+def encode(pc,op,*args):
+    def value(s):
+        if s in labels:return labels[s]
+        if s.startswith("'"):return ord(s[1])
+        return int(s,0)
+    def delta(bits):
+        n=value(args[-1])-pc
+        if bits==21:assert -32768<=n<=32767,(pc,args,n)
+        assert n%4==0 and -(1<<(bits-1))<=n<(1<<(bits-1))
+        return n
+    def imm():
+        n=value(args[-1]);assert -2048<=n<=2047
+        return n&4095
+    if op=='hi':return encode(pc,'lui',args[0],str((value(args[1])+2048)>>12))
+    if op=='lo':return encode(pc,'addi',args[0],args[0],str((value(args[1])+2048)%4096-2048))
+    if op in ('j','call'):
+        n=delta(21)
+        return ((n>>20&1)<<31)|((n>>1&1023)<<21)|((n>>11&1)<<20)|(n&0xff000)|((op=='call')<<7)|111
+    if op=='ret':return 0x8067
+    d=reg[args[0]]
+    if op=='lui':return value(args[1])<<12|d<<7|55
+    if op=='li':return encode(pc,'addi',args[0],'zero',args[1])
+    if op=='mv':return encode(pc,'addi',*args,'0')
+    a=reg[args[1]]
+    br={'beq':0,'bne':1,'blt':4,'bge':5,'bltu':6,'bgeu':7}
+    if op in br:
+        n=delta(13)
+        return ((n>>12&1)<<31)|((n>>5&63)<<25)|a<<20|d<<15|br[op]<<12|((n>>1&15)<<8)|((n>>11&1)<<7)|99
+    if op in ('sb','sw'):
+        n=imm()
+        return (n>>5)<<25|d<<20|a<<15|(2 if op=='sw' else 0)<<12|(n&31)<<7|35
+    low=a<<15|d<<7
+    if op in ('lw','lbu'):return imm()<<20|low|(2 if op=='lw' else 4)<<12|3
+    if op in ('addi','slli','andi','ori'):return imm()<<20|low|dict(addi=0,slli=1,andi=7,ori=6)[op]<<12|19
+    assert op in ('add','sub')
+    return (int(op=='sub')<<30)|reg[args[2]]<<20|low|51
+def build(out):
+    data=bytearray((root/'rom.bin').read_bytes())
+    manifest=json.loads((root/'rom-manifest.json').read_text())
+    assert hashlib.sha256(data).hexdigest()=='624abb1e578c0c8537a1bdb4157646dd03dba4712d1d9633874cf600701fc0e5'
+    # At command() dispatch s0 holds the command name and [sp] the argument tail.
+    assert struct.unpack_from('<I',data,0x708)[0]==0x00044503
+    data.extend(bytes(0x7800-len(data)))
+    labels['entry']=len(data)
+    code=[]
+    for line in ((here/'filters.S').read_text()+'\n'+(here/'scheduler.S').read_text()).splitlines():
+        line=line.partition('#')[0].strip()
+        if not line:continue
+        if line.endswith(':'):
+            assert line[:-1] not in labels
+            labels[line[:-1]]=0x7800+4*len(code)
+        else:code.append(line.split())
+    images=[]
+    cursor=0x7800+4*len(code)
+    for name in ['pump','tally','lower']:
+        raw=(here/'tasks'/(name+'.bin')).read_bytes()
+        assert raw and len(raw)%4==0
+        labels[name]=cursor
+        images.append(raw)
+        manifest['exec_regions'].append(dict(name=name,start=cursor,size=len(raw)))
+        cursor+=len(raw)
+    struct.pack_into('<I',data,0x708,encode(0x708,'j','entry'))
+    for args in code:
+        try:data.extend(struct.pack('<I',encode(len(data),*args)))
+        except Exception:print(args);raise
+    # Relocate the eight file records. The variable loop still ends at
+    # state+84. The following file loop starts in the new memory bank.
+    def patch(pc,line):
+        struct.pack_into('<I',data,pc,encode(pc,*line.split()))
+    for pc,line in {
+        0x1a0:'lui s0 9',0x1a4:'lui s1 12',0x1a8:'li s3 1524',
+        0x1cc:'addi s0 s0 1536',0x648:'lui s3 9',0x64c:'lui s4 12',
+        0x68c:'addi s3 s3 1536',0x6c18:'lui s0 9',0x6c1c:'lui s1 12',
+        0x6c4c:'addi s0 s0 1536',0x1498:'li a2 1524',0x19fc:'li a0 1524',
+        # dispatch: initialise the chosen pipe, then consume its descriptor
+        0x205c:'j probe',0x20dc:'j planpipe',0x2110:'j runstage',
+        0x580:'j textcap',0x5e8:'j charcap',0x1aa0:'j streamcap',
+        0x1a84:'li a2 1524',0x1abc:'j transmit',0x6d14:'j scriptcap'
+    }.items():patch(pc,line)
+    for image in images:data.extend(image)
+    assert len(data)<=0x8e80
+    manifest['exec_regions'].append(dict(name='busytype',start=0x7800,size=len(code)*4))
+    manifest.update(rom_size=len(data),sha256=hashlib.sha256(data).hexdigest())
+    (out/'rom.bin').write_bytes(data)
+    (out/'manifest.json').write_text(json.dumps(manifest))
+    subprocess.run([sys.executable,'build_font.py','--compact','--room','--contexts','--guest',str(out/'rom.bin'),'--manifest',str(out/'manifest.json'),'--output',str(out/'base.ttf')],cwd=root,check=True)
