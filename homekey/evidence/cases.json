@@ -5,7 +5,7 @@
  ],
  [
   "echo hello",
-  "HELLO"
+  "hello"
  ],
  [
   "write a hello",
@@ -13,7 +13,7 @@
  ],
  [
   "cat a",
-  "HELLO"
+  "hello"
  ],
  [
   "write a world",
@@ -21,11 +21,11 @@
  ],
  [
   "cat a",
-  "WORLD"
+  "world"
  ],
  [
   "ls",
-  "A"
+  "a"
  ],
  [
   "run fib 8",
@@ -33,7 +33,7 @@
  ],
  [
   "echo hello | grep ell",
-  "HELLO"
+  "hello"
  ],
  [
   "echo Abc | grep abc",
@@ -53,11 +53,11 @@
  ],
  [
   "cat log",
-  "ALPHA\nBETA"
+  "alpha\nbeta"
  ],
  [
   "cat log | grep beta",
-  "BETA"
+  "beta"
  ],
  [
   "set x lovely",
@@ -65,11 +65,11 @@
  ],
  [
   "echo $x",
-  "LOVELY"
+  "lovely"
  ],
  [
   "get x",
-  "LOVELY"
+  "lovely"
  ],
  [
   "false",
@@ -101,7 +101,7 @@
  ],
  [
   "cat b",
-  "WORLD"
+  "world"
  ],
  [
   "rm b",
@@ -109,7 +109,7 @@
  ],
  [
   "ls",
-  "A LOG"
+  "a log"
  ],
  [
   "write sc echo scripted",
@@ -117,7 +117,7 @@
  ],
  [
   "source sc",
-  "SCRIPTED"
+  "scripted"
  ],
  [
   "load args",
@@ -125,7 +125,7 @@
  ],
  [
   "args some text",
-  "4:SOME\n4:TEXT"
+  "4:some\n4:text"
  ],
  [
   "load rwc",
@@ -157,7 +157,7 @@
  ],
  [
   "cat log",
-  "ALPHA\nBETA"
+  "alpha\nbeta"
  ],
  [
   "write a test0",
@@ -165,11 +165,11 @@
  ],
  [
   "cat a",
-  "TEST0"
+  "test0"
  ],
  [
   "echo repeated",
-  "REPEATED"
+  "repeated"
  ],
  [
   "write a test1",
@@ -177,11 +177,11 @@
  ],
  [
   "cat a",
-  "TEST1"
+  "test1"
  ],
  [
   "echo repeated",
-  "REPEATED"
+  "repeated"
  ],
  [
   "write a test2",
@@ -189,11 +189,11 @@
  ],
  [
   "cat a",
-  "TEST2"
+  "test2"
  ],
  [
   "echo repeated",
-  "REPEATED"
+  "repeated"
  ],
  [
   "write a test3",
@@ -201,11 +201,11 @@
  ],
  [
   "cat a",
-  "TEST3"
+  "test3"
  ],
  [
   "echo repeated",
-  "REPEATED"
+  "repeated"
  ],
  [
   "write a test4",
@@ -213,11 +213,11 @@
  ],
  [
   "cat a",
-  "TEST4"
+  "test4"
  ],
  [
   "echo repeated",
-  "REPEATED"
+  "repeated"
  ],
  [
   "write a test5",
@@ -225,11 +225,11 @@
  ],
  [
   "cat a",
-  "TEST5"
+  "test5"
  ],
  [
   "echo repeated",
-  "REPEATED"
+  "repeated"
  ],
  [
   "write a test6",
@@ -237,11 +237,11 @@
  ],
  [
   "cat a",
-  "TEST6"
+  "test6"
  ],
  [
   "echo repeated",
-  "REPEATED"
+  "repeated"
  ],
  [
   "write a test7",
@@ -249,11 +249,11 @@
  ],
  [
   "cat a",
-  "TEST7"
+  "test7"
  ],
  [
   "echo repeated",
-  "REPEATED"
+  "repeated"
  ],
  [
   "write a test8",
@@ -261,11 +261,11 @@
  ],
  [
   "cat a",
-  "TEST8"
+  "test8"
  ],
  [
   "echo repeated",
-  "REPEATED"
+  "repeated"
  ],
  [
   "write a test9",
@@ -273,11 +273,11 @@
  ],
  [
   "cat a",
-  "TEST9"
+  "test9"
  ],
  [
   "echo repeated",
-  "REPEATED"
+  "repeated"
  ],
  [
   "write a test10",
@@ -285,11 +285,11 @@
  ],
  [
   "cat a",
-  "TEST10"
+  "test10"
  ],
  [
   "echo repeated",
-  "REPEATED"
+  "repeated"
  ],
  [
   "write a test11",
@@ -297,11 +297,11 @@
  ],
  [
   "cat a",
-  "TEST11"
+  "test11"
  ],
  [
   "echo repeated",
-  "REPEATED"
+  "repeated"
  ],
  [
   "write a test12",
@@ -309,11 +309,11 @@
  ],
  [
   "cat a",
-  "TEST12"
+  "test12"
  ],
  [
   "echo repeated",
-  "REPEATED"
+  "repeated"
  ],
  [
   "write a test13",
@@ -321,11 +321,11 @@
  ],
  [
   "cat a",
-  "TEST13"
+  "test13"
  ],
  [
   "echo repeated",
-  "REPEATED"
+  "repeated"
  ],
  [
   "write a test14",
@@ -333,11 +333,11 @@
  ],
  [
   "cat a",
-  "TEST14"
+  "test14"
  ],
  [
   "echo repeated",
-  "REPEATED"
+  "repeated"
  ],
  [
   "write a test15",
@@ -345,11 +345,11 @@
  ],
  [
   "cat a",
-  "TEST15"
+  "test15"
  ],
  [
   "echo repeated",
-  "REPEATED"
+  "repeated"
  ],
  [
   "write a test16",
@@ -357,11 +357,11 @@
  ],
  [
   "cat a",
-  "TEST16"
+  "test16"
  ],
  [
   "echo repeated",
-  "REPEATED"
+  "repeated"
  ],
  [
   "write a test17",
@@ -369,11 +369,11 @@
  ],
  [
   "cat a",
-  "TEST17"
+  "test17"
  ],
  [
   "echo repeated",
-  "REPEATED"
+  "repeated"
  ],
  [
   "write a test18",
@@ -381,22 +381,22 @@
  ],
  [
   "cat a",
-  "TEST18"
+  "test18"
  ],
  [
   "echo repeated",
-  "REPEATED"
+  "repeated"
  ],
  [
   "cat a",
-  "TEST18"
+  "test18"
  ],
  [
   "cat log",
-  "ALPHA\nBETA"
+  "alpha\nbeta"
  ],
  [
   "cat a",
-  "TEST18"
+  "test18"
  ]
 ]

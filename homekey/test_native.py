@@ -10,7 +10,7 @@ def verify(batch,save=False):
         transcript=[]
         for (cmd,want),group in zip(batch,groups):
             assert run(s,group),cmd
-            transcript[:0]=[('$ '+cmd.upper()).rstrip(),*want.splitlines()]
+            transcript[:0]=[('$ '+cmd).rstrip(),*want.splitlines()]
         expected=(transcript+['']*H)[:H]
         for i,gid in enumerate(screen):
             actual=row(s,gid)
@@ -24,7 +24,7 @@ def verify(batch,save=False):
         print('PASS',len(batch),'commands and',len(transcript),'rows, replay and scrollback',flush=True)
 verify(cases,True)
 # Fill beyond the ring and the visible window. All 100 ordinals remain distinct.
-verify([('echo x > f','')]+[('echo y >> f','')]*3+[('cat f','X\nY\nY\nY')]*(N-4))
+verify([('echo x > f','')]+[('echo y >> f','')]*3+[('cat f','x\ny\ny\ny')]*(N-4))
 g,_=parts(['echo hi'])
 other,_=parts(['echo no'])
 with Session(here/'HomeKey114.ttf') as s:
@@ -32,3 +32,6 @@ with Session(here/'HomeKey114.ttf') as s:
     assert run(s,g[0])
     assert not run(s,other[0])
     print('PASS incomplete input, retry and conflict')
+from cases import filename_cases
+verify(filename_cases)
+verify([('echo '+letters,letters) for letters in ('abcdefghijklm','nopqrstuvwxyz','ABCDEFGHIJKLM','NOPQRSTUVWXYZ')])

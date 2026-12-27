@@ -1,4 +1,4 @@
-# RISC Font v1.14 · Home Key
+# RISC Font v1.14.1 · Home Key
 
 [Offline demo](demo.html) · [TrueType font](HomeKey114.ttf) · [Starter document](Prompts.txt) · [Guest reference](../ledger/README.md)
 
@@ -6,7 +6,13 @@ Type the following as one uninterrupted sequence, including the final semicolon.
 
     write a hello;cat a;write a world;cat a;
 
-The prompt stays at the top. WORLD appears under the most recent read. The earlier read still shows HELLO farther down. Each command keeps its output in normal reading order. No navigation, manual pins, inserted line breaks or repeated dollar signs are required.
+The prompt stays at the top. world appears under the most recent read. The earlier read still shows hello farther down. Each command keeps its output in normal reading order. No navigation, manual pins, inserted line breaks or repeated dollar signs are required.
+
+## Case-sensitive filenames
+
+v1.14.1 preserves letter case in draft input, history and guest output. The original version drew lowercase letters using uppercase bitmaps. The guest has always treated `baz` and `BAZ` as different names. Try `echo foo bar > baz;echo baz quux >> baz;ls;cat baz;` to verify both lines. If only `baz` exists, `cat BAZ;` returns ERR.
+
+![Qt showing two case-distinct files](evidence/filenames.png)
 
 ## Try the native editor
 
@@ -25,7 +31,7 @@ The wrapper supplies a temporary Fontconfig configuration. The launcher opens a 
 
 After four output lines and a correction to the next draft
 
-![Caret after ECHO NEXT](evidence/draft.png)
+![Caret after echo next](evidence/draft.png)
 
 Immediately after the semicolon
 
@@ -61,8 +67,10 @@ Use Python 3.10+, fontTools, Pillow, the Qt dependencies above and Node 20+ in t
     python3 test_native.py
     ./with-font /usr/bin/python3 test_qt.py
     ./with-font /usr/bin/python3 test_qt.py continuous
+    ./with-font /usr/bin/python3 test_qt.py filenames
+    ./with-font /usr/bin/python3 test_qt.py insert
     ./with-font /usr/bin/python3 test_qt.py keys
     python3 page.py
     node test_page.cjs
 
-The continuous test types through a four-line answer, corrects a draft and captures the native caret before and after completion. The [100-command keyboard test](evidence/keys.csv) asserts the cursor rectangle after every key, the underlying text, the recent viewport and the final 173 rows. Direct FreeType tests cover reverse replay, incomplete writers, conflicts and a 484-row run beyond ring capacity. The Node test uses DOM and canvas stand-ins, checks every command group and the final display IDs against Qt, and compares 15,680 pixel sites in the [editor capture](evidence/editor.png). Live browser layout was not visually verified.
+The continuous test types through a four-line answer, corrects a draft and captures the native caret before and after completion. The [current Qt regression](evidence/insert.csv) inserts one command at a time. The filename test types the reported transcript and follow-up checks key by key. The [original v1.14 keyboard test](evidence/keys-v1.14.csv) asserts the cursor rectangle after every key, the underlying text, the recent viewport and the final 173 rows. Direct FreeType tests cover reverse replay, incomplete writers, conflicts and a 484-row run beyond ring capacity. The Node test uses DOM and canvas stand-ins, checks every command group and the final display IDs against Qt, and compares 15,680 pixel sites in the [editor capture](evidence/editor.png). Live browser layout was not visually verified.

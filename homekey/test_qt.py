@@ -11,7 +11,7 @@ assert Path('Prompts.txt').read_text()==sheet
 w.setPlainText(sheet)
 c=w.textCursor();c.setPosition(1);w.setTextCursor(c)
 app.processEvents()
-abc={tuple(rows(c)):chr(c).upper() for c in range(126,31,-1)}
+abc={tuple(rows(c)):chr(c) for c in range(126,31,-1)}
 def snap(i=0,path=None):
     w.verticalScrollBar().setValue(i);app.processEvents()
     im=w.viewport().grab().toImage()
@@ -43,12 +43,18 @@ def feed(cmd,out,paste=False):
     assert w.toPlainText()==PREFIX+body+STOP+markers
     assert w.textCursor().position()==len(body)+1
     assert w.document().firstBlock().layout().lineCount()==H+1
-    history[:0]=[('$ '+cmd.upper()).rstrip(),*out.splitlines()]
+    history[:0]=[('$ '+cmd).rstrip(),*out.splitlines()]
     r=snap()
     got=[r(j+1) for j in range(min(len(history),8))]
     assert r(0)=='$' and got==history[:8],(cmd,r(0),got,history[:8])
     return caret(0)
-if sys.argv[-1]=='continuous':
+if sys.argv[-1]=='filenames':
+    from cases import filename_cases
+    for i,(cmd,out) in enumerate(filename_cases):
+        feed(cmd,out)
+        if i==13:snap(0,'filenames')
+    print('PASS exact filename case, append and independent deletion')
+elif sys.argv[-1]=='continuous':
     # Never move the cursor or change the viewport between commands.
     w.setCursorWidth(2);app.setCursorFlashTime(0);w.setFocus()
     text='echo one > f;echo two >> f;echo three >> f;echo four >> f;cat f;'
@@ -62,19 +68,19 @@ if sys.argv[-1]=='continuous':
     QTest.keyClicks(w,';');app.processEvents();caret(0)
     assert w.toPlainText()==PREFIX+text+'echo next;'+STOP+markers
     r=snap(0,'ready')
-    assert [r(i) for i in range(1,8)]==['$ ECHO NEXT','NEXT','$ CAT F','ONE','TWO','THREE','FOUR']
+    assert [r(i) for i in range(1,8)]==['$ echo next','next','$ cat f','one','two','three','four']
     print('PASS continuous typing, four-row output, draft correction and next prompt')
 elif len(sys.argv)==1:
-    for cmd,out in [('write a hello',''),('cat a','HELLO'),('write a world',''),('cat a','WORLD'),('echo one > f',''),('echo two >> f',''),('cat f','ONE\nTWO'),('run fib 8','0 1 1 2 3 5 8 13')]:
+    for cmd,out in [('write a hello',''),('cat a','hello'),('write a world',''),('cat a','world'),('echo one > f',''),('echo two >> f',''),('cat f','one\ntwo'),('run fib 8','0 1 1 2 3 5 8 13')]:
         feed(cmd,out)
     snap(0,'editor')
-    assert snap(4,'scrolled')(4)=='ONE'
+    assert snap(4,'scrolled')(4)=='one'
     # Type after scrolling without manually returning to the input line.
-    feed('cat a','WORLD')
+    feed('cat a','world')
     print('PASS typing and scroll')
 else:
     started=time.monotonic()
-    with open('evidence/keys.csv','w') as f:
+    with open('evidence/insert.csv' if sys.argv[1]=='insert' else 'evidence/keys.csv','w') as f:
         log=csv.writer(f);log.writerow(['number','command','expected_output','verified_caret_x','source_position'])
         for n,(cmd,out) in enumerate(cases,1):
             x=feed(cmd,out,sys.argv[1]=='insert')
