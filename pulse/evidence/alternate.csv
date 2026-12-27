@@ -1,0 +1,6 @@
+slot,command,expected_hex,observed_hex,prior_cells_equal,repaint_equal
+0,$get;,00,00,True,True
+1,$add7;,07,07,True,True
+2,$get;,07,07,True,True
+3,$inc;,08,08,True,True
+4,$get;,08,08,True,True

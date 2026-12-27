@@ -1,0 +1,13 @@
+get ['00']
+inc ['00', '02']
+get ['00', '02', '02']
+mixed 100 ['00', '01', '01', '08', '08'] F5
+repeat 100 ['01', '02', '03', '04', '05'] 64
+wrap 100 ['07', '0E', '15', '1C', '23'] BC
+alternate 5 ['00', '07', '07', '08', '08'] 08
+initial ['00', '01', '01']
+same position ['00']
+conflict ['00', '!!']
+PASS 100 identical increments, 900 px widget with horizontal scrolling
+FreeType 2.13.3
+PASS 99 increments loaded three times each, reverse replay, conflict and out-of-order checks, final read 63 hex

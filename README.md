@@ -1,5 +1,7 @@
 # RISC Font | Editor experiments
 
+**v1.9 Pulse** — [identical commands, guest state and replay tests](pulse/README.md). Append commands on a single line.
+
 **v1.8 Witness** — [reader collisions, visible input checks and a second-semicolon retry](witness/README.md). A solid line cannot prove fresh execution.
 
 **v1.7 Parity** — [font-only erasure correction and the unchanged 100-command benchmark](parity/README.md). Cached readers can still give silent errors.
