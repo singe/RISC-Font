@@ -1,0 +1,2 @@
+$echo test 5 | grep t; reader 53383 display 'TEST 5'
+$echo test 31 | grep t; reader 53717 display 'TEST 31'

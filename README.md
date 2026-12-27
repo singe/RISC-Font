@@ -1,5 +1,7 @@
 # RISC Font | Editor experiments
 
+**v1.8 Witness** — [reader collisions, visible input checks and a second-semicolon retry](witness/README.md). A solid line cannot prove fresh execution.
+
 **v1.7 Parity** — [font-only erasure correction and the unchanged 100-command benchmark](parity/README.md). Cached readers can still give silent errors.
 
 **v1.6 Déjà Vu** — [automatic writer selection, independent reader checks and the 100-command experiment](dejavu/README.md). This research build can still display a previous result.
