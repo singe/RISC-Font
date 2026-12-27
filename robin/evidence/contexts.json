@@ -1,0 +1,574 @@
+{
+  "results": [
+    {
+      "cmd": "pump f | tally",
+      "n": 1524,
+      "sum": 113092,
+      "full": 23,
+      "empty": 24,
+      "slices": 6
+    },
+    {
+      "cmd": "pump f|lower",
+      "n": 1524,
+      "sum": 113092,
+      "full": 23,
+      "empty": 24,
+      "slices": 10
+    },
+    {
+      "cmd": "pump f|tally",
+      "n": 1524,
+      "sum": 113092,
+      "full": 23,
+      "empty": 24,
+      "slices": 6
+    },
+    {
+      "cmd": "pump f | tally",
+      "n": 0,
+      "sum": 0,
+      "full": 0,
+      "empty": 1,
+      "slices": 1
+    },
+    {
+      "cmd": "pump f|lower",
+      "n": 0,
+      "sum": 0,
+      "full": 0,
+      "empty": 1,
+      "slices": 1
+    },
+    {
+      "cmd": "pump f|tally",
+      "n": 0,
+      "sum": 0,
+      "full": 0,
+      "empty": 1,
+      "slices": 1
+    },
+    {
+      "cmd": "pump f | tally",
+      "n": 100,
+      "sum": 10000,
+      "full": 1,
+      "empty": 2,
+      "slices": 1
+    },
+    {
+      "cmd": "pump f|lower",
+      "n": 100,
+      "sum": 10000,
+      "full": 1,
+      "empty": 2,
+      "slices": 1
+    },
+    {
+      "cmd": "pump f|tally",
+      "n": 100,
+      "sum": 10000,
+      "full": 1,
+      "empty": 2,
+      "slices": 1
+    },
+    {
+      "cmd": "pump f | tally",
+      "n": 97,
+      "sum": 8536,
+      "full": 1,
+      "empty": 2,
+      "slices": 1
+    },
+    {
+      "cmd": "pump f|lower",
+      "n": 97,
+      "sum": 8536,
+      "full": 1,
+      "empty": 2,
+      "slices": 2
+    },
+    {
+      "cmd": "pump f|tally",
+      "n": 97,
+      "sum": 8536,
+      "full": 1,
+      "empty": 2,
+      "slices": 1
+    },
+    {
+      "cmd": "pump f | tally",
+      "n": 1,
+      "sum": 10,
+      "full": 0,
+      "empty": 1,
+      "slices": 1
+    },
+    {
+      "cmd": "pump f|lower",
+      "n": 1,
+      "sum": 10,
+      "full": 0,
+      "empty": 1,
+      "slices": 1
+    },
+    {
+      "cmd": "pump f|tally",
+      "n": 1,
+      "sum": 10,
+      "full": 0,
+      "empty": 1,
+      "slices": 1
+    },
+    {
+      "cmd": "pump f | tally",
+      "n": 36,
+      "sum": 2645,
+      "full": 0,
+      "empty": 1,
+      "slices": 1
+    },
+    {
+      "cmd": "pump f|lower",
+      "n": 36,
+      "sum": 2645,
+      "full": 0,
+      "empty": 1,
+      "slices": 1
+    },
+    {
+      "cmd": "pump f|tally",
+      "n": 36,
+      "sum": 2645,
+      "full": 0,
+      "empty": 1,
+      "slices": 1
+    },
+    {
+      "cmd": "pump f | tally",
+      "n": 37,
+      "sum": 2734,
+      "full": 0,
+      "empty": 1,
+      "slices": 1
+    },
+    {
+      "cmd": "pump f|lower",
+      "n": 37,
+      "sum": 2734,
+      "full": 0,
+      "empty": 1,
+      "slices": 1
+    },
+    {
+      "cmd": "pump f|tally",
+      "n": 37,
+      "sum": 2734,
+      "full": 0,
+      "empty": 1,
+      "slices": 1
+    },
+    {
+      "cmd": "pump f | tally",
+      "n": 38,
+      "sum": 2799,
+      "full": 0,
+      "empty": 1,
+      "slices": 1
+    },
+    {
+      "cmd": "pump f|lower",
+      "n": 38,
+      "sum": 2799,
+      "full": 0,
+      "empty": 1,
+      "slices": 1
+    },
+    {
+      "cmd": "pump f|tally",
+      "n": 38,
+      "sum": 2799,
+      "full": 0,
+      "empty": 1,
+      "slices": 1
+    },
+    {
+      "cmd": "pump f | tally",
+      "n": 63,
+      "sum": 4708,
+      "full": 0,
+      "empty": 1,
+      "slices": 1
+    },
+    {
+      "cmd": "pump f|lower",
+      "n": 63,
+      "sum": 4708,
+      "full": 0,
+      "empty": 1,
+      "slices": 1
+    },
+    {
+      "cmd": "pump f|tally",
+      "n": 63,
+      "sum": 4708,
+      "full": 0,
+      "empty": 1,
+      "slices": 1
+    },
+    {
+      "cmd": "pump f | tally",
+      "n": 64,
+      "sum": 4756,
+      "full": 0,
+      "empty": 1,
+      "slices": 1
+    },
+    {
+      "cmd": "pump f|lower",
+      "n": 64,
+      "sum": 4756,
+      "full": 0,
+      "empty": 1,
+      "slices": 1
+    },
+    {
+      "cmd": "pump f|tally",
+      "n": 64,
+      "sum": 4756,
+      "full": 0,
+      "empty": 1,
+      "slices": 1
+    },
+    {
+      "cmd": "pump f | tally",
+      "n": 65,
+      "sum": 4789,
+      "full": 1,
+      "empty": 2,
+      "slices": 1
+    },
+    {
+      "cmd": "pump f|lower",
+      "n": 65,
+      "sum": 4789,
+      "full": 1,
+      "empty": 2,
+      "slices": 1
+    },
+    {
+      "cmd": "pump f|tally",
+      "n": 65,
+      "sum": 4789,
+      "full": 1,
+      "empty": 2,
+      "slices": 1
+    },
+    {
+      "cmd": "pump f | tally",
+      "n": 96,
+      "sum": 7159,
+      "full": 1,
+      "empty": 2,
+      "slices": 1
+    },
+    {
+      "cmd": "pump f|lower",
+      "n": 96,
+      "sum": 7159,
+      "full": 1,
+      "empty": 2,
+      "slices": 1
+    },
+    {
+      "cmd": "pump f|tally",
+      "n": 96,
+      "sum": 7159,
+      "full": 1,
+      "empty": 2,
+      "slices": 1
+    },
+    {
+      "cmd": "pump f | tally",
+      "n": 97,
+      "sum": 7224,
+      "full": 1,
+      "empty": 2,
+      "slices": 1
+    },
+    {
+      "cmd": "pump f|lower",
+      "n": 97,
+      "sum": 7224,
+      "full": 1,
+      "empty": 2,
+      "slices": 1
+    },
+    {
+      "cmd": "pump f|tally",
+      "n": 97,
+      "sum": 7224,
+      "full": 1,
+      "empty": 2,
+      "slices": 1
+    },
+    {
+      "cmd": "pump f | tally",
+      "n": 98,
+      "sum": 7346,
+      "full": 1,
+      "empty": 2,
+      "slices": 1
+    },
+    {
+      "cmd": "pump f|lower",
+      "n": 98,
+      "sum": 7346,
+      "full": 1,
+      "empty": 2,
+      "slices": 2
+    },
+    {
+      "cmd": "pump f|tally",
+      "n": 98,
+      "sum": 7346,
+      "full": 1,
+      "empty": 2,
+      "slices": 1
+    },
+    {
+      "cmd": "pump f | tally",
+      "n": 127,
+      "sum": 9452,
+      "full": 1,
+      "empty": 2,
+      "slices": 2
+    },
+    {
+      "cmd": "pump f|lower",
+      "n": 127,
+      "sum": 9452,
+      "full": 1,
+      "empty": 2,
+      "slices": 2
+    },
+    {
+      "cmd": "pump f|tally",
+      "n": 127,
+      "sum": 9452,
+      "full": 1,
+      "empty": 2,
+      "slices": 1
+    },
+    {
+      "cmd": "pump f | tally",
+      "n": 128,
+      "sum": 9541,
+      "full": 1,
+      "empty": 2,
+      "slices": 1
+    },
+    {
+      "cmd": "pump f|lower",
+      "n": 128,
+      "sum": 9541,
+      "full": 1,
+      "empty": 2,
+      "slices": 2
+    },
+    {
+      "cmd": "pump f|tally",
+      "n": 128,
+      "sum": 9541,
+      "full": 1,
+      "empty": 2,
+      "slices": 1
+    },
+    {
+      "cmd": "pump f | tally",
+      "n": 129,
+      "sum": 9606,
+      "full": 2,
+      "empty": 3,
+      "slices": 2
+    },
+    {
+      "cmd": "pump f|lower",
+      "n": 129,
+      "sum": 9606,
+      "full": 2,
+      "empty": 3,
+      "slices": 2
+    },
+    {
+      "cmd": "pump f|tally",
+      "n": 129,
+      "sum": 9606,
+      "full": 2,
+      "empty": 3,
+      "slices": 2
+    },
+    {
+      "cmd": "pump f | tally",
+      "n": 193,
+      "sum": 14399,
+      "full": 3,
+      "empty": 4,
+      "slices": 2
+    },
+    {
+      "cmd": "pump f|lower",
+      "n": 193,
+      "sum": 14399,
+      "full": 3,
+      "empty": 4,
+      "slices": 2
+    },
+    {
+      "cmd": "pump f|tally",
+      "n": 193,
+      "sum": 14399,
+      "full": 3,
+      "empty": 4,
+      "slices": 2
+    },
+    {
+      "cmd": "pump f | tally",
+      "n": 257,
+      "sum": 19287,
+      "full": 4,
+      "empty": 5,
+      "slices": 2
+    },
+    {
+      "cmd": "pump f|lower",
+      "n": 257,
+      "sum": 19287,
+      "full": 4,
+      "empty": 5,
+      "slices": 2
+    },
+    {
+      "cmd": "pump f|tally",
+      "n": 257,
+      "sum": 19287,
+      "full": 4,
+      "empty": 5,
+      "slices": 2
+    }
+  ],
+  "checkpoints": [
+    {
+      "pc": 35968,
+      "sp": 18624,
+      "producer_sp": 18304,
+      "consumer_sp": 18528,
+      "full": 3,
+      "empty": 3
+    },
+    {
+      "pc": 35960,
+      "sp": 18624,
+      "producer_sp": 18304,
+      "consumer_sp": 18528,
+      "full": 8,
+      "empty": 8
+    },
+    {
+      "pc": 35584,
+      "sp": 18368,
+      "producer_sp": 18304,
+      "consumer_sp": 18528,
+      "full": 12,
+      "empty": 13
+    },
+    {
+      "pc": 35960,
+      "sp": 18624,
+      "producer_sp": 18304,
+      "consumer_sp": 18528,
+      "full": 17,
+      "empty": 17
+    },
+    {
+      "pc": 35968,
+      "sp": 18624,
+      "producer_sp": 18304,
+      "consumer_sp": 18528,
+      "full": 22,
+      "empty": 22
+    },
+    {
+      "pc": 36124,
+      "sp": 18608,
+      "producer_sp": 18304,
+      "consumer_sp": 18512,
+      "full": 2,
+      "empty": 2
+    },
+    {
+      "pc": 35088,
+      "sp": 18368,
+      "producer_sp": 18304,
+      "consumer_sp": 18512,
+      "full": 5,
+      "empty": 5
+    },
+    {
+      "pc": 36132,
+      "sp": 18608,
+      "producer_sp": 18304,
+      "consumer_sp": 18512,
+      "full": 7,
+      "empty": 7
+    },
+    {
+      "pc": 35572,
+      "sp": 18576,
+      "producer_sp": 18304,
+      "consumer_sp": 18512,
+      "full": 10,
+      "empty": 10
+    },
+    {
+      "pc": 36104,
+      "sp": 18608,
+      "producer_sp": 18304,
+      "consumer_sp": 18512,
+      "full": 12,
+      "empty": 12
+    },
+    {
+      "pc": 35604,
+      "sp": 18576,
+      "producer_sp": 18304,
+      "consumer_sp": 18512,
+      "full": 15,
+      "empty": 15
+    },
+    {
+      "pc": 6872,
+      "sp": 18592,
+      "producer_sp": 18304,
+      "consumer_sp": 18512,
+      "full": 17,
+      "empty": 17
+    },
+    {
+      "pc": 36124,
+      "sp": 18608,
+      "producer_sp": 18304,
+      "consumer_sp": 18512,
+      "full": 20,
+      "empty": 20
+    },
+    {
+      "pc": 6872,
+      "sp": 18592,
+      "producer_sp": 18304,
+      "consumer_sp": 18512,
+      "full": 22,
+      "empty": 22
+    }
+  ]
+}
