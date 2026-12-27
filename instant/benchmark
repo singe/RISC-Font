@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+case "$1" in
+baseline*) TEST_FAMILY='RISC Font Fast Forward' ../fastforward/with-font /usr/bin/python3 test_qt.py "$1";;
+instant*) ./with-font /usr/bin/python3 test_qt.py "$1";;
+*) exit 1;;
+esac
