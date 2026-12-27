@@ -1,0 +1,866 @@
+[
+  {
+    "command": "pump f | pump > g",
+    "slices": 5,
+    "bytes": 1524,
+    "sha256": "5d9f51841cceb6c845b62d120f7d12b9f26705cd56d487dbde6d84e9cffbaff7"
+  },
+  {
+    "command": "pump f | lower > g",
+    "slices": 11,
+    "bytes": 1524,
+    "sha256": "55c89ad73db53027f5f07ff595cbca3db4ce2777cd86faea204c9a83fe71e916"
+  },
+  {
+    "command": "pump f | upper > g",
+    "slices": 9,
+    "bytes": 1524,
+    "sha256": "c5cfc9bd87354928f3008dbdec5c6d0a0d465b95b99796bcc7d0860268ab910a"
+  },
+  {
+    "command": "pump f | tally > g",
+    "slices": 8,
+    "bytes": 12,
+    "sha256": "853ec4cc28b2a1ab3b370775ee341168f638b668b06b953fac0dcb93bf1272a4"
+  },
+  {
+    "command": "pump f | cat > g",
+    "slices": 5,
+    "bytes": 1524,
+    "sha256": "5d9f51841cceb6c845b62d120f7d12b9f26705cd56d487dbde6d84e9cffbaff7"
+  },
+  {
+    "command": "pump f | grep h > g",
+    "slices": 10,
+    "bytes": 84,
+    "sha256": "6c6f28e2c7b9dff87e4fa659f73b97c9bd8bc14f9b49562eabd6f5d3c5df2cb3"
+  },
+  {
+    "command": "pump f | wc > g",
+    "slices": 9,
+    "bytes": 11,
+    "sha256": "201f226fca8999b89237fad605e0040ffab0c78b482e1a6f69aa956c6d11ae15"
+  },
+  {
+    "command": "pump f | rev > g",
+    "slices": 10,
+    "bytes": 1524,
+    "sha256": "669bfd3e2495c7fa8245b01ee5cb4ea9bf51258dd920e4b3ecdfe933683003b0"
+  },
+  {
+    "command": "pump f | tac > g",
+    "slices": 8,
+    "bytes": 1524,
+    "sha256": "c155c69c16b063d470eea3af3c9d3c762934ade62399abc3ce0235edfeef7bd3"
+  },
+  {
+    "command": "pump f | tr h z > g",
+    "slices": 7,
+    "bytes": 1524,
+    "sha256": "3f5554c8c52790ae6e110aec03f07ee109a628b9aa4231f4da5ec3b51488ed4e"
+  },
+  {
+    "command": "pump f | head > g",
+    "slices": 6,
+    "bytes": 960,
+    "sha256": "ba0464c2f0f476d7baffaf8c49af80c8a57077ba1abc0e50b250778ab25a8ace"
+  },
+  {
+    "command": "pump f | tail > g",
+    "slices": 6,
+    "bytes": 948,
+    "sha256": "250f50668042e67a10725922e28acc4e06e9bc93f75aff452fd126b3236fe562"
+  },
+  {
+    "command": "lower f | pump > g",
+    "slices": 11,
+    "bytes": 1524,
+    "sha256": "55c89ad73db53027f5f07ff595cbca3db4ce2777cd86faea204c9a83fe71e916"
+  },
+  {
+    "command": "lower f | lower > g",
+    "slices": 14,
+    "bytes": 1524,
+    "sha256": "55c89ad73db53027f5f07ff595cbca3db4ce2777cd86faea204c9a83fe71e916"
+  },
+  {
+    "command": "lower f | upper > g",
+    "slices": 16,
+    "bytes": 1524,
+    "sha256": "c5cfc9bd87354928f3008dbdec5c6d0a0d465b95b99796bcc7d0860268ab910a"
+  },
+  {
+    "command": "lower f | tally > g",
+    "slices": 14,
+    "bytes": 12,
+    "sha256": "1a2dae837bba762a692411a8e80d43cae07f1edcb8233316574ec96eafbbf45b"
+  },
+  {
+    "command": "lower f | cat > g",
+    "slices": 11,
+    "bytes": 1524,
+    "sha256": "55c89ad73db53027f5f07ff595cbca3db4ce2777cd86faea204c9a83fe71e916"
+  },
+  {
+    "command": "lower f | grep h > g",
+    "slices": 15,
+    "bytes": 468,
+    "sha256": "aa33581d5269e8eced16c0716871c0bd28c611a954ce595730e31cd9fd902ceb"
+  },
+  {
+    "command": "lower f | wc > g",
+    "slices": 15,
+    "bytes": 11,
+    "sha256": "201f226fca8999b89237fad605e0040ffab0c78b482e1a6f69aa956c6d11ae15"
+  },
+  {
+    "command": "lower f | rev > g",
+    "slices": 16,
+    "bytes": 1524,
+    "sha256": "df4089f038b387b1c1f7190dec6aac9d80584c3f74f26b2e62490f8a833ba52b"
+  },
+  {
+    "command": "lower f | tac > g",
+    "slices": 14,
+    "bytes": 1524,
+    "sha256": "c6f6b33beded5abbfa954bdd19f881fa7b3e135fc6e23d7af141a6a7f1a4ffc7"
+  },
+  {
+    "command": "lower f | tr h z > g",
+    "slices": 13,
+    "bytes": 1524,
+    "sha256": "209554625626c87d45a86bbc333b130313a5fad76d6db37fcb8212281d13a8d8"
+  },
+  {
+    "command": "lower f | head > g",
+    "slices": 12,
+    "bytes": 960,
+    "sha256": "57529b6c1724f5a316d1236232375bc4a839251a2de69ea8dfcb0484912dee7f"
+  },
+  {
+    "command": "lower f | tail > g",
+    "slices": 12,
+    "bytes": 948,
+    "sha256": "262b81de6281b27156f50cf1db701aa2090dddf6b38539f2b6304caa6cce496e"
+  },
+  {
+    "command": "upper f | pump > g",
+    "slices": 9,
+    "bytes": 1524,
+    "sha256": "c5cfc9bd87354928f3008dbdec5c6d0a0d465b95b99796bcc7d0860268ab910a"
+  },
+  {
+    "command": "upper f | lower > g",
+    "slices": 14,
+    "bytes": 1524,
+    "sha256": "55c89ad73db53027f5f07ff595cbca3db4ce2777cd86faea204c9a83fe71e916"
+  },
+  {
+    "command": "upper f | upper > g",
+    "slices": 13,
+    "bytes": 1524,
+    "sha256": "c5cfc9bd87354928f3008dbdec5c6d0a0d465b95b99796bcc7d0860268ab910a"
+  },
+  {
+    "command": "upper f | tally > g",
+    "slices": 12,
+    "bytes": 12,
+    "sha256": "259dbd17adfaf7ba83e2aed680a22a1a45f8e44e957f22c4fff621689c600873"
+  },
+  {
+    "command": "upper f | cat > g",
+    "slices": 9,
+    "bytes": 1524,
+    "sha256": "c5cfc9bd87354928f3008dbdec5c6d0a0d465b95b99796bcc7d0860268ab910a"
+  },
+  {
+    "command": "upper f | grep h > g",
+    "slices": 14,
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "command": "upper f | wc > g",
+    "slices": 13,
+    "bytes": 11,
+    "sha256": "201f226fca8999b89237fad605e0040ffab0c78b482e1a6f69aa956c6d11ae15"
+  },
+  {
+    "command": "upper f | rev > g",
+    "slices": 14,
+    "bytes": 1524,
+    "sha256": "d7e4fcb8db0e939c9e1b79f76d6cf4087eaafbff1742cfbf5a6ea7ba161e5e40"
+  },
+  {
+    "command": "upper f | tac > g",
+    "slices": 12,
+    "bytes": 1524,
+    "sha256": "1a86032709941030f91912f924c051021ec58923bd8310976f2a8a74e7a6b752"
+  },
+  {
+    "command": "upper f | tr h z > g",
+    "slices": 11,
+    "bytes": 1524,
+    "sha256": "c5cfc9bd87354928f3008dbdec5c6d0a0d465b95b99796bcc7d0860268ab910a"
+  },
+  {
+    "command": "upper f | head > g",
+    "slices": 10,
+    "bytes": 960,
+    "sha256": "e994a3af495dcf924d45a920f941996b5b3186c40792f83f513afd41c0285270"
+  },
+  {
+    "command": "upper f | tail > g",
+    "slices": 10,
+    "bytes": 948,
+    "sha256": "54487fad45092f5f9d6a1f16d8458fe8e5a007d23a086cde0b407c66d2dfbe39"
+  },
+  {
+    "command": "tally f | pump > g",
+    "slices": 5,
+    "bytes": 12,
+    "sha256": "853ec4cc28b2a1ab3b370775ee341168f638b668b06b953fac0dcb93bf1272a4"
+  },
+  {
+    "command": "tally f | lower > g",
+    "slices": 5,
+    "bytes": 12,
+    "sha256": "853ec4cc28b2a1ab3b370775ee341168f638b668b06b953fac0dcb93bf1272a4"
+  },
+  {
+    "command": "tally f | upper > g",
+    "slices": 5,
+    "bytes": 12,
+    "sha256": "853ec4cc28b2a1ab3b370775ee341168f638b668b06b953fac0dcb93bf1272a4"
+  },
+  {
+    "command": "tally f | tally > g",
+    "slices": 6,
+    "bytes": 7,
+    "sha256": "3436ac6eb23b59c73858c303df11dad3ad3ea9e2a49f4d1a3a34b065e8c706f8"
+  },
+  {
+    "command": "tally f | cat > g",
+    "slices": 5,
+    "bytes": 12,
+    "sha256": "853ec4cc28b2a1ab3b370775ee341168f638b668b06b953fac0dcb93bf1272a4"
+  },
+  {
+    "command": "tally f | grep h > g",
+    "slices": 5,
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "command": "tally f | wc > g",
+    "slices": 5,
+    "bytes": 7,
+    "sha256": "32325e1a024a4a1db4c795ffba1caddc484fd69a7c15d39e8cb8ec258409b4d7"
+  },
+  {
+    "command": "tally f | rev > g",
+    "slices": 5,
+    "bytes": 12,
+    "sha256": "7b43bc586df5b79dce17620ec48b36cf8170f000d3f3ac58bedc14d1c799adc8"
+  },
+  {
+    "command": "tally f | tac > g",
+    "slices": 5,
+    "bytes": 12,
+    "sha256": "853ec4cc28b2a1ab3b370775ee341168f638b668b06b953fac0dcb93bf1272a4"
+  },
+  {
+    "command": "tally f | tr h z > g",
+    "slices": 5,
+    "bytes": 12,
+    "sha256": "853ec4cc28b2a1ab3b370775ee341168f638b668b06b953fac0dcb93bf1272a4"
+  },
+  {
+    "command": "tally f | head > g",
+    "slices": 5,
+    "bytes": 12,
+    "sha256": "853ec4cc28b2a1ab3b370775ee341168f638b668b06b953fac0dcb93bf1272a4"
+  },
+  {
+    "command": "tally f | tail > g",
+    "slices": 5,
+    "bytes": 12,
+    "sha256": "853ec4cc28b2a1ab3b370775ee341168f638b668b06b953fac0dcb93bf1272a4"
+  },
+  {
+    "command": "cat f | pump > g",
+    "slices": 5,
+    "bytes": 1524,
+    "sha256": "5d9f51841cceb6c845b62d120f7d12b9f26705cd56d487dbde6d84e9cffbaff7"
+  },
+  {
+    "command": "cat f | lower > g",
+    "slices": 11,
+    "bytes": 1524,
+    "sha256": "55c89ad73db53027f5f07ff595cbca3db4ce2777cd86faea204c9a83fe71e916"
+  },
+  {
+    "command": "cat f | upper > g",
+    "slices": 9,
+    "bytes": 1524,
+    "sha256": "c5cfc9bd87354928f3008dbdec5c6d0a0d465b95b99796bcc7d0860268ab910a"
+  },
+  {
+    "command": "cat f | tally > g",
+    "slices": 8,
+    "bytes": 12,
+    "sha256": "853ec4cc28b2a1ab3b370775ee341168f638b668b06b953fac0dcb93bf1272a4"
+  },
+  {
+    "command": "cat f | cat > g",
+    "slices": 5,
+    "bytes": 1524,
+    "sha256": "5d9f51841cceb6c845b62d120f7d12b9f26705cd56d487dbde6d84e9cffbaff7"
+  },
+  {
+    "command": "cat f | grep h > g",
+    "slices": 10,
+    "bytes": 84,
+    "sha256": "6c6f28e2c7b9dff87e4fa659f73b97c9bd8bc14f9b49562eabd6f5d3c5df2cb3"
+  },
+  {
+    "command": "cat f | wc > g",
+    "slices": 9,
+    "bytes": 11,
+    "sha256": "201f226fca8999b89237fad605e0040ffab0c78b482e1a6f69aa956c6d11ae15"
+  },
+  {
+    "command": "cat f | rev > g",
+    "slices": 10,
+    "bytes": 1524,
+    "sha256": "669bfd3e2495c7fa8245b01ee5cb4ea9bf51258dd920e4b3ecdfe933683003b0"
+  },
+  {
+    "command": "cat f | tac > g",
+    "slices": 8,
+    "bytes": 1524,
+    "sha256": "c155c69c16b063d470eea3af3c9d3c762934ade62399abc3ce0235edfeef7bd3"
+  },
+  {
+    "command": "cat f | tr h z > g",
+    "slices": 7,
+    "bytes": 1524,
+    "sha256": "3f5554c8c52790ae6e110aec03f07ee109a628b9aa4231f4da5ec3b51488ed4e"
+  },
+  {
+    "command": "cat f | head > g",
+    "slices": 6,
+    "bytes": 960,
+    "sha256": "ba0464c2f0f476d7baffaf8c49af80c8a57077ba1abc0e50b250778ab25a8ace"
+  },
+  {
+    "command": "cat f | tail > g",
+    "slices": 6,
+    "bytes": 948,
+    "sha256": "250f50668042e67a10725922e28acc4e06e9bc93f75aff452fd126b3236fe562"
+  },
+  {
+    "command": "grep h f | pump > g",
+    "slices": 8,
+    "bytes": 84,
+    "sha256": "6c6f28e2c7b9dff87e4fa659f73b97c9bd8bc14f9b49562eabd6f5d3c5df2cb3"
+  },
+  {
+    "command": "grep h f | lower > g",
+    "slices": 8,
+    "bytes": 84,
+    "sha256": "3a0b689694e5da004f47031c09564f8b7eb8e298bfce2d5a9727f3481e72de93"
+  },
+  {
+    "command": "grep h f | upper > g",
+    "slices": 8,
+    "bytes": 84,
+    "sha256": "d48ee35aa1e62afb4631d13d6edc4884d5391ab24b6766546102ffa80fc54fbc"
+  },
+  {
+    "command": "grep h f | tally > g",
+    "slices": 8,
+    "bytes": 8,
+    "sha256": "0110f32064d8fbdd4f381e8258fceeeb4eb4d34fc798a73ba3d5698778038d83"
+  },
+  {
+    "command": "grep h f | cat > g",
+    "slices": 7,
+    "bytes": 84,
+    "sha256": "6c6f28e2c7b9dff87e4fa659f73b97c9bd8bc14f9b49562eabd6f5d3c5df2cb3"
+  },
+  {
+    "command": "grep h f | grep h > g",
+    "slices": 8,
+    "bytes": 84,
+    "sha256": "6c6f28e2c7b9dff87e4fa659f73b97c9bd8bc14f9b49562eabd6f5d3c5df2cb3"
+  },
+  {
+    "command": "grep h f | wc > g",
+    "slices": 8,
+    "bytes": 7,
+    "sha256": "51f519d11aad264ec374553cf0941348595e48277450f8834f7df40d3ac5753a"
+  },
+  {
+    "command": "grep h f | rev > g",
+    "slices": 8,
+    "bytes": 84,
+    "sha256": "84bd3f79b2189fb721284e0b660afd507b8b623ce9422548b555c4e23d4d098c"
+  },
+  {
+    "command": "grep h f | tac > g",
+    "slices": 8,
+    "bytes": 84,
+    "sha256": "6c6f28e2c7b9dff87e4fa659f73b97c9bd8bc14f9b49562eabd6f5d3c5df2cb3"
+  },
+  {
+    "command": "grep h f | tr h z > g",
+    "slices": 8,
+    "bytes": 84,
+    "sha256": "a384c8098b90931fa89e9cf699d3d78d1a93e58de939bc8c805d14a8ceac083f"
+  },
+  {
+    "command": "grep h f | head > g",
+    "slices": 8,
+    "bytes": 84,
+    "sha256": "6c6f28e2c7b9dff87e4fa659f73b97c9bd8bc14f9b49562eabd6f5d3c5df2cb3"
+  },
+  {
+    "command": "grep h f | tail > g",
+    "slices": 8,
+    "bytes": 84,
+    "sha256": "6c6f28e2c7b9dff87e4fa659f73b97c9bd8bc14f9b49562eabd6f5d3c5df2cb3"
+  },
+  {
+    "command": "wc f | pump > g",
+    "slices": 7,
+    "bytes": 11,
+    "sha256": "201f226fca8999b89237fad605e0040ffab0c78b482e1a6f69aa956c6d11ae15"
+  },
+  {
+    "command": "wc f | lower > g",
+    "slices": 7,
+    "bytes": 11,
+    "sha256": "201f226fca8999b89237fad605e0040ffab0c78b482e1a6f69aa956c6d11ae15"
+  },
+  {
+    "command": "wc f | upper > g",
+    "slices": 7,
+    "bytes": 11,
+    "sha256": "201f226fca8999b89237fad605e0040ffab0c78b482e1a6f69aa956c6d11ae15"
+  },
+  {
+    "command": "wc f | tally > g",
+    "slices": 7,
+    "bytes": 7,
+    "sha256": "05581a848a9ca13711442dc83c275ece18c4477b887ae5bc0dfe48e8ae76b831"
+  },
+  {
+    "command": "wc f | cat > g",
+    "slices": 7,
+    "bytes": 11,
+    "sha256": "201f226fca8999b89237fad605e0040ffab0c78b482e1a6f69aa956c6d11ae15"
+  },
+  {
+    "command": "wc f | grep h > g",
+    "slices": 7,
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "command": "wc f | wc > g",
+    "slices": 7,
+    "bytes": 7,
+    "sha256": "d4da873b82b2a77f0602b130aa36737053494c3ee61863fd011f018b2a8b6569"
+  },
+  {
+    "command": "wc f | rev > g",
+    "slices": 7,
+    "bytes": 11,
+    "sha256": "bc6bb4ae9795e90279814afcf4d16b8fe4e08319855ac6daca6c4863d0110931"
+  },
+  {
+    "command": "wc f | tac > g",
+    "slices": 7,
+    "bytes": 11,
+    "sha256": "201f226fca8999b89237fad605e0040ffab0c78b482e1a6f69aa956c6d11ae15"
+  },
+  {
+    "command": "wc f | tr h z > g",
+    "slices": 7,
+    "bytes": 11,
+    "sha256": "201f226fca8999b89237fad605e0040ffab0c78b482e1a6f69aa956c6d11ae15"
+  },
+  {
+    "command": "wc f | head > g",
+    "slices": 7,
+    "bytes": 11,
+    "sha256": "201f226fca8999b89237fad605e0040ffab0c78b482e1a6f69aa956c6d11ae15"
+  },
+  {
+    "command": "wc f | tail > g",
+    "slices": 7,
+    "bytes": 11,
+    "sha256": "201f226fca8999b89237fad605e0040ffab0c78b482e1a6f69aa956c6d11ae15"
+  },
+  {
+    "command": "rev f | pump > g",
+    "slices": 10,
+    "bytes": 1524,
+    "sha256": "669bfd3e2495c7fa8245b01ee5cb4ea9bf51258dd920e4b3ecdfe933683003b0"
+  },
+  {
+    "command": "rev f | lower > g",
+    "slices": 16,
+    "bytes": 1524,
+    "sha256": "df4089f038b387b1c1f7190dec6aac9d80584c3f74f26b2e62490f8a833ba52b"
+  },
+  {
+    "command": "rev f | upper > g",
+    "slices": 14,
+    "bytes": 1524,
+    "sha256": "d7e4fcb8db0e939c9e1b79f76d6cf4087eaafbff1742cfbf5a6ea7ba161e5e40"
+  },
+  {
+    "command": "rev f | tally > g",
+    "slices": 13,
+    "bytes": 12,
+    "sha256": "853ec4cc28b2a1ab3b370775ee341168f638b668b06b953fac0dcb93bf1272a4"
+  },
+  {
+    "command": "rev f | cat > g",
+    "slices": 10,
+    "bytes": 1524,
+    "sha256": "669bfd3e2495c7fa8245b01ee5cb4ea9bf51258dd920e4b3ecdfe933683003b0"
+  },
+  {
+    "command": "rev f | grep h > g",
+    "slices": 15,
+    "bytes": 84,
+    "sha256": "84bd3f79b2189fb721284e0b660afd507b8b623ce9422548b555c4e23d4d098c"
+  },
+  {
+    "command": "rev f | wc > g",
+    "slices": 15,
+    "bytes": 11,
+    "sha256": "201f226fca8999b89237fad605e0040ffab0c78b482e1a6f69aa956c6d11ae15"
+  },
+  {
+    "command": "rev f | rev > g",
+    "slices": 16,
+    "bytes": 1524,
+    "sha256": "5d9f51841cceb6c845b62d120f7d12b9f26705cd56d487dbde6d84e9cffbaff7"
+  },
+  {
+    "command": "rev f | tac > g",
+    "slices": 13,
+    "bytes": 1524,
+    "sha256": "5fa60c971b1b03fb14b836610bdeb946963f62d17c3515eb6a3a4a5a99d1ea61"
+  },
+  {
+    "command": "rev f | tr h z > g",
+    "slices": 13,
+    "bytes": 1524,
+    "sha256": "32717eef4009ab8a90d14c40b0de266c3422599aac9c7779904948e30863ab57"
+  },
+  {
+    "command": "rev f | head > g",
+    "slices": 12,
+    "bytes": 960,
+    "sha256": "8e5480159bb88e9f95bc25f45c1e3d450e745e7a8402cd3aea8ce08bbdad7e5b"
+  },
+  {
+    "command": "rev f | tail > g",
+    "slices": 12,
+    "bytes": 948,
+    "sha256": "0c724b61960e60ba6d838760fd3f1927728caf791941f6c85e041e262b674a5a"
+  },
+  {
+    "command": "tac f | pump > g",
+    "slices": 9,
+    "bytes": 1524,
+    "sha256": "c155c69c16b063d470eea3af3c9d3c762934ade62399abc3ce0235edfeef7bd3"
+  },
+  {
+    "command": "tac f | lower > g",
+    "slices": 14,
+    "bytes": 1524,
+    "sha256": "c6f6b33beded5abbfa954bdd19f881fa7b3e135fc6e23d7af141a6a7f1a4ffc7"
+  },
+  {
+    "command": "tac f | upper > g",
+    "slices": 12,
+    "bytes": 1524,
+    "sha256": "1a86032709941030f91912f924c051021ec58923bd8310976f2a8a74e7a6b752"
+  },
+  {
+    "command": "tac f | tally > g",
+    "slices": 12,
+    "bytes": 12,
+    "sha256": "853ec4cc28b2a1ab3b370775ee341168f638b668b06b953fac0dcb93bf1272a4"
+  },
+  {
+    "command": "tac f | cat > g",
+    "slices": 9,
+    "bytes": 1524,
+    "sha256": "c155c69c16b063d470eea3af3c9d3c762934ade62399abc3ce0235edfeef7bd3"
+  },
+  {
+    "command": "tac f | grep h > g",
+    "slices": 13,
+    "bytes": 84,
+    "sha256": "6c6f28e2c7b9dff87e4fa659f73b97c9bd8bc14f9b49562eabd6f5d3c5df2cb3"
+  },
+  {
+    "command": "tac f | wc > g",
+    "slices": 13,
+    "bytes": 11,
+    "sha256": "201f226fca8999b89237fad605e0040ffab0c78b482e1a6f69aa956c6d11ae15"
+  },
+  {
+    "command": "tac f | rev > g",
+    "slices": 14,
+    "bytes": 1524,
+    "sha256": "5fa60c971b1b03fb14b836610bdeb946963f62d17c3515eb6a3a4a5a99d1ea61"
+  },
+  {
+    "command": "tac f | tac > g",
+    "slices": 12,
+    "bytes": 1524,
+    "sha256": "5d9f51841cceb6c845b62d120f7d12b9f26705cd56d487dbde6d84e9cffbaff7"
+  },
+  {
+    "command": "tac f | tr h z > g",
+    "slices": 11,
+    "bytes": 1524,
+    "sha256": "8394add375dc5bd4422066a6124acaa4de3ce27a977d01e7698f003277167a26"
+  },
+  {
+    "command": "tac f | head > g",
+    "slices": 10,
+    "bytes": 948,
+    "sha256": "0f60ed33a6084a98770f2048c56d419379ab2f824efd80002aaed9d324957bdc"
+  },
+  {
+    "command": "tac f | tail > g",
+    "slices": 10,
+    "bytes": 960,
+    "sha256": "9150328aa0b7157bcd897ef5f2e8ee3a61f617814e8a5f3f6ced6299bca83281"
+  },
+  {
+    "command": "tr h z f | pump > g",
+    "slices": 8,
+    "bytes": 1524,
+    "sha256": "3f5554c8c52790ae6e110aec03f07ee109a628b9aa4231f4da5ec3b51488ed4e"
+  },
+  {
+    "command": "tr h z f | lower > g",
+    "slices": 13,
+    "bytes": 1524,
+    "sha256": "c2b537d176efceb813281e48311c48bcda66eab6410d65237be571aea728688d"
+  },
+  {
+    "command": "tr h z f | upper > g",
+    "slices": 11,
+    "bytes": 1524,
+    "sha256": "93473b88f602c1790e727c65b46a4f9ef1a636402c6c89fcaff84159127c4322"
+  },
+  {
+    "command": "tr h z f | tally > g",
+    "slices": 10,
+    "bytes": 12,
+    "sha256": "f8e1232f224623839779d8caf3afb7af6851b48d4ff4a367df9a666b5747e502"
+  },
+  {
+    "command": "tr h z f | cat > g",
+    "slices": 8,
+    "bytes": 1524,
+    "sha256": "3f5554c8c52790ae6e110aec03f07ee109a628b9aa4231f4da5ec3b51488ed4e"
+  },
+  {
+    "command": "tr h z f | grep h > g",
+    "slices": 12,
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "command": "tr h z f | wc > g",
+    "slices": 12,
+    "bytes": 11,
+    "sha256": "201f226fca8999b89237fad605e0040ffab0c78b482e1a6f69aa956c6d11ae15"
+  },
+  {
+    "command": "tr h z f | rev > g",
+    "slices": 13,
+    "bytes": 1524,
+    "sha256": "32717eef4009ab8a90d14c40b0de266c3422599aac9c7779904948e30863ab57"
+  },
+  {
+    "command": "tr h z f | tac > g",
+    "slices": 10,
+    "bytes": 1524,
+    "sha256": "8394add375dc5bd4422066a6124acaa4de3ce27a977d01e7698f003277167a26"
+  },
+  {
+    "command": "tr h z f | tr h z > g",
+    "slices": 10,
+    "bytes": 1524,
+    "sha256": "3f5554c8c52790ae6e110aec03f07ee109a628b9aa4231f4da5ec3b51488ed4e"
+  },
+  {
+    "command": "tr h z f | head > g",
+    "slices": 9,
+    "bytes": 960,
+    "sha256": "ba0464c2f0f476d7baffaf8c49af80c8a57077ba1abc0e50b250778ab25a8ace"
+  },
+  {
+    "command": "tr h z f | tail > g",
+    "slices": 9,
+    "bytes": 948,
+    "sha256": "c260258f1481f6af0e4e0223d3209c976b358a9305424f33c76d4aeefd316d2a"
+  },
+  {
+    "command": "head f | pump > g",
+    "slices": 5,
+    "bytes": 960,
+    "sha256": "ba0464c2f0f476d7baffaf8c49af80c8a57077ba1abc0e50b250778ab25a8ace"
+  },
+  {
+    "command": "head f | lower > g",
+    "slices": 9,
+    "bytes": 960,
+    "sha256": "57529b6c1724f5a316d1236232375bc4a839251a2de69ea8dfcb0484912dee7f"
+  },
+  {
+    "command": "head f | upper > g",
+    "slices": 8,
+    "bytes": 960,
+    "sha256": "e994a3af495dcf924d45a920f941996b5b3186c40792f83f513afd41c0285270"
+  },
+  {
+    "command": "head f | tally > g",
+    "slices": 7,
+    "bytes": 10,
+    "sha256": "c9cf196bcc59de829637867fa734daa5ef53baf7ec09287ae1b12af92cfc7e7f"
+  },
+  {
+    "command": "head f | cat > g",
+    "slices": 5,
+    "bytes": 960,
+    "sha256": "ba0464c2f0f476d7baffaf8c49af80c8a57077ba1abc0e50b250778ab25a8ace"
+  },
+  {
+    "command": "head f | grep h > g",
+    "slices": 8,
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "command": "head f | wc > g",
+    "slices": 8,
+    "bytes": 10,
+    "sha256": "c32e895738fd6c5c162d717600356c7aeb0d4abb0b2d7a6dd8e7840b5b18cf1d"
+  },
+  {
+    "command": "head f | rev > g",
+    "slices": 9,
+    "bytes": 960,
+    "sha256": "8e5480159bb88e9f95bc25f45c1e3d450e745e7a8402cd3aea8ce08bbdad7e5b"
+  },
+  {
+    "command": "head f | tac > g",
+    "slices": 7,
+    "bytes": 960,
+    "sha256": "9150328aa0b7157bcd897ef5f2e8ee3a61f617814e8a5f3f6ced6299bca83281"
+  },
+  {
+    "command": "head f | tr h z > g",
+    "slices": 7,
+    "bytes": 960,
+    "sha256": "ba0464c2f0f476d7baffaf8c49af80c8a57077ba1abc0e50b250778ab25a8ace"
+  },
+  {
+    "command": "head f | head > g",
+    "slices": 7,
+    "bytes": 960,
+    "sha256": "ba0464c2f0f476d7baffaf8c49af80c8a57077ba1abc0e50b250778ab25a8ace"
+  },
+  {
+    "command": "head f | tail > g",
+    "slices": 7,
+    "bytes": 960,
+    "sha256": "ba0464c2f0f476d7baffaf8c49af80c8a57077ba1abc0e50b250778ab25a8ace"
+  },
+  {
+    "command": "tail f | pump > g",
+    "slices": 5,
+    "bytes": 948,
+    "sha256": "250f50668042e67a10725922e28acc4e06e9bc93f75aff452fd126b3236fe562"
+  },
+  {
+    "command": "tail f | lower > g",
+    "slices": 9,
+    "bytes": 948,
+    "sha256": "262b81de6281b27156f50cf1db701aa2090dddf6b38539f2b6304caa6cce496e"
+  },
+  {
+    "command": "tail f | upper > g",
+    "slices": 8,
+    "bytes": 948,
+    "sha256": "54487fad45092f5f9d6a1f16d8458fe8e5a007d23a086cde0b407c66d2dfbe39"
+  },
+  {
+    "command": "tail f | tally > g",
+    "slices": 7,
+    "bytes": 10,
+    "sha256": "ec6a67d8f90d66a6b26145f5d0d3515ebeb4ccc334e1724e4812fd1870f9ddce"
+  },
+  {
+    "command": "tail f | cat > g",
+    "slices": 5,
+    "bytes": 948,
+    "sha256": "250f50668042e67a10725922e28acc4e06e9bc93f75aff452fd126b3236fe562"
+  },
+  {
+    "command": "tail f | grep h > g",
+    "slices": 8,
+    "bytes": 84,
+    "sha256": "6c6f28e2c7b9dff87e4fa659f73b97c9bd8bc14f9b49562eabd6f5d3c5df2cb3"
+  },
+  {
+    "command": "tail f | wc > g",
+    "slices": 8,
+    "bytes": 10,
+    "sha256": "029003319e555790a3477a55da4eedfcb6fb1394117c452de83f61e60b430bb3"
+  },
+  {
+    "command": "tail f | rev > g",
+    "slices": 9,
+    "bytes": 948,
+    "sha256": "0c724b61960e60ba6d838760fd3f1927728caf791941f6c85e041e262b674a5a"
+  },
+  {
+    "command": "tail f | tac > g",
+    "slices": 7,
+    "bytes": 948,
+    "sha256": "0f60ed33a6084a98770f2048c56d419379ab2f824efd80002aaed9d324957bdc"
+  },
+  {
+    "command": "tail f | tr h z > g",
+    "slices": 7,
+    "bytes": 948,
+    "sha256": "c260258f1481f6af0e4e0223d3209c976b358a9305424f33c76d4aeefd316d2a"
+  },
+  {
+    "command": "tail f | head > g",
+    "slices": 7,
+    "bytes": 948,
+    "sha256": "250f50668042e67a10725922e28acc4e06e9bc93f75aff452fd126b3236fe562"
+  },
+  {
+    "command": "tail f | tail > g",
+    "slices": 7,
+    "bytes": 948,
+    "sha256": "250f50668042e67a10725922e28acc4e06e9bc93f75aff452fd126b3236fe562"
+  }
+]

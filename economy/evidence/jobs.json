@@ -1,0 +1,1905 @@
+[
+  {
+    "cmd": "pump f",
+    "slices": 1,
+    "rows": 1,
+    "waits": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "cmd": "upper f",
+    "slices": 1,
+    "rows": 1,
+    "waits": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "cmd": "lower f",
+    "slices": 1,
+    "rows": 1,
+    "waits": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "cmd": "tally f",
+    "slices": 1,
+    "rows": 1,
+    "waits": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "cmd": "pump f | pump",
+    "slices": 1,
+    "rows": 1,
+    "waits": [
+      0,
+      1,
+      0,
+      0
+    ]
+  },
+  {
+    "cmd": "pump f | upper",
+    "slices": 1,
+    "rows": 1,
+    "waits": [
+      0,
+      1,
+      0,
+      0
+    ]
+  },
+  {
+    "cmd": "pump f | lower",
+    "slices": 1,
+    "rows": 1,
+    "waits": [
+      0,
+      1,
+      0,
+      0
+    ]
+  },
+  {
+    "cmd": "pump f | tally",
+    "slices": 1,
+    "rows": 1,
+    "waits": [
+      0,
+      1,
+      0,
+      0
+    ]
+  },
+  {
+    "cmd": "upper f | pump",
+    "slices": 1,
+    "rows": 1,
+    "waits": [
+      0,
+      1,
+      0,
+      0
+    ]
+  },
+  {
+    "cmd": "upper f | upper",
+    "slices": 1,
+    "rows": 1,
+    "waits": [
+      0,
+      1,
+      0,
+      0
+    ]
+  },
+  {
+    "cmd": "upper f | lower",
+    "slices": 1,
+    "rows": 1,
+    "waits": [
+      0,
+      1,
+      0,
+      0
+    ]
+  },
+  {
+    "cmd": "upper f | tally",
+    "slices": 1,
+    "rows": 1,
+    "waits": [
+      0,
+      1,
+      0,
+      0
+    ]
+  },
+  {
+    "cmd": "lower f | pump",
+    "slices": 1,
+    "rows": 1,
+    "waits": [
+      0,
+      1,
+      0,
+      0
+    ]
+  },
+  {
+    "cmd": "lower f | upper",
+    "slices": 1,
+    "rows": 1,
+    "waits": [
+      0,
+      1,
+      0,
+      0
+    ]
+  },
+  {
+    "cmd": "lower f | lower",
+    "slices": 1,
+    "rows": 1,
+    "waits": [
+      0,
+      1,
+      0,
+      0
+    ]
+  },
+  {
+    "cmd": "lower f | tally",
+    "slices": 1,
+    "rows": 1,
+    "waits": [
+      0,
+      1,
+      0,
+      0
+    ]
+  },
+  {
+    "cmd": "tally f | pump",
+    "slices": 1,
+    "rows": 1,
+    "waits": [
+      0,
+      1,
+      0,
+      0
+    ]
+  },
+  {
+    "cmd": "tally f | upper",
+    "slices": 1,
+    "rows": 1,
+    "waits": [
+      0,
+      1,
+      0,
+      0
+    ]
+  },
+  {
+    "cmd": "tally f | lower",
+    "slices": 1,
+    "rows": 1,
+    "waits": [
+      0,
+      1,
+      0,
+      0
+    ]
+  },
+  {
+    "cmd": "tally f | tally",
+    "slices": 1,
+    "rows": 1,
+    "waits": [
+      0,
+      1,
+      0,
+      0
+    ]
+  },
+  {
+    "cmd": "pump f | pump | pump",
+    "slices": 1,
+    "rows": 1,
+    "waits": [
+      0,
+      1,
+      0,
+      1
+    ]
+  },
+  {
+    "cmd": "pump f | pump | upper",
+    "slices": 1,
+    "rows": 1,
+    "waits": [
+      0,
+      1,
+      0,
+      1
+    ]
+  },
+  {
+    "cmd": "pump f | pump | lower",
+    "slices": 1,
+    "rows": 1,
+    "waits": [
+      0,
+      1,
+      0,
+      1
+    ]
+  },
+  {
+    "cmd": "pump f | pump | tally",
+    "slices": 2,
+    "rows": 1,
+    "waits": [
+      0,
+      1,
+      0,
+      1
+    ]
+  },
+  {
+    "cmd": "pump f | upper | pump",
+    "slices": 1,
+    "rows": 1,
+    "waits": [
+      0,
+      1,
+      0,
+      1
+    ]
+  },
+  {
+    "cmd": "pump f | upper | upper",
+    "slices": 1,
+    "rows": 1,
+    "waits": [
+      0,
+      1,
+      0,
+      1
+    ]
+  },
+  {
+    "cmd": "pump f | upper | lower",
+    "slices": 2,
+    "rows": 1,
+    "waits": [
+      0,
+      1,
+      0,
+      1
+    ]
+  },
+  {
+    "cmd": "pump f | upper | tally",
+    "slices": 2,
+    "rows": 1,
+    "waits": [
+      0,
+      1,
+      0,
+      1
+    ]
+  },
+  {
+    "cmd": "pump f | lower | pump",
+    "slices": 1,
+    "rows": 1,
+    "waits": [
+      0,
+      1,
+      0,
+      1
+    ]
+  },
+  {
+    "cmd": "pump f | lower | upper",
+    "slices": 2,
+    "rows": 1,
+    "waits": [
+      0,
+      1,
+      0,
+      1
+    ]
+  },
+  {
+    "cmd": "pump f | lower | lower",
+    "slices": 1,
+    "rows": 1,
+    "waits": [
+      0,
+      1,
+      0,
+      1
+    ]
+  },
+  {
+    "cmd": "pump f | lower | tally",
+    "slices": 2,
+    "rows": 1,
+    "waits": [
+      0,
+      1,
+      0,
+      1
+    ]
+  },
+  {
+    "cmd": "pump f | tally | pump",
+    "slices": 2,
+    "rows": 1,
+    "waits": [
+      0,
+      1,
+      0,
+      1
+    ]
+  },
+  {
+    "cmd": "pump f | tally | upper",
+    "slices": 2,
+    "rows": 1,
+    "waits": [
+      0,
+      1,
+      0,
+      1
+    ]
+  },
+  {
+    "cmd": "pump f | tally | lower",
+    "slices": 2,
+    "rows": 1,
+    "waits": [
+      0,
+      1,
+      0,
+      1
+    ]
+  },
+  {
+    "cmd": "pump f | tally | tally",
+    "slices": 2,
+    "rows": 1,
+    "waits": [
+      0,
+      1,
+      0,
+      1
+    ]
+  },
+  {
+    "cmd": "upper f | pump | pump",
+    "slices": 1,
+    "rows": 1,
+    "waits": [
+      0,
+      1,
+      0,
+      1
+    ]
+  },
+  {
+    "cmd": "upper f | pump | upper",
+    "slices": 2,
+    "rows": 1,
+    "waits": [
+      0,
+      1,
+      0,
+      1
+    ]
+  },
+  {
+    "cmd": "upper f | pump | lower",
+    "slices": 2,
+    "rows": 1,
+    "waits": [
+      0,
+      1,
+      0,
+      1
+    ]
+  },
+  {
+    "cmd": "upper f | pump | tally",
+    "slices": 2,
+    "rows": 1,
+    "waits": [
+      0,
+      1,
+      0,
+      1
+    ]
+  },
+  {
+    "cmd": "upper f | upper | pump",
+    "slices": 2,
+    "rows": 1,
+    "waits": [
+      0,
+      1,
+      0,
+      1
+    ]
+  },
+  {
+    "cmd": "upper f | upper | upper",
+    "slices": 2,
+    "rows": 1,
+    "waits": [
+      0,
+      1,
+      0,
+      1
+    ]
+  },
+  {
+    "cmd": "upper f | upper | lower",
+    "slices": 2,
+    "rows": 1,
+    "waits": [
+      0,
+      1,
+      0,
+      1
+    ]
+  },
+  {
+    "cmd": "upper f | upper | tally",
+    "slices": 2,
+    "rows": 1,
+    "waits": [
+      0,
+      1,
+      0,
+      1
+    ]
+  },
+  {
+    "cmd": "upper f | lower | pump",
+    "slices": 2,
+    "rows": 1,
+    "waits": [
+      0,
+      1,
+      0,
+      1
+    ]
+  },
+  {
+    "cmd": "upper f | lower | upper",
+    "slices": 2,
+    "rows": 1,
+    "waits": [
+      0,
+      1,
+      0,
+      1
+    ]
+  },
+  {
+    "cmd": "upper f | lower | lower",
+    "slices": 2,
+    "rows": 1,
+    "waits": [
+      0,
+      1,
+      0,
+      1
+    ]
+  },
+  {
+    "cmd": "upper f | lower | tally",
+    "slices": 2,
+    "rows": 1,
+    "waits": [
+      0,
+      1,
+      0,
+      1
+    ]
+  },
+  {
+    "cmd": "upper f | tally | pump",
+    "slices": 2,
+    "rows": 1,
+    "waits": [
+      0,
+      1,
+      0,
+      1
+    ]
+  },
+  {
+    "cmd": "upper f | tally | upper",
+    "slices": 2,
+    "rows": 1,
+    "waits": [
+      0,
+      1,
+      0,
+      1
+    ]
+  },
+  {
+    "cmd": "upper f | tally | lower",
+    "slices": 2,
+    "rows": 1,
+    "waits": [
+      0,
+      1,
+      0,
+      1
+    ]
+  },
+  {
+    "cmd": "upper f | tally | tally",
+    "slices": 2,
+    "rows": 1,
+    "waits": [
+      0,
+      1,
+      0,
+      1
+    ]
+  },
+  {
+    "cmd": "lower f | pump | pump",
+    "slices": 1,
+    "rows": 1,
+    "waits": [
+      0,
+      1,
+      0,
+      1
+    ]
+  },
+  {
+    "cmd": "lower f | pump | upper",
+    "slices": 2,
+    "rows": 1,
+    "waits": [
+      0,
+      1,
+      0,
+      1
+    ]
+  },
+  {
+    "cmd": "lower f | pump | lower",
+    "slices": 1,
+    "rows": 1,
+    "waits": [
+      0,
+      1,
+      0,
+      1
+    ]
+  },
+  {
+    "cmd": "lower f | pump | tally",
+    "slices": 2,
+    "rows": 1,
+    "waits": [
+      0,
+      1,
+      0,
+      1
+    ]
+  },
+  {
+    "cmd": "lower f | upper | pump",
+    "slices": 2,
+    "rows": 1,
+    "waits": [
+      0,
+      1,
+      0,
+      1
+    ]
+  },
+  {
+    "cmd": "lower f | upper | upper",
+    "slices": 2,
+    "rows": 1,
+    "waits": [
+      0,
+      1,
+      0,
+      1
+    ]
+  },
+  {
+    "cmd": "lower f | upper | lower",
+    "slices": 2,
+    "rows": 1,
+    "waits": [
+      0,
+      1,
+      0,
+      1
+    ]
+  },
+  {
+    "cmd": "lower f | upper | tally",
+    "slices": 2,
+    "rows": 1,
+    "waits": [
+      0,
+      1,
+      0,
+      1
+    ]
+  },
+  {
+    "cmd": "lower f | lower | pump",
+    "slices": 1,
+    "rows": 1,
+    "waits": [
+      0,
+      1,
+      0,
+      1
+    ]
+  },
+  {
+    "cmd": "lower f | lower | upper",
+    "slices": 2,
+    "rows": 1,
+    "waits": [
+      0,
+      1,
+      0,
+      1
+    ]
+  },
+  {
+    "cmd": "lower f | lower | lower",
+    "slices": 2,
+    "rows": 1,
+    "waits": [
+      0,
+      1,
+      0,
+      1
+    ]
+  },
+  {
+    "cmd": "lower f | lower | tally",
+    "slices": 2,
+    "rows": 1,
+    "waits": [
+      0,
+      1,
+      0,
+      1
+    ]
+  },
+  {
+    "cmd": "lower f | tally | pump",
+    "slices": 2,
+    "rows": 1,
+    "waits": [
+      0,
+      1,
+      0,
+      1
+    ]
+  },
+  {
+    "cmd": "lower f | tally | upper",
+    "slices": 2,
+    "rows": 1,
+    "waits": [
+      0,
+      1,
+      0,
+      1
+    ]
+  },
+  {
+    "cmd": "lower f | tally | lower",
+    "slices": 2,
+    "rows": 1,
+    "waits": [
+      0,
+      1,
+      0,
+      1
+    ]
+  },
+  {
+    "cmd": "lower f | tally | tally",
+    "slices": 2,
+    "rows": 1,
+    "waits": [
+      0,
+      1,
+      0,
+      1
+    ]
+  },
+  {
+    "cmd": "tally f | pump | pump",
+    "slices": 2,
+    "rows": 1,
+    "waits": [
+      0,
+      1,
+      0,
+      1
+    ]
+  },
+  {
+    "cmd": "tally f | pump | upper",
+    "slices": 2,
+    "rows": 1,
+    "waits": [
+      0,
+      1,
+      0,
+      1
+    ]
+  },
+  {
+    "cmd": "tally f | pump | lower",
+    "slices": 2,
+    "rows": 1,
+    "waits": [
+      0,
+      1,
+      0,
+      1
+    ]
+  },
+  {
+    "cmd": "tally f | pump | tally",
+    "slices": 2,
+    "rows": 1,
+    "waits": [
+      0,
+      1,
+      0,
+      1
+    ]
+  },
+  {
+    "cmd": "tally f | upper | pump",
+    "slices": 2,
+    "rows": 1,
+    "waits": [
+      0,
+      1,
+      0,
+      1
+    ]
+  },
+  {
+    "cmd": "tally f | upper | upper",
+    "slices": 2,
+    "rows": 1,
+    "waits": [
+      0,
+      1,
+      0,
+      1
+    ]
+  },
+  {
+    "cmd": "tally f | upper | lower",
+    "slices": 2,
+    "rows": 1,
+    "waits": [
+      0,
+      1,
+      0,
+      1
+    ]
+  },
+  {
+    "cmd": "tally f | upper | tally",
+    "slices": 2,
+    "rows": 1,
+    "waits": [
+      0,
+      1,
+      0,
+      1
+    ]
+  },
+  {
+    "cmd": "tally f | lower | pump",
+    "slices": 2,
+    "rows": 1,
+    "waits": [
+      0,
+      1,
+      0,
+      1
+    ]
+  },
+  {
+    "cmd": "tally f | lower | upper",
+    "slices": 2,
+    "rows": 1,
+    "waits": [
+      0,
+      1,
+      0,
+      1
+    ]
+  },
+  {
+    "cmd": "tally f | lower | lower",
+    "slices": 2,
+    "rows": 1,
+    "waits": [
+      0,
+      1,
+      0,
+      1
+    ]
+  },
+  {
+    "cmd": "tally f | lower | tally",
+    "slices": 2,
+    "rows": 1,
+    "waits": [
+      0,
+      1,
+      0,
+      1
+    ]
+  },
+  {
+    "cmd": "tally f | tally | pump",
+    "slices": 2,
+    "rows": 1,
+    "waits": [
+      0,
+      1,
+      0,
+      1
+    ]
+  },
+  {
+    "cmd": "tally f | tally | upper",
+    "slices": 2,
+    "rows": 1,
+    "waits": [
+      0,
+      1,
+      0,
+      1
+    ]
+  },
+  {
+    "cmd": "tally f | tally | lower",
+    "slices": 2,
+    "rows": 1,
+    "waits": [
+      0,
+      1,
+      0,
+      1
+    ]
+  },
+  {
+    "cmd": "tally f | tally | tally",
+    "slices": 2,
+    "rows": 1,
+    "waits": [
+      0,
+      1,
+      0,
+      1
+    ]
+  },
+  {
+    "cmd": "pump f",
+    "slices": 5,
+    "rows": 48,
+    "waits": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "cmd": "upper f",
+    "slices": 8,
+    "rows": 48,
+    "waits": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "cmd": "lower f",
+    "slices": 10,
+    "rows": 48,
+    "waits": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "cmd": "tally f",
+    "slices": 5,
+    "rows": 1,
+    "waits": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "cmd": "pump f | pump",
+    "slices": 8,
+    "rows": 48,
+    "waits": [
+      23,
+      24,
+      0,
+      0
+    ]
+  },
+  {
+    "cmd": "pump f | upper",
+    "slices": 11,
+    "rows": 48,
+    "waits": [
+      23,
+      24,
+      0,
+      0
+    ]
+  },
+  {
+    "cmd": "pump f | lower",
+    "slices": 13,
+    "rows": 48,
+    "waits": [
+      23,
+      24,
+      0,
+      0
+    ]
+  },
+  {
+    "cmd": "pump f | tally",
+    "slices": 8,
+    "rows": 1,
+    "waits": [
+      23,
+      24,
+      0,
+      0
+    ]
+  },
+  {
+    "cmd": "upper f | pump",
+    "slices": 12,
+    "rows": 48,
+    "waits": [
+      23,
+      24,
+      0,
+      0
+    ]
+  },
+  {
+    "cmd": "upper f | upper",
+    "slices": 15,
+    "rows": 48,
+    "waits": [
+      23,
+      24,
+      0,
+      0
+    ]
+  },
+  {
+    "cmd": "upper f | lower",
+    "slices": 17,
+    "rows": 48,
+    "waits": [
+      23,
+      24,
+      0,
+      0
+    ]
+  },
+  {
+    "cmd": "upper f | tally",
+    "slices": 12,
+    "rows": 1,
+    "waits": [
+      23,
+      24,
+      0,
+      0
+    ]
+  },
+  {
+    "cmd": "lower f | pump",
+    "slices": 13,
+    "rows": 48,
+    "waits": [
+      23,
+      24,
+      0,
+      0
+    ]
+  },
+  {
+    "cmd": "lower f | upper",
+    "slices": 18,
+    "rows": 48,
+    "waits": [
+      23,
+      24,
+      0,
+      0
+    ]
+  },
+  {
+    "cmd": "lower f | lower",
+    "slices": 17,
+    "rows": 48,
+    "waits": [
+      23,
+      24,
+      0,
+      0
+    ]
+  },
+  {
+    "cmd": "lower f | tally",
+    "slices": 13,
+    "rows": 1,
+    "waits": [
+      23,
+      24,
+      0,
+      0
+    ]
+  },
+  {
+    "cmd": "tally f | pump",
+    "slices": 5,
+    "rows": 1,
+    "waits": [
+      0,
+      1,
+      0,
+      0
+    ]
+  },
+  {
+    "cmd": "tally f | upper",
+    "slices": 5,
+    "rows": 1,
+    "waits": [
+      0,
+      1,
+      0,
+      0
+    ]
+  },
+  {
+    "cmd": "tally f | lower",
+    "slices": 5,
+    "rows": 1,
+    "waits": [
+      0,
+      1,
+      0,
+      0
+    ]
+  },
+  {
+    "cmd": "tally f | tally",
+    "slices": 5,
+    "rows": 1,
+    "waits": [
+      0,
+      1,
+      0,
+      0
+    ]
+  },
+  {
+    "cmd": "pump f | pump | pump",
+    "slices": 10,
+    "rows": 48,
+    "waits": [
+      11,
+      12,
+      23,
+      24
+    ]
+  },
+  {
+    "cmd": "pump f | pump | upper",
+    "slices": 14,
+    "rows": 48,
+    "waits": [
+      11,
+      12,
+      23,
+      24
+    ]
+  },
+  {
+    "cmd": "pump f | pump | lower",
+    "slices": 16,
+    "rows": 48,
+    "waits": [
+      11,
+      12,
+      23,
+      24
+    ]
+  },
+  {
+    "cmd": "pump f | pump | tally",
+    "slices": 11,
+    "rows": 1,
+    "waits": [
+      11,
+      12,
+      23,
+      24
+    ]
+  },
+  {
+    "cmd": "pump f | upper | pump",
+    "slices": 14,
+    "rows": 48,
+    "waits": [
+      11,
+      12,
+      23,
+      24
+    ]
+  },
+  {
+    "cmd": "pump f | upper | upper",
+    "slices": 17,
+    "rows": 48,
+    "waits": [
+      11,
+      12,
+      23,
+      24
+    ]
+  },
+  {
+    "cmd": "pump f | upper | lower",
+    "slices": 19,
+    "rows": 48,
+    "waits": [
+      11,
+      12,
+      23,
+      24
+    ]
+  },
+  {
+    "cmd": "pump f | upper | tally",
+    "slices": 14,
+    "rows": 1,
+    "waits": [
+      11,
+      12,
+      23,
+      24
+    ]
+  },
+  {
+    "cmd": "pump f | lower | pump",
+    "slices": 15,
+    "rows": 48,
+    "waits": [
+      11,
+      12,
+      23,
+      24
+    ]
+  },
+  {
+    "cmd": "pump f | lower | upper",
+    "slices": 21,
+    "rows": 48,
+    "waits": [
+      11,
+      12,
+      23,
+      24
+    ]
+  },
+  {
+    "cmd": "pump f | lower | lower",
+    "slices": 19,
+    "rows": 48,
+    "waits": [
+      11,
+      12,
+      23,
+      24
+    ]
+  },
+  {
+    "cmd": "pump f | lower | tally",
+    "slices": 16,
+    "rows": 1,
+    "waits": [
+      11,
+      12,
+      23,
+      24
+    ]
+  },
+  {
+    "cmd": "pump f | tally | pump",
+    "slices": 8,
+    "rows": 1,
+    "waits": [
+      11,
+      12,
+      0,
+      1
+    ]
+  },
+  {
+    "cmd": "pump f | tally | upper",
+    "slices": 8,
+    "rows": 1,
+    "waits": [
+      11,
+      12,
+      0,
+      1
+    ]
+  },
+  {
+    "cmd": "pump f | tally | lower",
+    "slices": 8,
+    "rows": 1,
+    "waits": [
+      11,
+      12,
+      0,
+      1
+    ]
+  },
+  {
+    "cmd": "pump f | tally | tally",
+    "slices": 8,
+    "rows": 1,
+    "waits": [
+      11,
+      12,
+      0,
+      1
+    ]
+  },
+  {
+    "cmd": "upper f | pump | pump",
+    "slices": 14,
+    "rows": 48,
+    "waits": [
+      11,
+      12,
+      23,
+      24
+    ]
+  },
+  {
+    "cmd": "upper f | pump | upper",
+    "slices": 18,
+    "rows": 48,
+    "waits": [
+      11,
+      12,
+      23,
+      24
+    ]
+  },
+  {
+    "cmd": "upper f | pump | lower",
+    "slices": 19,
+    "rows": 48,
+    "waits": [
+      11,
+      12,
+      23,
+      24
+    ]
+  },
+  {
+    "cmd": "upper f | pump | tally",
+    "slices": 14,
+    "rows": 1,
+    "waits": [
+      11,
+      12,
+      23,
+      24
+    ]
+  },
+  {
+    "cmd": "upper f | upper | pump",
+    "slices": 18,
+    "rows": 48,
+    "waits": [
+      11,
+      12,
+      23,
+      24
+    ]
+  },
+  {
+    "cmd": "upper f | upper | upper",
+    "slices": 21,
+    "rows": 48,
+    "waits": [
+      11,
+      12,
+      23,
+      24
+    ]
+  },
+  {
+    "cmd": "upper f | upper | lower",
+    "slices": 23,
+    "rows": 48,
+    "waits": [
+      11,
+      12,
+      23,
+      24
+    ]
+  },
+  {
+    "cmd": "upper f | upper | tally",
+    "slices": 18,
+    "rows": 1,
+    "waits": [
+      11,
+      12,
+      23,
+      24
+    ]
+  },
+  {
+    "cmd": "upper f | lower | pump",
+    "slices": 19,
+    "rows": 48,
+    "waits": [
+      11,
+      12,
+      23,
+      24
+    ]
+  },
+  {
+    "cmd": "upper f | lower | upper",
+    "slices": 25,
+    "rows": 48,
+    "waits": [
+      11,
+      12,
+      23,
+      24
+    ]
+  },
+  {
+    "cmd": "upper f | lower | lower",
+    "slices": 23,
+    "rows": 48,
+    "waits": [
+      11,
+      12,
+      23,
+      24
+    ]
+  },
+  {
+    "cmd": "upper f | lower | tally",
+    "slices": 20,
+    "rows": 1,
+    "waits": [
+      11,
+      12,
+      23,
+      24
+    ]
+  },
+  {
+    "cmd": "upper f | tally | pump",
+    "slices": 11,
+    "rows": 1,
+    "waits": [
+      11,
+      12,
+      0,
+      1
+    ]
+  },
+  {
+    "cmd": "upper f | tally | upper",
+    "slices": 12,
+    "rows": 1,
+    "waits": [
+      11,
+      12,
+      0,
+      1
+    ]
+  },
+  {
+    "cmd": "upper f | tally | lower",
+    "slices": 12,
+    "rows": 1,
+    "waits": [
+      11,
+      12,
+      0,
+      1
+    ]
+  },
+  {
+    "cmd": "upper f | tally | tally",
+    "slices": 12,
+    "rows": 1,
+    "waits": [
+      11,
+      12,
+      0,
+      1
+    ]
+  },
+  {
+    "cmd": "lower f | pump | pump",
+    "slices": 16,
+    "rows": 48,
+    "waits": [
+      11,
+      12,
+      23,
+      24
+    ]
+  },
+  {
+    "cmd": "lower f | pump | upper",
+    "slices": 21,
+    "rows": 48,
+    "waits": [
+      11,
+      12,
+      23,
+      24
+    ]
+  },
+  {
+    "cmd": "lower f | pump | lower",
+    "slices": 19,
+    "rows": 48,
+    "waits": [
+      11,
+      12,
+      23,
+      24
+    ]
+  },
+  {
+    "cmd": "lower f | pump | tally",
+    "slices": 16,
+    "rows": 1,
+    "waits": [
+      11,
+      12,
+      23,
+      24
+    ]
+  },
+  {
+    "cmd": "lower f | upper | pump",
+    "slices": 21,
+    "rows": 48,
+    "waits": [
+      11,
+      12,
+      23,
+      24
+    ]
+  },
+  {
+    "cmd": "lower f | upper | upper",
+    "slices": 25,
+    "rows": 48,
+    "waits": [
+      11,
+      12,
+      23,
+      24
+    ]
+  },
+  {
+    "cmd": "lower f | upper | lower",
+    "slices": 26,
+    "rows": 48,
+    "waits": [
+      11,
+      12,
+      23,
+      24
+    ]
+  },
+  {
+    "cmd": "lower f | upper | tally",
+    "slices": 21,
+    "rows": 1,
+    "waits": [
+      11,
+      12,
+      23,
+      24
+    ]
+  },
+  {
+    "cmd": "lower f | lower | pump",
+    "slices": 19,
+    "rows": 48,
+    "waits": [
+      11,
+      12,
+      23,
+      24
+    ]
+  },
+  {
+    "cmd": "lower f | lower | upper",
+    "slices": 25,
+    "rows": 48,
+    "waits": [
+      11,
+      12,
+      23,
+      24
+    ]
+  },
+  {
+    "cmd": "lower f | lower | lower",
+    "slices": 23,
+    "rows": 48,
+    "waits": [
+      11,
+      12,
+      23,
+      24
+    ]
+  },
+  {
+    "cmd": "lower f | lower | tally",
+    "slices": 20,
+    "rows": 1,
+    "waits": [
+      11,
+      12,
+      23,
+      24
+    ]
+  },
+  {
+    "cmd": "lower f | tally | pump",
+    "slices": 13,
+    "rows": 1,
+    "waits": [
+      11,
+      12,
+      0,
+      1
+    ]
+  },
+  {
+    "cmd": "lower f | tally | upper",
+    "slices": 13,
+    "rows": 1,
+    "waits": [
+      11,
+      12,
+      0,
+      1
+    ]
+  },
+  {
+    "cmd": "lower f | tally | lower",
+    "slices": 13,
+    "rows": 1,
+    "waits": [
+      11,
+      12,
+      0,
+      1
+    ]
+  },
+  {
+    "cmd": "lower f | tally | tally",
+    "slices": 13,
+    "rows": 1,
+    "waits": [
+      11,
+      12,
+      0,
+      1
+    ]
+  },
+  {
+    "cmd": "tally f | pump | pump",
+    "slices": 6,
+    "rows": 1,
+    "waits": [
+      0,
+      1,
+      0,
+      1
+    ]
+  },
+  {
+    "cmd": "tally f | pump | upper",
+    "slices": 6,
+    "rows": 1,
+    "waits": [
+      0,
+      1,
+      0,
+      1
+    ]
+  },
+  {
+    "cmd": "tally f | pump | lower",
+    "slices": 6,
+    "rows": 1,
+    "waits": [
+      0,
+      1,
+      0,
+      1
+    ]
+  },
+  {
+    "cmd": "tally f | pump | tally",
+    "slices": 6,
+    "rows": 1,
+    "waits": [
+      0,
+      1,
+      0,
+      1
+    ]
+  },
+  {
+    "cmd": "tally f | upper | pump",
+    "slices": 6,
+    "rows": 1,
+    "waits": [
+      0,
+      1,
+      0,
+      1
+    ]
+  },
+  {
+    "cmd": "tally f | upper | upper",
+    "slices": 6,
+    "rows": 1,
+    "waits": [
+      0,
+      1,
+      0,
+      1
+    ]
+  },
+  {
+    "cmd": "tally f | upper | lower",
+    "slices": 6,
+    "rows": 1,
+    "waits": [
+      0,
+      1,
+      0,
+      1
+    ]
+  },
+  {
+    "cmd": "tally f | upper | tally",
+    "slices": 6,
+    "rows": 1,
+    "waits": [
+      0,
+      1,
+      0,
+      1
+    ]
+  },
+  {
+    "cmd": "tally f | lower | pump",
+    "slices": 6,
+    "rows": 1,
+    "waits": [
+      0,
+      1,
+      0,
+      1
+    ]
+  },
+  {
+    "cmd": "tally f | lower | upper",
+    "slices": 6,
+    "rows": 1,
+    "waits": [
+      0,
+      1,
+      0,
+      1
+    ]
+  },
+  {
+    "cmd": "tally f | lower | lower",
+    "slices": 6,
+    "rows": 1,
+    "waits": [
+      0,
+      1,
+      0,
+      1
+    ]
+  },
+  {
+    "cmd": "tally f | lower | tally",
+    "slices": 6,
+    "rows": 1,
+    "waits": [
+      0,
+      1,
+      0,
+      1
+    ]
+  },
+  {
+    "cmd": "tally f | tally | pump",
+    "slices": 6,
+    "rows": 1,
+    "waits": [
+      0,
+      1,
+      0,
+      1
+    ]
+  },
+  {
+    "cmd": "tally f | tally | upper",
+    "slices": 6,
+    "rows": 1,
+    "waits": [
+      0,
+      1,
+      0,
+      1
+    ]
+  },
+  {
+    "cmd": "tally f | tally | lower",
+    "slices": 6,
+    "rows": 1,
+    "waits": [
+      0,
+      1,
+      0,
+      1
+    ]
+  },
+  {
+    "cmd": "tally f | tally | tally",
+    "slices": 6,
+    "rows": 1,
+    "waits": [
+      0,
+      1,
+      0,
+      1
+    ]
+  },
+  {
+    "cmd": "lower < f | upper",
+    "slices": 1,
+    "rows": 1,
+    "waits": [
+      0,
+      1,
+      0,
+      0
+    ]
+  },
+  {
+    "cmd": "tally < f",
+    "slices": 1,
+    "rows": 1,
+    "waits": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "cmd": "pump f | unknown",
+    "slices": 1,
+    "rows": 1,
+    "waits": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "cmd": "lower f | upper x",
+    "slices": 1,
+    "rows": 1,
+    "waits": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "cmd": "pump f | tally | tally",
+    "slices": 2,
+    "rows": 1,
+    "waits": [
+      0,
+      1,
+      0,
+      1
+    ]
+  }
+]
