@@ -1,0 +1,109 @@
+slot,prompt,command,display,expected,observed,repaint
+1,U+E000,ls,$ LS,,,True
+2,U+E001,echo hello,$ ECHO HELLO,HELLO,HELLO,True
+3,U+E002,write a hello,$ WRITE A HELLO,,,True
+4,U+E003,cat a,$ CAT A,HELLO,HELLO,True
+5,U+E004,write a world,$ WRITE A WORLD,,,True
+6,U+E005,cat a,$ CAT A,WORLD,WORLD,True
+7,U+E006,ls,$ LS,A,A,True
+8,U+E007,run fib 8,$ RUN FIB 8,0 1 1 2 3 5 8 13,0 1 1 2 3 5 8 13,True
+9,U+E008,echo hello | grep ell,$ ECHO HELLO | GREP ELL,HELLO,HELLO,True
+10,U+E009,echo Abc | grep abc,$ ECHO ABC | GREP ABC,,,True
+11,U+E00A,echo one two | wc,$ ECHO ONE TWO | WC,1 2 8,1 2 8,True
+12,U+E00B,echo alpha > log,$ ECHO ALPHA > LOG,,,True
+13,U+E00C,echo beta >> log,$ ECHO BETA >> LOG,,,True
+14,U+E00D,cat log,$ CAT LOG,"ALPHA
+BETA","ALPHA
+BETA",True
+15,U+E00E,cat log | grep beta,$ CAT LOG | GREP BETA,BETA,BETA,True
+16,U+E00F,set x lovely,$ SET X LOVELY,,,True
+17,U+E010,echo $x,$ ECHO $X,LOVELY,LOVELY,True
+18,U+E011,get x,$ GET X,LOVELY,LOVELY,True
+19,U+E012,false,$ FALSE,,,True
+20,U+E013,status,$ STATUS,1,1,True
+21,U+E014,true,$ TRUE,,,True
+22,U+E015,status,$ STATUS,0,0,True
+23,U+E016,run calc 7+3,$ RUN CALC 7+3,10,10,True
+24,U+E017,run fib 8 | wc,$ RUN FIB 8 | WC,1 8 17,1 8 17,True
+25,U+E018,run cp a b,$ RUN CP A B,,,True
+26,U+E019,cat b,$ CAT B,WORLD,WORLD,True
+27,U+E01A,rm b,$ RM B,,,True
+28,U+E01B,ls,$ LS,A LOG,A LOG,True
+29,U+E01C,write sc echo scripted,$ WRITE SC ECHO SCRIPTED,,,True
+30,U+E01D,source sc,$ SOURCE SC,SCRIPTED,SCRIPTED,True
+31,U+E01E,load args,$ LOAD ARGS,LOADED,LOADED,True
+32,U+E01F,args some text,$ ARGS SOME TEXT,"4:SOME
+4:TEXT","4:SOME
+4:TEXT",True
+33,U+E020,load rwc,$ LOAD RWC,LOADED,LOADED,True
+34,U+E021,rwc < a,$ RWC < A,0 1 5,0 1 5,True
+35,U+E022,unload args,$ UNLOAD ARGS,UNLOADED,UNLOADED,True
+36,U+E023,load hello,$ LOAD HELLO,LOADED,LOADED,True
+37,U+E024,hello,$ HELLO,HELLO,HELLO,True
+38,U+E025,echo 0123456789012345678901234,$ ECHO 0123456789012345678901234,0123456789012345678901234,0123456789012345678901234,True
+39,U+E026,echo !!,$ ECHO !!,!!,!!,True
+40,U+E027,cat log,$ CAT LOG,"ALPHA
+BETA","ALPHA
+BETA",True
+41,U+E028,write a test0,$ WRITE A TEST0,,,True
+42,U+E029,cat a,$ CAT A,TEST0,TEST0,True
+43,U+E02A,echo repeated,$ ECHO REPEATED,REPEATED,REPEATED,True
+44,U+E02B,write a test1,$ WRITE A TEST1,,,True
+45,U+E02C,cat a,$ CAT A,TEST1,TEST1,True
+46,U+E02D,echo repeated,$ ECHO REPEATED,REPEATED,REPEATED,True
+47,U+E02E,write a test2,$ WRITE A TEST2,,,True
+48,U+E02F,cat a,$ CAT A,TEST2,TEST2,True
+49,U+E030,echo repeated,$ ECHO REPEATED,REPEATED,REPEATED,True
+50,U+E031,write a test3,$ WRITE A TEST3,,,True
+51,U+E032,cat a,$ CAT A,TEST3,TEST3,True
+52,U+E033,echo repeated,$ ECHO REPEATED,REPEATED,REPEATED,True
+53,U+E034,write a test4,$ WRITE A TEST4,,,True
+54,U+E035,cat a,$ CAT A,TEST4,TEST4,True
+55,U+E036,echo repeated,$ ECHO REPEATED,REPEATED,REPEATED,True
+56,U+E037,write a test5,$ WRITE A TEST5,,,True
+57,U+E038,cat a,$ CAT A,TEST5,TEST5,True
+58,U+E039,echo repeated,$ ECHO REPEATED,REPEATED,REPEATED,True
+59,U+E03A,write a test6,$ WRITE A TEST6,,,True
+60,U+E03B,cat a,$ CAT A,TEST6,TEST6,True
+61,U+E03C,echo repeated,$ ECHO REPEATED,REPEATED,REPEATED,True
+62,U+E03D,write a test7,$ WRITE A TEST7,,,True
+63,U+E03E,cat a,$ CAT A,TEST7,TEST7,True
+64,U+E03F,echo repeated,$ ECHO REPEATED,REPEATED,REPEATED,True
+65,U+E040,write a test8,$ WRITE A TEST8,,,True
+66,U+E041,cat a,$ CAT A,TEST8,TEST8,True
+67,U+E042,echo repeated,$ ECHO REPEATED,REPEATED,REPEATED,True
+68,U+E043,write a test9,$ WRITE A TEST9,,,True
+69,U+E044,cat a,$ CAT A,TEST9,TEST9,True
+70,U+E045,echo repeated,$ ECHO REPEATED,REPEATED,REPEATED,True
+71,U+E046,write a test10,$ WRITE A TEST10,,,True
+72,U+E047,cat a,$ CAT A,TEST10,TEST10,True
+73,U+E048,echo repeated,$ ECHO REPEATED,REPEATED,REPEATED,True
+74,U+E049,write a test11,$ WRITE A TEST11,,,True
+75,U+E04A,cat a,$ CAT A,TEST11,TEST11,True
+76,U+E04B,echo repeated,$ ECHO REPEATED,REPEATED,REPEATED,True
+77,U+E04C,write a test12,$ WRITE A TEST12,,,True
+78,U+E04D,cat a,$ CAT A,TEST12,TEST12,True
+79,U+E04E,echo repeated,$ ECHO REPEATED,REPEATED,REPEATED,True
+80,U+E04F,write a test13,$ WRITE A TEST13,,,True
+81,U+E050,cat a,$ CAT A,TEST13,TEST13,True
+82,U+E051,echo repeated,$ ECHO REPEATED,REPEATED,REPEATED,True
+83,U+E052,write a test14,$ WRITE A TEST14,,,True
+84,U+E053,cat a,$ CAT A,TEST14,TEST14,True
+85,U+E054,echo repeated,$ ECHO REPEATED,REPEATED,REPEATED,True
+86,U+E055,write a test15,$ WRITE A TEST15,,,True
+87,U+E056,cat a,$ CAT A,TEST15,TEST15,True
+88,U+E057,echo repeated,$ ECHO REPEATED,REPEATED,REPEATED,True
+89,U+E058,write a test16,$ WRITE A TEST16,,,True
+90,U+E059,cat a,$ CAT A,TEST16,TEST16,True
+91,U+E05A,echo repeated,$ ECHO REPEATED,REPEATED,REPEATED,True
+92,U+E05B,write a test17,$ WRITE A TEST17,,,True
+93,U+E05C,cat a,$ CAT A,TEST17,TEST17,True
+94,U+E05D,echo repeated,$ ECHO REPEATED,REPEATED,REPEATED,True
+95,U+E05E,write a test18,$ WRITE A TEST18,,,True
+96,U+E05F,cat a,$ CAT A,TEST18,TEST18,True
+97,U+E060,echo repeated,$ ECHO REPEATED,REPEATED,REPEATED,True
+98,U+E061,cat a,$ CAT A,TEST18,TEST18,True
+99,U+E062,cat log,$ CAT LOG,"ALPHA
+BETA","ALPHA
+BETA",True
+100,U+E063,cat a,$ CAT A,TEST18,TEST18,True
