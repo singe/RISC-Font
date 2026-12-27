@@ -1,5 +1,7 @@
 # RISC Font | Editor experiments
 
+**v1.28 Type Economy** — [interactive glyph explorer and demo](economy/demo.html) · [encoding and test results](economy/README.md).
+
 **v1.27 Redirect** — [file pipeline demo](redirect/demo.html) · [guest utilities, limits and verification](redirect/README.md).
 
 **v1.26 Common Ground** — [mixed pipeline demo](common/demo.html) · [stream adapters and tests](common/README.md).
