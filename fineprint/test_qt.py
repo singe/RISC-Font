@@ -49,6 +49,18 @@ if len(sys.argv)==1:
     for _ in range(10):
         for i,line in [(12,'A F'),(10,'TWO'),(9,'ONE'),(10,'TWO')]:
             assert snap(i)(i)==line
+    w.resize(884,571);app.processEvents()
+    enter(13,'echo three >> f')
+    enter(14,'echo four >> f')
+    enter(15,'cat f')
+    lines=['ONE','TWO','THREE','FOUR']
+    assert [snap(15)(i) for i in range(16,20)]==lines
+    enter(20,'true')
+    assert [snap(16)(i) for i in range(16,20)]==lines
+    for i in range(16,20):enter(i)
+    w.resize(884,40);app.processEvents()
+    assert [snap(i)(i) for i in range(16,20)]==lines
+    print('PASS four-row output, lookbacks and independent rows')
     print('PASS cached blank control, automatic lookback and 40 isolated pin redraws')
 else:
     b=int(sys.argv[1])

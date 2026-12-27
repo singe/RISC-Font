@@ -1,5 +1,7 @@
 # RISC Font | Editor experiments
 
+**v1.12 Fine Print** — [compact editor and scroll test](fineprint/demo.html) · [font, prompt sheet and results](fineprint/README.md).
+
 **v1.11 Paper Trail** — [interactive editor](papertrail/demo.html) · [font and prompt sheet instructions](papertrail/README.md).
 
 **v1.10 Ledger** — [interactive shell](ledger/demo.html) · [editor instructions, command examples and tests](ledger/README.md).
