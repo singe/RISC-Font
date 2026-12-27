@@ -1,6 +1,6 @@
 # RISC Font | Editor experiments
 
-**v1.9 Pulse** — [identical commands, guest state and replay tests](pulse/README.md). Append commands on a single line.
+**v1.9 Pulse** — [interactive HTML](pulse/demo.html) · [identical commands, guest state and replay tests](pulse/README.md). Append commands on a single line.
 
 **v1.8 Witness** — [reader collisions, visible input checks and a second-semicolon retry](witness/README.md). A solid line cannot prove fresh execution.
 

@@ -1,5 +1,9 @@
 # RISC Font v1.9 Pulse
 
+[Open the standalone Pulse test page](demo.html) in a browser. Press **Run**, then **Replay glyphs**, then **Read**. The final read should still show 08. Use **New session** to create a fresh FreeType face. The page can run locally without a server.
+
+The web harness embeds the exact TTF, its two active substitution lookups serialized by fontTools and the pinned FreeType WASM from web/. The build adds three exports to that module without changing its code. A small JS shaper applies the extracted ligature and context mappings. FreeType loads glyphs explicitly, so this tests the guest and its journal independently of native editor caching. The canvas displays the 5×7 dots from the hinted outlines. Rebuild with `python3 pulse/page.py` from the repository root and test with `node pulse/test_page.cjs` using Node 20 or later. The Node test uses DOM stand-ins and checks all 100 outputs against Qt.
+
 Pulse is an execution freshness experiment. It reuses the RISC Font RV32I interpreter with a dedicated 84-byte counter guest. Use Witness separately for echo and grep. Pulse has no filesystem or general shell.
 
 ## Try it
