@@ -147,9 +147,21 @@ def draw_row():
             v=pt(read(X)+i)
             g.ws(OUT+2*i,v.mod(256));g.ws(OUT+2*i+1,v.q(256))
         g.put(1,'SZP2',0,'SCANCTRL',96,'MPPEM',327680,'MUL',64000,'DIV','WS')
-        g.ws(94,0);g.ws(97,0);g.loop(32,5)
+        # Each character function shifts the two top vertices of every
+        # lit dot as one vector operation, in the current cell's coordinates.
+        for cell in range(32):
+            g.ws(97,cell*140)
+            g.ws(98,read(OUT+cell))
+            g.iff(read(98).gt(32),lambda:g.iff(read(98).lt(127),
+                  lambda:g.call(read(98)+21),lambda:g.call(63+21)))
     g.iff(pt(1).gt(read(X)),paint)
 g.fdef(52,draw_row)
+def bitmap(c):
+    lit=[(5*r+k)*4+b for r,v in enumerate(rows(c)) for k in range(5)
+         if v & (16>>k) for b in (2,3)]
+    for point in lit:g.put(read(97)+point)
+    if lit:g.put(len(lit),'SLOOP',read(96),'SHPIX')
+for code in range(32,127):g.fdef(code+21,lambda:bitmap(code))
 # A zero-area simple contour keeps writer programs eligible for native hinting.
 pen=TTGlyphPen(None);pen.moveTo((0,0));
 for i in range(64):pen.lineTo((0,20 if i==63 else 0))
@@ -224,7 +236,7 @@ f['prep']=newTable('prep')
 f['prep'].program=prep.program()
 f['fpgm']=newTable('fpgm');f['fpgm'].program=g.program()
 m=f['maxp'];m.maxStorage=63872;m.maxStackElements=4608;m.maxZones=2
-m.maxFunctionDefs=53;m.maxTwilightPoints=SIZE+START+STRIDE*N
+m.maxFunctionDefs=148;m.maxTwilightPoints=SIZE+START+STRIDE*N
 m.maxSizeOfInstructions=max(len(x.program.getBytecode()) for x in glyphs.values() if hasattr(x,'program'))
 
 addOpenTypeFeaturesFromString(f,"languagesystem DFLT dflt; languagesystem latn dflt; feature rlig {sub uni0020 by prompt;} rlig;")
