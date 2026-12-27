@@ -73,6 +73,7 @@ def elf_text_size(path):
     s=sec[ns];names=b[s[4]:s[4]+s[5]]
     return next(s[5] for s in sec if names[s[0]:].split(b'\0',1)[0]==b'.text')
 parser=argparse.ArgumentParser()
+parser.add_argument('--stream-workspace',action='store_true',help='map three private 2 KiB scratch areas after the guest files')
 parser.add_argument('--pool-report',type=Path,help='v1.25 share decoded ROM records and write storage statistics')
 parser.add_argument('--contexts',action='store_true',help='v1.22 execute-only guest text above 0x7800')
 parser.add_argument('--room',action='store_true',help='extended file RAM and 48-row UART for v1.18')
@@ -85,11 +86,13 @@ parser.add_argument('--no-cache',action='store_true',help='benchmark runtime dec
 parser.add_argument('--output')
 parser.add_argument('--editor', action='store_true', help='build standalone v1.4 editor font')
 args=parser.parse_args()
+if args.stream_workspace:assert args.pool_report
 if args.pool_report:assert args.contexts
 if args.contexts:assert args.room
 if args.room:
     assert args.compact
     FILE_BASE,FILE_END,FILE_POINTS=0x9000,0xc000,14000
+    if args.stream_workspace:FILE_END+=3*2048
     UART_OUT,UART_SIZE,BULK_PTR=63872,1536,65408
 EXT_DATA_END=EXT_END
 if args.compact:
