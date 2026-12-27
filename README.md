@@ -1,5 +1,7 @@
 # RISC Font | Editor experiments
 
+**v1.24 Job Control** — [interactive pipeline builder](jobs/demo.html) · [guest stream interface and tests](jobs/README.md).
+
 **v1.23 Round Robin** — [interactive three-task demo](robin/demo.html) · [scheduler, benchmarks and tests](robin/README.md).
 
 **v1.22 Context Switch** — [interactive two-task demo](context/demo.html) · [scheduler, compiled programs and verification](context/README.md).
