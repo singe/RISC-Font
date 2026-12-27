@@ -73,6 +73,7 @@ def elf_text_size(path):
     s=sec[ns];names=b[s[4]:s[4]+s[5]]
     return next(s[5] for s in sec if names[s[0]:].split(b'\0',1)[0]==b'.text')
 parser=argparse.ArgumentParser()
+parser.add_argument('--room',action='store_true',help='extended file RAM and 48-row UART for v1.18')
 parser.add_argument('--compact',action='store_true',help='six-slot records and larger executable ROM for BusyType')
 parser.add_argument('--guest',default='rom.bin');parser.add_argument('--elf',default='shell.elf')
 parser.add_argument('--manifest',type=Path,help='ROM manifest with executable ranges (default rom-manifest.json for shipped ROM)')
@@ -82,6 +83,10 @@ parser.add_argument('--no-cache',action='store_true',help='benchmark runtime dec
 parser.add_argument('--output')
 parser.add_argument('--editor', action='store_true', help='build standalone v1.4 editor font')
 args=parser.parse_args()
+if args.room:
+    assert args.compact
+    FILE_BASE,FILE_END,FILE_POINTS=0x9000,0xc000,14000
+    UART_OUT,UART_SIZE,BULK_PTR=63872,1536,65408
 if args.compact:
     STRIDE=6
     EXT_END=0x87c0
@@ -229,16 +234,31 @@ def loadop(n,signed=False):
         e.iff(read(ADR).lt(RAM_END-n+1),body,
               lambda:e.iff(regions,body,
               lambda:e.iff(read(ADR).ge(EXT_BASE).and_(read(ADR).lt(EXT_END-n+1)),lambda:wordrom(EXT_MEM,EXT_BASE),stop)))
-    e.iff(valid,memory,stop)
+    def external():
+        # The command reader keeps zone 2 on persistent twilight points.
+        def byte(i):return Expr(ex(FILE_POINTS+read(ADR)-FILE_BASE+i).code+[0x46])
+        e.ws(VL,byte(0) if n==1 else byte(0)+byte(1).mul(256))
+        e.ws(VH,byte(2)+byte(3).mul(256) if n==4 else 0)
+        extend()
+    def mapped():
+        e.iff(read(ADR).ge(FILE_BASE).and_(read(ADR).lt(FILE_END-n+1)),external,memory)
+    e.iff(valid,mapped if args.room else memory,stop)
 
 def uart():
+    output,count=(UART_OUT,UART_SIZE) if args.room else (OUT,NOUT)
     # newline advances to the beginning of the next row. Outside the display
     # the VM continues (screen output is clipped, not executed by host).
     e.ws(T0,read(BL).mod(256))
     def nl():e.ws(CURSOR,read(CURSOR).q(COLS).mul(COLS)+COLS)
     def char():
-        e.iff(read(CURSOR).lt(NOUT),lambda:(e.ws(OUT+read(CURSOR),read(T0)),e.ws(CURSOR,read(CURSOR)+1)))
+        e.iff(read(CURSOR).lt(count),lambda:(e.ws(output+read(CURSOR),read(T0)),e.ws(CURSOR,read(CURSOR)+1)))
     e.iff(read(T0).eq(10),nl,char)
+if args.room:
+    def block_byte():
+        e.ws(BL,Expr(ex(read(BULK_PTR)).code+[0x46]))
+        uart()
+        e.ws(BULK_PTR,read(BULK_PTR)+1)
+    e.fdef(47,block_byte)
 def storeop(n):
     address()
     aligned=read(ADH).eq(0)
@@ -281,7 +301,27 @@ def storeop(n):
                 e.cases(read(ADR),[(GATE,gate),(DMA,lambda:transfer(True)),(ACTIVATE,lambda:transfer(False)),(COMMIT,lambda:e.iff(read(BH).eq(0).and_(read(BL).ge(1).and_(read(BL).lt(4))),lambda:e.ws(COMMITTED,read(BL)),stop))],stop)
             e.iff(read(ADH).eq(0).and_(read(PC).lt(ROM_END)),control,stop)
         else:stop()
-    e.iff(aligned,lambda:e.iff(read(ADR).ge(CATALOGUE_END).and_(read(ADR).lt(RAM_END-n+1)),body,lambda:e.iff(valid,body,notram)),stop)
+    def ordinary():
+        e.iff(read(ADR).ge(CATALOGUE_END).and_(read(ADR).lt(RAM_END-n+1)),body,lambda:e.iff(valid,body,notram))
+    def file_write():
+        for i in range(n):
+            limb=read(BL if i<2 else BH)
+            e.put(FILE_POINTS+read(ADR)-FILE_BASE+i,limb.q(256) if i%2 else limb.mod(256),'SCFS')
+    def ports():
+        # Only the guest ROM's stdout fast path uses the bounded block port.
+        def copy():
+            ptr=read(BULK_PTR)
+            ok=ptr.ge(FILE_POINTS).and_((ptr+read(BL)).lt(FILE_POINTS+FILE_END-FILE_BASE+1))
+            e.iff(ok.and_(read(BL).lt(1525)),lambda:e.iff(read(BL).gt(0),lambda:e.loop(read(BL),47)),stop)
+        e.iff(read(ADR).eq(0x5c14),lambda:e.ws(BULK_PTR,FILE_POINTS+read(BL)-FILE_BASE),copy)
+    def extended():
+        def other():
+            if n==4:
+                port=read(ADR).eq(0x5c14).or_(read(ADR).eq(0x5c18))
+                e.iff(port.and_(read(PC).ge(EXT_BASE)).and_(read(BH).eq(0)),ports,ordinary)
+            else:ordinary()
+        e.iff(read(ADR).ge(FILE_BASE).and_(read(ADR).lt(FILE_END-n+1)),file_write,other)
+    e.iff(aligned,extended if args.room else ordinary,stop)
 # Runtime decoder. Fetch four *guest RAM bytes*, extract instruction fields
 # with standard TT integer arithmetic, and dispatch only fixed FDEF handlers.
 # Lazy cache records are populated only by this TT decoder, never by the host.
