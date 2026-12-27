@@ -1,0 +1,55 @@
+physical_index,command,observed,automatic
+0,echo alpha > log,,0
+1,echo beta >> log,,0
+2,write a test3,,0
+3,cat a,TEST3,1
+5,echo repeated,REPEATED,1
+7,write a test4,,0
+8,cat a,TEST4,1
+10,echo repeated,REPEATED,1
+12,write a test5,,0
+13,cat a,TEST5,1
+15,echo repeated,REPEATED,1
+17,write a test6,,0
+18,cat a,TEST6,1
+20,echo repeated,REPEATED,1
+22,write a test7,,0
+23,cat a,TEST7,1
+25,echo repeated,REPEATED,1
+27,write a test8,,0
+28,cat a,TEST8,1
+30,echo repeated,REPEATED,1
+32,write a test9,,0
+33,cat a,TEST9,1
+35,echo repeated,REPEATED,1
+37,write a test10,,0
+38,cat a,TEST10,1
+40,echo repeated,REPEATED,1
+42,write a test11,,0
+43,cat a,TEST11,1
+45,echo repeated,REPEATED,1
+47,write a test12,,0
+48,cat a,TEST12,1
+50,echo repeated,REPEATED,1
+52,write a test13,,0
+53,cat a,TEST13,1
+55,echo repeated,REPEATED,1
+57,write a test14,,0
+58,cat a,TEST14,1
+60,echo repeated,REPEATED,1
+62,write a test15,,0
+63,cat a,TEST15,1
+65,echo repeated,REPEATED,1
+67,write a test16,,0
+68,cat a,TEST16,1
+70,echo repeated,REPEATED,1
+72,write a test17,,0
+73,cat a,TEST17,1
+75,echo repeated,REPEATED,1
+77,write a test18,,0
+78,cat a,TEST18,1
+80,echo repeated,REPEATED,1
+82,cat a,TEST18,1
+84,cat log,"ALPHA
+BETA",2
+87,cat a,TEST18,1
