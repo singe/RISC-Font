@@ -1,0 +1,22 @@
+#!/bin/sh
+# Run one program with this font visible and full hinting for this family.
+set -eu
+dir=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+cp "${INSTANTREPLAY_FONT:-$dir/InstantReplay116.ttf}" "$tmp/"
+cat >"$tmp/active.conf" <<EOF
+<fontconfig>
+<include>/etc/fonts/fonts.conf</include>
+<dir prefix="relative">.</dir>
+<cachedir prefix="relative">cache</cachedir>
+<match target="font">
+ <test name="family"><string>RISC Font Instant Replay</string></test>
+ <edit name="hinting" mode="assign"><bool>true</bool></edit>
+ <edit name="autohint" mode="assign"><bool>false</bool></edit>
+ <edit name="hintstyle" mode="assign"><const>hintfull</const></edit>
+</match>
+</fontconfig>
+EOF
+export FONTCONFIG_FILE="$tmp/active.conf"
+"$@"
