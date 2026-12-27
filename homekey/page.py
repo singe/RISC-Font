@@ -5,7 +5,7 @@ import sys,hashlib,json,base64
 from fontTools.ttLib import TTFont
 here=Path(__file__).resolve().parent
 sys.path.insert(0,str(here.parent))
-from bits import rows
+from alphabet import rows
 def read_u(f):
     value=shift=0
     while True:
@@ -65,7 +65,7 @@ def build():
     page=(here/'template.html').read_text()
     for key,data in [('FONT',path.read_bytes()),('WASM',renderer())]:
         page=page.replace('@@'+key+'@@',base64.b64encode(data).decode())
-    page=page.replace('@@RULES@@',json.dumps(rules(path),separators=(',',':'))).replace('@@ABC@@',json.dumps({','.join(map(str,rows(c))):chr(c).upper() for c in range(126,31,-1)}))
+    page=page.replace('@@RULES@@',json.dumps(rules(path),separators=(',',':'))).replace('@@ABC@@',json.dumps({','.join(map(str,rows(c))):chr(c) for c in range(126,31,-1)}))
     for key in ('draft','ready'):
         page=page.replace('@@'+key.upper()+'@@',base64.b64encode((here/'evidence'/(key+'.png')).read_bytes()).decode())
     sheet=(here/'Prompts.txt').read_text(encoding='utf-8')

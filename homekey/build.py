@@ -10,6 +10,7 @@ from fontTools.fontBuilder import FontBuilder
 from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 from ttasm import Emitter,Expr,read,ex
+from alphabet import rows
 from layout import N,W,H,PREFIX,STOP,markers,sheet
 base=TTFont(here.parent/'RISC-Font-v10.ttf')
 cmap={k:v for k,v in base.getBestCmap().items() if k<128}
@@ -20,6 +21,16 @@ for n in cmap.values():
     outline=glyphs[n]
     if outline.numberOfContours:
         metrics[n]=(600,min(x for x,y in outline.coordinates))
+# Lowercase draft outlines share the same cells as the guest display.
+for c in range(97,123):
+    pen=TTGlyphPen(None)
+    for r,mask in enumerate(rows(c)):
+        for col in range(5):
+            if mask & (16 >> col):
+                x,y=20+100*col,30+100*(6-r)
+                pen.moveTo((x,y));pen.lineTo((x,y+80));pen.lineTo((x+80,y+80));pen.lineTo((x+80,y));pen.closePath()
+    glyphs[cmap[c]]=pen.glyph()
+    metrics[cmap[c]]=(600,min(x for x,y in glyphs[cmap[c]].coordinates))
 prefix='prompt'
 glyphs[prefix]=copy.copy(glyphs[cmap[36]])
 metrics[prefix]=(1200,metrics[cmap[36]][1])
@@ -196,11 +207,18 @@ fb.setupGlyf(glyphs)
 fb.setupHorizontalMetrics(metrics)
 fb.setupHorizontalHeader(ascent=800,descent=-200)
 fb.setupNameTable(dict(familyName='RISC Font Home Key',styleName='Regular',fullName='RISC Font Home Key Regular',
-    uniqueFontIdentifier='RISCFontHomeKey-v114',psName='RISCFontHomeKey-Regular',version='Version 1.140'))
+    uniqueFontIdentifier='RISCFontHomeKey-v1141',psName='RISCFontHomeKey-Regular',version='Version 1.141'))
 fb.setupOS2(sTypoAscender=800,sTypoDescender=-200,usWinAscent=800,usWinDescent=200)
 fb.setupPost(keepGlyphNames=False);fb.setupMaxp()
 f=fb.font
-f['prep']=base['prep'];f['fpgm']=newTable('fpgm');f['fpgm'].program=g.program()
+# Override only the v1.0 lowercase bitmap slots after its normal initialization.
+prep=Emitter()
+prep.code.extend(base['prep'].program.getBytecode())
+for c in range(97,123):
+    for r,mask in enumerate(rows(c)):prep.ws(44500+c*7+r,mask)
+f['prep']=newTable('prep')
+f['prep'].program=prep.program()
+f['fpgm']=newTable('fpgm');f['fpgm'].program=g.program()
 m=f['maxp'];m.maxStorage=63872;m.maxStackElements=4608;m.maxZones=2
 m.maxFunctionDefs=53;m.maxTwilightPoints=SIZE+START+STRIDE*N
 m.maxSizeOfInstructions=max(len(x.program.getBytecode()) for x in glyphs.values() if hasattr(x,'program'))
@@ -257,7 +275,7 @@ chain([rule([prev],stop,[],emit(i)) for i,prev in enumerate([[prefix],*readers])
 lookups[active[-1]].LookupFlag=4
 chain([rule([raw]*n,pads[0],[],single([pads[0]],[pads[n]])) for n in reversed(range(1,W+1))])
 chain([rule([[signals[i+1]]+bank],empty,[],single(empty,bank)) for i,bank in enumerate(banks)])
-f.recalcTimestamp=False;f['head'].fontRevision=1.14
+f.recalcTimestamp=False;f['head'].fontRevision=1.141
 f['head'].created=f['head'].modified=base['head'].created
 path=here/'HomeKey114.ttf'
 fb.save(path)

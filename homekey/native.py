@@ -4,10 +4,10 @@ import json,subprocess,sys
 here=Path(__file__).resolve().parent
 sys.path.insert(0,str(here.parent))
 from render import C,P,Session,fn,check,FaceRec,Slot
-from bits import rows
+from alphabet import rows
 from layout import PREFIX,STOP,markers,H
 load=fn('FT_Load_Glyph',C.c_int,P,C.c_uint,C.c_int32)
-abc={tuple(rows(c)):chr(c).upper() for c in range(126,31,-1)}
+abc={tuple(rows(c)):chr(c) for c in range(126,31,-1)}
 def shape(*texts):
     raw=subprocess.check_output([here/'with-font','/usr/bin/python3',here/'shape.py',*texts],text=True)
     return [json.loads(line) for line in raw.splitlines()]
