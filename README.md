@@ -1,5 +1,7 @@
 # RISC Font | Editor experiments
 
+**v1.13 Carbon Copy** — [automatic output rows](carboncopy/demo.html) · [native editor setup, glyph trace and controls](carboncopy/README.md).
+
 **v1.12 Fine Print** — [compact editor and scroll test](fineprint/demo.html) · [font, prompt sheet and results](fineprint/README.md).
 
 **v1.11 Paper Trail** — [interactive editor](papertrail/demo.html) · [font and prompt sheet instructions](papertrail/README.md).

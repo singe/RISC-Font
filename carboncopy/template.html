@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Carbon Copy · RISC Font v1.13</title>
+<style>
+*{box-sizing:border-box}body{background:#e9eee9;color:#162d27;font:16px/1.5 system-ui,sans-serif;margin:0}main{max-width:948px;padding:24px 22px 52px;margin:auto}header,.line,.tools,form{display:flex;align-items:center;flex-wrap:wrap;gap:9px}header,.line{justify-content:space-between}header{border-bottom:1px solid #b6c5bb;padding-bottom:15px}small,#status,#count,button,a,input,code,summary,pre{font:14px/1.45 ui-monospace,monospace}small,#status,#count{font-size:12px;letter-spacing:.04em}small{font-weight:bold;text-transform:uppercase}h1{font:normal clamp(40px,7vw,64px)/1 Georgia,serif;letter-spacing:-.045em;margin:20px 0 10px}p{margin:6px 0 16px;color:#415a51}button,a,input{color:inherit;cursor:pointer;border:1px solid #b1c0b7;background:#f7faf6;border-radius:6px;padding:8px 12px;text-decoration:none}button:hover,a:hover{background:#dbe7de}button:disabled{opacity:.5;cursor:default}form{margin:12px 0}input{min-width:0;flex:1;padding:12px;cursor:text;background:white;font-size:16px}form button{background:#126246;border-color:#126246;padding:13px 19px;color:white;font-weight:bold}form button:hover{background:#084732}button:focus-visible,a:focus-visible,input:focus{outline:3px solid #62b893}.tools button,.tools a{font-size:13px}.tools{gap:7px}#note{font-size:14px;margin:10px 0 14px;min-height:21px}.bad{color:#a12b18}section{background:#fff;box-shadow:0 8px 22px #22372c0f;border:1px solid #afc1b6;border-radius:10px;overflow:hidden;margin-bottom:16px}section .line{background:#f4f6f3;border-bottom:1px solid #cedad2;padding:9px 13px}#log,#source{height:clamp(300px,57vh,685px);overflow:auto;margin:0;padding:4px;background:white;color:#000}#log{cursor:text}#source{padding:12px 16px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.9}canvas{width:100%;max-width:816px;display:block;image-rendering:pixelated}summary{cursor:pointer;color:#155c46;padding:12px 0}details{border-top:1px solid #bfcec4}details p{font-size:14px}details img{max-width:100%;display:block;margin:10px auto}code{color:#116044}footer{margin-top:20px}#count{color:#32614c}#toggle{font-size:12px;padding:5px 9px}@media(max-width:530px){main{padding:14px 10px}h1{margin-top:14px}.tools button,.tools a{padding:7px 8px}.line{gap:5px}section .line{padding:8px}#status,small,#count{font-size:11px}#log,#source{height:360px}}
+</style>
+<main>
+<header><small>RISC Font &nbsp; / &nbsp; v1.13</small><span id="status" role="status">Starting embedded FreeType…</span></header>
+<h1>Carbon Copy</h1>
+<p>Type a command and finish with <code>;</code>. Each dot marks one line. Silent commands take one line, and printed answers use only the rows they need.</p>
+<form id="cmd"><input id="entry" aria-label="Shell command" autocomplete="off" autocapitalize="none" spellcheck="false" value="" placeholder="echo hello" disabled><button id="run" disabled>Run ↵</button></form>
+<div class="tools"><button id="example" disabled>Try two writes</button><button data-op="ls" disabled>ls</button><button data-op="cat a" disabled>cat a</button><button data-op="run fib 8" disabled>run fib 8</button><button id="clip" disabled>Scroll past command</button><button id="replay" disabled>Replay</button><button id="reset" disabled>New sheet</button></div>
+<p id="note" aria-live="polite">Loading the embedded font and prompt sheet…</p>
+<section>
+<div class="line"><small id="title">Editor view</small><span id="count">0 / 100</span><button id="toggle">View source</button></div>
+<div id="log" role="region" aria-label="Rendered Unicode prompt sheet"></div>
+<pre id="source" hidden></pre>
+</section>
+<div class="tools"><a id="font" download="CarbonCopy113.ttf">Save font</a><a id="sheet" download="Prompts.txt">Blank prompts</a><a id="save" download="Session.txt">Save typed text</a><button id="copy" disabled>Copy commands</button></div>
+<p>Select <b>Try two writes</b>, then <b>Scroll past command</b>. WORLD stays visible. Choose <b>View source</b> to see the unchanged markers on the output rows. Each row gets its own glyph automatically.</p>
+<footer>
+<details><summary>Compare with the actual Qt editor</summary>
+<p>These screenshots were captured in a stock QPlainTextEdit at 40 px. The first shows eight commands in 13 lines. In the second, the command that printed ONE and TWO is above the viewport.</p>
+<img alt="Compact Qt transcript" src="data:image/png;base64,@@EDITOR@@">
+<img alt="Qt scrolled below cat f" src="data:image/png;base64,@@SCROLLED@@"></details>
+<details><summary>Try more shell commands</summary>
+<p>Try <code>echo one two | wc</code>, <code>echo hello | grep ell</code>, <code>run calc 7+3</code>, <code>set x hello</code> and <code>echo $x</code>. Use <code>status</code> to check an exit code. Type <code>load args</code> followed by <code>args one two</code> to run a compiled program.</p>
+<p>Each body takes 1–30 printable ASCII characters excluding semicolon. Inputs are case sensitive. The display uses capitals. The test page accepts single commands or pasted sequences such as <code>$write a hello;$cat a;</code>.</p></details>
+<details><summary>Use the font in an editor</summary>
+<p>The blank sheet is one paragraph with 100 pairs of markers. Use the included Qt launcher at 40 px, full hinting and its preset wrap width. Finish with a semicolon. Press Right twice per line to move to the next empty dot. For a single line of output press Right four times. Avoid Return.</p>
+<p>The browser applies the embedded font’s GSUB rules to each command and its next four markers, then loads the resulting glyphs with FreeType WASM. The editor preview uses the independent output outlines. It handles navigation and scaling for you. Native wrapping and caching depend on the editor. Save typed text preserves the single paragraph. New sheet resets the guest.</p></details>
+</footer>
+<noscript>Open the downloaded HTML in a browser with JavaScript and WebAssembly enabled.</noscript>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const font=bytes('@@FONT@@'),wasm=bytes('@@WASM@@'),rules=@@RULES@@,abc=@@ABC@@;
+$('font').href=URL.createObjectURL(new Blob([font],{type:'font/ttf'}));
+const prompts=@@PROMPTS@@,preview=@@PREVIEW@@;
+const textURL=text=>URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));
+$('sheet').href=textURL(prompts.join(''));
+const example='$write a hello;$cat a;$write a world;$cat a;';
+let paper=[],sourceMode=false,nextRow=0;
+
+let load,historyRows=[],ready=false;
+function note(t,bad=false){$('note').textContent=t;$('note').classList.toggle('bad',bad)}
+function controls(){
+ const full=nextRow>=100;
+ for(const b of document.querySelectorAll('button'))b.disabled=!ready||full;
+ $('reset').disabled=false;
+ $('toggle').disabled=false;
+ $('entry').disabled=!ready||full;
+ $('replay').disabled=!ready||!historyRows.length;
+ $('copy').disabled=!historyRows.length;
+ $('count').textContent=historyRows.length+' commands · '+nextRow+'/100 lines · '+(nextRow-historyRows.length)+' automatic';
+
+ $('clip').disabled=!ready||!historyRows.some(r=>r.height);
+}
+// The serialized tables contain chained contextual substitutions with
+// single and multiple targets. No command names are required by the shaper.
+function shape(src){
+ const ids=[...src].map(c=>rules.cmap[c]);
+ const has=(k,g)=>{const r=rules.classes[k];return r[0]===null?r.includes(g):g>=r[0]&&g<=r[1]};
+ for(const pass of rules.passes){
+  for(let i=0;i<ids.length;i++){
+   for(const [target,back,ahead,ix] of pass){
+    if(!has(target,ids[i])||!back.every((k,j)=>has(k,ids[i-j-1]))||!ahead.every((k,j)=>has(k,ids[i+j+1])))continue;
+    const m=rules.maps[ix],out=typeof m==='number'?[ids[i]+m]:m[ids[i]];
+    ids.splice(i,1,...out);i+=out.length-1;break;
+   }
+  }
+ }
+ return ids;
+}
+function check(n){if(n)throw Error('FreeType returned '+n)}
+async function engine(){
+ let e;
+ const view=()=>new DataView(e.memory.buffer);
+ const imports={wasi_snapshot_preview1:{
+  environ_get:()=>0,environ_sizes_get:(a,b)=>{view().setUint32(a,0,true);view().setUint32(b,0,true);return 0;},
+  fd_close:()=>8,fd_fdstat_get:()=>8,fd_fdstat_set_flags:()=>8,fd_prestat_get:()=>8,fd_prestat_dir_name:()=>8,fd_read:()=>8,fd_seek:()=>8,path_open:()=>52,
+  fd_write:()=>8,proc_exit:n=>{throw Error('WASI exit '+n)}
+ }};
+ e=(await WebAssembly.instantiate(wasm,imports)).instance.exports;
+ // Use the same allocator as this pinned FreeType build, since Carbon Copy
+ // exceeds the one-megabyte v1.0 bridge buffer. Each reset replaces WASM.
+ check(e.boot(1));
+ const ptr=a=>view().getUint32(a,true);
+ const lib=ptr(2197532),mem=ptr(lib),addr=e.functions.get(ptr(mem+4))(mem,font.length);
+ if(!addr)throw Error('Font allocation failed');
+ new Uint8Array(e.memory.buffer,addr,font.length).set(font);
+ check(e.FT_New_Memory_Face(lib,addr,font.length,0,e.coords_ptr()));
+ const face=ptr(e.coords_ptr());
+ check(e.FT_Set_Pixel_Sizes(face,0,40));
+ $('status').textContent='● FreeType '+[e.get_major(),e.get_minor(),e.get_patch()].join('.')+' · ready';
+ return ids=>{
+  for(const gid of ids)check(e.FT_Load_Glyph(face,gid,128));
+  const slot=ptr(face+84),v=view(),points=ptr(slot+112);
+  const single=v.getUint16(slot+110,true)===4480;
+  if(!single&&v.getUint16(slot+110,true)!==22465)throw Error('Unexpected glyph outline');
+  if(!single&&v.getInt32(points+22400*8+4,true)!==1)throw Error('The font rejected this slot. Check the command or guest instruction limit.');
+  const dots=Array.from({length:single?1120:5600},(_,i)=>{
+   const p=points+32*i+4,y=v.getInt32(p,true);
+   return [8,16,24].some(j=>v.getInt32(p+j,true)!==y);
+  });
+  if(single)return dots;
+  const chars=Array.from({length:160},(_,i)=>abc[Array.from({length:7},(_,r)=>dots.slice(35*i+r*5,35*i+r*5+5).reduce((n,b)=>2*n+Number(b),0)).join(',')]||'?');
+  const text=[0,32,64,96].map(i=>chars.slice(i,i+32).join('').trimEnd()).join('\n').trimEnd();
+  return {dots,text,heading:chars.slice(128).join('').trimEnd()};
+ };
+}
+// Only the heading has ink in a command glyph. Output comes from each row glyph.
+function paint(i,dots,heading=false,caret=-1){
+ const ctx=paper[i].getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,816,40);ctx.fillStyle='#000';
+ if(!heading)for(const x of [1,5])for(const y of [24,28])ctx.fillRect(x,y,3.2,3.2);
+ dots.forEach((lit,j)=>{
+  if(lit)ctx.fillRect((heading?1:49)+Math.floor(j/35)*24+j%5*4,3+Math.floor(j%35/5)*4,3.2,3.2);
+ });
+ if(caret>=0)ctx.fillRect(caret,0,2,40);
+}
+function draft(){
+ if(nextRow>=100)return;
+ const body=$('entry').value.replace(/^\$/,'').slice(0,30),dots=[];
+ [...body].forEach((c,i)=>preview[c]?.forEach((v,r)=>{
+  for(let k=0;k<5;k++)dots[i*35+r*5+k]=!!(v&(16>>k));
+ }));
+ paint(nextRow,dots,false,48+body.length*24);
+}
+function visible(i){
+ const box=$('log'),c=paper[i],top=c.offsetTop-paper[0].offsetTop+4-box.scrollTop;
+ return top<box.clientHeight && top+c.offsetHeight>0;
+}
+function output(r,j){return r.dots.slice(j*1120,(j+1)*1120)}
+function redraw(){
+ if(sourceMode)return;
+ for(const r of historyRows){
+  for(let j=0;j<r.height;j++){
+   const i=r.start+j+1;
+   const dots=r.rows[j];
+   paint(i,dots);
+   paper[i].setAttribute('aria-label',dots.length?r.text.split('\n')[j]||'Blank output':'Output outside view');
+  }
+ }
+}
+function source(){
+ const lines=prompts.slice();
+ for(const r of historyRows)lines[r.start]=lines[r.start][0]+r.cmd.slice(1)+lines[r.start][1];
+ return lines;
+}
+function refresh(){
+ const lines=source();
+ $('source').textContent=lines.map(s=>'U+'+s.charCodeAt(0).toString(16).toUpperCase()+'   '+s.slice(1,-1)+'   U+E064').join('\n');
+ if($('save').href)URL.revokeObjectURL($('save').href);
+ $('save').href=textURL(lines.join(''));
+ draft();redraw();
+}
+function follow(){
+ const box=$('log'),c=paper[Math.min(nextRow,99)];
+ if(!c)return;
+ box.scrollTop=Math.max(0,c.offsetTop-paper[0].offsetTop+c.offsetHeight-box.clientHeight+10);
+ redraw();
+}
+$('log').onscroll=redraw;
+$('clip').onclick=()=>{
+ if(sourceMode)toggle();
+ const r=historyRows.slice().reverse().find(r=>r.height);
+ try{r.rows=readRows(r)}catch(err){return fatal(err)}
+ const box=$('log'),i=r.start+1;
+ box.scrollTop=paper[i].offsetTop-paper[0].offsetTop+5;
+ redraw();
+ note(visible(r.start)?'The last lines are too close to the end to scroll further.':'Command above viewport. Output line '+(i+1)+' uses glyph '+r.rowIds[0]+'.');
+};
+function readRows(r){
+ return r.rowIds.map((id,j)=>{
+  const dots=load([id]);
+  if(dots.join()!==output(r,j).join())throw Error('Independent row mismatch at '+(r.start+2+j));
+  return dots;
+ });
+}
+function fatal(err){
+ ready=false;$('status').textContent='Renderer stopped';$('status').className='bad';
+ note(err.message+' Try New sheet.',true);controls();
+}
+function append(s){
+ if(!ready)return;
+ if(!s.startsWith('$'))s='$'+s;
+ if(!s.endsWith(';'))s+=';';
+ const pending=s.match(/\$[\x20-\x3a\x3c-\x7e]{1,30};/g)||[];
+ if(!pending.length||pending.join('')!==s)return note('Use 1–30 printable ASCII characters per command. Nothing appended.',true);
+ if(pending.length+nextRow>100)return note('Not enough slots. Start a new sheet or shorten the line.',true);
+ try{
+  for(const cmd of pending){
+   if(nextRow>=100){note('Sheet full. Remaining commands were skipped.',true);break}
+   const i=nextRow,src=prompts[i][0]+cmd.slice(1)+prompts[i][1]+prompts.slice(i+1,i+5).join('');
+   const group=shape(src),end=2*cmd.length-2;
+   if(group.length!==end+1+2*Math.min(4,99-i))throw Error('Incomplete command shaping');
+   const ids=group.slice(0,end);
+   const r={cmd,group,ids,start:i,...load(ids)};
+   // Load even unused candidate rows. A later command must use a fresh ID.
+   const candidates=group.slice(end+2).filter((_,j)=>j%2===0);
+   r.rowIds=candidates;
+   const all=readRows(r);
+   r.height=all.reduce((height,dots,j)=>dots.some(Boolean)?j+1:height,0);
+   r.rows=all.slice(0,r.height);
+   r.rowIds=candidates.slice(0,r.height);
+   historyRows.push(r);nextRow+=1+r.height;
+   paper[i].setAttribute('aria-label',r.heading);
+   paint(i,r.dots.slice(4480),true);
+   note(nextRow===100?'Sheet full. Replay or start a new sheet.':'Line '+(i+1)+' used '+r.height+' output rows. Continue on line '+(nextRow+1)+'.');
+  }
+  $('entry').value='';
+ }catch(err){note(err.message+' Check remaining lines. Earlier commands are preserved.',true)}
+ if(sourceMode)toggle();
+ refresh();controls();follow();$('entry').focus();
+}
+function toggle(){
+ sourceMode=!sourceMode;$('source').hidden=!sourceMode;$('log').hidden=sourceMode;
+ $('title').textContent=sourceMode?'One paragraph · marker pairs':'Editor view';
+ $('toggle').textContent=sourceMode?'View editor':'View source';
+ if(!sourceMode)follow();
+}
+async function reset(){
+ ready=false;historyRows=[];nextRow=0;load=null;controls();$('reset').disabled=true;
+ $('status').className='';$('status').textContent='Starting FreeType…';
+ if(sourceMode)toggle();
+ $('log').replaceChildren();$('entry').value='';
+ paper=prompts.map((p,i)=>{
+  const c=document.createElement('canvas');c.width=816;c.height=40;
+  c.setAttribute('role','img');c.setAttribute('aria-label','Empty prompt '+(i+1));
+  $('log').append(c);return c;
+ });
+ paper.forEach((_,i)=>paint(i,[]));refresh();$('log').scrollTop=0;
+ try{load=await engine();ready=true;controls();note('Type after the first prompt or choose Try two writes to see the journal in action.')}catch(err){fatal(err)}
+}
+$('toggle').onclick=toggle;
+$('cmd').onsubmit=e=>{e.preventDefault();append($('entry').value)};
+$('entry').oninput=()=>{
+ const s=$('entry').value;
+ if(s.endsWith(';'))return append(s);
+ if(sourceMode)toggle();
+ draft();
+ follow();
+};
+$('log').onclick=()=>{$('entry').focus();follow()};
+for(const b of document.querySelectorAll('[data-op]'))b.onclick=()=>append(b.dataset.op);
+$('reset').onclick=reset;
+$('example').onclick=()=>append(example);
+$('copy').onclick=async()=>{
+ const s=historyRows.map(r=>r.cmd).join('');
+ try{await navigator.clipboard.writeText(s);note('Copied the commands in $…; form.')}catch{$('entry').value=s;$('entry').select();note('Copy the selected text from the input.')}
+};
+$('replay').onclick=()=>{
+ try{
+  for(const r of [...historyRows].reverse()){
+   r.rows=readRows(r);
+   if(load(r.ids).dots.join()!==r.dots.join())throw Error('Replay changed slot '+(historyRows.indexOf(r)+1));
+  }
+  note('Replayed '+historyRows.length+' commands in reverse. All outputs match. Read a file to check live state.');
+ }catch(err){fatal(err)}
+};
+if(typeof window!=='undefined')window.addEventListener('resize',redraw);
+reset();
+</script></html>
