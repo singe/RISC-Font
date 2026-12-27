@@ -1,5 +1,7 @@
 # RISC Font | Editor experiments
 
+**v1.11 Paper Trail** — [interactive editor](papertrail/demo.html) · [font and prompt sheet instructions](papertrail/README.md).
+
 **v1.10 Ledger** — [interactive shell](ledger/demo.html) · [editor instructions, command examples and tests](ledger/README.md).
 
 **v1.9 Pulse** — [interactive HTML](pulse/demo.html) · [identical commands, guest state and replay tests](pulse/README.md). Append commands on a single line.

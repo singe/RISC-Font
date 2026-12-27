@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paper Trail · RISC Font v1.11</title>
+<style>
+*{box-sizing:border-box}body{background:#e9eee9;color:#162d27;font:16px/1.5 system-ui,sans-serif;margin:0}main{max-width:948px;padding:24px 22px 52px;margin:auto}header,.line,.tools,form{display:flex;align-items:center;flex-wrap:wrap;gap:9px}header,.line{justify-content:space-between}header{border-bottom:1px solid #b6c5bb;padding-bottom:15px}small,#status,#count,button,a,input,code,summary,pre{font:14px/1.45 ui-monospace,monospace}small,#status,#count{font-size:12px;letter-spacing:.04em}small{font-weight:bold;text-transform:uppercase}h1{font:normal clamp(40px,7vw,64px)/1 Georgia,serif;letter-spacing:-.045em;margin:20px 0 10px}p{margin:6px 0 16px;color:#415a51}button,a,input{color:inherit;cursor:pointer;border:1px solid #b1c0b7;background:#f7faf6;border-radius:6px;padding:8px 12px;text-decoration:none}button:hover,a:hover{background:#dbe7de}button:disabled{opacity:.5;cursor:default}form{margin:12px 0}input{min-width:0;flex:1;padding:12px;cursor:text;background:white;font-size:16px}form button{background:#126246;border-color:#126246;padding:13px 19px;color:white;font-weight:bold}form button:hover{background:#084732}button:focus-visible,a:focus-visible,input:focus{outline:3px solid #62b893}.tools button,.tools a{font-size:13px}.tools{gap:7px}#note{font-size:14px;margin:10px 0 14px;min-height:21px}.bad{color:#a12b18}section{background:#fff;box-shadow:0 8px 22px #22372c0f;border:1px solid #afc1b6;border-radius:10px;overflow:hidden;margin-bottom:16px}section .line{background:#f4f6f3;border-bottom:1px solid #cedad2;padding:9px 13px}#log,#source{height:clamp(300px,57vh,685px);overflow:auto;margin:0;padding:4px;background:white;color:#000}#log{cursor:text}#source{padding:12px 16px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.9}canvas{width:100%;max-width:816px;display:block;image-rendering:pixelated}summary{cursor:pointer;color:#155c46;padding:12px 0}details{border-top:1px solid #bfcec4}details p{font-size:14px}details img{max-width:100%;display:block;margin:10px auto}code{color:#116044}footer{margin-top:20px}#count{color:#32614c}#toggle{font-size:12px;padding:5px 9px}@media(max-width:530px){main{padding:14px 10px}h1{margin-top:14px}.tools button,.tools a{padding:7px 8px}.line{gap:5px}section .line{padding:8px}#status,small,#count{font-size:11px}#log,#source{height:360px}}
+</style>
+<main>
+<header><small>RISC Font &nbsp; / &nbsp; v1.11</small><span id="status" role="status">Starting embedded FreeType…</span></header>
+<h1>Paper Trail</h1>
+<p>Each dollar sign is a different Unicode prompt. Type a command and finish with <code>;</code> to see the font draw the answer underneath.</p>
+<form id="cmd"><input id="entry" aria-label="Shell command" autocomplete="off" autocapitalize="none" spellcheck="false" value="" placeholder="echo hello" disabled><button id="run" disabled>Run ↵</button></form>
+<div class="tools"><button id="example" disabled>Try two writes</button><button data-op="ls" disabled>ls</button><button data-op="cat a" disabled>cat a</button><button data-op="run fib 8" disabled>run fib 8</button><button id="replay" disabled>Replay</button><button id="reset" disabled>New sheet</button></div>
+<p id="note" aria-live="polite">Loading the embedded font and prompt sheet…</p>
+<section>
+<div class="line"><small id="title">Editor view</small><span id="count">0 / 100</span><button id="toggle">View source</button></div>
+<div id="log" role="region" aria-label="Rendered Unicode prompt sheet"></div>
+<pre id="source" hidden></pre>
+</section>
+<div class="tools"><a id="font" download="PaperTrail111.ttf">Save font</a><a id="sheet" download="Prompts.txt">Blank prompts</a><a id="save" download="Session.txt">Save typed text</a><button id="copy" disabled>Copy commands</button></div>
+<footer>
+<details><summary>Compare with the actual Qt editor</summary>
+<p>These screenshots were captured in a stock QPlainTextEdit at 40 px. The first shows a read before the semicolon. The second shows two different answers to the same read. Each line reserves room for four output rows, even for a silent write.</p>
+<img alt="Qt editor while typing cat a" src="data:image/png;base64,@@TYPING@@">
+<img alt="Qt editor with two writes and two reads" src="data:image/png;base64,@@EDITOR@@"></details>
+<details><summary>Try more shell commands</summary>
+<p>Try <code>echo one two | wc</code>, <code>echo hello | grep ell</code>, <code>run calc 7+3</code>, <code>set x hello</code> and <code>echo $x</code>. Use <code>status</code> to check an exit code. Type <code>load args</code> followed by <code>args one two</code> to run a compiled program.</p>
+<p>Each body takes 1–30 printable ASCII characters excluding semicolon. Inputs are case sensitive. The display uses capitals. The test page accepts single commands or pasted sequences such as <code>$write a hello;$cat a;</code>.</p></details>
+<details><summary>Use the font in an editor</summary>
+<p>Open the blank UTF-8 sheet with Paper Trail at 40 px and full native hinting. Type after the first prompt, then use Down and End for the next one. Return inserts an extra line in a real editor. Use the included Qt launcher for the tested setup.</p>
+<p>Here the browser applies the font’s extracted substitution rules per line, then explicitly loads the glyphs in FreeType. The page draws the hinted points, scales them to fit and advances to the next prompt for you. Native editor caching may differ. Saving text preserves prompts and commands only. New sheet discards the virtual files.</p></details>
+</footer>
+<noscript>Open the downloaded HTML in a browser with JavaScript and WebAssembly enabled.</noscript>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const font=bytes('@@FONT@@'),wasm=bytes('@@WASM@@'),rules=@@RULES@@,abc=@@ABC@@;
+$('font').href=URL.createObjectURL(new Blob([font],{type:'font/ttf'}));
+const prompts=@@PROMPTS@@,preview=@@PREVIEW@@;
+const textURL=text=>URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));
+$('sheet').href=textURL(prompts.join('\n'));
+const example='$write a hello;$cat a;$write a world;$cat a;';
+let paper=[],sourceMode=false;
+let load,historyRows=[],ready=false;
+function note(t,bad=false){$('note').textContent=t;$('note').classList.toggle('bad',bad)}
+function controls(){
+ const full=historyRows.length>=100;
+ for(const b of document.querySelectorAll('button'))b.disabled=!ready||full;
+ $('reset').disabled=false;
+ $('toggle').disabled=false;
+ $('entry').disabled=!ready||full;
+ $('replay').disabled=!ready||!historyRows.length;
+ $('copy').disabled=!historyRows.length;
+ $('count').textContent=historyRows.length+' / 100';
+}
+// The serialized tables contain chained contextual substitutions with
+// single and multiple targets. No command names are required by the shaper.
+function shape(src){
+ const ids=[...src].map(c=>rules.cmap[c]);
+ const has=(k,g)=>{const r=rules.classes[k];return r[0]===null?r.includes(g):g>=r[0]&&g<=r[1]};
+ for(const pass of rules.passes){
+  for(let i=0;i<ids.length;i++){
+   for(const [target,back,ahead,ix] of pass){
+    if(!has(target,ids[i])||!back.every((k,j)=>has(k,ids[i-j-1]))||!ahead.every((k,j)=>has(k,ids[i+j+1])))continue;
+    const m=rules.maps[ix],out=typeof m==='number'?[ids[i]+m]:m[ids[i]];
+    ids.splice(i,1,...out);i+=out.length-1;break;
+   }
+  }
+ }
+ if(ids.length!==2*src.length-2)throw Error('Incomplete command shaping');
+ return ids;
+}
+function check(n){if(n)throw Error('FreeType returned '+n)}
+async function engine(){
+ let e;
+ const view=()=>new DataView(e.memory.buffer);
+ const imports={wasi_snapshot_preview1:{
+  environ_get:()=>0,environ_sizes_get:(a,b)=>{view().setUint32(a,0,true);view().setUint32(b,0,true);return 0;},
+  fd_close:()=>8,fd_fdstat_get:()=>8,fd_fdstat_set_flags:()=>8,fd_prestat_get:()=>8,fd_prestat_dir_name:()=>8,fd_read:()=>8,fd_seek:()=>8,path_open:()=>52,
+  fd_write:()=>8,proc_exit:n=>{throw Error('WASI exit '+n)}
+ }};
+ e=(await WebAssembly.instantiate(wasm,imports)).instance.exports;
+ // Use the same allocator as this pinned FreeType build, since Paper Trail
+ // exceeds the one-megabyte v1.0 bridge buffer. Each reset replaces WASM.
+ check(e.boot(1));
+ const ptr=a=>view().getUint32(a,true);
+ const lib=ptr(2197532),mem=ptr(lib),addr=e.functions.get(ptr(mem+4))(mem,font.length);
+ if(!addr)throw Error('Font allocation failed');
+ new Uint8Array(e.memory.buffer,addr,font.length).set(font);
+ check(e.FT_New_Memory_Face(lib,addr,font.length,0,e.coords_ptr()));
+ const face=ptr(e.coords_ptr());
+ check(e.FT_Set_Pixel_Sizes(face,0,40));
+ $('status').textContent='● FreeType '+[e.get_major(),e.get_minor(),e.get_patch()].join('.')+' · ready';
+ return ids=>{
+  for(const gid of ids)check(e.FT_Load_Glyph(face,gid,128));
+  const slot=ptr(face+84),v=view(),points=ptr(slot+112);
+  if(v.getUint16(slot+110,true)!==22465)throw Error('Unexpected glyph outline');
+  if(v.getInt32(points+22400*8+4,true)!==1)throw Error('The font rejected this slot. Check the command or guest instruction limit.');
+  const dots=Array.from({length:5600},(_,i)=>{
+   const p=points+32*i+4,y=v.getInt32(p,true);
+   return [8,16,24].some(j=>v.getInt32(p+j,true)!==y);
+  });
+  const chars=Array.from({length:160},(_,i)=>abc[Array.from({length:7},(_,r)=>dots.slice(35*i+r*5,35*i+r*5+5).reduce((n,b)=>2*n+Number(b),0)).join(',')]||'?');
+  const text=[0,32,64,96].map(i=>chars.slice(i,i+32).join('').trimEnd()).join('\n').trimEnd();
+  return {dots,text,heading:chars.slice(128).join('').trimEnd()};
+ };
+}
+// The last 1120 dots are the command row, painted above the four UART rows.
+function paint(canvas,dots,caret=-1){
+ const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,816,172);ctx.fillStyle='#000';
+ dots.forEach((lit,i)=>{
+  if(!lit)return;
+  const row=i>=4480?0:1+Math.floor(i/1120);
+  ctx.fillRect(1+(Math.floor(i/35)%32)*24+i%5*4,7+row*32+Math.floor(i%35/5)*4,3.2,3.2);
+ });
+ if(caret>=0)ctx.fillRect(caret,0,2,172);
+}
+function draft(body='',active=true){
+ const chars='$ '+body;
+ const dots=Array(5600).fill(false);
+ [...chars].forEach((c,i)=>preview[c]?.forEach((v,r)=>{
+  for(let k=0;k<5;k++)dots[4480+i*35+r*5+k]=!!(v&(16>>k));
+ }));
+ return {dots,label:chars,caret:active?chars.length*24:-1};
+}
+function show(i,r){
+ const c=paper[i];
+ c.setAttribute('aria-label',r.label||r.heading+' '+r.text);
+ paint(c,r.dots,r.caret);
+}
+function source(){
+ return prompts.map((p,i)=>p+(historyRows[i]?.cmd.slice(1)||''));
+}
+function refresh(){
+ const lines=source();
+ $('source').textContent=lines.map((s,i)=>'U+'+s.charCodeAt(0).toString(16).toUpperCase()+'   '+s.slice(1)).join('\n');
+ if($('save').href)URL.revokeObjectURL($('save').href);
+ $('save').href=textURL(lines.join('\n'));
+ const n=historyRows.length;
+ if(n<100)show(n,draft($('entry').value.replace(/^\$/,'').slice(0,30)));
+}
+function follow(){
+ const i=Math.min(historyRows.length,99),box=$('log'),c=paper[i];
+ if(!c)return;
+ const y=c.offsetTop-paper[0].offsetTop;
+ box.scrollTop=Math.max(0,y+c.offsetHeight-box.clientHeight+10);
+}
+function fatal(err){
+ ready=false;$('status').textContent='Renderer stopped';$('status').className='bad';
+ note(err.message+' Try New sheet.',true);controls();
+}
+function append(s){
+ if(!ready)return;
+ if(!s.startsWith('$'))s='$'+s;
+ if(!s.endsWith(';'))s+=';';
+ const pending=s.match(/\$[\x20-\x3a\x3c-\x7e]{1,30};/g)||[];
+ if(!pending.length||pending.join('')!==s)return note('Use 1–30 printable ASCII characters per command. Nothing appended.',true);
+ if(pending.length+historyRows.length>100)return note('Not enough slots. Start a new sheet or shorten the line.',true);
+ try{
+  for(const cmd of pending){
+   const i=historyRows.length,ids=shape(prompts[i]+cmd.slice(1));
+   const r={cmd,ids,...load(ids)};
+   historyRows.push(r);show(i,r);
+  }
+  $('entry').value='';
+  note(historyRows.length===100?'Sheet complete. Replay or start a new sheet.':'Prompt '+historyRows.length+' completed. '+(historyRows.at(-1).text?'':'No printed output. ')+'The next prompt is ready.');
+ }catch(err){fatal(err)}
+ if(sourceMode)toggle();
+ refresh();controls();follow();$('entry').focus();
+}
+function toggle(){
+ sourceMode=!sourceMode;$('source').hidden=!sourceMode;$('log').hidden=sourceMode;
+ $('title').textContent=sourceMode?'Source · prompt code + typed text':'Editor view';
+ $('toggle').textContent=sourceMode?'View editor':'View source';
+ if(!sourceMode)follow();
+}
+async function reset(){
+ ready=false;historyRows=[];load=null;controls();$('reset').disabled=true;
+ $('status').className='';$('status').textContent='Starting FreeType…';
+ if(sourceMode)toggle();
+ $('log').replaceChildren();$('entry').value='';
+ paper=prompts.map((p,i)=>{
+  const c=document.createElement('canvas');c.width=816;c.height=172;
+  c.setAttribute('role','img');c.setAttribute('aria-label','Empty prompt '+(i+1));
+  paint(c,draft('',false).dots);$('log').append(c);return c;
+ });
+ refresh();$('log').scrollTop=0;
+ try{load=await engine();ready=true;controls();note('Type after the first prompt or choose Try two writes to see the journal in action.')}catch(err){fatal(err)}
+}
+$('toggle').onclick=toggle;
+$('cmd').onsubmit=e=>{e.preventDefault();append($('entry').value)};
+$('entry').oninput=()=>{
+ const s=$('entry').value;
+ if(s.endsWith(';'))return append(s);
+ if(sourceMode)toggle();
+ if(historyRows.length<100)show(historyRows.length,draft(s.replace(/^\$/,'').slice(0,30)));
+ follow();
+};
+$('log').onclick=()=>{$('entry').focus();follow()};
+for(const b of document.querySelectorAll('[data-op]'))b.onclick=()=>append(b.dataset.op);
+$('reset').onclick=reset;
+$('example').onclick=()=>append(example);
+$('copy').onclick=async()=>{
+ const s=historyRows.map(r=>r.cmd).join('');
+ try{await navigator.clipboard.writeText(s);note('Copied the commands in $…; form.')}catch{$('entry').value=s;$('entry').select();note('Copy the selected text from the input.')}
+};
+$('replay').onclick=()=>{
+ try{
+  for(const r of [...historyRows].reverse()){
+   if(load(r.ids).dots.join()!==r.dots.join())throw Error('Replay changed slot '+(historyRows.indexOf(r)+1));
+  }
+  note('Replayed '+historyRows.length+' commands in reverse. All outputs match. Read a file to check live state.');
+ }catch(err){fatal(err)}
+};
+reset();
+</script></html>
