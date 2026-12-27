@@ -1,0 +1,113 @@
+slot,command,expected,observed,repaint
+1,$ls;,,,
+2,$echo hello;,HELLO,HELLO,HELLO
+3,$write a hello;,,,
+4,$cat a;,HELLO,HELLO,HELLO
+5,$write a world;,,,
+6,$cat a;,WORLD,WORLD,WORLD
+7,$ls;,A,A,A
+8,$run fib 8;,0 1 1 2 3 5 8 13,0 1 1 2 3 5 8 13,0 1 1 2 3 5 8 13
+9,$echo hello | grep ell;,HELLO,HELLO,HELLO
+10,$echo Abc | grep abc;,,,
+11,$echo one two | wc;,1 2 8,1 2 8,1 2 8
+12,$echo alpha > log;,,,
+13,$echo beta >> log;,,,
+14,$cat log;,"ALPHA
+BETA","ALPHA
+BETA","ALPHA
+BETA"
+15,$cat log | grep beta;,BETA,BETA,BETA
+16,$set x lovely;,,,
+17,$echo $x;,LOVELY,LOVELY,LOVELY
+18,$get x;,LOVELY,LOVELY,LOVELY
+19,$false;,,,
+20,$status;,1,1,1
+21,$true;,,,
+22,$status;,0,0,0
+23,$run calc 7+3;,10,10,10
+24,$run fib 8 | wc;,1 8 17,1 8 17,1 8 17
+25,$run cp a b;,,,
+26,$cat b;,WORLD,WORLD,WORLD
+27,$rm b;,,,
+28,$ls;,A LOG,A LOG,A LOG
+29,$write sc echo scripted;,,,
+30,$source sc;,SCRIPTED,SCRIPTED,SCRIPTED
+31,$load args;,LOADED,LOADED,LOADED
+32,$args some text;,"4:SOME
+4:TEXT","4:SOME
+4:TEXT","4:SOME
+4:TEXT"
+33,$load rwc;,LOADED,LOADED,LOADED
+34,$rwc < a;,0 1 5,0 1 5,0 1 5
+35,$unload args;,UNLOADED,UNLOADED,UNLOADED
+36,$load hello;,LOADED,LOADED,LOADED
+37,$hello;,HELLO,HELLO,HELLO
+38,$echo 0123456789012345678901234;,0123456789012345678901234,0123456789012345678901234,0123456789012345678901234
+39,$echo !!;,!!,!!,!!
+40,$cat log;,"ALPHA
+BETA","ALPHA
+BETA","ALPHA
+BETA"
+41,$write a test0;,,,
+42,$cat a;,TEST0,TEST0,TEST0
+43,$echo repeated;,REPEATED,REPEATED,REPEATED
+44,$write a test1;,,,
+45,$cat a;,TEST1,TEST1,TEST1
+46,$echo repeated;,REPEATED,REPEATED,REPEATED
+47,$write a test2;,,,
+48,$cat a;,TEST2,TEST2,TEST2
+49,$echo repeated;,REPEATED,REPEATED,REPEATED
+50,$write a test3;,,,
+51,$cat a;,TEST3,TEST3,TEST3
+52,$echo repeated;,REPEATED,REPEATED,REPEATED
+53,$write a test4;,,,
+54,$cat a;,TEST4,TEST4,TEST4
+55,$echo repeated;,REPEATED,REPEATED,REPEATED
+56,$write a test5;,,,
+57,$cat a;,TEST5,TEST5,TEST5
+58,$echo repeated;,REPEATED,REPEATED,REPEATED
+59,$write a test6;,,,
+60,$cat a;,TEST6,TEST6,TEST6
+61,$echo repeated;,REPEATED,REPEATED,REPEATED
+62,$write a test7;,,,
+63,$cat a;,TEST7,TEST7,TEST7
+64,$echo repeated;,REPEATED,REPEATED,REPEATED
+65,$write a test8;,,,
+66,$cat a;,TEST8,TEST8,TEST8
+67,$echo repeated;,REPEATED,REPEATED,REPEATED
+68,$write a test9;,,,
+69,$cat a;,TEST9,TEST9,TEST9
+70,$echo repeated;,REPEATED,REPEATED,REPEATED
+71,$write a test10;,,,
+72,$cat a;,TEST10,TEST10,TEST10
+73,$echo repeated;,REPEATED,REPEATED,REPEATED
+74,$write a test11;,,,
+75,$cat a;,TEST11,TEST11,TEST11
+76,$echo repeated;,REPEATED,REPEATED,REPEATED
+77,$write a test12;,,,
+78,$cat a;,TEST12,TEST12,TEST12
+79,$echo repeated;,REPEATED,REPEATED,REPEATED
+80,$write a test13;,,,
+81,$cat a;,TEST13,TEST13,TEST13
+82,$echo repeated;,REPEATED,REPEATED,REPEATED
+83,$write a test14;,,,
+84,$cat a;,TEST14,TEST14,TEST14
+85,$echo repeated;,REPEATED,REPEATED,REPEATED
+86,$write a test15;,,,
+87,$cat a;,TEST15,TEST15,TEST15
+88,$echo repeated;,REPEATED,REPEATED,REPEATED
+89,$write a test16;,,,
+90,$cat a;,TEST16,TEST16,TEST16
+91,$echo repeated;,REPEATED,REPEATED,REPEATED
+92,$write a test17;,,,
+93,$cat a;,TEST17,TEST17,TEST17
+94,$echo repeated;,REPEATED,REPEATED,REPEATED
+95,$write a test18;,,,
+96,$cat a;,TEST18,TEST18,TEST18
+97,$echo repeated;,REPEATED,REPEATED,REPEATED
+98,$cat a;,TEST18,TEST18,TEST18
+99,$cat log;,"ALPHA
+BETA","ALPHA
+BETA","ALPHA
+BETA"
+100,$cat a;,TEST18,TEST18,TEST18
