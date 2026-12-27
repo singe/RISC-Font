@@ -1,0 +1,104 @@
+// Exercise the literal inline script, using minimal DOM and canvas stand-ins.
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+process.chdir(__dirname);
+const page=fs.readFileSync('demo.html','utf8');
+class Element{
+ constructor(){this.children=[];this.clientHeight=360;this.offsetHeight=40;this.scrollTop=0;this.classList={toggle(){}};this.value='';this.dataset={}}
+ append(...a){a[0].offsetTop=this.children.length*40;this.children.push(...a)}
+ replaceChildren(...a){this.children=a}
+ get firstElementChild(){return this.children[0]}
+ setAttribute(){}
+ focus(){}
+ getContext(){
+  this.marks=new Set();
+  return {fillRect:(x,y,w,h)=>{if(w===3.2)this.marks.add(x+','+y)}}
+ }
+}
+const elements=Object.fromEntries([...page.matchAll(/id="([^"]+)"/g)].map(m=>[m[1],new Element()]));
+const buttons=[...page.matchAll(/data-op="([^"]+)"/g)].map(m=>Object.assign(new Element(),{dataset:{op:m[1]}}));
+const document={getElementById:k=>elements[k],createElement:()=>new Element(),querySelectorAll:q=>q==='button'?[...buttons,elements.run,elements.replay,elements.copy,elements.reset,elements.example]:buttons};
+const context=vm.createContext({document,URL,Blob,atob,WebAssembly,console,setTimeout});
+const run=s=>vm.runInContext(s,context);
+const submit=()=>elements.cmd.onsubmit({preventDefault(){}});
+const lines=(n)=>Array.from(run('screen.slice(0,'+n+').map(r=>r.text)'));
+(async()=>{
+ await run(page.split('<script>')[1].split('</script>')[0]);
+ assert(run('ready'),elements.note.textContent);
+ assert.deepEqual(Buffer.from(run('font')),fs.readFileSync('Room118.ttf'));
+ for(const mode of ['typing','commit','all']){
+  elements.kind.value=mode;elements.kind.onchange();
+  assert.equal((elements.bars.innerHTML.match(/class="pair"/g)||[]).length,10);
+  assert.match(elements.headline.textContent,/median latency/i);
+ }
+ assert.equal(run('bulk+sheet.slice(1)'),fs.readFileSync('Import.txt','utf8'));
+ assert.equal(run('sheet'),fs.readFileSync('Prompts.txt','utf8'));
+ elements.entry.value='echo silent';elements.entry.oninput();
+ assert.equal(run('historyRows.length'),0);
+ elements.entry.value+=';';elements.entry.oninput();
+ assert.deepEqual(lines(2),['$ echo silent','silent'],elements.note.textContent);
+ elements.toggle.onclick();assert(elements.log.hidden);
+ assert(elements.source.textContent.startsWith('U+E000  echo silent;'));
+ await elements.reset.onclick();
+ elements.example.onclick();
+ assert.deepEqual(lines(6),['$ cat a','world','$ write a world','$ cat a','hello','$ write a hello'],elements.note.textContent);
+ elements.clip.onclick();assert(elements.log.scrollTop>0);
+ run("append('echo one > f;echo two >> f;cat f;run fib 8;')");
+ assert.equal(elements.log.scrollTop,0);
+ const expected=JSON.parse(require('node:child_process').execFileSync('python3',['compare.py'],{encoding:'utf8'}));
+ for(const [i,marks] of expected.entries())assert.deepEqual(elements.log.children[i].marks,new Set(marks),'Qt row '+i);
+ console.log('PASS 15,680 canvas positions against Qt');
+ elements.replay.onclick();assert.match(elements.note.textContent,/All rows match/);
+ buttons.find(b=>b.dataset.op==='cat a').onclick();assert.equal(lines(2)[1],'world');
+ await elements.reset.onclick();
+ for(const bad of ['a'.repeat(129),'ls;;ls;','ls;'.repeat(101),'echo ✿']){
+  elements.entry.value=bad;submit();assert.equal(run('historyRows.length'),0);
+ }
+ run("append('echo goo goo ;echo foo bar > baz;ls;cat baz;echo baz quux >> baz;cat BAZ;ls;cat BAZ;cat BAZ;rm BAZ;')");
+ assert.deepEqual(lines(8),['$ rm BAZ','ERR','$ cat BAZ','ERR','$ cat BAZ','ERR','$ ls','baz']);
+ run("append('cat baz;echo Upper > BAZ;ls;')");
+ assert.deepEqual(lines(6),['$ ls','baz BAZ','$ echo Upper > BAZ','$ cat baz','foo bar','baz quux']);
+ run("append('rm BAZ;ls;cat baz;')");
+ assert.deepEqual(lines(5),['$ cat baz','foo bar','baz quux','$ ls','baz']);
+ await elements.reset.onclick();
+ const cases=JSON.parse(fs.readFileSync('evidence/cases.json'));
+ const [groups,screen]=JSON.parse(fs.readFileSync('evidence/glyphs.json'));
+ let transcript=[];
+ for(const [i,[cmd,want]] of cases.entries()){
+  elements.entry.value=cmd+';';elements.entry.oninput();
+  assert.equal(run('historyRows.length'),i+1,cmd+' '+elements.note.textContent);
+  assert.deepEqual(Array.from(run('historyRows.at(-1).ids')),groups[i]);
+  transcript=['$ '+cmd,...(want?want.split('\n'):[]),...transcript];
+  assert.deepEqual(lines(transcript.length),transcript);
+ }
+ assert.deepEqual(Array.from(run('rowIds')),screen);
+ assert.equal(run('shape(source()).length'),groups.slice(-5).flat().length+4+screen.length);
+ assert.equal(run('shape(bulk+source().slice(1)).length'),groups.flat().length+3+screen.length);
+ assert(elements.run.disabled);
+ elements.replay.onclick();assert.match(elements.note.textContent,/All rows match/);
+ await elements.reset.onclick();
+ elements.fill.onclick();
+ assert.match(elements.note.textContent,/176 distinct rows match/);
+ assert.equal(new Set(lines(176)).size,176);
+ assert.equal(lines(176).at(-1),'line012');
+ elements.replay.onclick();assert.match(elements.note.textContent,/All rows match/);
+ await elements.reset.onclick();
+ elements.wide.onclick();
+ assert.equal(run('used()'),5,elements.note.textContent);
+ assert.equal(run('historyRows[0].cmd.length'),128);
+ assert.equal(lines(6)[5],'01234567890123456789012345678901');
+ await elements.reset.onclick();
+ await elements.capacity.onclick();
+ assert.match(elements.note.textContent,/All 48 rows match/);
+ assert.equal(lines(49).at(-1),'47'+'V'.repeat(17));
+ elements.replay.onclick();assert.match(elements.note.textContent,/All rows match/);
+ await elements.reset.onclick();
+ elements.frequency.onclick();
+ assert.deepEqual(lines(3),['$ sort fruit|uniq -c|sort -nr','      3 pear','      1 apple'],elements.note.textContent);
+ await elements.reset.onclick();
+ await elements.unix.onclick();
+ assert.match(elements.note.textContent,/44 Linux comparisons passed/);
+ await elements.reset.onclick();
+ await elements.suite.onclick();
+ assert.match(elements.note.textContent,/100 commands passed. All 173 rows match/);
+ console.log('PASS 100 sequential submissions, 173 rows, replay and exact Qt glyph IDs');
+})().catch(e=>{console.error(e.stack.slice(0,900));process.exitCode=1})
