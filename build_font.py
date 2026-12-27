@@ -73,6 +73,7 @@ def elf_text_size(path):
     s=sec[ns];names=b[s[4]:s[4]+s[5]]
     return next(s[5] for s in sec if names[s[0]:].split(b'\0',1)[0]==b'.text')
 parser=argparse.ArgumentParser()
+parser.add_argument('--compact',action='store_true',help='six-slot records and larger executable ROM for BusyType')
 parser.add_argument('--guest',default='rom.bin');parser.add_argument('--elf',default='shell.elf')
 parser.add_argument('--manifest',type=Path,help='ROM manifest with executable ranges (default rom-manifest.json for shipped ROM)')
 parser.add_argument('--text-size',type=int)
@@ -81,6 +82,14 @@ parser.add_argument('--no-cache',action='store_true',help='benchmark runtime dec
 parser.add_argument('--output')
 parser.add_argument('--editor', action='store_true', help='build standalone v1.4 editor font')
 args=parser.parse_args()
+if args.compact:
+    STRIDE=6
+    EXT_END=0x87c0
+    EXT_MEM=39400
+    EXT_DECODE=48500
+    assert DECODE+ROM_END//4*STRIDE<=EXT_MEM
+    assert EXT_MEM+(EXT_END-EXT_BASE)//2<=BITMAP
+    assert EXT_DECODE+(EXT_END-EXT_BASE)//4*STRIDE<=SLOT_MAX
 if args.budget is None:args.budget=8192 if args.editor else 4096
 if not args.output:
     args.output = 'editor/RISC-Font-v1.4.ttf' if args.editor else 'RISC-Font-v10.ttf'
@@ -104,7 +113,15 @@ assert 0 in decoded
 print('ROM',len(GUEST),'text',4*len(decoded),'regions',regions,'opcodes',dict(Counter(x[0] for x in decoded.values())))
 
 e=Emitter()
-def field(i):return read(read(PTR)+i)
+def field(i):
+    if args.compact:
+        # High register limbs are 32 slots away. An immediate pair is contiguous.
+        if i==3:return field(2)+32
+        if i==5:return field(4)+1+field(4).lt(32).mul(31)
+        i=(0,1,2,None,3,None,4,5)[i]
+    return read(read(PTR)+i)
+def record(offset):
+    return offset.bin(STRIDE*16,"MUL") if args.compact else offset.mul(2)
 def operand(i):return read(field(i))
 def stop(code=2):e.ws(STOP,1);e.ws(STATUS,code)
 def wb():
@@ -322,21 +339,24 @@ def dyn_decode():
 def execute():
     e.ws(NEXT,read(PC)+4);e.call(read(OPID));e.ws(PC,read(NEXT))
 def step():
-    def rom():e.ws(PTR,DECODE+read(PC).mul(2))
+    def rom():e.ws(PTR,DECODE+record(read(PC)))
     def ram():
         def fetch():
             def decode_cached():
                 e.ws(DYN_COUNT,read(DYN_COUNT)+1)
-                e.ws(PTR,CACHE+(read(PC)-EXEC_BASE).mul(2))
+                e.ws(PTR,CACHE+record(read(PC)-EXEC_BASE))
                 def miss():
                     e.call(DYNDECODE)
                     for i,v in enumerate((read(OPID),read(RD),read(R1),32+read(R1))):e.ws(read(PTR)+i,v)
+                    tail=read(PTR)+STRIDE-2 if args.compact else read(PTR)+6
                     def imm():
-                        e.ws(read(PTR)+4,read(PTR)+6);e.ws(read(PTR)+5,read(PTR)+7)
+                        e.ws(tail-1 if args.compact else read(PTR)+4,tail)
+                        if not args.compact:e.ws(read(PTR)+5,read(PTR)+7)
                     def reg():
-                        e.ws(read(PTR)+4,read(R2));e.ws(read(PTR)+5,32+read(R2))
+                        e.ws(tail-1 if args.compact else read(PTR)+4,read(R2))
+                        if not args.compact:e.ws(read(PTR)+5,32+read(R2))
                     e.iff(read(MODE).eq(1),imm,reg)
-                    e.ws(read(PTR)+6,read(IL));e.ws(read(PTR)+7,read(IH))
+                    e.ws(tail,read(IL));e.ws(tail+1 if args.compact else read(PTR)+7,read(IH))
                 if args.no_cache:miss()
                 else:e.iff(field(0).eq(0),miss)
             e.iff(read(DYN_COUNT).lt(DYN_BUDGET),decode_cached,lambda:stop(3))
@@ -344,7 +364,7 @@ def step():
     def aligned():
         e.iff(read(PC).lt(ROM_END),rom,lambda:e.iff(read(PC).lt(EXEC_BASE+EXEC_MAX),ram,
               lambda:e.iff(read(PC).ge(EXT_BASE).and_(read(PC).lt(EXT_END)),
-              lambda:e.ws(PTR,EXT_DECODE+(read(PC)-EXT_BASE).mul(2)),stop)))
+              lambda:e.ws(PTR,EXT_DECODE+record(read(PC)-EXT_BASE)),stop)))
         def decoded():
             # Only the generator and the fixed TT decoder can populate these
             # storage records: zero is the sole non-executable sentinel.
@@ -459,11 +479,12 @@ if len(GUEST)>EXT_BASE:init_bulk(EXT_MEM,packed_words(GUEST[EXT_BASE:]))
 def init_decode(base,lo,hi):
     recs=[]
     for addr in range(lo,hi,4):
-        slot=base+(addr-lo)*2
+        slot=base+(addr-lo)//4*STRIDE
         if addr in decoded:
             op,rd,r1,r2,il,ih,mode=decoded[addr][1]
-            recs.extend((op,rd,r1,32+r1,slot+6 if mode else r2,slot+7 if mode else 32+r2,il,ih))
-        else:recs.extend((0,)*8)
+            if args.compact:recs.extend((op,rd,r1,slot+4 if mode else r2,il,ih))
+            else:recs.extend((op,rd,r1,32+r1,slot+6 if mode else r2,slot+7 if mode else 32+r2,il,ih))
+        else:recs.extend((0,)*STRIDE)
     init_bulk(base,recs)
 init_decode(DECODE,0,ROM_END)
 if len(GUEST)>EXT_BASE:init_decode(EXT_DECODE,EXT_BASE,EXT_END)
