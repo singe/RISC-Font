@@ -1,0 +1,34 @@
+{
+  "capacity": {
+    "typing": {
+      "keys": 1689,
+      "median": 10.83,
+      "mean": 11.171,
+      "p95": 17.603,
+      "total_ms": 18867.201
+    },
+    "commit": {
+      "keys": 19,
+      "median": 83.115,
+      "mean": 83.608,
+      "p95": 105.052,
+      "total_ms": 1588.557
+    }
+  },
+  "long": {
+    "typing": {
+      "keys": 2560,
+      "median": 12.06,
+      "mean": 12.371,
+      "p95": 20.812,
+      "total_ms": 31668.848
+    },
+    "commit": {
+      "keys": 20,
+      "median": 72.381,
+      "mean": 72.949,
+      "p95": 94.552,
+      "total_ms": 1458.978
+    }
+  }
+}
