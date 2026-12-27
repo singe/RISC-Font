@@ -1,0 +1,66 @@
+{
+  "capacity": {
+    "typing": {
+      "keys": 1689,
+      "median": 14.006,
+      "mean": 13.7,
+      "p95": 24.688,
+      "total_ms": 23138.629
+    },
+    "commit": {
+      "keys": 19,
+      "median": 123.999,
+      "mean": 120.873,
+      "p95": 165.417,
+      "total_ms": 2296.586
+    }
+  },
+  "long": {
+    "typing": {
+      "keys": 2560,
+      "median": 12.167,
+      "mean": 13.022,
+      "p95": 24.049,
+      "total_ms": 33335.715
+    },
+    "commit": {
+      "keys": 20,
+      "median": 85.361,
+      "mean": 97.427,
+      "p95": 123.795,
+      "total_ms": 1948.531
+    }
+  },
+  "processing": {
+    "typing": {
+      "keys": 1709,
+      "median": 8.941,
+      "mean": 10.027,
+      "p95": 19.319,
+      "total_ms": 17135.357
+    },
+    "commit": {
+      "keys": 21,
+      "median": 104.604,
+      "mean": 125.204,
+      "p95": 291.361,
+      "total_ms": 2629.28
+    }
+  },
+  "pipeline": {
+    "typing": {
+      "keys": 1766,
+      "median": 12.997,
+      "mean": 13.096,
+      "p95": 20.017,
+      "total_ms": 23126.811
+    },
+    "commit": {
+      "keys": 22,
+      "median": 119.824,
+      "mean": 159.827,
+      "p95": 343.562,
+      "total_ms": 3516.197
+    }
+  }
+}
