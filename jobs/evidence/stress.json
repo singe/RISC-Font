@@ -1,0 +1,130 @@
+{
+  "capacity": {
+    "typing": {
+      "keys": 1689,
+      "median": 7.945,
+      "mean": 8.156,
+      "p95": 13.908,
+      "total_ms": 13775.42
+    },
+    "commit": {
+      "keys": 19,
+      "median": 79.725,
+      "mean": 85.919,
+      "p95": 177.493,
+      "total_ms": 1632.459
+    }
+  },
+  "long": {
+    "typing": {
+      "keys": 2560,
+      "median": 9.778,
+      "mean": 10.11,
+      "p95": 15.099,
+      "total_ms": 25882.472
+    },
+    "commit": {
+      "keys": 20,
+      "median": 77.839,
+      "mean": 81.045,
+      "p95": 95.266,
+      "total_ms": 1620.903
+    }
+  },
+  "processing": {
+    "typing": {
+      "keys": 1709,
+      "median": 8.094,
+      "mean": 8.231,
+      "p95": 12.848,
+      "total_ms": 14066.167
+    },
+    "commit": {
+      "keys": 21,
+      "median": 84.435,
+      "mean": 99.364,
+      "p95": 191.201,
+      "total_ms": 2086.639
+    }
+  },
+  "pipeline": {
+    "typing": {
+      "keys": 1766,
+      "median": 7.614,
+      "mean": 7.816,
+      "p95": 13.83,
+      "total_ms": 13802.756
+    },
+    "commit": {
+      "keys": 22,
+      "median": 75.989,
+      "mean": 108.363,
+      "p95": 261.238,
+      "total_ms": 2383.988
+    }
+  },
+  "pressure": {
+    "typing": {
+      "keys": 1768,
+      "median": 8.621,
+      "mean": 9.457,
+      "p95": 18.81,
+      "total_ms": 16719.303
+    },
+    "commit": {
+      "keys": 22,
+      "median": 85.465,
+      "mean": 119.906,
+      "p95": 225.518,
+      "total_ms": 2637.939
+    }
+  },
+  "context": {
+    "typing": {
+      "keys": 1722,
+      "median": 8.016,
+      "mean": 8.708,
+      "p95": 16.89,
+      "total_ms": 14995.965
+    },
+    "commit": {
+      "keys": 21,
+      "median": 83.857,
+      "mean": 102.608,
+      "p95": 178.701,
+      "total_ms": 2154.764
+    }
+  },
+  "robin": {
+    "typing": {
+      "keys": 1734,
+      "median": 7.692,
+      "mean": 7.77,
+      "p95": 12.523,
+      "total_ms": 13472.418
+    },
+    "commit": {
+      "keys": 21,
+      "median": 81.769,
+      "mean": 101.309,
+      "p95": 252.928,
+      "total_ms": 2127.481
+    }
+  },
+  "jobs": {
+    "typing": {
+      "keys": 1766,
+      "median": 7.691,
+      "mean": 8.143,
+      "p95": 13.438,
+      "total_ms": 14379.933
+    },
+    "commit": {
+      "keys": 22,
+      "median": 82.941,
+      "mean": 120.498,
+      "p95": 331.389,
+      "total_ms": 2650.958
+    }
+  }
+}

@@ -1,0 +1,7 @@
+PASS 15,680 canvas positions against Qt
+PASS three compiled tasks, both wait directions and replay
+PASS custom jobs, repeated tally, swapped filters and optional stages
+PASS compiled tasks, 47 handoffs, trace and replay
+PASS 180 and 1524 bytes, drain counts and replay
+PASS full-file pipeline, inverse, occurrences and replay
+PASS 100 sequential submissions, 173 rows, replay and exact Qt glyph IDs

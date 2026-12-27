@@ -1,0 +1,28 @@
+PASS 53 commands pump f | upper | upper
+PASS 53 commands upper f | tally | tally
+PASS 53 commands tally f | lower | upper
+PASS 13 commands tally f | tally | tally
+PASS 20 commands upper f
+PASS 22 commands pump f | pump
+PASS 22 commands pump f | tally
+PASS 20 commands upper f | upper
+PASS 22 commands lower f | pump
+PASS 24 commands tally f | pump
+PASS 24 commands pump f | pump | pump
+PASS 22 commands pump f | pump | tally
+PASS 20 commands pump f | upper | upper
+PASS 22 commands pump f | lower | pump
+PASS 24 commands pump f | tally | pump
+PASS 24 commands upper f | pump | pump
+PASS 22 commands upper f | pump | tally
+PASS 20 commands upper f | upper | upper
+PASS 22 commands upper f | lower | pump
+PASS 24 commands upper f | tally | pump
+PASS 24 commands lower f | pump | pump
+PASS 22 commands lower f | pump | tally
+PASS 20 commands lower f | upper | upper
+PASS 22 commands lower f | lower | pump
+PASS 24 commands lower f | tally | pump
+PASS 52 commands tally f | tally | lower
+PASS 18 commands tally f | tally | tally
+PASS 9 commands pump f | tally | tally

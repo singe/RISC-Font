@@ -1,0 +1,58 @@
+"""Distinct 32-cell rows and exact boundary workloads."""
+def wrap(text):
+    return [text[i:i+32].rstrip() for i in range(0,len(text),32)]
+def volume():
+    # 15*96 + 84 = 1524 bytes, 48 visible rows.
+    rows=[f'{i:02d}'+chr(65+i%26)*(30 if i%3!=2 else (17 if i==47 else 29)) for i in range(48)]
+    commands=['echo '+''.join(rows[i:i+3])+' >> f' for i in range(0,48,3)]
+    assert sum(len(c)-9 for c in commands)==1524
+    return commands,rows
+
+def processing():
+    commands,rows=volume()
+    return [(cmd,[]) for cmd in commands]+[
+        ('wc f',['16 16 1524']),('grep -c V f',['2']),
+        ('sed s/V/Z/g f > g',[]),('wc g',['16 16 1524']),
+        ('cat g',sum((wrap(''.join(rows[i:i+3]).replace('V','Z')) for i in range(0,48,3)),[]))]
+
+def pipeline():
+    return [(c,[]) for c in volume()[0]]+[
+        ('cat f | grep V | wc',['2 2 180']),
+        ('cat f | grep 47 | wc',['1 1 84']),
+        ('cat f | grep -v V | wc',['14 14 1344']),
+        ('cat f | wc',['16 16 1524']),
+        ('cat f | grep xyz | wc',['0 0 0']),
+        ('status',['0'])]
+
+def pressure():
+    commands,rows=volume()
+    return [(c,[]) for c in commands]+[
+        ('cat f | grep V | cat',rows[21:24]+rows[45:48]),
+        ('status',['0']),
+        ('cat f | grep -v xyz | cat',rows),
+        ('cat f | grep 47 | cat',rows[-3:]),
+        ('cat f | grep xyz | cat',[]),
+        ('status',['0'])]
+
+def context_pairs():
+    commands,rows=volume()
+    source=b''.join((c[5:-5]+'\n').encode() for c in commands)
+    assert len(source)==1524
+    return [(c,[]) for c in commands]+[
+        ('pump f | tally',[f'{len(source)} {sum(source)}']),
+        ('status',['0']),
+        ('pump f | lower',[r.lower() for r in rows]),
+        ('pump f | tally',[f'{len(source)} {sum(source)}']),
+        ('status',['0'])]
+
+def round_robin():
+    commands,_=volume()
+    source=b''.join((c[5:-5]+'\n').encode() for c in commands)
+    assert len(source)==1524
+    transformed=f'{len(source)} {sum(source.lower())}'
+    return [(c,[]) for c in commands]+[
+        ('pump f | lower | tally',[transformed]),
+        ('status',['0']),
+        ('pump f | tally',[f'{len(source)} {sum(source)}']),
+        ('pump f|lower|tally',[transformed]),
+        ('status',['0'])]
