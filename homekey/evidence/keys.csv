@@ -1,0 +1,105 @@
+number,command,expected_output,verified_caret_x,source_position
+1,ls,,52,4
+2,echo hello,HELLO,52,15
+3,write a hello,,52,29
+4,cat a,HELLO,52,35
+5,write a world,,52,49
+6,cat a,WORLD,52,55
+7,ls,A,52,58
+8,run fib 8,0 1 1 2 3 5 8 13,52,68
+9,echo hello | grep ell,HELLO,52,90
+10,echo Abc | grep abc,,52,110
+11,echo one two | wc,1 2 8,52,128
+12,echo alpha > log,,52,145
+13,echo beta >> log,,52,162
+14,cat log,"ALPHA
+BETA",52,170
+15,cat log | grep beta,BETA,52,190
+16,set x lovely,,52,203
+17,echo $x,LOVELY,52,211
+18,get x,LOVELY,52,217
+19,false,,52,223
+20,status,1,52,230
+21,true,,52,235
+22,status,0,52,242
+23,run calc 7+3,10,52,255
+24,run fib 8 | wc,1 8 17,52,270
+25,run cp a b,,52,281
+26,cat b,WORLD,52,287
+27,rm b,,52,292
+28,ls,A LOG,52,295
+29,write sc echo scripted,,52,318
+30,source sc,SCRIPTED,52,328
+31,load args,LOADED,52,338
+32,args some text,"4:SOME
+4:TEXT",52,353
+33,load rwc,LOADED,52,362
+34,rwc < a,0 1 5,52,370
+35,unload args,UNLOADED,52,382
+36,load hello,LOADED,52,393
+37,hello,HELLO,52,399
+38,echo 0123456789012345678901234,0123456789012345678901234,52,430
+39,echo !!,!!,52,438
+40,cat log,"ALPHA
+BETA",52,446
+41,write a test0,,52,460
+42,cat a,TEST0,52,466
+43,echo repeated,REPEATED,52,480
+44,write a test1,,52,494
+45,cat a,TEST1,52,500
+46,echo repeated,REPEATED,52,514
+47,write a test2,,52,528
+48,cat a,TEST2,52,534
+49,echo repeated,REPEATED,52,548
+50,write a test3,,52,562
+51,cat a,TEST3,52,568
+52,echo repeated,REPEATED,52,582
+53,write a test4,,52,596
+54,cat a,TEST4,52,602
+55,echo repeated,REPEATED,52,616
+56,write a test5,,52,630
+57,cat a,TEST5,52,636
+58,echo repeated,REPEATED,52,650
+59,write a test6,,52,664
+60,cat a,TEST6,52,670
+61,echo repeated,REPEATED,52,684
+62,write a test7,,52,698
+63,cat a,TEST7,52,704
+64,echo repeated,REPEATED,52,718
+65,write a test8,,52,732
+66,cat a,TEST8,52,738
+67,echo repeated,REPEATED,52,752
+68,write a test9,,52,766
+69,cat a,TEST9,52,772
+70,echo repeated,REPEATED,52,786
+71,write a test10,,52,801
+72,cat a,TEST10,52,807
+73,echo repeated,REPEATED,52,821
+74,write a test11,,52,836
+75,cat a,TEST11,52,842
+76,echo repeated,REPEATED,52,856
+77,write a test12,,52,871
+78,cat a,TEST12,52,877
+79,echo repeated,REPEATED,52,891
+80,write a test13,,52,906
+81,cat a,TEST13,52,912
+82,echo repeated,REPEATED,52,926
+83,write a test14,,52,941
+84,cat a,TEST14,52,947
+85,echo repeated,REPEATED,52,961
+86,write a test15,,52,976
+87,cat a,TEST15,52,982
+88,echo repeated,REPEATED,52,996
+89,write a test16,,52,1011
+90,cat a,TEST16,52,1017
+91,echo repeated,REPEATED,52,1031
+92,write a test17,,52,1046
+93,cat a,TEST17,52,1052
+94,echo repeated,REPEATED,52,1066
+95,write a test18,,52,1081
+96,cat a,TEST18,52,1087
+97,echo repeated,REPEATED,52,1101
+98,cat a,TEST18,52,1107
+99,cat log,"ALPHA
+BETA",52,1115
+100,cat a,TEST18,52,1121

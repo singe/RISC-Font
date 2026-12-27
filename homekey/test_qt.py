@@ -1,0 +1,86 @@
+"""Only text keystrokes after the initial placement. Inspect Qt's caret, text and pixels."""
+from support import *
+from PyQt5.QtGui import QTextOption
+from layout import *
+from cases import cases
+import csv,time
+w=editor(QFont.PreferFullHinting)
+w.setWordWrapMode(QTextOption.WrapAnywhere)
+w.resize(884,571)
+assert Path('Prompts.txt').read_text()==sheet
+w.setPlainText(sheet)
+c=w.textCursor();c.setPosition(1);w.setTextCursor(c)
+app.processEvents()
+abc={tuple(rows(c)):chr(c).upper() for c in range(126,31,-1)}
+def snap(i=0,path=None):
+    w.verticalScrollBar().setValue(i);app.processEvents()
+    im=w.viewport().grab().toImage()
+    if path:assert im.save('evidence/'+path+'.png')
+    def read(n):
+        block=w.document().firstBlock()
+        y=int(w.blockBoundingGeometry(block).translated(w.contentOffset()).top()+block.layout().lineAt(n).y())+5
+        assert 0<=y and y+24<im.height(),(i,n,y)
+        def cell(j):
+            return abc.get(tuple(sum((16>>k) for k in range(5) if im.pixelColor(6+j*24+4*k,y+4*r).red()<128) for r in range(7)),'?')
+        return ''.join(cell(j) for j in range(32)).rstrip()
+    return read
+def caret(n):
+    r=w.cursorRect()
+    assert (r.x(),r.y())==(52+24*n,4),(n,r)
+    return r.x()
+caret(0)
+history=[]
+body=''
+def feed(cmd,out,paste=False):
+    global body
+    if paste:
+        w.insertPlainText(cmd+';');app.processEvents()
+    else:
+        for i,key in enumerate(cmd+';'):
+            QTest.keyClicks(w,key);app.processEvents()
+            caret(i+1 if key!=';' else 0)
+    body+=cmd+';'
+    assert w.toPlainText()==PREFIX+body+STOP+markers
+    assert w.textCursor().position()==len(body)+1
+    assert w.document().firstBlock().layout().lineCount()==H+1
+    history[:0]=[('$ '+cmd.upper()).rstrip(),*out.splitlines()]
+    r=snap()
+    got=[r(j+1) for j in range(min(len(history),8))]
+    assert r(0)=='$' and got==history[:8],(cmd,r(0),got,history[:8])
+    return caret(0)
+if sys.argv[-1]=='continuous':
+    # Never move the cursor or change the viewport between commands.
+    w.setCursorWidth(2);app.setCursorFlashTime(0);w.setFocus()
+    text='echo one > f;echo two >> f;echo three >> f;echo four >> f;cat f;'
+    for k in text:
+        QTest.keyClicks(w,k);app.processEvents()
+        if k==';':caret(0)
+    QTest.keyClicks(w,'echo nexz');QTest.keyClick(w,Qt.Key_Backspace)
+    QTest.keyClicks(w,'t');app.processEvents();caret(9)
+    assert w.toPlainText()==PREFIX+text+'echo next'+STOP+markers
+    snap(0,'draft')
+    QTest.keyClicks(w,';');app.processEvents();caret(0)
+    assert w.toPlainText()==PREFIX+text+'echo next;'+STOP+markers
+    r=snap(0,'ready')
+    assert [r(i) for i in range(1,8)]==['$ ECHO NEXT','NEXT','$ CAT F','ONE','TWO','THREE','FOUR']
+    print('PASS continuous typing, four-row output, draft correction and next prompt')
+elif len(sys.argv)==1:
+    for cmd,out in [('write a hello',''),('cat a','HELLO'),('write a world',''),('cat a','WORLD'),('echo one > f',''),('echo two >> f',''),('cat f','ONE\nTWO'),('run fib 8','0 1 1 2 3 5 8 13')]:
+        feed(cmd,out)
+    snap(0,'editor')
+    assert snap(4,'scrolled')(4)=='ONE'
+    # Type after scrolling without manually returning to the input line.
+    feed('cat a','WORLD')
+    print('PASS typing and scroll')
+else:
+    started=time.monotonic()
+    with open('evidence/keys.csv','w') as f:
+        log=csv.writer(f);log.writerow(['number','command','expected_output','verified_caret_x','source_position'])
+        for n,(cmd,out) in enumerate(cases,1):
+            x=feed(cmd,out,sys.argv[1]=='insert')
+            log.writerow([n,cmd,out,x,w.textCursor().position()]);f.flush()
+            if n%10==0:print(n,'elapsed',round(time.monotonic()-started,1),flush=True)
+    for i in range(0,len(history),10):
+        r=snap(i+1)
+        for j in range(i,min(i+10,len(history))):assert r(j+1)==history[j],(j,r(j+1),history[j])
+    print('PASS all',len(history),'transcript rows')
