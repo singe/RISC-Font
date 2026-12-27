@@ -1,5 +1,7 @@
 # RISC Font | Editor experiments
 
+**v1.17 BusyType** — [interactive shell and Unix checks](busytype/demo.html) · [commands, setup and test results](busytype/README.md).
+
 **v1.16 Instant Replay** — [interactive shell and latency chart](instant/demo.html) · [font, setup and measurements](instant/README.md).
 
 **v1.15 Fast Forward** — [interactive shell and timing comparison](fastforward/demo.html) · [font, import mode and benchmarks](fastforward/README.md).
