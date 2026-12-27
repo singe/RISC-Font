@@ -1,0 +1,590 @@
+{
+  "results": [
+    {
+      "cmd": "pump f | tally",
+      "n": 1524,
+      "sum": 113092,
+      "full": 23,
+      "empty": 24,
+      "slices": 7
+    },
+    {
+      "cmd": "pump f|lower",
+      "n": 1524,
+      "sum": 113092,
+      "full": 23,
+      "empty": 24,
+      "slices": 11
+    },
+    {
+      "cmd": "pump f|tally",
+      "n": 1524,
+      "sum": 113092,
+      "full": 23,
+      "empty": 24,
+      "slices": 7
+    },
+    {
+      "cmd": "pump f | tally",
+      "n": 0,
+      "sum": 0,
+      "full": 0,
+      "empty": 1,
+      "slices": 1
+    },
+    {
+      "cmd": "pump f|lower",
+      "n": 0,
+      "sum": 0,
+      "full": 0,
+      "empty": 1,
+      "slices": 1
+    },
+    {
+      "cmd": "pump f|tally",
+      "n": 0,
+      "sum": 0,
+      "full": 0,
+      "empty": 1,
+      "slices": 1
+    },
+    {
+      "cmd": "pump f | tally",
+      "n": 100,
+      "sum": 10000,
+      "full": 1,
+      "empty": 2,
+      "slices": 1
+    },
+    {
+      "cmd": "pump f|lower",
+      "n": 100,
+      "sum": 10000,
+      "full": 1,
+      "empty": 2,
+      "slices": 2
+    },
+    {
+      "cmd": "pump f|tally",
+      "n": 100,
+      "sum": 10000,
+      "full": 1,
+      "empty": 2,
+      "slices": 1
+    },
+    {
+      "cmd": "pump f | tally",
+      "n": 97,
+      "sum": 8536,
+      "full": 1,
+      "empty": 2,
+      "slices": 2
+    },
+    {
+      "cmd": "pump f|lower",
+      "n": 97,
+      "sum": 8536,
+      "full": 1,
+      "empty": 2,
+      "slices": 2
+    },
+    {
+      "cmd": "pump f|tally",
+      "n": 97,
+      "sum": 8536,
+      "full": 1,
+      "empty": 2,
+      "slices": 2
+    },
+    {
+      "cmd": "pump f | tally",
+      "n": 1,
+      "sum": 10,
+      "full": 0,
+      "empty": 1,
+      "slices": 1
+    },
+    {
+      "cmd": "pump f|lower",
+      "n": 1,
+      "sum": 10,
+      "full": 0,
+      "empty": 1,
+      "slices": 1
+    },
+    {
+      "cmd": "pump f|tally",
+      "n": 1,
+      "sum": 10,
+      "full": 0,
+      "empty": 1,
+      "slices": 1
+    },
+    {
+      "cmd": "pump f | tally",
+      "n": 36,
+      "sum": 2645,
+      "full": 0,
+      "empty": 1,
+      "slices": 1
+    },
+    {
+      "cmd": "pump f|lower",
+      "n": 36,
+      "sum": 2645,
+      "full": 0,
+      "empty": 1,
+      "slices": 1
+    },
+    {
+      "cmd": "pump f|tally",
+      "n": 36,
+      "sum": 2645,
+      "full": 0,
+      "empty": 1,
+      "slices": 1
+    },
+    {
+      "cmd": "pump f | tally",
+      "n": 37,
+      "sum": 2734,
+      "full": 0,
+      "empty": 1,
+      "slices": 1
+    },
+    {
+      "cmd": "pump f|lower",
+      "n": 37,
+      "sum": 2734,
+      "full": 0,
+      "empty": 1,
+      "slices": 1
+    },
+    {
+      "cmd": "pump f|tally",
+      "n": 37,
+      "sum": 2734,
+      "full": 0,
+      "empty": 1,
+      "slices": 1
+    },
+    {
+      "cmd": "pump f | tally",
+      "n": 38,
+      "sum": 2799,
+      "full": 0,
+      "empty": 1,
+      "slices": 1
+    },
+    {
+      "cmd": "pump f|lower",
+      "n": 38,
+      "sum": 2799,
+      "full": 0,
+      "empty": 1,
+      "slices": 1
+    },
+    {
+      "cmd": "pump f|tally",
+      "n": 38,
+      "sum": 2799,
+      "full": 0,
+      "empty": 1,
+      "slices": 1
+    },
+    {
+      "cmd": "pump f | tally",
+      "n": 63,
+      "sum": 4708,
+      "full": 0,
+      "empty": 1,
+      "slices": 1
+    },
+    {
+      "cmd": "pump f|lower",
+      "n": 63,
+      "sum": 4708,
+      "full": 0,
+      "empty": 1,
+      "slices": 1
+    },
+    {
+      "cmd": "pump f|tally",
+      "n": 63,
+      "sum": 4708,
+      "full": 0,
+      "empty": 1,
+      "slices": 1
+    },
+    {
+      "cmd": "pump f | tally",
+      "n": 64,
+      "sum": 4756,
+      "full": 0,
+      "empty": 1,
+      "slices": 1
+    },
+    {
+      "cmd": "pump f|lower",
+      "n": 64,
+      "sum": 4756,
+      "full": 0,
+      "empty": 1,
+      "slices": 1
+    },
+    {
+      "cmd": "pump f|tally",
+      "n": 64,
+      "sum": 4756,
+      "full": 0,
+      "empty": 1,
+      "slices": 1
+    },
+    {
+      "cmd": "pump f | tally",
+      "n": 65,
+      "sum": 4789,
+      "full": 1,
+      "empty": 2,
+      "slices": 1
+    },
+    {
+      "cmd": "pump f|lower",
+      "n": 65,
+      "sum": 4789,
+      "full": 1,
+      "empty": 2,
+      "slices": 1
+    },
+    {
+      "cmd": "pump f|tally",
+      "n": 65,
+      "sum": 4789,
+      "full": 1,
+      "empty": 2,
+      "slices": 1
+    },
+    {
+      "cmd": "pump f | tally",
+      "n": 96,
+      "sum": 7159,
+      "full": 1,
+      "empty": 2,
+      "slices": 1
+    },
+    {
+      "cmd": "pump f|lower",
+      "n": 96,
+      "sum": 7159,
+      "full": 1,
+      "empty": 2,
+      "slices": 2
+    },
+    {
+      "cmd": "pump f|tally",
+      "n": 96,
+      "sum": 7159,
+      "full": 1,
+      "empty": 2,
+      "slices": 1
+    },
+    {
+      "cmd": "pump f | tally",
+      "n": 97,
+      "sum": 7224,
+      "full": 1,
+      "empty": 2,
+      "slices": 2
+    },
+    {
+      "cmd": "pump f|lower",
+      "n": 97,
+      "sum": 7224,
+      "full": 1,
+      "empty": 2,
+      "slices": 2
+    },
+    {
+      "cmd": "pump f|tally",
+      "n": 97,
+      "sum": 7224,
+      "full": 1,
+      "empty": 2,
+      "slices": 1
+    },
+    {
+      "cmd": "pump f | tally",
+      "n": 98,
+      "sum": 7346,
+      "full": 1,
+      "empty": 2,
+      "slices": 2
+    },
+    {
+      "cmd": "pump f|lower",
+      "n": 98,
+      "sum": 7346,
+      "full": 1,
+      "empty": 2,
+      "slices": 2
+    },
+    {
+      "cmd": "pump f|tally",
+      "n": 98,
+      "sum": 7346,
+      "full": 1,
+      "empty": 2,
+      "slices": 2
+    },
+    {
+      "cmd": "pump f | tally",
+      "n": 127,
+      "sum": 9452,
+      "full": 1,
+      "empty": 2,
+      "slices": 2
+    },
+    {
+      "cmd": "pump f|lower",
+      "n": 127,
+      "sum": 9452,
+      "full": 1,
+      "empty": 2,
+      "slices": 2
+    },
+    {
+      "cmd": "pump f|tally",
+      "n": 127,
+      "sum": 9452,
+      "full": 1,
+      "empty": 2,
+      "slices": 2
+    },
+    {
+      "cmd": "pump f | tally",
+      "n": 128,
+      "sum": 9541,
+      "full": 1,
+      "empty": 2,
+      "slices": 2
+    },
+    {
+      "cmd": "pump f|lower",
+      "n": 128,
+      "sum": 9541,
+      "full": 1,
+      "empty": 2,
+      "slices": 2
+    },
+    {
+      "cmd": "pump f|tally",
+      "n": 128,
+      "sum": 9541,
+      "full": 1,
+      "empty": 2,
+      "slices": 2
+    },
+    {
+      "cmd": "pump f | tally",
+      "n": 129,
+      "sum": 9606,
+      "full": 2,
+      "empty": 3,
+      "slices": 2
+    },
+    {
+      "cmd": "pump f|lower",
+      "n": 129,
+      "sum": 9606,
+      "full": 2,
+      "empty": 3,
+      "slices": 2
+    },
+    {
+      "cmd": "pump f|tally",
+      "n": 129,
+      "sum": 9606,
+      "full": 2,
+      "empty": 3,
+      "slices": 2
+    },
+    {
+      "cmd": "pump f | tally",
+      "n": 193,
+      "sum": 14399,
+      "full": 3,
+      "empty": 4,
+      "slices": 2
+    },
+    {
+      "cmd": "pump f|lower",
+      "n": 193,
+      "sum": 14399,
+      "full": 3,
+      "empty": 4,
+      "slices": 2
+    },
+    {
+      "cmd": "pump f|tally",
+      "n": 193,
+      "sum": 14399,
+      "full": 3,
+      "empty": 4,
+      "slices": 2
+    },
+    {
+      "cmd": "pump f | tally",
+      "n": 257,
+      "sum": 19287,
+      "full": 4,
+      "empty": 5,
+      "slices": 2
+    },
+    {
+      "cmd": "pump f|lower",
+      "n": 257,
+      "sum": 19287,
+      "full": 4,
+      "empty": 5,
+      "slices": 3
+    },
+    {
+      "cmd": "pump f|tally",
+      "n": 257,
+      "sum": 19287,
+      "full": 4,
+      "empty": 5,
+      "slices": 2
+    }
+  ],
+  "checkpoints": [
+    {
+      "pc": 35396,
+      "sp": 18592,
+      "producer_sp": 18224,
+      "consumer_sp": 18528,
+      "full": 3,
+      "empty": 3
+    },
+    {
+      "pc": 35388,
+      "sp": 18592,
+      "producer_sp": 18224,
+      "consumer_sp": 18528,
+      "full": 7,
+      "empty": 7
+    },
+    {
+      "pc": 36992,
+      "sp": 18624,
+      "producer_sp": 18224,
+      "consumer_sp": 18528,
+      "full": 11,
+      "empty": 11
+    },
+    {
+      "pc": 36988,
+      "sp": 18624,
+      "producer_sp": 18224,
+      "consumer_sp": 18528,
+      "full": 15,
+      "empty": 15
+    },
+    {
+      "pc": 35512,
+      "sp": 18304,
+      "producer_sp": 18224,
+      "consumer_sp": 18528,
+      "full": 19,
+      "empty": 20
+    },
+    {
+      "pc": 35036,
+      "sp": 18432,
+      "producer_sp": 18224,
+      "consumer_sp": 18528,
+      "full": 23,
+      "empty": 24
+    },
+    {
+      "pc": 36792,
+      "sp": 18608,
+      "producer_sp": 18224,
+      "consumer_sp": 18512,
+      "full": 2,
+      "empty": 2
+    },
+    {
+      "pc": 6864,
+      "sp": 18592,
+      "producer_sp": 18224,
+      "consumer_sp": 18512,
+      "full": 4,
+      "empty": 4
+    },
+    {
+      "pc": 35532,
+      "sp": 18576,
+      "producer_sp": 18224,
+      "consumer_sp": 18512,
+      "full": 7,
+      "empty": 7
+    },
+    {
+      "pc": 36788,
+      "sp": 18608,
+      "producer_sp": 18224,
+      "consumer_sp": 18512,
+      "full": 9,
+      "empty": 9
+    },
+    {
+      "pc": 35332,
+      "sp": 18576,
+      "producer_sp": 18224,
+      "consumer_sp": 18512,
+      "full": 11,
+      "empty": 11
+    },
+    {
+      "pc": 36792,
+      "sp": 18608,
+      "producer_sp": 18224,
+      "consumer_sp": 18512,
+      "full": 14,
+      "empty": 14
+    },
+    {
+      "pc": 6856,
+      "sp": 18592,
+      "producer_sp": 18224,
+      "consumer_sp": 18512,
+      "full": 16,
+      "empty": 16
+    },
+    {
+      "pc": 34720,
+      "sp": 18224,
+      "producer_sp": 18224,
+      "consumer_sp": 18512,
+      "full": 19,
+      "empty": 19
+    },
+    {
+      "pc": 36788,
+      "sp": 18608,
+      "producer_sp": 18224,
+      "consumer_sp": 18512,
+      "full": 21,
+      "empty": 21
+    },
+    {
+      "pc": 6872,
+      "sp": 18592,
+      "producer_sp": 18224,
+      "consumer_sp": 18512,
+      "full": 23,
+      "empty": 23
+    }
+  ]
+}
