@@ -1,5 +1,7 @@
 # RISC Font | Editor experiments
 
+**v1.26 Common Ground** — [mixed pipeline demo](common/demo.html) · [stream adapters and tests](common/README.md).
+
 **v1.25 Room to Grow** — [interactive ROM capacity and shell demo](grow/demo.html) · [storage layout and verification](grow/README.md).
 
 **v1.24 Job Control** — [interactive pipeline builder](jobs/demo.html) · [guest stream interface and tests](jobs/README.md).
