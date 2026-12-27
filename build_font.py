@@ -73,6 +73,7 @@ def elf_text_size(path):
     s=sec[ns];names=b[s[4]:s[4]+s[5]]
     return next(s[5] for s in sec if names[s[0]:].split(b'\0',1)[0]==b'.text')
 parser=argparse.ArgumentParser()
+parser.add_argument('--contexts',action='store_true',help='v1.22 execute-only guest text above 0x7800')
 parser.add_argument('--room',action='store_true',help='extended file RAM and 48-row UART for v1.18')
 parser.add_argument('--compact',action='store_true',help='six-slot records and larger executable ROM for BusyType')
 parser.add_argument('--guest',default='rom.bin');parser.add_argument('--elf',default='shell.elf')
@@ -83,17 +84,26 @@ parser.add_argument('--no-cache',action='store_true',help='benchmark runtime dec
 parser.add_argument('--output')
 parser.add_argument('--editor', action='store_true', help='build standalone v1.4 editor font')
 args=parser.parse_args()
+if args.contexts:assert args.room
 if args.room:
     assert args.compact
     FILE_BASE,FILE_END,FILE_POINTS=0x9000,0xc000,14000
     UART_OUT,UART_SIZE,BULK_PTR=63872,1536,65408
+EXT_DATA_END=EXT_END
 if args.compact:
     STRIDE=6
     EXT_END=0x87c0
     EXT_MEM=39400
     EXT_DECODE=48500
+    if args.contexts:
+        # Resident filters and tasks only need decoded instructions. Keep
+        # the byte-addressable extension through the old app catalogue.
+        EXT_END=0x8e80
+        BITMAP,LUT,MAP,CACHE,EXT_DECODE=42500,43400,44200,44400,46000
+        assert CACHE+EXEC_MAX//4*STRIDE<=EXT_DECODE
     assert DECODE+ROM_END//4*STRIDE<=EXT_MEM
-    assert EXT_MEM+(EXT_END-EXT_BASE)//2<=BITMAP
+    EXT_DATA_END=0x7800 if args.contexts else EXT_END
+    assert EXT_MEM+(EXT_DATA_END-EXT_BASE)//2<=BITMAP
     assert EXT_DECODE+(EXT_END-EXT_BASE)//4*STRIDE<=SLOT_MAX
 if args.budget is None:args.budget=8192 if args.editor else 4096
 if not args.output:
@@ -163,7 +173,7 @@ def bitop(idx):
     wb()
 def shift_one():
     pass # retained FDEF number; direct shift below uses no per-bit loop
-POW2=46340
+POW2=MAP+40
 def shift(mode):
     e.ws(SHIFT,read(BL).mod(32));e.ws(VL,read(AL));e.ws(VH,read(AH))
     def run():
@@ -233,7 +243,7 @@ def loadop(n,signed=False):
     def memory():
         e.iff(read(ADR).lt(RAM_END-n+1),body,
               lambda:e.iff(regions,body,
-              lambda:e.iff(read(ADR).ge(EXT_BASE).and_(read(ADR).lt(EXT_END-n+1)),lambda:wordrom(EXT_MEM,EXT_BASE),stop)))
+              lambda:e.iff(read(ADR).ge(EXT_BASE).and_(read(ADR).lt(EXT_DATA_END-n+1)),lambda:wordrom(EXT_MEM,EXT_BASE),stop)))
     def external():
         # The command reader keeps zone 2 on persistent twilight points.
         def byte(i):return Expr(ex(FILE_POINTS+read(ADR)-FILE_BASE+i).code+[0x46])
@@ -515,7 +525,7 @@ def packed_words(data):
     data=data+b'\0'*(len(data)%2)
     return (int.from_bytes(data[i:i+2],'little') for i in range(0,len(data),2))
 init_bulk(MEM,GUEST[:ROM_END])
-if len(GUEST)>EXT_BASE:init_bulk(EXT_MEM,packed_words(GUEST[EXT_BASE:]))
+if len(GUEST)>EXT_BASE:init_bulk(EXT_MEM,packed_words(GUEST[EXT_BASE:EXT_DATA_END]))
 def init_decode(base,lo,hi):
     recs=[]
     for addr in range(lo,hi,4):
