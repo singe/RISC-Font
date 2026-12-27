@@ -1,0 +1,402 @@
+[
+ [
+  "ls",
+  ""
+ ],
+ [
+  "echo hello",
+  "HELLO"
+ ],
+ [
+  "write a hello",
+  ""
+ ],
+ [
+  "cat a",
+  "HELLO"
+ ],
+ [
+  "write a world",
+  ""
+ ],
+ [
+  "cat a",
+  "WORLD"
+ ],
+ [
+  "ls",
+  "A"
+ ],
+ [
+  "run fib 8",
+  "0 1 1 2 3 5 8 13"
+ ],
+ [
+  "echo hello | grep ell",
+  "HELLO"
+ ],
+ [
+  "echo Abc | grep abc",
+  ""
+ ],
+ [
+  "echo one two | wc",
+  "1 2 8"
+ ],
+ [
+  "echo alpha > log",
+  ""
+ ],
+ [
+  "echo beta >> log",
+  ""
+ ],
+ [
+  "cat log",
+  "ALPHA\nBETA"
+ ],
+ [
+  "cat log | grep beta",
+  "BETA"
+ ],
+ [
+  "set x lovely",
+  ""
+ ],
+ [
+  "echo $x",
+  "LOVELY"
+ ],
+ [
+  "get x",
+  "LOVELY"
+ ],
+ [
+  "false",
+  ""
+ ],
+ [
+  "status",
+  "1"
+ ],
+ [
+  "true",
+  ""
+ ],
+ [
+  "status",
+  "0"
+ ],
+ [
+  "run calc 7+3",
+  "10"
+ ],
+ [
+  "run fib 8 | wc",
+  "1 8 17"
+ ],
+ [
+  "run cp a b",
+  ""
+ ],
+ [
+  "cat b",
+  "WORLD"
+ ],
+ [
+  "rm b",
+  ""
+ ],
+ [
+  "ls",
+  "A LOG"
+ ],
+ [
+  "write sc echo scripted",
+  ""
+ ],
+ [
+  "source sc",
+  "SCRIPTED"
+ ],
+ [
+  "load args",
+  "LOADED"
+ ],
+ [
+  "args some text",
+  "4:SOME\n4:TEXT"
+ ],
+ [
+  "load rwc",
+  "LOADED"
+ ],
+ [
+  "rwc < a",
+  "0 1 5"
+ ],
+ [
+  "unload args",
+  "UNLOADED"
+ ],
+ [
+  "load hello",
+  "LOADED"
+ ],
+ [
+  "hello",
+  "HELLO"
+ ],
+ [
+  "echo 0123456789012345678901234",
+  "0123456789012345678901234"
+ ],
+ [
+  "echo !!",
+  "!!"
+ ],
+ [
+  "cat log",
+  "ALPHA\nBETA"
+ ],
+ [
+  "write a test0",
+  ""
+ ],
+ [
+  "cat a",
+  "TEST0"
+ ],
+ [
+  "echo repeated",
+  "REPEATED"
+ ],
+ [
+  "write a test1",
+  ""
+ ],
+ [
+  "cat a",
+  "TEST1"
+ ],
+ [
+  "echo repeated",
+  "REPEATED"
+ ],
+ [
+  "write a test2",
+  ""
+ ],
+ [
+  "cat a",
+  "TEST2"
+ ],
+ [
+  "echo repeated",
+  "REPEATED"
+ ],
+ [
+  "write a test3",
+  ""
+ ],
+ [
+  "cat a",
+  "TEST3"
+ ],
+ [
+  "echo repeated",
+  "REPEATED"
+ ],
+ [
+  "write a test4",
+  ""
+ ],
+ [
+  "cat a",
+  "TEST4"
+ ],
+ [
+  "echo repeated",
+  "REPEATED"
+ ],
+ [
+  "write a test5",
+  ""
+ ],
+ [
+  "cat a",
+  "TEST5"
+ ],
+ [
+  "echo repeated",
+  "REPEATED"
+ ],
+ [
+  "write a test6",
+  ""
+ ],
+ [
+  "cat a",
+  "TEST6"
+ ],
+ [
+  "echo repeated",
+  "REPEATED"
+ ],
+ [
+  "write a test7",
+  ""
+ ],
+ [
+  "cat a",
+  "TEST7"
+ ],
+ [
+  "echo repeated",
+  "REPEATED"
+ ],
+ [
+  "write a test8",
+  ""
+ ],
+ [
+  "cat a",
+  "TEST8"
+ ],
+ [
+  "echo repeated",
+  "REPEATED"
+ ],
+ [
+  "write a test9",
+  ""
+ ],
+ [
+  "cat a",
+  "TEST9"
+ ],
+ [
+  "echo repeated",
+  "REPEATED"
+ ],
+ [
+  "write a test10",
+  ""
+ ],
+ [
+  "cat a",
+  "TEST10"
+ ],
+ [
+  "echo repeated",
+  "REPEATED"
+ ],
+ [
+  "write a test11",
+  ""
+ ],
+ [
+  "cat a",
+  "TEST11"
+ ],
+ [
+  "echo repeated",
+  "REPEATED"
+ ],
+ [
+  "write a test12",
+  ""
+ ],
+ [
+  "cat a",
+  "TEST12"
+ ],
+ [
+  "echo repeated",
+  "REPEATED"
+ ],
+ [
+  "write a test13",
+  ""
+ ],
+ [
+  "cat a",
+  "TEST13"
+ ],
+ [
+  "echo repeated",
+  "REPEATED"
+ ],
+ [
+  "write a test14",
+  ""
+ ],
+ [
+  "cat a",
+  "TEST14"
+ ],
+ [
+  "echo repeated",
+  "REPEATED"
+ ],
+ [
+  "write a test15",
+  ""
+ ],
+ [
+  "cat a",
+  "TEST15"
+ ],
+ [
+  "echo repeated",
+  "REPEATED"
+ ],
+ [
+  "write a test16",
+  ""
+ ],
+ [
+  "cat a",
+  "TEST16"
+ ],
+ [
+  "echo repeated",
+  "REPEATED"
+ ],
+ [
+  "write a test17",
+  ""
+ ],
+ [
+  "cat a",
+  "TEST17"
+ ],
+ [
+  "echo repeated",
+  "REPEATED"
+ ],
+ [
+  "write a test18",
+  ""
+ ],
+ [
+  "cat a",
+  "TEST18"
+ ],
+ [
+  "echo repeated",
+  "REPEATED"
+ ],
+ [
+  "cat a",
+  "TEST18"
+ ],
+ [
+  "cat log",
+  "ALPHA\nBETA"
+ ],
+ [
+  "cat a",
+  "TEST18"
+ ]
+]
