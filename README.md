@@ -1,5 +1,7 @@
 # RISC Font | Editor experiments
 
+**v1.14 Home Key** — [continuous input demo](homekey/demo.html) · [keyboard tests and setup](homekey/README.md).
+
 **v1.13 Carbon Copy** — [automatic output rows](carboncopy/demo.html) · [native editor setup, glyph trace and controls](carboncopy/README.md).
 
 **v1.12 Fine Print** — [compact editor and scroll test](fineprint/demo.html) · [font, prompt sheet and results](fineprint/README.md).
