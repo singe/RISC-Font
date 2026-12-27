@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+case "$1" in
+baseline*) TEST_FAMILY='RISC Font Job Control' ../jobs/with-font /usr/bin/python3 test_qt.py "$1";;
+grow100) ./with-font /usr/bin/python3 test_qt.py "$1";;
+*) exit 1;;
+esac

@@ -1,0 +1,29 @@
+{
+  "stats": {
+    "rom_bytes": 49152,
+    "executable_bytes": 33708,
+    "addresses": 8704,
+    "instructions": 8427,
+    "distinct": 3045,
+    "index_cells": 8704,
+    "record_cells": 18276,
+    "used_cells": 26980,
+    "available_cells": 33264,
+    "additional_unique_bytes": 0,
+    "address_headroom": 0,
+    "trap": 32704
+  },
+  "extra_bytes": 12680,
+  "rendered": [
+    "$ status",
+    "0",
+    "$ cat f",
+    "Abc XYz",
+    "$ pump f | upper | tally",
+    "8 507",
+    "$ upper f",
+    "ABC XYZ",
+    "$ echo Abc XYz > f"
+  ],
+  "rejected_unique_bytes": 5408
+}

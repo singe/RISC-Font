@@ -1,0 +1,67 @@
+PASS 100 commands and 173 rows, replay and scrollback
+PASS 100 commands and 484 rows, replay and scrollback
+PASS incomplete input, retry and conflict
+PASS 20 commands and 36 rows, replay and scrollback
+PASS 4 commands and 8 rows, replay and scrollback
+PASS 24 commands and 48 rows, replay and scrollback
+PASS 100 commands and 234 rows, replay and scrollback
+PASS 1524 ['1524 158276']
+PASS stack snapshots 12
+PASS 0 ['0 0']
+PASS 100 ['100 10000']
+PASS 97 ['97 11640']
+PASS 1 ['1 10']
+PASS 31 ['31 2778']
+PASS 32 ['32 2826']
+PASS 33 ['33 2859']
+PASS 63 ['63 5604']
+PASS 64 ['64 5652']
+PASS 65 ['65 5685']
+PASS 95 ['95 8382']
+PASS 96 ['96 8503']
+PASS 127 ['127 11212']
+PASS 128 ['128 11333']
+PASS 129 ['129 11430']
+PASS 191 ['191 16988']
+PASS 192 ['192 17021']
+PASS 193 ['193 17119']
+PASS 255 ['255 22684']
+PASS 256 ['256 22781']
+PASS 257 ['257 22903']
+PASS 1524 113092
+PASS snapshots on both stacks 16
+PASS 0 0
+PASS 100 10000
+PASS 97 8536
+PASS 1 10
+PASS 36 2645
+PASS 37 2734
+PASS 38 2799
+PASS 63 4708
+PASS 64 4756
+PASS 65 4789
+PASS 96 7159
+PASS 97 7224
+PASS 98 7346
+PASS 127 9452
+PASS 128 9541
+PASS 129 9606
+PASS 193 14399
+PASS 257 19287
+PASS continuous typing, four-row output, draft correction and next prompt
+PASS 44 Linux comparisons, outputs and statuses, 234 rows
+PASS typing and scroll
+PASS exact filename case, append and independent deletion
+PASS native one-shot import, 100 commands and 173 rows
+PASS all 176 rows after 484 lines, including clipped tile boundaries
+PASS 176 distinct rows, full-window typing median (ms) 7.2507505000000005
+PASS 14 commands, 78 rows, replay
+PASS 19 commands, 163 rows, replay
+PASS 18 commands, 28 rows, replay
+PASS source and result bytes before and after replay
+PASS 16 GNU comparisons, redirection, fallback, replay
+PASS 22 GNU output and drain comparisons with replay
+PASS rejected 5408
+PASS unique 5404 41876 ['$ status', '0', '$ cat f', 'Abc XYz', '$ pump f | upper | tally', '8 507', '$ upper f', 'ABC XYZ', '$ echo Abc XYz > f']
+PASS shared 12680 49152 ['$ status', '0', '$ cat f', 'Abc XYz', '$ pump f | upper | tally', '8 507', '$ upper f', 'ABC XYZ', '$ echo Abc XYz > f']
+PASS identical ROM and manifest 64d0026b074b3deacafa3a482c8cdbec6b7ffa0934c15e8005924d56868aeee8
