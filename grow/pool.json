@@ -1,0 +1,14 @@
+{
+  "rom_bytes": 36472,
+  "executable_bytes": 21028,
+  "addresses": 5534,
+  "instructions": 5257,
+  "distinct": 3044,
+  "index_cells": 5534,
+  "record_cells": 18270,
+  "used_cells": 23804,
+  "available_cells": 33264,
+  "additional_unique_bytes": 5404,
+  "address_headroom": 12680,
+  "trap": 29534
+}

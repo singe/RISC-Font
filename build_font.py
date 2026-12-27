@@ -73,6 +73,7 @@ def elf_text_size(path):
     s=sec[ns];names=b[s[4]:s[4]+s[5]]
     return next(s[5] for s in sec if names[s[0]:].split(b'\0',1)[0]==b'.text')
 parser=argparse.ArgumentParser()
+parser.add_argument('--pool-report',type=Path,help='v1.25 share decoded ROM records and write storage statistics')
 parser.add_argument('--contexts',action='store_true',help='v1.22 execute-only guest text above 0x7800')
 parser.add_argument('--room',action='store_true',help='extended file RAM and 48-row UART for v1.18')
 parser.add_argument('--compact',action='store_true',help='six-slot records and larger executable ROM for BusyType')
@@ -84,6 +85,7 @@ parser.add_argument('--no-cache',action='store_true',help='benchmark runtime dec
 parser.add_argument('--output')
 parser.add_argument('--editor', action='store_true', help='build standalone v1.4 editor font')
 args=parser.parse_args()
+if args.pool_report:assert args.contexts
 if args.contexts:assert args.room
 if args.room:
     assert args.compact
@@ -98,18 +100,23 @@ if args.compact:
     if args.contexts:
         # Resident filters and tasks only need decoded instructions. Keep
         # the byte-addressable extension through the old app catalogue.
-        EXT_END=0x8e80
+        EXT_END=0xc000 if args.pool_report else 0x8e80
         BITMAP,LUT,MAP,CACHE,EXT_DECODE=42500,43400,44200,44400,46000
         assert CACHE+EXEC_MAX//4*STRIDE<=EXT_DECODE
     assert DECODE+ROM_END//4*STRIDE<=EXT_MEM
     EXT_DATA_END=0x7800 if args.contexts else EXT_END
     assert EXT_MEM+(EXT_DATA_END-EXT_BASE)//2<=BITMAP
-    assert EXT_DECODE+(EXT_END-EXT_BASE)//4*STRIDE<=SLOT_MAX
+    if not args.pool_report:assert EXT_DECODE+(EXT_END-EXT_BASE)//4*STRIDE<=SLOT_MAX
 if args.budget is None:args.budget=8192 if args.editor else 4096
 if not args.output:
     args.output = 'editor/RISC-Font-v1.4.ttf' if args.editor else 'RISC-Font-v10.ttf'
 GUEST=Path(args.guest).read_bytes(); BUDGET=args.budget
 assert 0<len(GUEST)<=EXT_END and (len(GUEST)<ROM_END or len(GUEST)>EXT_BASE) and 1<=BUDGET<=8192
+if args.pool_report:
+    from grow.rom_pool import pack
+    assert len(GUEST)%4==0 and len(GUEST)>=EXT_DATA_END
+    ceiling=EXT_END
+    EXT_END=len(GUEST)
 manifest=args.manifest
 if manifest is None and args.guest=='rom.bin' and args.text_size is None:manifest=Path('rom-manifest.json')
 if manifest:
@@ -389,7 +396,12 @@ def dyn_decode():
 def execute():
     e.ws(NEXT,read(PC)+4);e.call(read(OPID));e.ws(PC,read(NEXT))
 def step():
-    def rom():e.ws(PTR,DECODE+record(read(PC)))
+    def fetch_rom(base,offset):
+        if args.pool_report:
+            # PCs are aligned. TrueType MUL scales by 1/64, so 16 gives PC/4.
+            e.ws(PTR,read(base+offset.bin(16,"MUL")))
+        else:e.ws(PTR,base+record(offset))
+    def rom():fetch_rom(DECODE,read(PC))
     def ram():
         def fetch():
             def decode_cached():
@@ -414,7 +426,7 @@ def step():
     def aligned():
         e.iff(read(PC).lt(ROM_END),rom,lambda:e.iff(read(PC).lt(EXEC_BASE+EXEC_MAX),ram,
               lambda:e.iff(read(PC).ge(EXT_BASE).and_(read(PC).lt(EXT_END)),
-              lambda:e.ws(PTR,EXT_DECODE+record(read(PC)-EXT_BASE)),stop)))
+              lambda:fetch_rom(DECODE+ROM_END//4 if args.pool_report else EXT_DECODE,read(PC)-EXT_BASE),stop)))
         def decoded():
             # Only the generator and the fixed TT decoder can populate these
             # storage records: zero is the sole non-executable sentinel.
@@ -536,8 +548,13 @@ def init_decode(base,lo,hi):
             else:recs.extend((op,rd,r1,32+r1,slot+6 if mode else r2,slot+7 if mode else 32+r2,il,ih))
         else:recs.extend((0,)*STRIDE)
     init_bulk(base,recs)
-init_decode(DECODE,0,ROM_END)
-if len(GUEST)>EXT_BASE:init_decode(EXT_DECODE,EXT_BASE,EXT_END)
+if args.pool_report:
+    blocks,stats=pack(decoded,EXT_END,DECODE,EXT_MEM,EXT_DECODE,SLOT_MAX,ROM_END,EXT_BASE,ceiling)
+    for start,values in blocks:init_bulk(start,values)
+    args.pool_report.write_text(json.dumps(stats,indent=2)+'\n')
+else:
+    init_decode(DECODE,0,ROM_END)
+    if len(GUEST)>EXT_BASE:init_decode(EXT_DECODE,EXT_BASE,EXT_END)
 # Custom test ROMs have no extension; fresh FreeType storage is zero.
 init_bulk(BITMAP,(x for c in range(128) for x in rows(c)))
 for j,fn in enumerate([lambda a,b:a&b,lambda a,b:a^b,lambda a,b:a|b]):
