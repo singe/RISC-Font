@@ -1,0 +1,722 @@
+[
+  {
+    "command": "pump f | pump > g",
+    "output": "hEllo\nTwo\n",
+    "status": 0
+  },
+  {
+    "command": "pump f | lower > g",
+    "output": "hello\ntwo\n",
+    "status": 0
+  },
+  {
+    "command": "pump f | upper > g",
+    "output": "HELLO\nTWO\n",
+    "status": 0
+  },
+  {
+    "command": "pump f | tally > g",
+    "output": "10 834\n",
+    "status": 0
+  },
+  {
+    "command": "pump f | cat > g",
+    "output": "hEllo\nTwo\n",
+    "status": 0
+  },
+  {
+    "command": "pump f | grep h > g",
+    "output": "hEllo\n",
+    "status": 0
+  },
+  {
+    "command": "pump f | wc > g",
+    "output": "2 2 10\n",
+    "status": 0
+  },
+  {
+    "command": "pump f | rev > g",
+    "output": "ollEh\nowT\n",
+    "status": 0
+  },
+  {
+    "command": "pump f | tac > g",
+    "output": "Two\nhEllo\n",
+    "status": 0
+  },
+  {
+    "command": "pump f | tr h z > g",
+    "output": "zEllo\nTwo\n",
+    "status": 0
+  },
+  {
+    "command": "pump f | head -n 1 > g",
+    "output": "hEllo\n",
+    "status": 0
+  },
+  {
+    "command": "pump f | tail -n 1 > g",
+    "output": "Two\n",
+    "status": 0
+  },
+  {
+    "command": "lower f | pump > g",
+    "output": "hello\ntwo\n",
+    "status": 0
+  },
+  {
+    "command": "lower f | lower > g",
+    "output": "hello\ntwo\n",
+    "status": 0
+  },
+  {
+    "command": "lower f | upper > g",
+    "output": "HELLO\nTWO\n",
+    "status": 0
+  },
+  {
+    "command": "lower f | tally > g",
+    "output": "10 898\n",
+    "status": 0
+  },
+  {
+    "command": "lower f | cat > g",
+    "output": "hello\ntwo\n",
+    "status": 0
+  },
+  {
+    "command": "lower f | grep h > g",
+    "output": "hello\n",
+    "status": 0
+  },
+  {
+    "command": "lower f | wc > g",
+    "output": "2 2 10\n",
+    "status": 0
+  },
+  {
+    "command": "lower f | rev > g",
+    "output": "olleh\nowt\n",
+    "status": 0
+  },
+  {
+    "command": "lower f | tac > g",
+    "output": "two\nhello\n",
+    "status": 0
+  },
+  {
+    "command": "lower f | tr h z > g",
+    "output": "zello\ntwo\n",
+    "status": 0
+  },
+  {
+    "command": "lower f | head -n 1 > g",
+    "output": "hello\n",
+    "status": 0
+  },
+  {
+    "command": "lower f | tail -n 1 > g",
+    "output": "two\n",
+    "status": 0
+  },
+  {
+    "command": "upper f | pump > g",
+    "output": "HELLO\nTWO\n",
+    "status": 0
+  },
+  {
+    "command": "upper f | lower > g",
+    "output": "hello\ntwo\n",
+    "status": 0
+  },
+  {
+    "command": "upper f | upper > g",
+    "output": "HELLO\nTWO\n",
+    "status": 0
+  },
+  {
+    "command": "upper f | tally > g",
+    "output": "10 642\n",
+    "status": 0
+  },
+  {
+    "command": "upper f | cat > g",
+    "output": "HELLO\nTWO\n",
+    "status": 0
+  },
+  {
+    "command": "upper f | grep h > g",
+    "output": "",
+    "status": 1
+  },
+  {
+    "command": "upper f | wc > g",
+    "output": "2 2 10\n",
+    "status": 0
+  },
+  {
+    "command": "upper f | rev > g",
+    "output": "OLLEH\nOWT\n",
+    "status": 0
+  },
+  {
+    "command": "upper f | tac > g",
+    "output": "TWO\nHELLO\n",
+    "status": 0
+  },
+  {
+    "command": "upper f | tr h z > g",
+    "output": "HELLO\nTWO\n",
+    "status": 0
+  },
+  {
+    "command": "upper f | head -n 1 > g",
+    "output": "HELLO\n",
+    "status": 0
+  },
+  {
+    "command": "upper f | tail -n 1 > g",
+    "output": "TWO\n",
+    "status": 0
+  },
+  {
+    "command": "tally f | pump > g",
+    "output": "10 834\n",
+    "status": 0
+  },
+  {
+    "command": "tally f | lower > g",
+    "output": "10 834\n",
+    "status": 0
+  },
+  {
+    "command": "tally f | upper > g",
+    "output": "10 834\n",
+    "status": 0
+  },
+  {
+    "command": "tally f | tally > g",
+    "output": "7 298\n",
+    "status": 0
+  },
+  {
+    "command": "tally f | cat > g",
+    "output": "10 834\n",
+    "status": 0
+  },
+  {
+    "command": "tally f | grep h > g",
+    "output": "",
+    "status": 1
+  },
+  {
+    "command": "tally f | wc > g",
+    "output": "1 2 7\n",
+    "status": 0
+  },
+  {
+    "command": "tally f | rev > g",
+    "output": "438 01\n",
+    "status": 0
+  },
+  {
+    "command": "tally f | tac > g",
+    "output": "10 834\n",
+    "status": 0
+  },
+  {
+    "command": "tally f | tr h z > g",
+    "output": "10 834\n",
+    "status": 0
+  },
+  {
+    "command": "tally f | head -n 1 > g",
+    "output": "10 834\n",
+    "status": 0
+  },
+  {
+    "command": "tally f | tail -n 1 > g",
+    "output": "10 834\n",
+    "status": 0
+  },
+  {
+    "command": "cat f | pump > g",
+    "output": "hEllo\nTwo\n",
+    "status": 0
+  },
+  {
+    "command": "cat f | lower > g",
+    "output": "hello\ntwo\n",
+    "status": 0
+  },
+  {
+    "command": "cat f | upper > g",
+    "output": "HELLO\nTWO\n",
+    "status": 0
+  },
+  {
+    "command": "cat f | tally > g",
+    "output": "10 834\n",
+    "status": 0
+  },
+  {
+    "command": "cat f | cat > g",
+    "output": "hEllo\nTwo\n",
+    "status": 0
+  },
+  {
+    "command": "cat f | grep h > g",
+    "output": "hEllo\n",
+    "status": 0
+  },
+  {
+    "command": "cat f | wc > g",
+    "output": "2 2 10\n",
+    "status": 0
+  },
+  {
+    "command": "cat f | rev > g",
+    "output": "ollEh\nowT\n",
+    "status": 0
+  },
+  {
+    "command": "cat f | tac > g",
+    "output": "Two\nhEllo\n",
+    "status": 0
+  },
+  {
+    "command": "cat f | tr h z > g",
+    "output": "zEllo\nTwo\n",
+    "status": 0
+  },
+  {
+    "command": "cat f | head -n 1 > g",
+    "output": "hEllo\n",
+    "status": 0
+  },
+  {
+    "command": "cat f | tail -n 1 > g",
+    "output": "Two\n",
+    "status": 0
+  },
+  {
+    "command": "grep h f | pump > g",
+    "output": "hEllo\n",
+    "status": 0
+  },
+  {
+    "command": "grep h f | lower > g",
+    "output": "hello\n",
+    "status": 0
+  },
+  {
+    "command": "grep h f | upper > g",
+    "output": "HELLO\n",
+    "status": 0
+  },
+  {
+    "command": "grep h f | tally > g",
+    "output": "6 510\n",
+    "status": 0
+  },
+  {
+    "command": "grep h f | cat > g",
+    "output": "hEllo\n",
+    "status": 0
+  },
+  {
+    "command": "grep h f | grep h > g",
+    "output": "hEllo\n",
+    "status": 0
+  },
+  {
+    "command": "grep h f | wc > g",
+    "output": "1 1 6\n",
+    "status": 0
+  },
+  {
+    "command": "grep h f | rev > g",
+    "output": "ollEh\n",
+    "status": 0
+  },
+  {
+    "command": "grep h f | tac > g",
+    "output": "hEllo\n",
+    "status": 0
+  },
+  {
+    "command": "grep h f | tr h z > g",
+    "output": "zEllo\n",
+    "status": 0
+  },
+  {
+    "command": "grep h f | head -n 1 > g",
+    "output": "hEllo\n",
+    "status": 0
+  },
+  {
+    "command": "grep h f | tail -n 1 > g",
+    "output": "hEllo\n",
+    "status": 0
+  },
+  {
+    "command": "wc f | pump > g",
+    "output": "2 2 10\n",
+    "status": 0
+  },
+  {
+    "command": "wc f | lower > g",
+    "output": "2 2 10\n",
+    "status": 0
+  },
+  {
+    "command": "wc f | upper > g",
+    "output": "2 2 10\n",
+    "status": 0
+  },
+  {
+    "command": "wc f | tally > g",
+    "output": "7 271\n",
+    "status": 0
+  },
+  {
+    "command": "wc f | cat > g",
+    "output": "2 2 10\n",
+    "status": 0
+  },
+  {
+    "command": "wc f | grep h > g",
+    "output": "",
+    "status": 1
+  },
+  {
+    "command": "wc f | wc > g",
+    "output": "1 3 7\n",
+    "status": 0
+  },
+  {
+    "command": "wc f | rev > g",
+    "output": "01 2 2\n",
+    "status": 0
+  },
+  {
+    "command": "wc f | tac > g",
+    "output": "2 2 10\n",
+    "status": 0
+  },
+  {
+    "command": "wc f | tr h z > g",
+    "output": "2 2 10\n",
+    "status": 0
+  },
+  {
+    "command": "wc f | head -n 1 > g",
+    "output": "2 2 10\n",
+    "status": 0
+  },
+  {
+    "command": "wc f | tail -n 1 > g",
+    "output": "2 2 10\n",
+    "status": 0
+  },
+  {
+    "command": "rev f | pump > g",
+    "output": "ollEh\nowT\n",
+    "status": 0
+  },
+  {
+    "command": "rev f | lower > g",
+    "output": "olleh\nowt\n",
+    "status": 0
+  },
+  {
+    "command": "rev f | upper > g",
+    "output": "OLLEH\nOWT\n",
+    "status": 0
+  },
+  {
+    "command": "rev f | tally > g",
+    "output": "10 834\n",
+    "status": 0
+  },
+  {
+    "command": "rev f | cat > g",
+    "output": "ollEh\nowT\n",
+    "status": 0
+  },
+  {
+    "command": "rev f | grep h > g",
+    "output": "ollEh\n",
+    "status": 0
+  },
+  {
+    "command": "rev f | wc > g",
+    "output": "2 2 10\n",
+    "status": 0
+  },
+  {
+    "command": "rev f | rev > g",
+    "output": "hEllo\nTwo\n",
+    "status": 0
+  },
+  {
+    "command": "rev f | tac > g",
+    "output": "owT\nollEh\n",
+    "status": 0
+  },
+  {
+    "command": "rev f | tr h z > g",
+    "output": "ollEz\nowT\n",
+    "status": 0
+  },
+  {
+    "command": "rev f | head -n 1 > g",
+    "output": "ollEh\n",
+    "status": 0
+  },
+  {
+    "command": "rev f | tail -n 1 > g",
+    "output": "owT\n",
+    "status": 0
+  },
+  {
+    "command": "tac f | pump > g",
+    "output": "Two\nhEllo\n",
+    "status": 0
+  },
+  {
+    "command": "tac f | lower > g",
+    "output": "two\nhello\n",
+    "status": 0
+  },
+  {
+    "command": "tac f | upper > g",
+    "output": "TWO\nHELLO\n",
+    "status": 0
+  },
+  {
+    "command": "tac f | tally > g",
+    "output": "10 834\n",
+    "status": 0
+  },
+  {
+    "command": "tac f | cat > g",
+    "output": "Two\nhEllo\n",
+    "status": 0
+  },
+  {
+    "command": "tac f | grep h > g",
+    "output": "hEllo\n",
+    "status": 0
+  },
+  {
+    "command": "tac f | wc > g",
+    "output": "2 2 10\n",
+    "status": 0
+  },
+  {
+    "command": "tac f | rev > g",
+    "output": "owT\nollEh\n",
+    "status": 0
+  },
+  {
+    "command": "tac f | tac > g",
+    "output": "hEllo\nTwo\n",
+    "status": 0
+  },
+  {
+    "command": "tac f | tr h z > g",
+    "output": "Two\nzEllo\n",
+    "status": 0
+  },
+  {
+    "command": "tac f | head -n 1 > g",
+    "output": "Two\n",
+    "status": 0
+  },
+  {
+    "command": "tac f | tail -n 1 > g",
+    "output": "hEllo\n",
+    "status": 0
+  },
+  {
+    "command": "tr h z f | pump > g",
+    "output": "zEllo\nTwo\n",
+    "status": 0
+  },
+  {
+    "command": "tr h z f | lower > g",
+    "output": "zello\ntwo\n",
+    "status": 0
+  },
+  {
+    "command": "tr h z f | upper > g",
+    "output": "ZELLO\nTWO\n",
+    "status": 0
+  },
+  {
+    "command": "tr h z f | tally > g",
+    "output": "10 852\n",
+    "status": 0
+  },
+  {
+    "command": "tr h z f | cat > g",
+    "output": "zEllo\nTwo\n",
+    "status": 0
+  },
+  {
+    "command": "tr h z f | grep h > g",
+    "output": "",
+    "status": 1
+  },
+  {
+    "command": "tr h z f | wc > g",
+    "output": "2 2 10\n",
+    "status": 0
+  },
+  {
+    "command": "tr h z f | rev > g",
+    "output": "ollEz\nowT\n",
+    "status": 0
+  },
+  {
+    "command": "tr h z f | tac > g",
+    "output": "Two\nzEllo\n",
+    "status": 0
+  },
+  {
+    "command": "tr h z f | tr h z > g",
+    "output": "zEllo\nTwo\n",
+    "status": 0
+  },
+  {
+    "command": "tr h z f | head -n 1 > g",
+    "output": "zEllo\n",
+    "status": 0
+  },
+  {
+    "command": "tr h z f | tail -n 1 > g",
+    "output": "Two\n",
+    "status": 0
+  },
+  {
+    "command": "head -n 1 f | pump > g",
+    "output": "hEllo\n",
+    "status": 0
+  },
+  {
+    "command": "head -n 1 f | lower > g",
+    "output": "hello\n",
+    "status": 0
+  },
+  {
+    "command": "head -n 1 f | upper > g",
+    "output": "HELLO\n",
+    "status": 0
+  },
+  {
+    "command": "head -n 1 f | tally > g",
+    "output": "6 510\n",
+    "status": 0
+  },
+  {
+    "command": "head -n 1 f | cat > g",
+    "output": "hEllo\n",
+    "status": 0
+  },
+  {
+    "command": "head -n 1 f | grep h > g",
+    "output": "hEllo\n",
+    "status": 0
+  },
+  {
+    "command": "head -n 1 f | wc > g",
+    "output": "1 1 6\n",
+    "status": 0
+  },
+  {
+    "command": "head -n 1 f | rev > g",
+    "output": "ollEh\n",
+    "status": 0
+  },
+  {
+    "command": "head -n 1 f | tac > g",
+    "output": "hEllo\n",
+    "status": 0
+  },
+  {
+    "command": "head -n 1 f | tr h z > g",
+    "output": "zEllo\n",
+    "status": 0
+  },
+  {
+    "command": "head -n 1 f | head -n 1 > g",
+    "output": "hEllo\n",
+    "status": 0
+  },
+  {
+    "command": "head -n 1 f | tail -n 1 > g",
+    "output": "hEllo\n",
+    "status": 0
+  },
+  {
+    "command": "tail -n 1 f | pump > g",
+    "output": "Two\n",
+    "status": 0
+  },
+  {
+    "command": "tail -n 1 f | lower > g",
+    "output": "two\n",
+    "status": 0
+  },
+  {
+    "command": "tail -n 1 f | upper > g",
+    "output": "TWO\n",
+    "status": 0
+  },
+  {
+    "command": "tail -n 1 f | tally > g",
+    "output": "4 324\n",
+    "status": 0
+  },
+  {
+    "command": "tail -n 1 f | cat > g",
+    "output": "Two\n",
+    "status": 0
+  },
+  {
+    "command": "tail -n 1 f | grep h > g",
+    "output": "",
+    "status": 1
+  },
+  {
+    "command": "tail -n 1 f | wc > g",
+    "output": "1 1 4\n",
+    "status": 0
+  },
+  {
+    "command": "tail -n 1 f | rev > g",
+    "output": "owT\n",
+    "status": 0
+  },
+  {
+    "command": "tail -n 1 f | tac > g",
+    "output": "Two\n",
+    "status": 0
+  },
+  {
+    "command": "tail -n 1 f | tr h z > g",
+    "output": "Two\n",
+    "status": 0
+  },
+  {
+    "command": "tail -n 1 f | head -n 1 > g",
+    "output": "Two\n",
+    "status": 0
+  },
+  {
+    "command": "tail -n 1 f | tail -n 1 > g",
+    "output": "Two\n",
+    "status": 0
+  }
+]

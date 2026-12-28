@@ -1,0 +1,200 @@
+[
+  {
+    "command": "cat f | grep V | cat",
+    "input_bytes": 1524,
+    "gnu_bytes": 180,
+    "rows": 6,
+    "slices": 13,
+    "drains": 1,
+    "tail": 52
+  },
+  {
+    "command": "cat f | grep -v xyz | cat",
+    "input_bytes": 1524,
+    "gnu_bytes": 1524,
+    "rows": 48,
+    "slices": 21,
+    "drains": 11,
+    "tail": 116
+  },
+  {
+    "command": "cat f|grep 47|cat",
+    "input_bytes": 1524,
+    "gnu_bytes": 84,
+    "rows": 3,
+    "slices": 13,
+    "drains": 0,
+    "tail": 84
+  },
+  {
+    "command": "cat f|grep xyz|cat",
+    "input_bytes": 1524,
+    "gnu_bytes": 0,
+    "rows": 0,
+    "slices": 13,
+    "drains": 0,
+    "tail": 0
+  },
+  {
+    "command": "cat f|grep -v V|cat",
+    "input_bytes": 1524,
+    "gnu_bytes": 1344,
+    "rows": 42,
+    "slices": 19,
+    "drains": 10,
+    "tail": 64
+  },
+  {
+    "command": "cat f|grep -o V|cat",
+    "input_bytes": 1524,
+    "gnu_bytes": 94,
+    "rows": 47,
+    "slices": 15,
+    "drains": 0,
+    "tail": 94
+  },
+  {
+    "command": "cat f|sed s/V/Z/g|cat",
+    "input_bytes": 1524,
+    "gnu_bytes": 1524,
+    "rows": 48,
+    "slices": 22,
+    "drains": 11,
+    "tail": 116
+  },
+  {
+    "command": "cat f|head -n 8|cat",
+    "input_bytes": 1524,
+    "gnu_bytes": 768,
+    "rows": 24,
+    "slices": 8,
+    "drains": 6,
+    "tail": 0
+  },
+  {
+    "command": "cat f|cat",
+    "input_bytes": 1524,
+    "gnu_bytes": 1524,
+    "rows": 48,
+    "slices": 8,
+    "drains": 11,
+    "tail": 116
+  },
+  {
+    "command": "cat f | grep V | cat",
+    "input_bytes": 1524,
+    "gnu_bytes": 180,
+    "rows": 6,
+    "slices": 13,
+    "drains": 1,
+    "tail": 52
+  },
+  {
+    "command": "cat f | cat",
+    "input_bytes": 127,
+    "gnu_bytes": 127,
+    "rows": 5,
+    "slices": 2,
+    "drains": 0,
+    "tail": 127
+  },
+  {
+    "command": "cat f | grep -v zz | cat",
+    "input_bytes": 127,
+    "gnu_bytes": 127,
+    "rows": 5,
+    "slices": 3,
+    "drains": 0,
+    "tail": 127
+  },
+  {
+    "command": "cat f | cat",
+    "input_bytes": 128,
+    "gnu_bytes": 128,
+    "rows": 5,
+    "slices": 2,
+    "drains": 1,
+    "tail": 0
+  },
+  {
+    "command": "cat f | grep -v zz | cat",
+    "input_bytes": 128,
+    "gnu_bytes": 128,
+    "rows": 5,
+    "slices": 3,
+    "drains": 1,
+    "tail": 0
+  },
+  {
+    "command": "cat f | cat",
+    "input_bytes": 129,
+    "gnu_bytes": 129,
+    "rows": 5,
+    "slices": 2,
+    "drains": 1,
+    "tail": 1
+  },
+  {
+    "command": "cat f | grep -v zz | cat",
+    "input_bytes": 129,
+    "gnu_bytes": 129,
+    "rows": 5,
+    "slices": 3,
+    "drains": 1,
+    "tail": 1
+  },
+  {
+    "command": "cat f | cat",
+    "input_bytes": 255,
+    "gnu_bytes": 255,
+    "rows": 11,
+    "slices": 2,
+    "drains": 1,
+    "tail": 127
+  },
+  {
+    "command": "cat f | grep -v zz | cat",
+    "input_bytes": 255,
+    "gnu_bytes": 255,
+    "rows": 11,
+    "slices": 5,
+    "drains": 1,
+    "tail": 127
+  },
+  {
+    "command": "cat f | cat",
+    "input_bytes": 256,
+    "gnu_bytes": 256,
+    "rows": 11,
+    "slices": 2,
+    "drains": 2,
+    "tail": 0
+  },
+  {
+    "command": "cat f | grep -v zz | cat",
+    "input_bytes": 256,
+    "gnu_bytes": 256,
+    "rows": 11,
+    "slices": 5,
+    "drains": 2,
+    "tail": 0
+  },
+  {
+    "command": "cat f | cat",
+    "input_bytes": 257,
+    "gnu_bytes": 257,
+    "rows": 11,
+    "slices": 2,
+    "drains": 2,
+    "tail": 1
+  },
+  {
+    "command": "cat f | grep -v zz | cat",
+    "input_bytes": 257,
+    "gnu_bytes": 257,
+    "rows": 11,
+    "slices": 5,
+    "drains": 2,
+    "tail": 1
+  }
+]
