@@ -1,0 +1,98 @@
+{
+  "cut": {
+    "typing": {
+      "keys": 1919,
+      "median": 9.667,
+      "mean": 12.397,
+      "p95": 26.24,
+      "total_ms": 23789.142
+    },
+    "commit": {
+      "keys": 28,
+      "median": 161.643,
+      "mean": 232.012,
+      "p95": 542.621,
+      "total_ms": 6496.345
+    }
+  },
+  "cut-2": {
+    "typing": {
+      "keys": 1919,
+      "median": 11.628,
+      "mean": 12.713,
+      "p95": 22.017,
+      "total_ms": 24397.163
+    },
+    "commit": {
+      "keys": 28,
+      "median": 198.793,
+      "mean": 257.252,
+      "p95": 480.494,
+      "total_ms": 7203.061
+    }
+  },
+  "cut-3": {
+    "typing": {
+      "keys": 1919,
+      "median": 9.519,
+      "mean": 11.643,
+      "p95": 22.824,
+      "total_ms": 22342.805
+    },
+    "commit": {
+      "keys": 28,
+      "median": 172.353,
+      "mean": 215.268,
+      "p95": 452.57,
+      "total_ms": 6027.516
+    }
+  },
+  "paged": {
+    "typing": {
+      "keys": 1842,
+      "median": 13.77,
+      "mean": 14.31,
+      "p95": 26.435,
+      "total_ms": 26358.351
+    },
+    "commit": {
+      "keys": 25,
+      "median": 256.38,
+      "mean": 309.717,
+      "p95": 596.18,
+      "total_ms": 7742.915
+    }
+  },
+  "after_fill": {
+    "typing": {
+      "keys": 92,
+      "median": 18.485,
+      "mean": 19.191,
+      "p95": 28.912,
+      "total_ms": 1765.548
+    },
+    "commit": {
+      "keys": 4,
+      "median": 536.25,
+      "mean": 523.671,
+      "p95": 699.005,
+      "total_ms": 2094.682
+    }
+  },
+  "large": {
+    "typing": {
+      "keys": 78,
+      "median": 15.404,
+      "mean": 17.924,
+      "p95": 34.302,
+      "total_ms": 1398.056
+    },
+    "commit": {
+      "keys": 4,
+      "median": 507.098,
+      "mean": 500.729,
+      "p95": 592.956,
+      "total_ms": 2002.916
+    }
+  }
+}

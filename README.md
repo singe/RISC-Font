@@ -1,5 +1,7 @@
 # RISC Font | Editor experiments
 
+**v1.33 Virtual Memory** — [run a three-page C utility](vm/demo.html) · [page tables, eviction and measurements](vm/README.md).
+
 **v1.32 Paging** — [run a two-page program](paging/demo.html) · [pager design and tests](paging/README.md).
 
 **v1.31 Extended Memory** — [interactive cache demo](extended/demo.html) · [how the font loads programs](extended/README.md).

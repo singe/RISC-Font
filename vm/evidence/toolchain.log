@@ -1,0 +1,4 @@
+clang version 18.1.6 (https://github.com/ziglang/zig-bootstrap 98bc6bf4fc4009888d33941daf6b600d20a42a56)
+PASS direct Clang invocation matches packed bytes, ELF guards
+PASS cat f | cut -d: -f2 | lower 13 slices
+PASS cat f | cut -d: -f2 | wc 13 slices
