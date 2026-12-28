@@ -74,6 +74,7 @@ def elf_text_size(path):
     return next(s[5] for s in sec if names[s[0]:].split(b'\0',1)[0]==b'.text')
 parser=argparse.ArgumentParser()
 parser.add_argument('--stream-workspace',action='store_true',help='map three private 2 KiB scratch areas after the guest files')
+parser.add_argument('--vm',action='store_true',help='v1.33 5 KiB virtual instruction ranges')
 parser.add_argument('--paging',action='store_true',help='v1.32 PC-driven page faults within a stage')
 parser.add_argument('--banks',action='store_true',help='v1.31 three banked executable windows')
 parser.add_argument('--pool-report',type=Path,help='v1.25 share decoded ROM records and write storage statistics')
@@ -88,6 +89,7 @@ parser.add_argument('--no-cache',action='store_true',help='benchmark runtime dec
 parser.add_argument('--output')
 parser.add_argument('--editor', action='store_true', help='build standalone v1.4 editor font')
 args=parser.parse_args()
+if args.vm and not args.paging:parser.error("--vm requires --paging")
 if args.paging and not (args.banks and args.pool_report and args.compact):
     parser.error('--paging requires --banks --pool-report --compact')
 if args.stream_workspace:assert args.pool_report
@@ -434,19 +436,20 @@ def step():
     def high():
         if not args.banks:return stop()
         if args.paging:
+            stride=5120 if args.vm else 1600
             def paged(i):
                 # The virtual offset never changes when its page is evicted.
                 # Yield before dispatch, leaving the faulting PC unchanged.
-                off=read(PC)-(0xc000+1600*i)
+                off=read(PC)-(0xc000+stride*i)
                 local=off-read(65424+i)
                 def inside():
                     e.iff(local.ge(0).and_(local.lt(read(65414+i))),
                           lambda:e.ws(PTR,SLOT_MAX+1200*i+record(local)),
                           lambda:stop(4+i))
                 e.iff(off.lt(read(65427+i)),inside,stop)
-            e.iff(read(PC).ge(0xc000).and_(read(PC).lt(0xc000+4800)),
-                  lambda:e.iff(read(PC).lt(0xc640),lambda:paged(0),
-                     lambda:e.iff(read(PC).lt(0xcc80),lambda:paged(1),lambda:paged(2))),stop)
+            e.iff(read(PC).ge(0xc000).and_(read(PC).lt(0xc000+3*stride)),
+                  lambda:e.iff(read(PC).lt(0xc000+stride),lambda:paged(0),
+                     lambda:e.iff(read(PC).lt(0xc000+2*stride),lambda:paged(1),lambda:paged(2))),stop)
             return
         def window(i):
             offset=read(PC)-(0xc000+800*i)
@@ -586,7 +589,7 @@ if args.pool_report:
         banks={}
         for src in sorted(Path(args.guest).parent.glob('*.bank')):
             raw=src.read_bytes()
-            if not (0<len(raw)<=(1600 if args.paging else 800) and len(raw)%4==0):
+            if not (0<len(raw)<=(5120 if args.vm else 1600 if args.paging else 800) and len(raw)%4==0):
                 raise ValueError(f'{src.name} has an invalid image size of {len(raw)}')
             fields=[]
             for w, in struct.iter_unpack('<I',raw):
