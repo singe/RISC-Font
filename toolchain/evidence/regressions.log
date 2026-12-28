@@ -1,0 +1,65 @@
+PASS directory sizes and remaining ROM capacity
+PASS {'before': {'total': 65506, 'writers': 41006, 'readers': 3030, 'tiles': 17776, 'slices': 2626, 'other': 1068, 'free': 29, 'bytes': 3610140}, 'after': {'total': 31475, 'writers': 15150, 'readers': 202, 'tiles': 12120, 'slices': 2626, 'other': 1377, 'free': 34060, 'bytes': 3709416}, 'reclaimed': 34031, 'codes': 94, 'unused_orders': 26, 'lengths': 29, 'omission_retries': 10}
+PASS 100 commands and 173 rows, replay and scrollback
+PASS 100 commands and 484 rows, replay and scrollback
+PASS incomplete input, retry and conflict
+PASS 20 commands and 36 rows, replay and scrollback
+PASS 4 commands and 8 rows, replay and scrollback
+PASS 24 commands and 48 rows, replay and scrollback
+PASS 100 commands and 234 rows, replay and scrollback
+PASS 6 1524 ('cat', 'lower', 'grep absent')
+PASS 6 1524 ('pump', 'grep V', 'grep 47')
+PASS 4 16 ('pump', 'grep h', 'grep hi')
+PASS 2 5 ('lower', 'grep hello', 'wc')
+PASS 2 0 ('pump', 'grep x', 'wc')
+PASS 24 13 ('tally', 'wc')
+PASS 24 13 ('cat', 'upper', 'upper')
+PASS 24 13 ('grep h', 'grep h', 'tally')
+PASS 24 13 ('grep h', 'pump', 'pump')
+PASS 24 13 ('wc', 'lower', 'lower')
+PASS 24 13 ('wc', 'tally', 'tally')
+PASS 24 13 ('lower', 'lower', 'wc')
+PASS 24 13 ('upper', 'wc', 'cat')
+PASS 24 13 ('pump', 'cat', 'pump')
+PASS 24 13 ('pump', 'pump', 'wc')
+PASS 24 13 ('tally', 'wc', 'tally')
+PASS 12 13 ('tally', 'tally', 'wc')
+PASS 296 comparisons
+PASS source and result bytes before and after replay
+PASS 1524 ['1524 158276']
+PASS stack snapshots 15
+PASS 0 ['0 0']
+PASS 100 ['100 10000']
+PASS 97 ['97 11640']
+PASS 1 ['1 10']
+PASS 31 ['31 2778']
+PASS 32 ['32 2826']
+PASS 33 ['33 2859']
+PASS 63 ['63 5604']
+PASS 64 ['64 5652']
+PASS 65 ['65 5685']
+PASS 95 ['95 8382']
+PASS 96 ['96 8503']
+PASS 127 ['127 11212']
+PASS 128 ['128 11333']
+PASS 129 ['129 11430']
+PASS 191 ['191 16988']
+PASS 192 ['192 17021']
+PASS 193 ['193 17119']
+PASS 255 ['255 22684']
+PASS 256 ['256 22781']
+PASS 257 ['257 22903']
+PASS 70 host C vs GNU cut
+PASS 34 cut checkpoints on release and readback fonts
+PASS second C stage added without parser, scheduler or renderer edits ['$ mask ! f | cut -d: -f1', 'Test!!!', '$ cut -d: -f2 f | mask', 'Z##', '$ cat f | mask X | lower', 'testxxx:zxx', '$ echo Test123:Z78 > f']
+PASS 44 Linux comparisons, outputs and statuses, 234 rows
+PASS typing and scroll
+PASS continuous typing, four-row output, draft correction and next prompt
+PASS exact filename case, append and independent deletion
+PASS native one-shot import, 100 commands and 173 rows
+PASS all 176 rows after 484 lines, including clipped tile boundaries
+PASS direct Clang invocation matches packed bytes, ELF guards
+PASS cat f | cut -d: -f2 | lower 10 slices
+PASS cat f | cut -d: -f2 | wc 9 slices
+PASS all 173 transcript rows
+PASS all 173 transcript rows

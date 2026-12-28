@@ -1,0 +1,6 @@
+cat f | cut -d: -f2 | lower · 10 of 27 slices · cut -d: -f2 · input waits 12 · output waits 1
+cat f | cut -d: -f2 | wc · 9 of 27 slices · cut -d: -f2 · input waits 12 · output waits 1
+[0, '$ cat f | cut -d: -f2 | wc', '16 16 96']
+1140 overflow 0
+390 overflow 0
+PASS Chromium 131.0.6778.0
