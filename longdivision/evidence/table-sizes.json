@@ -1,0 +1,87 @@
+{
+  "GDEF": {
+    "before": 28,
+    "after": 28,
+    "change": 0
+  },
+  "GPOS": {
+    "before": 9148,
+    "after": 6444,
+    "change": -2704
+  },
+  "GSUB": {
+    "before": 634856,
+    "after": 593392,
+    "change": -41464
+  },
+  "OS/2": {
+    "before": 96,
+    "after": 96,
+    "change": 0
+  },
+  "cmap": {
+    "before": 80,
+    "after": 80,
+    "change": 0
+  },
+  "fpgm": {
+    "before": 122660,
+    "after": 150682,
+    "change": 28022
+  },
+  "glyf": {
+    "before": 2237435,
+    "after": 3414830,
+    "change": 1177395
+  },
+  "head": {
+    "before": 54,
+    "after": 54,
+    "change": 0
+  },
+  "hhea": {
+    "before": 36,
+    "after": 36,
+    "change": 0
+  },
+  "hmtx": {
+    "before": 261824,
+    "after": 185904,
+    "change": -75920
+  },
+  "loca": {
+    "before": 262028,
+    "after": 186108,
+    "change": -75920
+  },
+  "maxp": {
+    "before": 32,
+    "after": 32,
+    "change": 0
+  },
+  "name": {
+    "before": 477,
+    "after": 507,
+    "change": 30
+  },
+  "post": {
+    "before": 32,
+    "after": 32,
+    "change": 0
+  },
+  "prep": {
+    "before": 81095,
+    "after": 85607,
+    "change": 4512
+  },
+  "maxp.numGlyphs": {
+    "before": 65506,
+    "after": 46526,
+    "change": -18980
+  },
+  "fileBytes": {
+    "before": 3610140,
+    "after": 4624092,
+    "change": 1013952
+  }
+}

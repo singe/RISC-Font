@@ -74,6 +74,7 @@ def elf_text_size(path):
     return next(s[5] for s in sec if names[s[0]:].split(b'\0',1)[0]==b'.text')
 parser=argparse.ArgumentParser()
 parser.add_argument('--stream-workspace',action='store_true',help='map three private 2 KiB scratch areas after the guest files')
+parser.add_argument('--division',action='store_true',help='Wide stream windows and line storage')
 parser.add_argument('--cabinet',action='store_true',help='v1.34 virtual file port')
 parser.add_argument('--vm',action='store_true',help='v1.33 5 KiB virtual instruction ranges')
 parser.add_argument('--paging',action='store_true',help='v1.32 PC-driven page faults within a stage')
@@ -272,7 +273,7 @@ def loadop(n,signed=False):
         e.iff(read(ADR).ge(0xc000 if args.cabinet else FILE_BASE).and_(read(ADR).lt(FILE_END-n+1)),external,memory)
     if args.cabinet:
         def volume():
-            e.ws(65512,read(ADR))
+            e.ws(65512,read(ADR)+(read(ADH)-1).mul(65536) if args.division else read(ADR))
             for i in range(n):
                 e.call(152)
                 if i==0:e.ws(VH,0)
@@ -281,6 +282,9 @@ def loadop(n,signed=False):
                 if i+1<n:e.ws(65512,read(65512)+1)
             extend()
         ok=read(ADH).eq(1).and_(read(ADR).lt(49153-n))
+        if args.division:
+            # Two 8 KiB file apertures, plus private line buffers in evictable frames.
+            ok=ok.or_(read(ADH).eq(2).and_(read(ADR).lt(16385-n))).or_(read(ADH).eq(3).and_(read(ADR).lt(49153-n)))
         if n>1:ok=ok.and_(read(ADR).mod(n).eq(0))
         e.iff(valid,mapped,lambda:e.iff(ok,volume,stop))
     else:e.iff(valid,mapped if args.room else memory,stop)
@@ -372,13 +376,16 @@ def storeop(n):
         e.iff(read(ADR).ge(0xc000 if args.cabinet else FILE_BASE).and_(read(ADR).lt(FILE_END-n+1)),file_write,other)
     if args.cabinet:
         def volume():
-            e.ws(65512,read(ADR))
+            e.ws(65512,read(ADR)+(read(ADH)-1).mul(65536) if args.division else read(ADR))
             for i in range(n):
                 limb=read(BL if i<2 else BH)
                 e.ws(65513,limb.q(256) if i%2 else limb.mod(256))
                 e.call(153)
                 if i+1<n:e.ws(65512,read(65512)+1)
         ok=read(ADH).eq(1).and_(read(ADR).lt(49153-n))
+        if args.division:
+            # Two 8 KiB file apertures, plus private line buffers in evictable frames.
+            ok=ok.or_(read(ADH).eq(2).and_(read(ADR).lt(16385-n))).or_(read(ADH).eq(3).and_(read(ADR).lt(49153-n)))
         if n>1:ok=ok.and_(read(ADR).mod(n).eq(0))
         e.iff(aligned,extended,lambda:e.iff(ok,volume,stop))
     else:e.iff(aligned,extended if args.room else ordinary,stop)

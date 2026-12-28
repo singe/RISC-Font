@@ -1,0 +1,27 @@
+[
+  {
+    "test": "8 KiB split matches",
+    "commands": 29,
+    "replay": true,
+    "bytes": 67584,
+    "sha256": "b6ec2f13248dd7bafd6ef50ace73ff1db36583d389a15d825ba8a7e7dfc1ce47",
+    "files": 3,
+    "input_bytes": 8192,
+    "output_bytes": 3584,
+    "lines": 48,
+    "output_sha256": "08307d0a7fc31acbc1039af980e8988064eca77ea588ad06d836c4d6b9c24bc6"
+  },
+  {
+    "test": "8192-byte line",
+    "commands": 7,
+    "replay": true,
+    "bytes": 67584,
+    "sha256": "cee2c434191c6cd7034c60010da9dc50556c61d749d68b6d01abea1823bd78be",
+    "files": 3
+  },
+  {
+    "test": "bounds and failure",
+    "commands": 16,
+    "replay": true
+  }
+]
