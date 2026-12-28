@@ -74,6 +74,7 @@ def elf_text_size(path):
     return next(s[5] for s in sec if names[s[0]:].split(b'\0',1)[0]==b'.text')
 parser=argparse.ArgumentParser()
 parser.add_argument('--stream-workspace',action='store_true',help='map three private 2 KiB scratch areas after the guest files')
+parser.add_argument('--banks',action='store_true',help='v1.31 three banked executable windows')
 parser.add_argument('--pool-report',type=Path,help='v1.25 share decoded ROM records and write storage statistics')
 parser.add_argument('--contexts',action='store_true',help='v1.22 execute-only guest text above 0x7800')
 parser.add_argument('--room',action='store_true',help='extended file RAM and 48-row UART for v1.18')
@@ -118,6 +119,7 @@ assert 0<len(GUEST)<=EXT_END and (len(GUEST)<ROM_END or len(GUEST)>EXT_BASE) and
 if args.pool_report:
     from grow.rom_pool import pack
     assert len(GUEST)%4==0 and len(GUEST)>=EXT_DATA_END
+    if args.banks:SLOT_MAX-=3600
     ceiling=EXT_END
     EXT_END=len(GUEST)
 manifest=args.manifest
@@ -426,10 +428,18 @@ def step():
                 else:e.iff(field(0).eq(0),miss)
             e.iff(read(DYN_COUNT).lt(DYN_BUDGET),decode_cached,lambda:stop(3))
         e.iff((read(PC)+4).lt(EXEC_BASE+read(EXEC_LEN)+1),fetch,stop)
+    def high():
+        if not args.banks:return stop()
+        def window(i):
+            offset=read(PC)-(0xc000+800*i)
+            e.iff(offset.lt(read(65414+i)),lambda:e.ws(PTR,SLOT_MAX+1200*i+record(offset)),stop)
+        e.iff(read(PC).ge(0xc000).and_(read(PC).lt(0xc000+2400)),
+              lambda:e.iff(read(PC).lt(0xc000+800),lambda:window(0),
+                         lambda:e.iff(read(PC).lt(0xc000+1600),lambda:window(1),lambda:window(2))),stop)
     def aligned():
         e.iff(read(PC).lt(ROM_END),rom,lambda:e.iff(read(PC).lt(EXEC_BASE+EXEC_MAX),ram,
               lambda:e.iff(read(PC).ge(EXT_BASE).and_(read(PC).lt(EXT_END)),
-              lambda:fetch_rom(DECODE+ROM_END//4 if args.pool_report else EXT_DECODE,read(PC)-EXT_BASE),stop)))
+              lambda:fetch_rom(DECODE+ROM_END//4 if args.pool_report else EXT_DECODE,read(PC)-EXT_BASE),high)))
         def decoded():
             # Only the generator and the fixed TT decoder can populate these
             # storage records: zero is the sole non-executable sentinel.
@@ -554,6 +564,18 @@ def init_decode(base,lo,hi):
 if args.pool_report:
     blocks,stats=pack(decoded,EXT_END,DECODE,EXT_MEM,EXT_DECODE,SLOT_MAX,ROM_END,EXT_BASE,ceiling)
     for start,values in blocks:init_bulk(start,values)
+    if args.banks:
+        banks={}
+        for src in sorted(Path(args.guest).parent.glob('*.bank')):
+            raw=src.read_bytes()
+            assert 0<len(raw)<=800 and len(raw)%4==0
+            fields=[]
+            for w, in struct.iter_unpack('<I',raw):
+                name,row=decode(w)
+                assert name!='ILLEGAL',(src,hex(w))
+                fields.append(row)
+            banks[src.stem]=fields
+        (Path(args.guest).parent/'banks.json').write_text(json.dumps(banks))
     args.pool_report.write_text(json.dumps(stats,indent=2)+'\n')
 else:
     init_decode(DECODE,0,ROM_END)
