@@ -18,6 +18,6 @@ for suffix in ('','-2','-3'):
     assert (len(draft),len(submit))==(1919,28)
     runs.append(median(draft))
     table.append(f'| {path.name} | {runs[-1]:.3f} | {draft[math.ceil(.95*len(draft))-1]:.3f} | {median(submit):.3f} |')
-table+=['',f'Median of the three typing medians was {median(runs):.3f} ms. The demo and paired timing report retain the first run.']
+table+=['',f'Median of the three typing medians was {median(runs):.3f} ms. The demo shows all three medians. The paired report uses the first run.']
 print('\n'.join(table))
 (root/'repeat.md').write_text('\n'.join(table)+'\n')

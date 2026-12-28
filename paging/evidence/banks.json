@@ -1,0 +1,104 @@
+{
+  "trace": [
+    {
+      "job": "cut -d: -f2 f|paste -sd,|base64",
+      "counts": [
+        3,
+        3,
+        0,
+        5,
+        15,
+        2
+      ],
+      "slices": 14,
+      "output": [
+        "$ cut -d: -f2 f|paste -sd,|base6",
+        "4",
+        "QU1CRVIsQ09SQUwsT0xJVkUsQVpVUkUs",
+        "QU1CRVIsQ09SQUwsT0xJVkUsQVpVUkUs",
+        "QU1CRVIsQ09S",
+        "QUwsT0xJVkUsQVpVUkUsQU1CRVIsQ09S",
+        "QUwsT0xJVkUsQVpVUkUK"
+      ]
+    },
+    {
+      "job": "cut -d: -f2 f|paste -sd,|base64",
+      "counts": [
+        3,
+        0,
+        0,
+        5,
+        15,
+        2
+      ],
+      "slices": 12,
+      "output": [
+        "$ cut -d: -f2 f|paste -sd,|base6",
+        "4",
+        "QU1CRVIsQ09SQUwsT0xJVkUsQVpVUkUs",
+        "QU1CRVIsQ09SQUwsT0xJVkUsQVpVUkUs",
+        "QU1CRVIsQ09S",
+        "QUwsT0xJVkUsQVpVUkUsQU1CRVIsQ09S",
+        "QUwsT0xJVkUsQVpVUkUK"
+      ]
+    },
+    {
+      "job": "cut -d: -f2 f|xargs|base64",
+      "counts": [
+        3,
+        1,
+        1,
+        5,
+        21,
+        2
+      ],
+      "slices": 13,
+      "output": [
+        "$ cut -d: -f2 f|xargs|base64",
+        "QU1CRVIgQ09SQUwgT0xJVkUgQVpVUkUg",
+        "QU1CRVIgQ09SQUwgT0xJVkUgQVpVUkUg",
+        "QU1CRVIgQ09S",
+        "QUwgT0xJVkUgQVpVUkUgQU1CRVIgQ09S",
+        "QUwgT0xJVkUgQVpVUkUK"
+      ]
+    },
+    {
+      "job": "printf abc|base64|base64",
+      "counts": [
+        3,
+        2,
+        2,
+        16,
+        2,
+        2
+      ],
+      "slices": 5,
+      "output": [
+        "$ printf abc|base64|base64",
+        "WVdKago="
+      ]
+    },
+    {
+      "job": "cut -d: -f2 f|paste -sd,|base64",
+      "counts": [
+        3,
+        2,
+        2,
+        5,
+        15,
+        2
+      ],
+      "slices": 14,
+      "output": [
+        "$ cut -d: -f2 f|paste -sd,|base6",
+        "4",
+        "QU1CRVIsQ09SQUwsT0xJVkUsQVpVUkUs",
+        "QU1CRVIsQ09SQUwsT0xJVkUsQVpVUkUs",
+        "QU1CRVIsQ09S",
+        "QUwsT0xJVkUsQVpVUkUsQU1CRVIsQ09S",
+        "QUwsT0xJVkUsQVpVUkUK"
+      ]
+    }
+  ],
+  "missing_loader_rejected": true
+}
