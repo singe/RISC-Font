@@ -74,6 +74,7 @@ def elf_text_size(path):
     return next(s[5] for s in sec if names[s[0]:].split(b'\0',1)[0]==b'.text')
 parser=argparse.ArgumentParser()
 parser.add_argument('--stream-workspace',action='store_true',help='map three private 2 KiB scratch areas after the guest files')
+parser.add_argument('--cabinet',action='store_true',help='v1.34 virtual file port')
 parser.add_argument('--vm',action='store_true',help='v1.33 5 KiB virtual instruction ranges')
 parser.add_argument('--paging',action='store_true',help='v1.32 PC-driven page faults within a stage')
 parser.add_argument('--banks',action='store_true',help='v1.31 three banked executable windows')
@@ -268,8 +269,21 @@ def loadop(n,signed=False):
         e.ws(VH,byte(2)+byte(3).mul(256) if n==4 else 0)
         extend()
     def mapped():
-        e.iff(read(ADR).ge(FILE_BASE).and_(read(ADR).lt(FILE_END-n+1)),external,memory)
-    e.iff(valid,mapped if args.room else memory,stop)
+        e.iff(read(ADR).ge(0xc000 if args.cabinet else FILE_BASE).and_(read(ADR).lt(FILE_END-n+1)),external,memory)
+    if args.cabinet:
+        def volume():
+            e.ws(65512,read(ADR))
+            for i in range(n):
+                e.call(152)
+                if i==0:e.ws(VH,0)
+                limb=VL if i<2 else VH
+                e.ws(limb,read(limb)+read(65513).mul(256) if i%2 else read(65513))
+                if i+1<n:e.ws(65512,read(65512)+1)
+            extend()
+        ok=read(ADH).eq(1).and_(read(ADR).lt(49153-n))
+        if n>1:ok=ok.and_(read(ADR).mod(n).eq(0))
+        e.iff(valid,mapped,lambda:e.iff(ok,volume,stop))
+    else:e.iff(valid,mapped if args.room else memory,stop)
 
 def uart():
     output,count=(UART_OUT,UART_SIZE) if args.room else (OUT,NOUT)
@@ -282,7 +296,9 @@ def uart():
     e.iff(read(T0).eq(10),nl,char)
 if args.room:
     def block_byte():
-        e.ws(BL,Expr(ex(read(BULK_PTR)).code+[0x46]))
+        if args.cabinet:
+            e.ws(65512,read(BULK_PTR));e.call(152);e.ws(BL,read(65513))
+        else:e.ws(BL,Expr(ex(read(BULK_PTR)).code+[0x46]))
         uart()
         e.ws(BULK_PTR,read(BULK_PTR)+1)
     e.fdef(47,block_byte)
@@ -335,6 +351,12 @@ def storeop(n):
             limb=read(BL if i<2 else BH)
             e.put(FILE_POINTS+read(ADR)-FILE_BASE+i,limb.q(256) if i%2 else limb.mod(256),'SCFS')
     def ports():
+        if args.cabinet:
+            def send():
+                valid=(read(BULK_PTR)+read(BL)).lt(49153).and_(read(BL).lt(1525))
+                e.iff(valid,lambda:e.iff(read(BL).gt(0),lambda:e.loop(read(BL),47)),stop)
+            e.iff(read(ADR).eq(0x5c14),lambda:e.ws(BULK_PTR,read(BL)),send)
+            return
         # Only the guest ROM's stdout fast path uses the bounded block port.
         def copy():
             ptr=read(BULK_PTR)
@@ -345,10 +367,21 @@ def storeop(n):
         def other():
             if n==4:
                 port=read(ADR).eq(0x5c14).or_(read(ADR).eq(0x5c18))
-                e.iff(port.and_(read(PC).ge(EXT_BASE)).and_(read(BH).eq(0)),ports,ordinary)
+                e.iff(port.and_(read(PC).ge(EXT_BASE)).and_(read(BH).eq(read(ADR).eq(0x5c14) if args.cabinet else 0)),ports,ordinary)
             else:ordinary()
-        e.iff(read(ADR).ge(FILE_BASE).and_(read(ADR).lt(FILE_END-n+1)),file_write,other)
-    e.iff(aligned,extended if args.room else ordinary,stop)
+        e.iff(read(ADR).ge(0xc000 if args.cabinet else FILE_BASE).and_(read(ADR).lt(FILE_END-n+1)),file_write,other)
+    if args.cabinet:
+        def volume():
+            e.ws(65512,read(ADR))
+            for i in range(n):
+                limb=read(BL if i<2 else BH)
+                e.ws(65513,limb.q(256) if i%2 else limb.mod(256))
+                e.call(153)
+                if i+1<n:e.ws(65512,read(65512)+1)
+        ok=read(ADH).eq(1).and_(read(ADR).lt(49153-n))
+        if n>1:ok=ok.and_(read(ADR).mod(n).eq(0))
+        e.iff(aligned,extended,lambda:e.iff(ok,volume,stop))
+    else:e.iff(aligned,extended if args.room else ordinary,stop)
 # Runtime decoder. Fetch four *guest RAM bytes*, extract instruction fields
 # with standard TT integer arithmetic, and dispatch only fixed FDEF handlers.
 # Lazy cache records are populated only by this TT decoder, never by the host.
