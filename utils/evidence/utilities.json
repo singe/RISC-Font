@@ -1,0 +1,476 @@
+[
+  {
+    "command": "basename /tmp/path/file.txt > g",
+    "slices": 1,
+    "bytes": 9,
+    "sha256": "a153dd012a7f6ad546976feb516522860e998800c7dd78e52aa0f4b95d87fcc0"
+  },
+  {
+    "command": "basename /alpha// > g",
+    "slices": 1,
+    "bytes": 6,
+    "sha256": "b6a98d9ce9a2d9149288fa3df42d377c3e42737afdcdaf714e33c0a100b51060"
+  },
+  {
+    "command": "basename / > g",
+    "slices": 1,
+    "bytes": 2,
+    "sha256": "f465c3739385890c221dff1a05e578c6cae0d0430e46996d319db7439f884336"
+  },
+  {
+    "command": "dirname /tmp/path/file.txt > g",
+    "slices": 1,
+    "bytes": 10,
+    "sha256": "d0f5ea6aeeef83543bc49251dd8ee50e4d6c58c0098572cd96feef09f60469ef"
+  },
+  {
+    "command": "dirname file > g",
+    "slices": 1,
+    "bytes": 2,
+    "sha256": "eb4bd64f7014f7d42e9d358035802242741b974e8dfcd37c59f9c21ce29d781e"
+  },
+  {
+    "command": "dirname /a > g",
+    "slices": 1,
+    "bytes": 2,
+    "sha256": "f465c3739385890c221dff1a05e578c6cae0d0430e46996d319db7439f884336"
+  },
+  {
+    "command": "expr length hello > g",
+    "slices": 1,
+    "bytes": 2,
+    "sha256": "f0b5c2c2211c8d67ed15e75e656c7862d086e9245420892a7de62cd9ec582a06"
+  },
+  {
+    "command": "expr length abcdefghijk > g",
+    "slices": 1,
+    "bytes": 3,
+    "sha256": "25d4f2a86deb5e2574bb3210b67bb24fcc4afb19f93a7b65a057daa874a9d18e"
+  },
+  {
+    "command": "printf %s:%s red green > g",
+    "slices": 1,
+    "bytes": 9,
+    "sha256": "60242231ab3b4d1551db4ca87fd32e64154f32c229c3aa830a9d65f8da766327"
+  },
+  {
+    "command": "printf %s\\\\n foo bar > g",
+    "slices": 2,
+    "bytes": 8,
+    "sha256": "d78931fcf2660108eec0d6674ecb4e02401b5256a6b5ee82527766ef6d198c67"
+  },
+  {
+    "command": "printf 100%%\\\\n > g",
+    "slices": 1,
+    "bytes": 5,
+    "sha256": "9269a1413b4fbb29da3b455dfe6cd2722491cb1735e7460ca83db75a773eeed4"
+  },
+  {
+    "command": "test same = same > g",
+    "slices": 1,
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "command": "test a != b > g",
+    "slices": 1,
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "command": "test x = y > g",
+    "slices": 1,
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "command": "test -z hello > g",
+    "slices": 1,
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "command": "printf %q foo > g",
+    "slices": 1,
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "command": "expr length > g",
+    "slices": 1,
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "command": "basename /a/beta|upper > g",
+    "slices": 1,
+    "bytes": 5,
+    "sha256": "a0d89cbe67e84a23d7de399463e2e9a6fb702a6c8acaab0dcdf36b32c2656d82"
+  },
+  {
+    "command": "fold -w3 f > g",
+    "slices": 1,
+    "bytes": 29,
+    "sha256": "ab672e448bc0d32d5aa6102b90a9d77d6d7d56690a3506558c5e09805f121a6d"
+  },
+  {
+    "command": "strings f > g",
+    "slices": 1,
+    "bytes": 22,
+    "sha256": "eeb99047ba66e09dea99800a3e40a68fe51c7c65ae11964e0c060a46682058bb"
+  },
+  {
+    "command": "strings -2 f > g",
+    "slices": 1,
+    "bytes": 25,
+    "sha256": "27fbd26965e101b2d7948c72d4e65bb447fa4cccb904eca4884f89cab32b5a7e"
+  },
+  {
+    "command": "xargs f > g",
+    "slices": 1,
+    "bytes": 25,
+    "sha256": "06e3ab7f4ba7cc68c1d16d4b77667ba763bb33a4080901b9d6be2c2eebd04860"
+  },
+  {
+    "command": "nl -ba -w1 -s: f > g",
+    "slices": 2,
+    "bytes": 35,
+    "sha256": "dddff05b4ca850c9ada632f4d459201c21fa64ce9b25f1239e36cb569e60f8a7"
+  },
+  {
+    "command": "paste -sd, f > g",
+    "slices": 1,
+    "bytes": 25,
+    "sha256": "b119715413a7d7bf19c736260fd55c4306aa022ef0deb92205f3bc17d3aa5d20"
+  },
+  {
+    "command": "paste -s f > g",
+    "slices": 1,
+    "bytes": 25,
+    "sha256": "3290a8644d0d807eb3b5e9f0a89efa163c76200ea0d3ba63bc48dc19752d14ba"
+  },
+  {
+    "command": "base64 f > g",
+    "slices": 1,
+    "bytes": 37,
+    "sha256": "9d99872cd5e2f32aa8f00700edadd79dac212a6581c3beb663c9493cdfda72ef"
+  },
+  {
+    "command": "base32 f > g",
+    "slices": 1,
+    "bytes": 41,
+    "sha256": "b9568ac8231df8f113dfba2feb15900dd0729e4d3b2de7ec6a20591c4b6e7079"
+  },
+  {
+    "command": "expand f > g",
+    "slices": 1,
+    "bytes": 25,
+    "sha256": "27fbd26965e101b2d7948c72d4e65bb447fa4cccb904eca4884f89cab32b5a7e"
+  },
+  {
+    "command": "unexpand f > g",
+    "slices": 1,
+    "bytes": 25,
+    "sha256": "27fbd26965e101b2d7948c72d4e65bb447fa4cccb904eca4884f89cab32b5a7e"
+  },
+  {
+    "command": "od -An -tx1 -v f > g",
+    "slices": 2,
+    "bytes": 77,
+    "sha256": "ab007c0b7d913cb987e5f0c1ab3e7d0bd6730e56fea770bf3ad147a0e411846a"
+  },
+  {
+    "command": "xxd -p f > g",
+    "slices": 1,
+    "bytes": 51,
+    "sha256": "abd92d4037fe4a47d8dc9df565989f259fa2cd9b260dff0791c4587cb92fadf3"
+  },
+  {
+    "command": "look app f > g",
+    "slices": 1,
+    "bytes": 12,
+    "sha256": "0349dfbe5961e55dae0f8d046de6942e6fde3f3821f62ea7539c977913f71520"
+  },
+  {
+    "command": "look z f > g",
+    "slices": 1,
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "command": "colrm 2 3 f > g",
+    "slices": 1,
+    "bytes": 16,
+    "sha256": "1ecc5e1d1d5d67e23c3ceffcb8cb602417b5084d8c3287ffc9c8166ba0f161a0"
+  },
+  {
+    "command": "colrm 3 f > g",
+    "slices": 1,
+    "bytes": 15,
+    "sha256": "c708d520792fab0bed9bdacb13cb5069e62b89a7abd47db58afb98f472332562"
+  },
+  {
+    "command": "unix2dos f > g",
+    "slices": 1,
+    "bytes": 30,
+    "sha256": "1b865510fdbe5cc3199149515407bb16dafb5a0104744ce3b3a3c627c889e06b"
+  },
+  {
+    "command": "dos2unix f > g",
+    "slices": 1,
+    "bytes": 25,
+    "sha256": "27fbd26965e101b2d7948c72d4e65bb447fa4cccb904eca4884f89cab32b5a7e"
+  },
+  {
+    "command": "unix2dos f|dos2unix > g",
+    "slices": 2,
+    "bytes": 25,
+    "sha256": "27fbd26965e101b2d7948c72d4e65bb447fa4cccb904eca4884f89cab32b5a7e"
+  },
+  {
+    "command": "paste -sd, f|upper > g",
+    "slices": 2,
+    "bytes": 25,
+    "sha256": "b3cc46783b871ddc1d8984542bcda9edc0c452c71182df902443fdb30daaf698"
+  },
+  {
+    "command": "cat f|look app|xargs > g",
+    "slices": 2,
+    "bytes": 12,
+    "sha256": "502b244f9b40fad1641c7c08a5d25e077dd87c1edb3b0432f0bc14aff13ce517"
+  },
+  {
+    "command": "fold -w0 f > g",
+    "slices": 1,
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "command": "strings -0 f > g",
+    "slices": 1,
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "command": "printf A\\\\tB\\\\n|expand > g",
+    "slices": 2,
+    "bytes": 10,
+    "sha256": "a2e0911ca7e93636ca19d2c972093d5cf970fc5e5cb20080071914b6efa0aa3b"
+  },
+  {
+    "command": "printf \\\\tfoo\\\\n|expand|unexpand > g",
+    "slices": 2,
+    "bytes": 5,
+    "sha256": "3386cb4cecde16b9c248b0223b3d42cdfc12c696dc6b5cee929c23fe1e69933c"
+  },
+  {
+    "command": "printf %s\\\\n one two|paste -sd, > g",
+    "slices": 2,
+    "bytes": 8,
+    "sha256": "522d45a4d29c8cc69b7525211ceccfaa45bd7c06385ac7c71e1231b5fe0d111f"
+  },
+  {
+    "command": "printf %s\\\\n a b|nl -ba -w1 -s: > g",
+    "slices": 2,
+    "bytes": 8,
+    "sha256": "b173219e5a48cb2ef75498db207f085235147922fcad012c30bc977070a28a68"
+  },
+  {
+    "command": "printf %s\\\\n a b|base64 > g",
+    "slices": 2,
+    "bytes": 9,
+    "sha256": "4e49bcec8e5522609ee52a412ebe456fbec128812fe7b7288aa0120498406173"
+  },
+  {
+    "command": "printf a|base32 > g",
+    "slices": 1,
+    "bytes": 9,
+    "sha256": "45b3be888ddb6e827373b5e2c9e45f704f2d7322c8295b0b57d294fa1a0b441b"
+  },
+  {
+    "command": "printf a|base64 > g",
+    "slices": 1,
+    "bytes": 5,
+    "sha256": "4c244a5e14996c4d28c5b6aeabe95fc0aad48219ecd1d937c77fe62e939c01c8"
+  },
+  {
+    "command": "printf aa|base32 > g",
+    "slices": 1,
+    "bytes": 9,
+    "sha256": "622bc0567fe741418994d00c14bf7a1212041debd0e47fce6ecb8cc36de996d6"
+  },
+  {
+    "command": "printf aa|base64 > g",
+    "slices": 1,
+    "bytes": 5,
+    "sha256": "5392eb9a9b4873f3df6d42ab9c99ae609b39594d47dc462d0d046ca230d73c35"
+  },
+  {
+    "command": "printf aaa|base32 > g",
+    "slices": 1,
+    "bytes": 9,
+    "sha256": "b3c181012315de154bda9c1149fc51ca619cc5b37a273bbc80f7fed3c71b5789"
+  },
+  {
+    "command": "printf aaa|base64 > g",
+    "slices": 1,
+    "bytes": 5,
+    "sha256": "b5e71143b7a283d890b114f269e3f2429aa62e37eeb2ba50f0818524057e0adf"
+  },
+  {
+    "command": "printf aaaa|base32 > g",
+    "slices": 1,
+    "bytes": 9,
+    "sha256": "120809a6238b077ba134970cb8940c176d170f2b14be8fd0683ef0d2d6aba881"
+  },
+  {
+    "command": "printf aaaa|base64 > g",
+    "slices": 1,
+    "bytes": 9,
+    "sha256": "d26d359fb024ac169b603d91453a8bdd318d5c3a0009de4764cc5909a7634d6a"
+  },
+  {
+    "command": "printf aaaaa|base32 > g",
+    "slices": 2,
+    "bytes": 9,
+    "sha256": "0ee12d6038cf8cd6953793b2008daec778bcd5780103e16fa51ca8399c90dd93"
+  },
+  {
+    "command": "printf aaaaa|base64 > g",
+    "slices": 2,
+    "bytes": 9,
+    "sha256": "4c47ff2d3af4a407efbe56f70df95e22c55bc03e81e1b6831f4ad8ba8ecfa1b1"
+  },
+  {
+    "command": "printf aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa|base32 > g",
+    "slices": 3,
+    "bytes": 82,
+    "sha256": "2a78b09cf37d498972cecdd0981f860b9f8765a56ac22ad598a752396f8946f8"
+  },
+  {
+    "command": "printf aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa|base64 > g",
+    "slices": 3,
+    "bytes": 65,
+    "sha256": "7f2247ebda7385ff962a3d84e8534ff76ff2848de1021e96f991a55e299a03a0"
+  },
+  {
+    "command": "printf aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa|base32 > g",
+    "slices": 3,
+    "bytes": 82,
+    "sha256": "acebe8a90260e43308b2b39b0785d08d0c9d1ab88b410801866512b39d849148"
+  },
+  {
+    "command": "printf aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa|base64 > g",
+    "slices": 3,
+    "bytes": 65,
+    "sha256": "5eadaf45400bb0b8bc4ec8eca38a9a979a41acf8ef55195f3834f37af496b8c4"
+  },
+  {
+    "command": "printf aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa|base32 > g",
+    "slices": 3,
+    "bytes": 82,
+    "sha256": "d314f99322aa42fce5b1de4b2c05eb88461dfa21066c0fd246a997bf13bb7aab"
+  },
+  {
+    "command": "printf aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa|base64 > g",
+    "slices": 3,
+    "bytes": 65,
+    "sha256": "1bade2297a6fc6c0805fbbb51ccb84e8a58f4a418abb80653d7989db6e8c6866"
+  },
+  {
+    "command": "printf aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa|base32 > g",
+    "slices": 3,
+    "bytes": 98,
+    "sha256": "103ff68a7103ae75a3d26f62f17badb89861a077b1d8e72038e324883ab85b3d"
+  },
+  {
+    "command": "printf aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa|base64 > g",
+    "slices": 3,
+    "bytes": 77,
+    "sha256": "729b04f26f9822b2a047061d61ab5d7a8684115db36ad07f5b6d04f322ad94e6"
+  },
+  {
+    "command": "printf aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa|base32 > g",
+    "slices": 3,
+    "bytes": 98,
+    "sha256": "9ecea48c3892298ade62643329b4ac6b18257b9fb62617cda45b3898d7c98eaa"
+  },
+  {
+    "command": "printf aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa|base64 > g",
+    "slices": 3,
+    "bytes": 82,
+    "sha256": "9b196c2b3efe1230a13b0595b2f055ba63aec0d4b96c90622de0d64c9f7efecb"
+  },
+  {
+    "command": "printf aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa|base32 > g",
+    "slices": 4,
+    "bytes": 154,
+    "sha256": "ab30e3db9085dfbbce4025b33d312508740dd24ced04f0a39d708442b5ad9be1"
+  },
+  {
+    "command": "printf aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa|base64 > g",
+    "slices": 4,
+    "bytes": 130,
+    "sha256": "20a1630c198a7996f49a7017833f61e1f41a310b1e47599d36db71a4087401ea"
+  },
+  {
+    "command": "cat f|cut -d: -f2|paste -sd, > g",
+    "slices": 9,
+    "bytes": 96,
+    "sha256": "81e2d913c6f16ecd78ea13a890416668f31239a4352cc1553f95d570bc719c39"
+  },
+  {
+    "command": "cat f|cut -d: -f2|base64 > g",
+    "slices": 10,
+    "bytes": 130,
+    "sha256": "0bc80a8bd1b71e071cfcbc940191a32908ec0428bbfb47cafe895094af759c42"
+  },
+  {
+    "command": "cat f|cut -d: -f2|base32 > g",
+    "slices": 11,
+    "bytes": 163,
+    "sha256": "28e19b220a5531a0e839d00402a7ff9f60e8a5ec65899a1073201239b53510ae"
+  },
+  {
+    "command": "cat f|cut -d: -f2|xargs > g",
+    "slices": 10,
+    "bytes": 96,
+    "sha256": "d6f0d5989efae9a5f4319d9bc6e4b3e63c613865985cfba05c2d7012e086b53a"
+  },
+  {
+    "command": "cat f|cut -d: -f2|nl -ba -w1 -s: > g",
+    "slices": 10,
+    "bytes": 135,
+    "sha256": "287317a36cd2c874334ee9a09f989bcf6ab8f52dfc99d70e4cb8e17b31c87fe2"
+  },
+  {
+    "command": "cat f|cut -d: -f2|fold -w3 > g",
+    "slices": 10,
+    "bytes": 112,
+    "sha256": "257c2ea313520c8bf4bea111e81b4200f810013ebd90bba426b3e44e04a16d86"
+  },
+  {
+    "command": "cut -d: -f2 f | paste -sd, | upper > g",
+    "slices": 8,
+    "bytes": 96,
+    "sha256": "81e2d913c6f16ecd78ea13a890416668f31239a4352cc1553f95d570bc719c39"
+  },
+  {
+    "command": "cut -d: -f2 f|unix2dos|dos2unix > g",
+    "slices": 8,
+    "bytes": 96,
+    "sha256": "315d0b1ae6d4a5b76327b2713407bb37546f629fdbbafa73d1502e50f13d46e9"
+  },
+  {
+    "command": "paste -sd, f > g",
+    "slices": 5,
+    "bytes": 1524,
+    "sha256": "e66192f6202ebb0ee889a44e61accf8ffa6635bbba0963cc105ced081d7e4964"
+  },
+  {
+    "command": "look 00 f > g",
+    "slices": 6,
+    "bytes": 96,
+    "sha256": "16525ef192a53c711b7df730a40d621e473f07174618294cc4d3084a003de041"
+  }
+]

@@ -1,0 +1,206 @@
+[
+  {
+    "command": "cat f|cut -d: -f1 > g",
+    "slices": 9,
+    "bytes": 48,
+    "sha256": "cc325f170fdc30ea237da8d85dce3c2e77d71161f33f1c67aca13c8865054e88"
+  },
+  {
+    "command": "cat f|cut -d: -f2 > g",
+    "slices": 9,
+    "bytes": 96,
+    "sha256": "315d0b1ae6d4a5b76327b2713407bb37546f629fdbbafa73d1502e50f13d46e9"
+  },
+  {
+    "command": "cat f|cut -d : -f 3 > g",
+    "slices": 12,
+    "bytes": 880,
+    "sha256": "04ffec0ea452934a4b38d3e8e618836252937ec68576d594e07d676ee54f4b1f"
+  },
+  {
+    "command": "cat f|cut -f4 -d: > g",
+    "slices": 11,
+    "bytes": 500,
+    "sha256": "610cd34bad3ca5e475065042651d055db1688e65a34fc5d051bf7338b804a93c"
+  },
+  {
+    "command": "cat f|cut -d: -f5 > g",
+    "slices": 9,
+    "bytes": 16,
+    "sha256": "d66fef87c0f962f116952b4fc318d76686d5625b8d43cf22d608bb20f79638ae"
+  },
+  {
+    "command": "cat f|cut -d! -f2 > g",
+    "slices": 13,
+    "bytes": 1524,
+    "sha256": "bfb98b0a3ea97eb7b6d58ea5862ce4668582acd02315c0df5696a5576a76d8bd"
+  },
+  {
+    "command": "cat f|cut -s -d! -f2 > g",
+    "slices": 9,
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "command": "cat f|cut -d: -f10 > g",
+    "slices": 9,
+    "bytes": 16,
+    "sha256": "d66fef87c0f962f116952b4fc318d76686d5625b8d43cf22d608bb20f79638ae"
+  },
+  {
+    "command": "cut -d: -f2 f|lower > g",
+    "slices": 7,
+    "bytes": 96,
+    "sha256": "04f3977f2085d640b06618b94e01b75f158aa2acbc1a023bd4cfc47ec37e87b6"
+  },
+  {
+    "command": "cut -d: -f2 < f|upper >> g",
+    "slices": 7,
+    "bytes": 192,
+    "sha256": "f88ee032fb2ceb345e1836c14759fc5ce8353159378dabaa3a2dae5184fee984"
+  },
+  {
+    "command": "cat f|cut -d: -f2|wc > g",
+    "slices": 9,
+    "bytes": 9,
+    "sha256": "8b0dc3793d78631c45b16089efda3dc072874e933f843944ed79cd6bea85c94c"
+  },
+  {
+    "command": "lower f|cut -d: -f2 > g",
+    "slices": 15,
+    "bytes": 96,
+    "sha256": "04f3977f2085d640b06618b94e01b75f158aa2acbc1a023bd4cfc47ec37e87b6"
+  },
+  {
+    "command": "cut -d: -f2 f|cut -dA -f1 > g",
+    "slices": 7,
+    "bytes": 48,
+    "sha256": "2e8961e868254f4e86983e9bcd9cc3f9e17cfae346493fb67294e1ba31f0c311"
+  },
+  {
+    "command": "cat f|cut -d: -f0 > g",
+    "slices": 5,
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "command": "cut -d: -f2 f|cut -f > g",
+    "slices": 7,
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "command": "cut -d: -f2 f|cut -f9999 > g",
+    "slices": 7,
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "command": "cut -d: -f2 f|cut -dxx -f1 > g",
+    "slices": 7,
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "command": "cat f|cut -f0|wc > g",
+    "slices": 4,
+    "bytes": 6,
+    "sha256": "a17138988e1387532b5cb0bd7a23f18a11d537123873e67154dada3c6359e53e"
+  },
+  {
+    "command": "cut -d: -f1 f > g",
+    "slices": 1,
+    "bytes": 2,
+    "sha256": "87428fc522803d31065e7bce3cf03fe475096631e5e07bbd7a0fde60c4cf25c7"
+  },
+  {
+    "command": "cut -d: -f2 f > g",
+    "slices": 1,
+    "bytes": 1,
+    "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+  },
+  {
+    "command": "cut -d: -f3 f > g",
+    "slices": 1,
+    "bytes": 2,
+    "sha256": "a3a5e715f0cc574a73c3f9bebb6bc24f32ffd5b67b387244c2c909da779a1478"
+  },
+  {
+    "command": "cut -s -d: -f2 f > g",
+    "slices": 1,
+    "bytes": 1,
+    "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+  },
+  {
+    "command": "cut -d: -f1 f > g",
+    "slices": 1,
+    "bytes": 1,
+    "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+  },
+  {
+    "command": "cut -d: -f2 f > g",
+    "slices": 1,
+    "bytes": 4,
+    "sha256": "e9c2db5a0883fdd31b5eec1fe5bd1162b59cf9893ddd36d62a817e195966c075"
+  },
+  {
+    "command": "cut -d: -f3 f > g",
+    "slices": 1,
+    "bytes": 1,
+    "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+  },
+  {
+    "command": "cut -s -d: -f2 f > g",
+    "slices": 1,
+    "bytes": 4,
+    "sha256": "e9c2db5a0883fdd31b5eec1fe5bd1162b59cf9893ddd36d62a817e195966c075"
+  },
+  {
+    "command": "cut -d: -f1 f > g",
+    "slices": 1,
+    "bytes": 12,
+    "sha256": "2402719c056e30c732532e19361fd4018b5b6e9fa8870e384848f4f8fe94049b"
+  },
+  {
+    "command": "cut -d: -f2 f > g",
+    "slices": 1,
+    "bytes": 12,
+    "sha256": "2402719c056e30c732532e19361fd4018b5b6e9fa8870e384848f4f8fe94049b"
+  },
+  {
+    "command": "cut -d: -f3 f > g",
+    "slices": 1,
+    "bytes": 12,
+    "sha256": "2402719c056e30c732532e19361fd4018b5b6e9fa8870e384848f4f8fe94049b"
+  },
+  {
+    "command": "cut -s -d: -f2 f > g",
+    "slices": 1,
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "command": "cut -d: -f1 f > g",
+    "slices": 1,
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "command": "cut -d: -f2 f > g",
+    "slices": 1,
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "command": "cut -d: -f3 f > g",
+    "slices": 1,
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "command": "cut -s -d: -f2 f > g",
+    "slices": 1,
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+]
