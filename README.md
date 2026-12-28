@@ -1,5 +1,7 @@
 # RISC Font | Editor experiments
 
+**v1.31 Extended Memory** — [interactive cache demo](extended/demo.html) · [how the font loads programs](extended/README.md).
+
 **v1.30 Utilities** — [interactive pipeline builder](utils/demo.html) · [20 new C utilities, syntax and tests](utils/README.md).
 
 **v1.29.1 Toolchain** — [Clang demo](toolchain/demo.html) · [build and tests](toolchain/README.md).

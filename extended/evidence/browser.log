@@ -1,0 +1,6 @@
+cut -d: -f2 f | paste -sd, · 11 of 27 slices
+cut -d: -f2 f | nl -ba -w1 -s: · 12 of 27 slices
+[0, '$ cut -d: -f2 f | nl -ba -w1 -s:', '1:AMBER']
+1140 overflow 0
+390 overflow 0
+PASS Chromium 143.0.7499.0
