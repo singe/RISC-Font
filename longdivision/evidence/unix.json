@@ -1,0 +1,402 @@
+[
+ [
+  "echo pear > f",
+  ""
+ ],
+ [
+  "echo pear >> f",
+  ""
+ ],
+ [
+  "echo apple >> f",
+  ""
+ ],
+ [
+  "echo pear >> f",
+  ""
+ ],
+ [
+  "echo 10 > n",
+  ""
+ ],
+ [
+  "echo 2 >> n",
+  ""
+ ],
+ [
+  "echo -3 >> n",
+  ""
+ ],
+ [
+  "echo 2 >> n",
+  ""
+ ],
+ [
+  "echo AbA > m",
+  ""
+ ],
+ [
+  "echo aba >> m",
+  ""
+ ],
+ [
+  "echo bar >> m",
+  ""
+ ],
+ [
+  "echo foo >> m",
+  ""
+ ],
+ [
+  "sort f",
+  "apple\npear\npear\npear"
+ ],
+ [
+  "status",
+  "0"
+ ],
+ [
+  "sort -r f",
+  "pear\npear\npear\napple"
+ ],
+ [
+  "status",
+  "0"
+ ],
+ [
+  "sort -u f",
+  "apple\npear"
+ ],
+ [
+  "status",
+  "0"
+ ],
+ [
+  "sort -ru f",
+  "pear\napple"
+ ],
+ [
+  "status",
+  "0"
+ ],
+ [
+  "sort n",
+  "-3\n10\n2\n2"
+ ],
+ [
+  "status",
+  "0"
+ ],
+ [
+  "sort -n n",
+  "-3\n2\n2\n10"
+ ],
+ [
+  "status",
+  "0"
+ ],
+ [
+  "sort -nr n",
+  "10\n2\n2\n-3"
+ ],
+ [
+  "status",
+  "0"
+ ],
+ [
+  "sort -n -u n",
+  "-3\n2\n10"
+ ],
+ [
+  "status",
+  "0"
+ ],
+ [
+  "sort -nru n",
+  "10\n2\n-3"
+ ],
+ [
+  "status",
+  "0"
+ ],
+ [
+  "uniq f",
+  "pear\napple\npear"
+ ],
+ [
+  "status",
+  "0"
+ ],
+ [
+  "uniq -c f",
+  "      2 pear\n      1 apple\n      1 pear"
+ ],
+ [
+  "status",
+  "0"
+ ],
+ [
+  "uniq -d f",
+  "pear"
+ ],
+ [
+  "status",
+  "0"
+ ],
+ [
+  "uniq -cd f",
+  "      2 pear"
+ ],
+ [
+  "status",
+  "0"
+ ],
+ [
+  "uniq -d m",
+  ""
+ ],
+ [
+  "status",
+  "0"
+ ],
+ [
+  "sort f | uniq",
+  "apple\npear"
+ ],
+ [
+  "status",
+  "0"
+ ],
+ [
+  "sort f | uniq -c",
+  "      1 apple\n      3 pear"
+ ],
+ [
+  "status",
+  "0"
+ ],
+ [
+  "sort f | uniq -c | sort -nr",
+  "      3 pear\n      1 apple"
+ ],
+ [
+  "status",
+  "0"
+ ],
+ [
+  "cat f | sort -u",
+  "apple\npear"
+ ],
+ [
+  "status",
+  "0"
+ ],
+ [
+  "grep a m",
+  "aba\nbar"
+ ],
+ [
+  "status",
+  "0"
+ ],
+ [
+  "grep -i aba m",
+  "AbA\naba"
+ ],
+ [
+  "status",
+  "0"
+ ],
+ [
+  "grep -v a m",
+  "AbA\nfoo"
+ ],
+ [
+  "status",
+  "0"
+ ],
+ [
+  "grep -iv aba m",
+  "bar\nfoo"
+ ],
+ [
+  "status",
+  "0"
+ ],
+ [
+  "grep -c a m",
+  "2"
+ ],
+ [
+  "status",
+  "0"
+ ],
+ [
+  "grep -ic aba m",
+  "2"
+ ],
+ [
+  "status",
+  "0"
+ ],
+ [
+  "grep -n a m",
+  "2:aba\n3:bar"
+ ],
+ [
+  "status",
+  "0"
+ ],
+ [
+  "grep -in aba m",
+  "1:AbA\n2:aba"
+ ],
+ [
+  "status",
+  "0"
+ ],
+ [
+  "grep -o a m",
+  "a\na\na"
+ ],
+ [
+  "status",
+  "0"
+ ],
+ [
+  "grep -ion ab m",
+  "1:Ab\n2:ab"
+ ],
+ [
+  "status",
+  "0"
+ ],
+ [
+  "grep absent f",
+  ""
+ ],
+ [
+  "status",
+  "1"
+ ],
+ [
+  "grep -c absent f",
+  "0"
+ ],
+ [
+  "status",
+  "1"
+ ],
+ [
+  "echo banana | grep -o an",
+  "an\nan"
+ ],
+ [
+  "status",
+  "0"
+ ],
+ [
+  "echo aaaa | grep -o aa",
+  "aa\naa"
+ ],
+ [
+  "status",
+  "0"
+ ],
+ [
+  "echo -nxx | grep -- -n",
+  "-nxx"
+ ],
+ [
+  "status",
+  "0"
+ ],
+ [
+  "sed s/ea/EE/ f",
+  "pEEr\npEEr\napple\npEEr"
+ ],
+ [
+  "status",
+  "0"
+ ],
+ [
+  "sed s/a/X/g m",
+  "AbA\nXbX\nbXr\nfoo"
+ ],
+ [
+  "status",
+  "0"
+ ],
+ [
+  "sed /pear/d f",
+  "apple"
+ ],
+ [
+  "status",
+  "0"
+ ],
+ [
+  "echo hello | sed s/hell/y/",
+  "yo"
+ ],
+ [
+  "status",
+  "0"
+ ],
+ [
+  "echo banana | sed s/an/X/g",
+  "bXXa"
+ ],
+ [
+  "status",
+  "0"
+ ],
+ [
+  "echo banana | sed s/an//g",
+  "ba"
+ ],
+ [
+  "status",
+  "0"
+ ],
+ [
+  "sort -u f | sed s/pear/plum/",
+  "apple\nplum"
+ ],
+ [
+  "status",
+  "0"
+ ],
+ [
+  "grep -i a m | sort -r",
+  "bar\naba\nAbA"
+ ],
+ [
+  "status",
+  "0"
+ ],
+ [
+  "sort f | uniq -d | grep pear",
+  "pear"
+ ],
+ [
+  "status",
+  "0"
+ ],
+ [
+  "grep -v pear f | uniq -c",
+  "      1 apple"
+ ],
+ [
+  "status",
+  "0"
+ ],
+ [
+  "echo abc | grep z | sort",
+  ""
+ ],
+ [
+  "status",
+  "0"
+ ]
+]

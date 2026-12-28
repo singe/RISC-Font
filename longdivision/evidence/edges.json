@@ -1,0 +1,12 @@
+[
+  {
+    "test": "unterminated input",
+    "commands": 12,
+    "replay": true
+  },
+  {
+    "test": "large file rollback",
+    "commands": 19,
+    "replay": true
+  }
+]

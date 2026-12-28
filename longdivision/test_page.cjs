@@ -50,7 +50,7 @@ const lines=(n)=>Array.from(run('screen.slice(0,'+n+').map(r=>r.text)'));
  assert.equal(run('sheet'),fs.readFileSync('Prompts.txt','utf8'));
  elements.division.onclick();
  assert.deepEqual(lines(10),['$ fsck','OK','$ stat result','result 3584 19','$ status','0','$ cat big | lower | grep hello >',' result','$ stat big','big 8192 43'],elements.note.textContent);
- console.log('PASS',elements.divisionReport.textContent);
+ assert.match(elements.divisionReport.textContent,/98 slices · fsck OK/);console.log('PASS',elements.divisionReport.textContent);
  elements.replay.onclick();assert.match(elements.note.textContent,/All rows match/);
  await elements.diskReset.onclick();
  elements.diskSample.onclick();
