@@ -163,7 +163,7 @@ const lines=(n)=>Array.from(run('screen.slice(0,'+n+').map(r=>r.text)'));
  console.log('PASS mixed pipelines and custom grep argument');
  run("choose(['pump','lower','tally'])");
  await elements.rr.onclick();
- assert.match(elements.pipelineResult.textContent,/lower waited 12 times for input and 23 times for output/);
+ assert.match(elements.pipelineResult.textContent,/lower · input waits 12 · output waits 23/);
  assert.deepEqual(lines(2),['$ pump f | lower | tally','1524 158433']);
  assert.equal(elements.writeWait.textContent,11);
  assert.equal(elements.readWait.textContent,12);
