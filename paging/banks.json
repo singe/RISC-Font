@@ -1,0 +1,134 @@
+{
+  "base32": {
+    "id": 1,
+    "bytes": 508,
+    "pages": 1,
+    "first": 508
+  },
+  "base64": {
+    "id": 2,
+    "bytes": 552,
+    "pages": 1,
+    "first": 552
+  },
+  "basename": {
+    "id": 3,
+    "bytes": 252,
+    "pages": 1,
+    "first": 252
+  },
+  "colrm": {
+    "id": 4,
+    "bytes": 528,
+    "pages": 1,
+    "first": 528
+  },
+  "cut": {
+    "id": 5,
+    "bytes": 788,
+    "pages": 1,
+    "first": 788
+  },
+  "dirname": {
+    "id": 6,
+    "bytes": 260,
+    "pages": 1,
+    "first": 260
+  },
+  "dos2unix": {
+    "id": 7,
+    "bytes": 220,
+    "pages": 1,
+    "first": 220
+  },
+  "expand": {
+    "id": 8,
+    "bytes": 336,
+    "pages": 1,
+    "first": 336
+  },
+  "expr": {
+    "id": 9,
+    "bytes": 300,
+    "pages": 1,
+    "first": 300
+  },
+  "fields": {
+    "id": 10,
+    "bytes": 1072,
+    "pages": 2,
+    "first": 484
+  },
+  "fold": {
+    "id": 11,
+    "bytes": 460,
+    "pages": 1,
+    "first": 460
+  },
+  "look": {
+    "id": 12,
+    "bytes": 348,
+    "pages": 1,
+    "first": 348
+  },
+  "nl": {
+    "id": 13,
+    "bytes": 564,
+    "pages": 1,
+    "first": 564
+  },
+  "od": {
+    "id": 14,
+    "bytes": 492,
+    "pages": 1,
+    "first": 492
+  },
+  "paste": {
+    "id": 15,
+    "bytes": 304,
+    "pages": 1,
+    "first": 304
+  },
+  "printf": {
+    "id": 16,
+    "bytes": 332,
+    "pages": 1,
+    "first": 332
+  },
+  "strings": {
+    "id": 17,
+    "bytes": 352,
+    "pages": 1,
+    "first": 352
+  },
+  "test": {
+    "id": 18,
+    "bytes": 244,
+    "pages": 1,
+    "first": 244
+  },
+  "unexpand": {
+    "id": 19,
+    "bytes": 348,
+    "pages": 1,
+    "first": 348
+  },
+  "unix2dos": {
+    "id": 20,
+    "bytes": 276,
+    "pages": 1,
+    "first": 276
+  },
+  "xargs": {
+    "id": 21,
+    "bytes": 288,
+    "pages": 1,
+    "first": 288
+  },
+  "xxd": {
+    "id": 22,
+    "bytes": 360,
+    "pages": 1,
+    "first": 360
+  }
+}
