@@ -1,5 +1,7 @@
 # RISC Font | Editor experiments
 
+**v1.30 Utilities** — [interactive pipeline builder](utils/demo.html) · [20 new C utilities, syntax and tests](utils/README.md).
+
 **v1.29.1 Toolchain** — [Clang demo](toolchain/demo.html) · [build and tests](toolchain/README.md).
 
 **v1.29 Common Language** — [C pipeline demo](language/demo.html) · [stage SDK and tests](language/README.md).
