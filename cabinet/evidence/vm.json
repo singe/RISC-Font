@@ -1,0 +1,114 @@
+{
+  "program": {
+    "id": 53,
+    "bytes": 1860,
+    "pages": 3,
+    "bounds": [
+      0,
+      496,
+      1188,
+      1860
+    ]
+  },
+  "full": [
+    {
+      "command": "table -n -l 2 f",
+      "slices": 15,
+      "entry_misses": 1,
+      "crossings": 6,
+      "hits": 4,
+      "evictions": 0
+    },
+    {
+      "command": "table -n -l 2 f",
+      "slices": 14,
+      "entry_misses": 0,
+      "crossings": 6,
+      "hits": 6,
+      "evictions": 0
+    },
+    {
+      "command": "cat f|table -n -l 2|wc",
+      "slices": 20,
+      "entry_misses": 1,
+      "crossings": 6,
+      "hits": 4,
+      "evictions": 0
+    },
+    {
+      "command": "table 2 f|lower|wc",
+      "slices": 15,
+      "entry_misses": 0,
+      "crossings": 6,
+      "hits": 6,
+      "evictions": 0
+    }
+  ],
+  "lru": [
+    {
+      "command": "printf a",
+      "slices": 2,
+      "entry_misses": 1,
+      "crossings": 0,
+      "hits": 0,
+      "evictions": 0
+    },
+    {
+      "command": "basename /x/b",
+      "slices": 2,
+      "entry_misses": 1,
+      "crossings": 0,
+      "hits": 0,
+      "evictions": 0
+    },
+    {
+      "command": "dirname c/z",
+      "slices": 2,
+      "entry_misses": 1,
+      "crossings": 0,
+      "hits": 0,
+      "evictions": 0
+    },
+    {
+      "command": "printf a",
+      "slices": 2,
+      "entry_misses": 0,
+      "crossings": 0,
+      "hits": 0,
+      "evictions": 0
+    },
+    {
+      "command": "expr length abc",
+      "slices": 2,
+      "entry_misses": 1,
+      "crossings": 0,
+      "hits": 0,
+      "evictions": 1
+    },
+    {
+      "command": "dirname c/z",
+      "slices": 2,
+      "entry_misses": 0,
+      "crossings": 0,
+      "hits": 0,
+      "evictions": 0
+    },
+    {
+      "command": "basename /x/b",
+      "slices": 2,
+      "entry_misses": 1,
+      "crossings": 0,
+      "hits": 0,
+      "evictions": 1
+    },
+    {
+      "command": "printf a",
+      "slices": 2,
+      "entry_misses": 1,
+      "crossings": 0,
+      "hits": 0,
+      "evictions": 1
+    }
+  ],
+  "missing_third_rejected": true
+}

@@ -1,0 +1,898 @@
+{
+  "results": [
+    {
+      "command": "pump f | lower | tally",
+      "size": 1524,
+      "before": 113092,
+      "after": 158276,
+      "waits": [
+        11,
+        12,
+        23,
+        24
+      ],
+      "slices": 17
+    },
+    {
+      "command": "pump f|lower|tally",
+      "size": 1524,
+      "before": 113092,
+      "after": 158276,
+      "waits": [
+        11,
+        12,
+        23,
+        24
+      ],
+      "slices": 17
+    },
+    {
+      "command": "pump f | lower | tally",
+      "size": 0,
+      "before": 0,
+      "after": 0,
+      "waits": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "slices": 1
+    },
+    {
+      "command": "pump f|lower|tally",
+      "size": 0,
+      "before": 0,
+      "after": 0,
+      "waits": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "slices": 1
+    },
+    {
+      "command": "pump f | lower | tally",
+      "size": 100,
+      "before": 10000,
+      "after": 10000,
+      "waits": [
+        0,
+        1,
+        1,
+        2
+      ],
+      "slices": 2
+    },
+    {
+      "command": "pump f|lower|tally",
+      "size": 100,
+      "before": 10000,
+      "after": 10000,
+      "waits": [
+        0,
+        1,
+        1,
+        2
+      ],
+      "slices": 2
+    },
+    {
+      "command": "pump f | lower | tally",
+      "size": 97,
+      "before": 8536,
+      "after": 11640,
+      "waits": [
+        0,
+        1,
+        1,
+        2
+      ],
+      "slices": 3
+    },
+    {
+      "command": "pump f|lower|tally",
+      "size": 97,
+      "before": 8536,
+      "after": 11640,
+      "waits": [
+        0,
+        1,
+        1,
+        2
+      ],
+      "slices": 2
+    },
+    {
+      "command": "pump f | lower | tally",
+      "size": 1,
+      "before": 10,
+      "after": 10,
+      "waits": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "slices": 2
+    },
+    {
+      "command": "pump f|lower|tally",
+      "size": 1,
+      "before": 10,
+      "after": 10,
+      "waits": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "slices": 2
+    },
+    {
+      "command": "pump f | lower | tally",
+      "size": 31,
+      "before": 2330,
+      "after": 2778,
+      "waits": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "slices": 2
+    },
+    {
+      "command": "pump f|lower|tally",
+      "size": 31,
+      "before": 2330,
+      "after": 2778,
+      "waits": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "slices": 2
+    },
+    {
+      "command": "pump f | lower | tally",
+      "size": 32,
+      "before": 2378,
+      "after": 2826,
+      "waits": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "slices": 2
+    },
+    {
+      "command": "pump f|lower|tally",
+      "size": 32,
+      "before": 2378,
+      "after": 2826,
+      "waits": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "slices": 2
+    },
+    {
+      "command": "pump f | lower | tally",
+      "size": 33,
+      "before": 2411,
+      "after": 2859,
+      "waits": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "slices": 2
+    },
+    {
+      "command": "pump f|lower|tally",
+      "size": 33,
+      "before": 2411,
+      "after": 2859,
+      "waits": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "slices": 2
+    },
+    {
+      "command": "pump f | lower | tally",
+      "size": 63,
+      "before": 4708,
+      "after": 5604,
+      "waits": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "slices": 2
+    },
+    {
+      "command": "pump f|lower|tally",
+      "size": 63,
+      "before": 4708,
+      "after": 5604,
+      "waits": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "slices": 2
+    },
+    {
+      "command": "pump f | lower | tally",
+      "size": 64,
+      "before": 4756,
+      "after": 5652,
+      "waits": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "slices": 2
+    },
+    {
+      "command": "pump f|lower|tally",
+      "size": 64,
+      "before": 4756,
+      "after": 5652,
+      "waits": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "slices": 2
+    },
+    {
+      "command": "pump f | lower | tally",
+      "size": 65,
+      "before": 4789,
+      "after": 5685,
+      "waits": [
+        0,
+        1,
+        1,
+        2
+      ],
+      "slices": 2
+    },
+    {
+      "command": "pump f|lower|tally",
+      "size": 65,
+      "before": 4789,
+      "after": 5685,
+      "waits": [
+        0,
+        1,
+        1,
+        2
+      ],
+      "slices": 2
+    },
+    {
+      "command": "pump f | lower | tally",
+      "size": 95,
+      "before": 7070,
+      "after": 8382,
+      "waits": [
+        0,
+        1,
+        1,
+        2
+      ],
+      "slices": 2
+    },
+    {
+      "command": "pump f|lower|tally",
+      "size": 95,
+      "before": 7070,
+      "after": 8382,
+      "waits": [
+        0,
+        1,
+        1,
+        2
+      ],
+      "slices": 2
+    },
+    {
+      "command": "pump f | lower | tally",
+      "size": 96,
+      "before": 7159,
+      "after": 8503,
+      "waits": [
+        0,
+        1,
+        1,
+        2
+      ],
+      "slices": 2
+    },
+    {
+      "command": "pump f|lower|tally",
+      "size": 96,
+      "before": 7159,
+      "after": 8503,
+      "waits": [
+        0,
+        1,
+        1,
+        2
+      ],
+      "slices": 2
+    },
+    {
+      "command": "pump f | lower | tally",
+      "size": 127,
+      "before": 9452,
+      "after": 11212,
+      "waits": [
+        0,
+        1,
+        1,
+        2
+      ],
+      "slices": 3
+    },
+    {
+      "command": "pump f|lower|tally",
+      "size": 127,
+      "before": 9452,
+      "after": 11212,
+      "waits": [
+        0,
+        1,
+        1,
+        2
+      ],
+      "slices": 3
+    },
+    {
+      "command": "pump f | lower | tally",
+      "size": 128,
+      "before": 9541,
+      "after": 11333,
+      "waits": [
+        0,
+        1,
+        1,
+        2
+      ],
+      "slices": 3
+    },
+    {
+      "command": "pump f|lower|tally",
+      "size": 128,
+      "before": 9541,
+      "after": 11333,
+      "waits": [
+        0,
+        1,
+        1,
+        2
+      ],
+      "slices": 3
+    },
+    {
+      "command": "pump f | lower | tally",
+      "size": 129,
+      "before": 9606,
+      "after": 11430,
+      "waits": [
+        1,
+        2,
+        2,
+        3
+      ],
+      "slices": 3
+    },
+    {
+      "command": "pump f|lower|tally",
+      "size": 129,
+      "before": 9606,
+      "after": 11430,
+      "waits": [
+        1,
+        2,
+        2,
+        3
+      ],
+      "slices": 3
+    },
+    {
+      "command": "pump f | lower | tally",
+      "size": 191,
+      "before": 14300,
+      "after": 16988,
+      "waits": [
+        1,
+        2,
+        2,
+        3
+      ],
+      "slices": 3
+    },
+    {
+      "command": "pump f|lower|tally",
+      "size": 191,
+      "before": 14300,
+      "after": 16988,
+      "waits": [
+        1,
+        2,
+        2,
+        3
+      ],
+      "slices": 3
+    },
+    {
+      "command": "pump f | lower | tally",
+      "size": 192,
+      "before": 14333,
+      "after": 17021,
+      "waits": [
+        1,
+        2,
+        2,
+        3
+      ],
+      "slices": 3
+    },
+    {
+      "command": "pump f|lower|tally",
+      "size": 192,
+      "before": 14333,
+      "after": 17021,
+      "waits": [
+        1,
+        2,
+        2,
+        3
+      ],
+      "slices": 3
+    },
+    {
+      "command": "pump f | lower | tally",
+      "size": 193,
+      "before": 14399,
+      "after": 17119,
+      "waits": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "slices": 3
+    },
+    {
+      "command": "pump f|lower|tally",
+      "size": 193,
+      "before": 14399,
+      "after": 17119,
+      "waits": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "slices": 3
+    },
+    {
+      "command": "pump f | lower | tally",
+      "size": 255,
+      "before": 19100,
+      "after": 22684,
+      "waits": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "slices": 4
+    },
+    {
+      "command": "pump f|lower|tally",
+      "size": 255,
+      "before": 19100,
+      "after": 22684,
+      "waits": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "slices": 4
+    },
+    {
+      "command": "pump f | lower | tally",
+      "size": 256,
+      "before": 19165,
+      "after": 22781,
+      "waits": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "slices": 4
+    },
+    {
+      "command": "pump f|lower|tally",
+      "size": 256,
+      "before": 19165,
+      "after": 22781,
+      "waits": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "slices": 4
+    },
+    {
+      "command": "pump f | lower | tally",
+      "size": 257,
+      "before": 19287,
+      "after": 22903,
+      "waits": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "slices": 4
+    },
+    {
+      "command": "pump f|lower|tally",
+      "size": 257,
+      "before": 19287,
+      "after": 22903,
+      "waits": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "slices": 4
+    }
+  ],
+  "checkpoints": [
+    {
+      "pc": 35764,
+      "sp": 18288,
+      "stacks": [
+        18368,
+        18512,
+        18784
+      ],
+      "waits": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "states": [
+        0,
+        3,
+        3
+      ]
+    },
+    {
+      "pc": 36376,
+      "sp": 18288,
+      "stacks": [
+        18224,
+        18512,
+        18784
+      ],
+      "waits": [
+        1,
+        2,
+        1,
+        2
+      ],
+      "states": [
+        0,
+        3,
+        3
+      ]
+    },
+    {
+      "pc": 40508,
+      "sp": 18880,
+      "stacks": [
+        18224,
+        18512,
+        18784
+      ],
+      "waits": [
+        2,
+        2,
+        3,
+        3
+      ],
+      "states": [
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "pc": 36144,
+      "sp": 18576,
+      "stacks": [
+        18224,
+        18512,
+        18784
+      ],
+      "waits": [
+        3,
+        3,
+        4,
+        5
+      ],
+      "states": [
+        1,
+        0,
+        3
+      ]
+    },
+    {
+      "pc": 40288,
+      "sp": 18608,
+      "stacks": [
+        18224,
+        18512,
+        18784
+      ],
+      "waits": [
+        4,
+        4,
+        5,
+        6
+      ],
+      "states": [
+        1,
+        0,
+        3
+      ]
+    },
+    {
+      "pc": 35756,
+      "sp": 18288,
+      "stacks": [
+        18224,
+        18512,
+        18784
+      ],
+      "waits": [
+        5,
+        5,
+        7,
+        8
+      ],
+      "states": [
+        0,
+        3,
+        3
+      ]
+    },
+    {
+      "pc": 36164,
+      "sp": 18848,
+      "stacks": [
+        18224,
+        18512,
+        18784
+      ],
+      "waits": [
+        5,
+        5,
+        9,
+        9
+      ],
+      "states": [
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "pc": 36356,
+      "sp": 18576,
+      "stacks": [
+        18224,
+        18512,
+        18784
+      ],
+      "waits": [
+        6,
+        6,
+        10,
+        11
+      ],
+      "states": [
+        1,
+        0,
+        3
+      ]
+    },
+    {
+      "pc": 40288,
+      "sp": 18608,
+      "stacks": [
+        18224,
+        18512,
+        18784
+      ],
+      "waits": [
+        7,
+        7,
+        11,
+        12
+      ],
+      "states": [
+        1,
+        0,
+        3
+      ]
+    },
+    {
+      "pc": 35516,
+      "sp": 18224,
+      "stacks": [
+        18224,
+        18512,
+        18784
+      ],
+      "waits": [
+        8,
+        8,
+        13,
+        14
+      ],
+      "states": [
+        1,
+        0,
+        3
+      ]
+    },
+    {
+      "pc": 35824,
+      "sp": 18848,
+      "stacks": [
+        18224,
+        18512,
+        18784
+      ],
+      "waits": [
+        8,
+        8,
+        15,
+        16
+      ],
+      "states": [
+        1,
+        0,
+        3
+      ]
+    },
+    {
+      "pc": 40264,
+      "sp": 18608,
+      "stacks": [
+        18224,
+        18512,
+        18784
+      ],
+      "waits": [
+        9,
+        9,
+        16,
+        17
+      ],
+      "states": [
+        1,
+        0,
+        3
+      ]
+    },
+    {
+      "pc": 35920,
+      "sp": 18608,
+      "stacks": [
+        18224,
+        18512,
+        18784
+      ],
+      "waits": [
+        10,
+        10,
+        17,
+        18
+      ],
+      "states": [
+        1,
+        0,
+        3
+      ]
+    },
+    {
+      "pc": 36288,
+      "sp": 18576,
+      "stacks": [
+        18224,
+        18512,
+        18784
+      ],
+      "waits": [
+        11,
+        11,
+        19,
+        20
+      ],
+      "states": [
+        1,
+        0,
+        3
+      ]
+    },
+    {
+      "pc": 35576,
+      "sp": 18512,
+      "stacks": [
+        18224,
+        18512,
+        18784
+      ],
+      "waits": [
+        11,
+        11,
+        21,
+        22
+      ],
+      "states": [
+        1,
+        0,
+        3
+      ]
+    },
+    {
+      "pc": 40276,
+      "sp": 18608,
+      "stacks": [
+        18368,
+        18512,
+        18784
+      ],
+      "waits": [
+        11,
+        12,
+        22,
+        23
+      ],
+      "states": [
+        2,
+        0,
+        3
+      ]
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 # RISC Font | Editor experiments
 
+**v1.34 Filing Cabinet** — [fill the disk](cabinet/demo.html) · [filesystem, commands and tests](cabinet/README.md).
+
 **v1.33 Virtual Memory** — [run a three-page C utility](vm/demo.html) · [page tables, eviction and measurements](vm/README.md).
 
 **v1.32 Paging** — [run a two-page program](paging/demo.html) · [pager design and tests](paging/README.md).

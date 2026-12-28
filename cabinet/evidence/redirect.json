@@ -1,0 +1,146 @@
+[
+  {
+    "command": "cat f | lower | grep hello > g",
+    "slices": 20,
+    "bytes": 276,
+    "sha256": "c899f42c2dec045b631a8b4b4c1388f965abcf88e4188df9270fc6cc93354e81"
+  },
+  {
+    "command": "wc g",
+    "slices": 3,
+    "bytes": 276,
+    "sha256": "c899f42c2dec045b631a8b4b4c1388f965abcf88e4188df9270fc6cc93354e81"
+  },
+  {
+    "command": "cat g",
+    "slices": 1,
+    "bytes": 276,
+    "sha256": "c899f42c2dec045b631a8b4b4c1388f965abcf88e4188df9270fc6cc93354e81"
+  },
+  {
+    "command": "lower < f|grep hello >> g",
+    "slices": 17,
+    "bytes": 552,
+    "sha256": "551538e12090eb0bc0466ea9755ccdc11f607a771447472e21fbcd479d144636"
+  },
+  {
+    "command": "upper f|grep missing > g",
+    "slices": 15,
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "command": "cat f|grep V|cat > g",
+    "slices": 11,
+    "bytes": 180,
+    "sha256": "09a82538c4e8be28a72b3ee8c53410f644713bd5efd9abed8f035419d9a53bfb"
+  },
+  {
+    "command": "rev f | rev | cat > g",
+    "slices": 21,
+    "bytes": 1524,
+    "sha256": "5d9f51841cceb6c845b62d120f7d12b9f26705cd56d487dbde6d84e9cffbaff7"
+  },
+  {
+    "command": "pump f >> g",
+    "slices": 3,
+    "bytes": 1524,
+    "sha256": "5d9f51841cceb6c845b62d120f7d12b9f26705cd56d487dbde6d84e9cffbaff7"
+  },
+  {
+    "command": "lower f > f",
+    "slices": 1,
+    "bytes": 1524,
+    "sha256": "5d9f51841cceb6c845b62d120f7d12b9f26705cd56d487dbde6d84e9cffbaff7"
+  },
+  {
+    "command": "cat f|tr A Z|tac > g",
+    "slices": 16,
+    "bytes": 1524,
+    "sha256": "f170eac80c51892b4f81b9e8581f1e79b643c2b3171380aeaec49a7f24122fe2"
+  },
+  {
+    "command": "cat f|lower|tail -n 2 > g",
+    "slices": 14,
+    "bytes": 180,
+    "sha256": "8959413d44ce007baf507de2cb5bde58fd393e0a63aa6d06abdd944a2010330f"
+  },
+  {
+    "command": "tac f|head -n 3|rev > g",
+    "slices": 11,
+    "bytes": 276,
+    "sha256": "649da97f9f86516c132434986912314f4d389b5ebf5bc7d0395e57e5339dfaeb"
+  },
+  {
+    "command": "head -n 1 f|upper >> g",
+    "slices": 4,
+    "bytes": 372,
+    "sha256": "fc82dc04a61759c64e5e665f8613fd19e2b62045e4253974d25406c19175584e"
+  },
+  {
+    "command": "rev f | grep O | wc > g",
+    "slices": 17,
+    "bytes": 8,
+    "sha256": "0f3f73b4da83147386ebd2c05783993d104571ac07710691f5adc66b4c19db59"
+  },
+  {
+    "command": "upper f | cat | cat > g",
+    "slices": 14,
+    "bytes": 1524,
+    "sha256": "c5cfc9bd87354928f3008dbdec5c6d0a0d465b95b99796bcc7d0860268ab910a"
+  },
+  {
+    "command": "tail -n 0 f > g",
+    "slices": 3,
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "command": "lower < f | head -n 0 > g",
+    "slices": 11,
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "command": "tail f > g",
+    "slices": 5,
+    "bytes": 948,
+    "sha256": "250f50668042e67a10725922e28acc4e06e9bc93f75aff452fd126b3236fe562"
+  },
+  {
+    "command": "rev f|tr aa b > g",
+    "slices": 1,
+    "bytes": 948,
+    "sha256": "250f50668042e67a10725922e28acc4e06e9bc93f75aff452fd126b3236fe562"
+  },
+  {
+    "command": "rev f|tail -n 129 > g",
+    "slices": 1,
+    "bytes": 948,
+    "sha256": "250f50668042e67a10725922e28acc4e06e9bc93f75aff452fd126b3236fe562"
+  },
+  {
+    "command": "pump f|lower|tally > g",
+    "slices": 17,
+    "bytes": 12,
+    "sha256": "1a2dae837bba762a692411a8e80d43cae07f1edcb8233316574ec96eafbbf45b"
+  },
+  {
+    "command": "rev f|tr A a|rev > g",
+    "slices": 22,
+    "bytes": 1524,
+    "sha256": "7a37edc8e2261ddfffeabb922ca862ea498d82a75788715600312d03b724f9f0"
+  },
+  {
+    "command": "tail -n 1 f >> g",
+    "slices": 3,
+    "bytes": 1524,
+    "sha256": "7a37edc8e2261ddfffeabb922ca862ea498d82a75788715600312d03b724f9f0"
+  },
+  {
+    "command": "cat f | lower | grep hello > g",
+    "slices": 19,
+    "bytes": 276,
+    "sha256": "c899f42c2dec045b631a8b4b4c1388f965abcf88e4188df9270fc6cc93354e81"
+  }
+]

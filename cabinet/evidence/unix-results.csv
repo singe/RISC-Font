@@ -1,0 +1,143 @@
+command,linux_output,font_output,linux_status,font_status,result
+sort f,"apple
+pear
+pear
+pear","apple
+pear
+pear
+pear",0,0,PASS
+sort -r f,"pear
+pear
+pear
+apple","pear
+pear
+pear
+apple",0,0,PASS
+sort -u f,"apple
+pear","apple
+pear",0,0,PASS
+sort -ru f,"pear
+apple","pear
+apple",0,0,PASS
+sort n,"-3
+10
+2
+2","-3
+10
+2
+2",0,0,PASS
+sort -n n,"-3
+2
+2
+10","-3
+2
+2
+10",0,0,PASS
+sort -nr n,"10
+2
+2
+-3","10
+2
+2
+-3",0,0,PASS
+sort -n -u n,"-3
+2
+10","-3
+2
+10",0,0,PASS
+sort -nru n,"10
+2
+-3","10
+2
+-3",0,0,PASS
+uniq f,"pear
+apple
+pear","pear
+apple
+pear",0,0,PASS
+uniq -c f,"      2 pear
+      1 apple
+      1 pear","      2 pear
+      1 apple
+      1 pear",0,0,PASS
+uniq -d f,pear,pear,0,0,PASS
+uniq -cd f,      2 pear,      2 pear,0,0,PASS
+uniq -d m,,,0,0,PASS
+sort f | uniq,"apple
+pear","apple
+pear",0,0,PASS
+sort f | uniq -c,"      1 apple
+      3 pear","      1 apple
+      3 pear",0,0,PASS
+sort f | uniq -c | sort -nr,"      3 pear
+      1 apple","      3 pear
+      1 apple",0,0,PASS
+cat f | sort -u,"apple
+pear","apple
+pear",0,0,PASS
+grep a m,"aba
+bar","aba
+bar",0,0,PASS
+grep -i aba m,"AbA
+aba","AbA
+aba",0,0,PASS
+grep -v a m,"AbA
+foo","AbA
+foo",0,0,PASS
+grep -iv aba m,"bar
+foo","bar
+foo",0,0,PASS
+grep -c a m,2,2,0,0,PASS
+grep -ic aba m,2,2,0,0,PASS
+grep -n a m,"2:aba
+3:bar","2:aba
+3:bar",0,0,PASS
+grep -in aba m,"1:AbA
+2:aba","1:AbA
+2:aba",0,0,PASS
+grep -o a m,"a
+a
+a","a
+a
+a",0,0,PASS
+grep -ion ab m,"1:Ab
+2:ab","1:Ab
+2:ab",0,0,PASS
+grep absent f,,,1,1,PASS
+grep -c absent f,0,0,1,1,PASS
+echo banana | grep -o an,"an
+an","an
+an",0,0,PASS
+echo aaaa | grep -o aa,"aa
+aa","aa
+aa",0,0,PASS
+echo -nxx | grep -- -n,-nxx,-nxx,0,0,PASS
+sed s/ea/EE/ f,"pEEr
+pEEr
+apple
+pEEr","pEEr
+pEEr
+apple
+pEEr",0,0,PASS
+sed s/a/X/g m,"AbA
+XbX
+bXr
+foo","AbA
+XbX
+bXr
+foo",0,0,PASS
+sed /pear/d f,apple,apple,0,0,PASS
+echo hello | sed s/hell/y/,yo,yo,0,0,PASS
+echo banana | sed s/an/X/g,bXXa,bXXa,0,0,PASS
+echo banana | sed s/an//g,ba,ba,0,0,PASS
+sort -u f | sed s/pear/plum/,"apple
+plum","apple
+plum",0,0,PASS
+grep -i a m | sort -r,"bar
+aba
+AbA","bar
+aba
+AbA",0,0,PASS
+sort f | uniq -d | grep pear,pear,pear,0,0,PASS
+grep -v pear f | uniq -c,      1 apple,      1 apple,0,0,PASS
+echo abc | grep z | sort,,,0,0,PASS

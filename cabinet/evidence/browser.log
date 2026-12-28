@@ -1,0 +1,13 @@
+45 / 352 blocks · 8,640 bytes used · 58,944 bytes free
+352 / 352 blocks · 67,584 bytes used · 0 bytes free
+341 / 352 blocks · 65,472 bytes used · 2,112 bytes free
+table / — / — · 0 hits · 1 initial load · 6 page switches · 4 cached switches · 3 catalogue loads · 0 evictions
+table / — / — · 1 hit · 0 initial loads · 6 page switches · 6 cached switches · 0 catalogue loads · 0 evictions
+— / fields / — · 0 hits · 1 initial load · 2 page switches · 1 cached switch · 2 catalogue loads · 0 evictions
+fields / fields / — · 1 hit · 1 initial load · 4 page switches · 3 cached switches · 2 catalogue loads · 0 evictions
+cut -d: -f2 f | paste -sd, · 12 of 27 slices
+cut -d: -f2 f | nl -ba -w1 -s: · 12 of 27 slices
+[0, '$ cut -d: -f2 f | nl -ba -w1 -s:', '1:AMBER']
+1140 overflow 0
+390 overflow 0
+PASS Chromium 143.0.7499.0
