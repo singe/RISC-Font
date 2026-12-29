@@ -43,3 +43,9 @@ Clone the bundle, enter neon/ and use Python 3. The prior Proof version remains 
 Tests use Playwright Python with installed browsers. Set CHROMIUM to a custom Chromium executable if needed. The control test uses DejaVu Sans on Linux. The test driver alone reads pixels back to check text. The four stages write from a blank sheet, open in a new browser process and append a note, audit in a third process and open the bundled example independently. The audit reads every byte through font commands and compares with the original input and Unix tr and grep. The included UI tests check example output, navigation, editing, shortcuts and narrow layouts. The mobile test uses WebKit with Playwright's iPhone 15 profile, not Apple hardware.
 
 Timings start at keydown and include worker rendering, line updates and a layout read, excluding hardware and screen refresh. The 1,373 ordinary keys exclude 29 semicolon submissions per browser. Runs overlapped on shared Linux hardware. Results vary. Firefox reports a deprecated WASM exception instruction in the existing WASI build.
+
+## Publishing the demo
+
+Run `python3 neon/build.py` from the repository root and commit the generated HTML with any source changes. Run `python3 neon/architecture_test.py` to check the worked example in Chromium, WebKit and Firefox. The script uses Playwright and accepts CHROMIUM as an optional executable path.
+
+The Publish Neon workflow runs on main changes to the generated page or the workflow itself. It can also be run manually on main. Keep Pages set to **Deploy from a branch → gh-pages → / (root)**. GitHub Actions needs contents and Pages write permission. The workflow reuses the HTML Git blob, preserves the legacy demo and other branch files, requests a Pages build explicitly, then compares the published bytes with the source. If the run fails after the branch update, rerun it to retry the build and verification without a duplicate commit.

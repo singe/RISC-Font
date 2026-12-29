@@ -52,12 +52,37 @@
 <p>Up to 32 files share 67,584 bytes. Each file can hold 8,192 bytes. For data over 1,524 bytes use streaming stages such as <code>cat big | lower | wc;</code>. The bundled commands implement subsets of Unix tools. <code>ERR</code> can mean a missing file or unsupported syntax. Check <code>status;</code> for the previous exit code.</p>
 <p>Large documents can take 25 seconds or longer to replay, especially in Firefox. Wait for the ready light. Focus mode hides the guide. Press Esc to return.</p>
 </div>
-<div id="architecture" hidden><div class="label">UNDER THE HOOD</div><h2>A computer in a typeface</h2>
-<p>Try <code>run fib 8;</code>, then choose <b>Source</b>. You’ll see the input, with no Fibonacci numbers after it. The font generates those numbers every time the document is rendered from scratch.</p>
-<h3>01 &nbsp; Shape the text</h3><p>HarfBuzz applies the TTF’s OpenType rules. Sequences of glyphs carry input to the processor. A semicolon completes a command.</p>
-<h3>02 &nbsp; Execute the font</h3><p>FreeType runs TrueType instructions while hinting glyphs. The unchanged Carbon Copy font contains the RV32I processor, shell, programs and virtual disk. The shell has no access to your computer’s filesystem.</p>
-<h3>03 &nbsp; Draw the result</h3><p>A WASM text renderer positions and caches ordinary FreeType bitmaps. JavaScript manages editing, the guide and file downloads, and displays the bitmap rows. It never calculates shell results. The font works offline here because the page carries both text libraries.</p>
-<p>To try a native editor, download the TTF and blank prompts below. In Linux Qt with FreeType, use full native hinting, 40 px text and wrapping around 840 px. Keep the hidden document markers intact.</p>
+<div id="architecture" hidden>
+<div class="label">UNDER THE HOOD</div>
+<h2>How a font runs a shell</h2>
+<p>Try <code>run fib 8;</code> and switch to <b>Source</b>. The document contains your command, but where did <code>0 1 1 2 3 5 8 13</code> come from?</p>
+<p>Two programs in the same TTF cooperate. One can see the text. The other can do arithmetic and move points. <b>The order of the glyphs carries information between them.</b></p>
+<div class="trace"><small>INPUT · OPENTYPE GSUB</small><code>run fib <mark>8</mark>;</code><p>HarfBuzz substitutes a sequence of glyphs for each input character.</p>
+<small>BRIDGE · FIVE WRITERS FOR “8”</small><div class="digits"><b>1</b><b>0</b><b>2</b><b>3</b><b>4</b></div><p>Their hint programs leave a signature. A reader recovers ASCII <code>0x38</code>.</p>
+<small>GUEST · RV32I INSIDE TRUETYPE</small><code>0 1 1 2 3 5 8 13</code><p>The guest prints bytes. Display glyphs turn those bytes into dots.</p></div>
+<h3>01 &nbsp; GSUB is the input interface</h3>
+<p>Normally, OpenType glyph substitution (GSUB) might replace the letters <code>f</code> and <code>i</code> with one ligature. Carbon Copy uses the same mechanism in reverse, expanding one character into several invisible glyphs.</p>
+<p>While you type, the draft stays readable. A semicolon changes the context. HarfBuzz now applies the font’s rules for a completed command, splitting it into chunks of up to 29 characters and selecting writer and reader glyphs. The markers in the document also select the glyphs that will display the transcript.</p>
+<h3>02 &nbsp; The bridge is a sequence of side effects</h3>
+<p>A glyph’s hint program has no direct access to your text. For each slot and column, GSUB picks the same five writer glyphs in a different order for each character. Five distinct glyphs have 120 possible orders. This font uses 94 for printable ASCII, reserving the semicolon for submission.</p>
+<p>As FreeType loads those glyphs, each writer updates a coordinate in the <b>twilight zone</b>, a set of scratch points outside the visible outline. A reader glyph checks the sequence, reconstructs the command and places its bytes in guest memory at <code>0x5400</code>.</p>
+<details><summary>Follow one byte through the bridge</summary>
+<p>For <code>8</code>, the five writer labels are <code>1 0 2 3 4</code>. They are local labels, not global glyph IDs. Starting at zero, each writer shifts the accumulated value left by three bits and adds its label.</p>
+<pre>1 → 8 → 66 → 531 → 4252</pre>
+<p>The reader checks the packed value against the font’s lookup table. The matching entry gives byte <code>0x38</code> (decimal 56), the character <code>8</code>. The guest program still has to interpret it as a number.</p>
+<p>This relies on ordered glyph loading and shared scratch points. A renderer that skips hinting, reorders loads or discards this state can display the letters without running the shell.</p></details>
+<h3>03 &nbsp; A machine inside a machine</h3>
+<p>TrueType hinting is a small stack machine normally used to align outlines to pixels. Here its instructions implement a second machine, a 32-bit RISC-V processor. The program counter, register values and guest memory live in the hint interpreter’s storage. Each 32-bit register uses two 16-bit halves.</p>
+<p>FreeType executes TrueType instructions. Those instructions implement RV32I operations such as adding registers, loading bytes and taking branches. The guest shell reads the input buffer and dispatches the Fibonacci program. Longer jobs save their progress and resume in later glyphs so one glyph doesn’t have to do all the work.</p>
+<details><summary>Which parts run where?</summary>
+<p>The build predecodes ROM instructions into records. TrueType code executes them and can also decode instructions fetched from guest RAM. The font includes guest software as well as TrueType routines for disk operations, scheduling and drawing.</p>
+<p>The browser runs HarfBuzz and FreeType compiled to WebAssembly. JavaScript handles the editor, help, files and bitmap display. The WASM renderer knows how to lay out glyphs and cache bitmaps. Neither it nor the editor calculates Fibonacci numbers.</p></details>
+<h3>04 &nbsp; Output goes back into outlines</h3>
+<p>The guest writes characters to a virtual serial port (UART) at <code>0x5C00</code>. The font records the output in a journal. GSUB has already selected display glyphs, so their hint programs can read that journal and move points to light up a 5 × 7 dot pattern for each character. FreeType rasterises the resulting outlines.</p>
+<p><b>GSUB never sees the answer.</b> It schedules the display glyphs before the computation runs. Hinting decides which dots appear later.</p>
+<h3>05 &nbsp; The document is the replay log</h3>
+<p>Save after a semicolon. The UTF-8 file contains your input and private-use markers. Opening it in a fresh renderer runs the commands again, rebuilding the virtual disk and screen. That’s why the 8 KiB demo takes longer to open than the welcome sheet.</p>
+<p>To try native rendering, download the TTF and blank prompts below. In Linux Qt with FreeType, use full native hinting, 40 px text and a wrap width around 840 px. Keep the hidden document markers intact.</p>
 <details><summary>Licences</summary><p>Portions of this software are copyright © The FreeType Project (www.freetype.org). All rights reserved.</p><pre>@@LICENSE@@</pre></details></div>
 </dialog>
 <noscript>Enable JavaScript and WebAssembly to run the offline editor.</noscript>

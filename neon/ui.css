@@ -41,3 +41,11 @@ body.focused #hero,body.focused #guide,body.focused header,body.focused footer{d
 .toolbar{height:48px;gap:0}.filename{font-size:12px;gap:5px}.toolbar button{padding:6px 4px;font-size:12px;gap:3px}.toolbar button svg{width:15px!important}#save{margin:0 2px;padding:6px}#view,#source{padding:10px}.tools{flex-wrap:wrap;min-height:44px;padding:6px 10px}.tools nav{gap:2px}.tools button{padding:5px;font-size:12px}.keyline span{display:none}.status{font-size:10px;padding:0 10px}.status i{margin-right:5px}footer{flex-wrap:wrap;justify-content:center!important}#minus{margin:0}.tools nav svg{display:none}dialog{padding:20px}body.focused{--vh:calc(100dvh - 165px)}}
 @media(max-width:410px){.toolbar button:not(#wide) svg{display:none}#about svg{display:none}.tools{gap:3px}.tools nav{gap:0}.tools button{padding:4px}#stats{white-space:nowrap}}
 @media(prefers-reduced-motion:reduce){#caret,.busy i{animation:none}}
+#architecture .trace{border:1px solid #39385f;border-radius:10px;padding:16px 18px;background:#090d1e;margin:20px 0}
+.trace small{display:block;font:700 11px/1.5 var(--mono);letter-spacing:1.2px;color:#d8b0ff;margin-bottom:7px}
+.trace small:not(:first-child){border-top:1px solid var(--line);padding-top:13px;margin-top:13px}
+.trace mark,.digits b{color:var(--mint);background:#123039;border-radius:5px;padding:3px 7px}
+.digits{display:flex;gap:6px}.digits b{font:700 16px var(--mono);padding:4px 10px}
+.trace p{font-size:14px;margin-bottom:0}#architecture summary{cursor:pointer;color:var(--mint);font-weight:550}
+#architecture details{margin:15px 0;padding:10px 12px;border-left:2px solid #8d64c8;background:#1b1c35;font-size:14px}
+#architecture h3{margin-top:24px;color:#ff9ad9}
