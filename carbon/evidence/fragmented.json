@@ -1,0 +1,14 @@
+{
+  "test": "fragmented",
+  "commands": 6,
+  "replay": true,
+  "bytes": 67584,
+  "sha256": "3e04129385ec7434fa741d0ba5ee3f0228a3b1f8274ecc5060e6912aab7c08f6",
+  "files": 6,
+  "logical_bytes": 12998,
+  "symbols": 8996,
+  "utf8_bytes": 26988,
+  "restore_s": 0.8257,
+  "sha256_document": "77d1af1d739cdf66c0d3962bec3e4ca77a1515fcfd18809b1817a5d475a334cd",
+  "resaved": true
+}

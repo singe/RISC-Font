@@ -1,0 +1,12 @@
+{
+  "test": "empty",
+  "commands": 2,
+  "replay": true,
+  "logical_bytes": 0,
+  "files": 0,
+  "symbols": 326,
+  "utf8_bytes": 978,
+  "restore_s": 0.0777,
+  "sha256_document": "8f18b04535026402359842d77b2412753373e76a50027502c0ae1253ca34d600",
+  "resaved": true
+}

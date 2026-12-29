@@ -1,0 +1,17 @@
+cat big | lower | grep hello > result 98 slices
+PASS 8 KiB split matches 29
+PASS independent physical readback of all 67584 bytes and replay
+cat big | lower | grep hello > result 107 slices
+PASS 8192-byte line 7
+PASS independent physical readback of all 67584 bytes and replay
+cat big | lower | grep hello > result 21 slices
+cat big | lower | grep hello > result 22 slices
+cat big | lower | grep missing > result 87 slices
+cat big | lower > big 1 slices
+PASS bounds and failure 16
+cat big | lower | grep hello > result 107 slices
+cat big | lower | grep hello > result 87 slices
+PASS unterminated input 12
+cat big | lower > result 58 slices
+cat big | lower > result 58 slices
+PASS large file rollback 19

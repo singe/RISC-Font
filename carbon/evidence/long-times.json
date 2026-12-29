@@ -1,0 +1,77 @@
+[
+  {
+    "typing": {
+      "keys": 1373,
+      "median": 12.146,
+      "mean": 13.582,
+      "p95": 26.355,
+      "total_ms": 18647.503
+    },
+    "over20": 254,
+    "pipeline_typing": {
+      "keys": 37,
+      "median": 13.023,
+      "mean": 13.412,
+      "p95": 15.729,
+      "total_ms": 496.244
+    },
+    "job_ms": 4250.878712,
+    "submission": {
+      "keys": 29,
+      "median": 397.733,
+      "mean": 569.151,
+      "p95": 734.475,
+      "total_ms": 16505.387
+    }
+  },
+  {
+    "typing": {
+      "keys": 1373,
+      "median": 11.991,
+      "mean": 13.705,
+      "p95": 24.623,
+      "total_ms": 18816.93
+    },
+    "over20": 191,
+    "pipeline_typing": {
+      "keys": 37,
+      "median": 12.527,
+      "mean": 14.851,
+      "p95": 18.478,
+      "total_ms": 549.49
+    },
+    "job_ms": 5757.237795,
+    "submission": {
+      "keys": 29,
+      "median": 438.098,
+      "mean": 641.374,
+      "p95": 682.955,
+      "total_ms": 18599.833
+    }
+  },
+  {
+    "typing": {
+      "keys": 1373,
+      "median": 6.431,
+      "mean": 7.064,
+      "p95": 11.82,
+      "total_ms": 9699.401
+    },
+    "over20": 24,
+    "pipeline_typing": {
+      "keys": 37,
+      "median": 6.977,
+      "mean": 7.611,
+      "p95": 10.269,
+      "total_ms": 281.614
+    },
+    "job_ms": 2182.876553,
+    "submission": {
+      "keys": 29,
+      "median": 237.688,
+      "mean": 314.299,
+      "p95": 428.437,
+      "total_ms": 9114.667
+    }
+  }
+]

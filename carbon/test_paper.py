@@ -13,7 +13,7 @@ def case(name):
         commands,data=fixture()
         lower=subprocess.check_output(['tr','A-Z','a-z'],input=data,env={'LC_ALL':'C'})
         match=subprocess.check_output(['grep','hello'],input=lower)
-        # Create a hole before the first append, then force reuse across both extents.
+        # Create a hole before the first append, then reuse the freed blocks.
         setup=['truncate gap 768','touch A','echo keep > a']+commands[:17]+['rm gap']+commands[17:]+[pipeline,'echo discarded > old','rm old','truncate zeros 193']
         return setup,dict(A=b'',a=b'keep\n',src=data[:1024],big=data,result=match,zeros=bytes(193)),[('stat big',['big 8192 43']),('stat result',['result 3584 19']),('cat a',['keep']),('stat A',['A 0 0']),('stat old',['ERR'])]
     return [],{},[('df',['TOTAL USED FREE','67584 0 67584'])]

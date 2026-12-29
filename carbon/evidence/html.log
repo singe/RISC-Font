@@ -1,0 +1,23 @@
+PASS 94 distinct five-writer orders and glyph budget
+PASS capacity model endpoints
+PASS fresh WASM restart and atomic rejection of damaged documents
+PASS native fragmented disk imported in WASM without command history
+PASS 8,192 bytes in · 3,584 bytes saved · 98 slices · fsck OK. Try dd result last 3536 48;cat last;
+PASS identical full-disk document from WASM and native FreeType
+PASS 8192 bytes, full disk, release and replay
+PASS 15,680 canvas positions against Qt
+PASS table cold, warm and piped
+PASS single and dual paged fields
+PASS v1.36 paste, nl, base64, xargs
+Measured slices 15
+PASS C cut, field selection, redirection and replay
+Measured slices 20
+PASS redirected file, append, readback, new utility presets and replay
+PASS mixed pipelines and custom grep argument
+Measured slices 17
+PASS three compiled tasks, both wait directions and replay
+PASS custom jobs, repeated tally, swapped filters and optional stages
+PASS compiled tasks, 47 handoffs, trace and replay
+PASS 180 and 1524 bytes, drain counts and replay
+PASS full-file pipeline, inverse, occurrences and replay
+PASS 100 sequential submissions, 173 rows, replay and exact Qt glyph IDs

@@ -1,0 +1,19 @@
+[
+  "empty",
+  "unknown version",
+  "truncated",
+  "bad payload",
+  "bad checksum",
+  "missing word",
+  "trailing",
+  "duplicate version",
+  "concatenated",
+  "invalid alphabet",
+  "prefix",
+  "duplicate filename",
+  "invalid name",
+  "unnamed data",
+  "too large",
+  "disk overflow",
+  "missing slot"
+]

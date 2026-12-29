@@ -1,0 +1,14 @@
+{
+  "test": "full",
+  "commands": 3,
+  "replay": true,
+  "bytes": 67584,
+  "sha256": "20d7b7bf1417b453641d0d7aa0140e5a528aea300c8e0714157213fb5ec6709a",
+  "files": 32,
+  "logical_bytes": 67584,
+  "symbols": 45382,
+  "utf8_bytes": 136146,
+  "restore_s": 9.248,
+  "sha256_document": "aeacd85b4d8423ec446ddc81b9a1690e484e49f85b2fd9b43c5cd70b0e0ff5f4",
+  "resaved": true
+}
