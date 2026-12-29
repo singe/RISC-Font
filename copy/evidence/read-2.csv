@@ -1,0 +1,53 @@
+command,column,key,ns
+stat big,1,s,5823640
+stat big,2,t,8519045
+stat big,3,a,5406875
+stat big,4,t,8020539
+stat big,5, ,5112296
+stat big,6,b,7962909
+stat big,7,i,7769721
+stat big,8,g,5946566
+stat big,9,;,275005422
+stat result,1,s,8017547
+stat result,2,t,8303314
+stat result,3,a,6516503
+stat result,4,t,7438920
+stat result,5, ,6496647
+stat result,6,r,5384505
+stat result,7,e,6467985
+stat result,8,s,6083286
+stat result,9,u,10477453
+stat result,10,l,6717637
+stat result,11,t,5037085
+stat result,12,;,281251973
+fsck,1,f,6270805
+fsck,2,s,7386456
+fsck,3,c,5858676
+fsck,4,k,7190156
+fsck,5,;,289204998
+echo kept > note,1,e,29729462
+echo kept > note,2,c,8519550
+echo kept > note,3,h,8221599
+echo kept > note,4,o,5165808
+echo kept > note,5, ,8206212
+echo kept > note,6,k,6345682
+echo kept > note,7,e,21786764
+echo kept > note,8,p,9394693
+echo kept > note,9,t,7069890
+echo kept > note,10, ,7355988
+echo kept > note,11,>,7269749
+echo kept > note,12, ,7719003
+echo kept > note,13,n,7538897
+echo kept > note,14,o,7567351
+echo kept > note,15,t,8651300
+echo kept > note,16,e,5256249
+echo kept > note,17,;,288421282
+cat note,1,c,22217785
+cat note,2,a,7509884
+cat note,3,t,6208382
+cat note,4, ,5130021
+cat note,5,n,7250756
+cat note,6,o,6979725
+cat note,7,t,9261785
+cat note,8,e,5955679
+cat note,9,;,300929643

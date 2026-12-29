@@ -1,0 +1,56 @@
+# RISC-Font v1.36.1 · Carbon Copy
+
+A UTF-8 text document is now a replayable journal. The TTF rebuilds the filesystem from it when Qt renders the completed sheet in a fresh process. Only the font and one text file are needed. No HTML or runtime plug-in is involved.
+
+## Try the saved disk
+
+1. Use Linux Qt 5 with FreeType. Install Copy1361.ttf and select **RISC Font Carbon Copy**, 40 pixels, full native hinting. Use a plain text editor with wrap anywhere and an 884-pixel widget width. The tested widget is QPlainTextEdit on Qt 5.15.15, at 1× scaling. Other engines and settings are unverified.
+2. In a fresh process open **Pipeline.txt** as UTF-8. Allow time for the first render. You should see the previous filesystem check, the 3,584-byte result and the successful pipeline status.
+3. At the beginning of the document, press **End**, then **Left** once. The insertion point should sit beside the top prompt. Clicking on the prompt can put you before the hidden history. When necessary use Ctrl+Home first.
+4. Type the commands below. The semicolon submits each command. Keep typing at the same caret. Avoid Enter, which inserts a paragraph break.
+
+```sh
+stat big;stat result;fsck;echo kept > note;cat note;
+```
+
+5. Save after a semicolon as plain UTF-8, close the entire process, then reopen the newly saved file. Repeat the caret step and type `cat note;`. Expect `kept`. Keep the private-use prompt and display markers intact. Disable automatic text reformatting and trailing newlines. Start **Prompts.txt** in a separate fresh process for a blank disk.
+
+## What is persistent
+
+The document contains commands, including the original data entry, and invisible display markers. It does not contain a separate binary disk image. Qt saves the text exactly as typed. The font cannot insert arbitrary calculated data into the editor buffer. Use trusted sheets since opening one runs its commands inside the font. No host commands are executed by the font.
+
+At a semicolon boundary the OpenType substitution rules emit the entire sequence of input glyphs. In a cold face the TrueType interpreter executes them in order. During later submissions its existing slot checks prevent completed commands from running twice. During a draft, a reverse contextual substitution walks back through prior chunk boundaries. Only the ordinal needed for the display remains, keeping historical execution glyphs out of ordinary typing.
+
+The sheet is append-only and limited to 101 slots. A command takes at least one slot and another for each additional 29-character chunk. Pipeline.txt uses 70 slots. Save at a completed command boundary. A document reopened mid-draft defers replay until submission. Use one fresh process per sheet to avoid sharing a renderer cache. This release does not implement history-free RFCP import, compaction, corruption detection or unlimited rollover. The v1.36 RFCP transport remains available separately.
+
+## Verification
+
+The stock widget received 1,373 ordinary keystrokes and 29 semicolons, including `cat big | lower | grep hello > result;`. The test saved the widget's actual UTF-8 text, exited and opened it in another process. The pre-save and reopened viewports matched byte for byte. The second process checked both lengths and fsck, then wrote and read note and saved again.
+
+A third process reopened that second save. It read the files in sections with the font's dd and cat. The test decoded the displayed pixels into text, using the known line boundaries of the fixture, and compared all 8,192 input bytes and all 3,584 output bytes with the fixture and the C-locale Unix tr and grep reference. The final fsck passed. See evidence/audit-1.json for the hashes.
+
+The timings below measure Qt key dispatch through event processing on the offscreen platform. They exclude physical display latency. Write rows show pipeline completion time in the last column. Read rows show cold open time. The median target applies to ordinary keys. A semicolon executes work and is measured separately.
+
+| Trial | Stage | Keys | Median ms | p95 ms | ≥20 ms | Median submission ms | Pipeline or reopen s |
+|---|---|---:|---:|---:|---:|---:|---:|
+| 1 | write | 1373 | 8.31 | 16.88 | 32 | 478.62 | 4.63 |
+| 1 | read | 47 | 12.22 | 40.25 | 4 | 482.63 | 9.29 |
+| 2 | write | 1373 | 7.69 | 14.52 | 27 | 430.34 | 3.95 |
+| 2 | read | 47 | 7.27 | 21.79 | 3 | 288.42 | 10.49 |
+| 3 | write | 1373 | 7.71 | 16.85 | 25 | 442.07 | 4.45 |
+| 3 | read | 47 | 17.44 | 60.57 | 10 | 696.14 | 13.85 |
+
+## Optional viewer and reproducibility
+
+When your editor cannot select the required font settings, the included editor.py opens a stock QPlainTextEdit with them. Run `/usr/bin/python3 editor.py Pipeline.txt` on Linux with PyQt5. Press End then Left. Ctrl+S saves a plain text copy. Close the process and pass the new file path on the next launch. No runtime shell, checkpoint codec or key rewriting is implemented in the viewer.
+
+For a full build use the Git bundle. The preceding carbon directory supplies unchanged guest binaries and support modules. Install Python 3, fontTools, Pillow, system FreeType, PyQt5 for /usr/bin/python3, and GNU tools. From the clone run the following.
+
+```sh
+cd copy
+python3 build.py
+sha256sum -c SHA256SUMS
+./verify.sh
+```
+
+The tests regenerate Pipeline.txt and evidence. Trial one places the cursor at the end of the input directly. The test runner also supports positioning with ordinary Qt keyboard navigation in subsequent trials. The audit uses the remaining slots of a separate process and leaves the example unchanged.

@@ -1,0 +1,29 @@
+{
+  "qt": "5.15.15",
+  "pid": 18,
+  "mode": "write",
+  "trial": "3",
+  "pipeline_ms": 4446.608064,
+  "pipeline_typing": {
+    "n": 37,
+    "median_ms": 11.749,
+    "p95_ms": 17.154,
+    "at_least_20ms": 1,
+    "max_ms": 41.33
+  },
+  "document_sha256": "8ec8efb30586fc3b241c9191e929018bedf0eae4bbc42948d53ebb4e6bb9f3e6",
+  "typing": {
+    "n": 1373,
+    "median_ms": 7.71,
+    "p95_ms": 16.85,
+    "at_least_20ms": 25,
+    "max_ms": 51.628
+  },
+  "submission": {
+    "n": 29,
+    "median_ms": 442.069,
+    "p95_ms": 870.346,
+    "at_least_20ms": 29,
+    "max_ms": 4446.608
+  }
+}
