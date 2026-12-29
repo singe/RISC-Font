@@ -1,0 +1,394 @@
+{
+  "fsck": [
+    "$ fsck",
+    "OK",
+    "",
+    "",
+    "",
+    ""
+  ],
+  "ls -l": [
+    "$ ls -l",
+    "$ fsck",
+    "OK",
+    "",
+    "",
+    ""
+  ],
+  "df": [
+    "$ df",
+    "TOTAL USED FREE",
+    "67584 0 67584",
+    "$ ls -l",
+    "$ fsck",
+    "OK"
+  ],
+  "echo Hello World": [
+    "$ echo Hello World",
+    "Hello World",
+    "$ df",
+    "TOTAL USED FREE",
+    "67584 0 67584",
+    "$ ls -l"
+  ],
+  "run fib 8": [
+    "$ run fib 8",
+    "0 1 1 2 3 5 8 13",
+    "$ echo Hello World",
+    "Hello World",
+    "$ df",
+    "TOTAL USED FREE"
+  ],
+  "run calc 7+3": [
+    "$ run calc 7+3",
+    "10",
+    "$ run fib 8",
+    "0 1 1 2 3 5 8 13",
+    "$ echo Hello World",
+    "Hello World"
+  ],
+  "status": [
+    "$ status",
+    "0",
+    "$ run calc 7+3",
+    "10",
+    "$ run fib 8",
+    "0 1 1 2 3 5 8 13"
+  ],
+  "echo cyan > note": [
+    "$ echo cyan > note",
+    "",
+    "",
+    "",
+    "",
+    ""
+  ],
+  "echo pink >> note": [
+    "$ echo pink >> note",
+    "$ echo cyan > note",
+    "",
+    "",
+    "",
+    ""
+  ],
+  "cat note": [
+    "$ cat note",
+    "cyan",
+    "pink",
+    "$ echo pink >> note",
+    "$ echo cyan > note",
+    ""
+  ],
+  "stat note": [
+    "$ stat note",
+    "note 10 1",
+    "$ cat note",
+    "cyan",
+    "pink",
+    "$ echo pink >> note"
+  ],
+  "du note": [
+    "$ du note",
+    "192",
+    "$ stat note",
+    "note 10 1",
+    "$ cat note",
+    "cyan"
+  ],
+  "cp note copy": [
+    "$ cp note copy",
+    "$ du note",
+    "192",
+    "$ stat note",
+    "note 10 1",
+    "$ cat note"
+  ],
+  "cmp note copy": [
+    "$ cmp note copy",
+    "SAME",
+    "$ cp note copy",
+    "$ du note",
+    "192",
+    "$ stat note"
+  ],
+  "mv copy old": [
+    "$ mv copy old",
+    "$ cmp note copy",
+    "SAME",
+    "$ cp note copy",
+    "$ du note",
+    "192"
+  ],
+  "rm old": [
+    "$ rm old",
+    "$ mv copy old",
+    "$ cmp note copy",
+    "SAME",
+    "$ cp note copy",
+    "$ du note"
+  ],
+  "touch empty": [
+    "$ touch empty",
+    "$ rm old",
+    "$ mv copy old",
+    "$ cmp note copy",
+    "SAME",
+    "$ cp note copy"
+  ],
+  "truncate empty 4000": [
+    "$ truncate empty 4000",
+    "$ touch empty",
+    "$ rm old",
+    "$ mv copy old",
+    "$ cmp note copy",
+    "SAME"
+  ],
+  "dd big part 0 128": [
+    "$ dd big part 0 128",
+    "$ append src big",
+    "$ append src big",
+    "$ append src big",
+    "$ append src big",
+    "$ append src big"
+  ],
+  "echo one two | wc": [
+    "$ echo one two | wc",
+    "1 2 8",
+    "$ echo neon > note",
+    "",
+    "",
+    ""
+  ],
+  "echo hello | grep ell": [
+    "$ echo hello | grep ell",
+    "hello",
+    "$ echo one two | wc",
+    "1 2 8",
+    "$ echo neon > note",
+    ""
+  ],
+  "cat note | upper": [
+    "$ cat note | upper",
+    "NEON",
+    "$ echo hello | grep ell",
+    "hello",
+    "$ echo one two | wc",
+    "1 2 8"
+  ],
+  "pump note | lower | tally": [
+    "$ pump note | lower | tally",
+    "5 442",
+    "$ cat note | upper",
+    "NEON",
+    "$ echo hello | grep ell",
+    "hello"
+  ],
+  "cat big | lower | grep hello > result": [
+    "$ cat big | lower | grep hello >",
+    " result",
+    "$ append src big",
+    "$ append src big",
+    "$ append src big",
+    "$ append src big"
+  ],
+  "cat big | lower | wc": [
+    "$ cat big | lower | wc",
+    "128 128 8192",
+    "$ cat big | lower | grep hello >",
+    " result",
+    "$ append src big",
+    "$ append src big"
+  ],
+  "printf abc | base64": [
+    "$ printf abc | base64",
+    "YWJj",
+    "$ cat big | lower | wc",
+    "128 128 8192",
+    "$ cat big | lower | grep hello >",
+    " result"
+  ],
+  "printf abc | base32": [
+    "$ printf abc | base32",
+    "MFRGG===",
+    "$ printf abc | base64",
+    "YWJj",
+    "$ cat big | lower | wc",
+    "128 128 8192"
+  ],
+  "printf abc | xxd -p": [
+    "$ printf abc | xxd -p",
+    "616263",
+    "$ printf abc | base32",
+    "MFRGG===",
+    "$ printf abc | base64",
+    "YWJj"
+  ],
+  "printf %s:%s red green": [
+    "$ printf %s:%s red green",
+    "red:green",
+    "$ printf abc | xxd -p",
+    "616263",
+    "$ printf abc | base32",
+    "MFRGG==="
+  ],
+  "expr length hello": [
+    "$ expr length hello",
+    "5",
+    "$ printf %s:%s red green",
+    "red:green",
+    "$ printf abc | xxd -p",
+    "616263"
+  ],
+  "basename /tmp/demo.txt": [
+    "$ basename /tmp/demo.txt",
+    "demo.txt",
+    "$ expr length hello",
+    "5",
+    "$ printf %s:%s red green",
+    "red:green"
+  ],
+  "dirname /tmp/demo.txt": [
+    "$ dirname /tmp/demo.txt",
+    "/tmp",
+    "$ basename /tmp/demo.txt",
+    "demo.txt",
+    "$ expr length hello",
+    "5"
+  ],
+  "table -n -l 2 rgb": [
+    "$ table -n -l 2 rgb",
+    "1:cyan",
+    "2:pink",
+    "3:violet",
+    "$ echo 3:VIOLET >> rgb",
+    "$ echo 2:PINK >> rgb"
+  ],
+  "fields 1-2 rgb": [
+    "$ fields 1-2 rgb",
+    "1:CYAN",
+    "2:PINK",
+    "3:VIOLET",
+    "$ table -n -l 2 rgb",
+    "1:cyan"
+  ],
+  "cut -d: -f2 rgb | paste -sd,": [
+    "$ cut -d: -f2 rgb | paste -sd,",
+    "CYAN,PINK,VIOLET",
+    "$ fields 1-2 rgb",
+    "1:CYAN",
+    "2:PINK",
+    "3:VIOLET"
+  ],
+  "cut -d: -f2 rgb | xargs": [
+    "$ cut -d: -f2 rgb | xargs",
+    "CYAN PINK VIOLET",
+    "$ cut -d: -f2 rgb | paste -sd,",
+    "CYAN,PINK,VIOLET",
+    "$ fields 1-2 rgb",
+    "1:CYAN"
+  ],
+  "cut -d: -f2 rgb | nl -ba -w1 -s:": [
+    "$ cut -d: -f2 rgb | nl -ba -w1 -",
+    "s:",
+    "1:CYAN",
+    "2:PINK",
+    "3:VIOLET",
+    "$ cut -d: -f2 rgb | xargs"
+  ],
+  "fold -w3 rgb": [
+    "$ fold -w3 rgb",
+    "1:C",
+    "YAN",
+    "2:P",
+    "INK",
+    "3:V"
+  ],
+  "colrm 1 2 rgb": [
+    "$ colrm 1 2 rgb",
+    "CYAN",
+    "PINK",
+    "VIOLET",
+    "$ fold -w3 rgb",
+    "1:C"
+  ],
+  "set x neon": [
+    "$ set x neon",
+    "",
+    "",
+    "",
+    "",
+    ""
+  ],
+  "echo $x": [
+    "$ echo $x",
+    "neon",
+    "$ set x neon",
+    "",
+    "",
+    ""
+  ],
+  "write sc echo scripted": [
+    "$ write sc echo scripted",
+    "$ echo $x",
+    "neon",
+    "$ set x neon",
+    "",
+    ""
+  ],
+  "source sc": [
+    "$ source sc",
+    "scripted",
+    "$ write sc echo scripted",
+    "$ echo $x",
+    "neon",
+    "$ set x neon"
+  ],
+  "load args": [
+    "$ load args",
+    "LOADED",
+    "$ source sc",
+    "scripted",
+    "$ write sc echo scripted",
+    "$ echo $x"
+  ],
+  "args one two": [
+    "$ args one two",
+    "3:one",
+    "3:two",
+    "$ load args",
+    "LOADED",
+    "$ source sc"
+  ],
+  "unload args": [
+    "$ unload args",
+    "UNLOADED",
+    "$ args one two",
+    "3:one",
+    "3:two",
+    "$ load args"
+  ],
+  "load hello": [
+    "$ load hello",
+    "LOADED",
+    "$ unload args",
+    "UNLOADED",
+    "$ args one two",
+    "3:one"
+  ],
+  "false": [
+    "$ false",
+    "$ load hello",
+    "LOADED",
+    "$ unload args",
+    "UNLOADED",
+    "$ args one two"
+  ],
+  "true": [
+    "$ true",
+    "$ false",
+    "$ load hello",
+    "LOADED",
+    "$ unload args",
+    "UNLOADED"
+  ]
+}

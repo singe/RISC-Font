@@ -1,0 +1,45 @@
+# Carbon Copy · Neon
+
+Download Carbon-Copy-Neon.html and open it locally in a browser with JavaScript, WebAssembly and workers enabled. The whole demo works offline. File preview apps may block scripts. No font installation is required.
+
+## A two-minute tour
+
+1. The first screen is a real document. In the top prompt type `cat msg;`. The file still contains NEON, although the earlier pipeline printed neon. Choose **Source** to see what was saved. No program output is stored there. Choose **Shell** to go back.
+2. **New** opens the blank Qt prompts document. Try `echo night > log;echo city >> log;cat log;`. Save, quit, reopen the HTML and choose **Open** to load the downloaded text. Type `cat log;` or `fsck;`.
+3. **Files & scripts** demonstrates a script saved as a file. **RISC-V programs** includes a calculator, Fibonacci and a loaded program that prints argument lengths. **Text pipelines** runs the paged table filter and offers a second field selector to try.
+4. **8 KiB pipeline** opens the original 70-slot Qt sheet. Wait for the ready light. Check `stat big;` and `stat result;`. Try `cat big | lower | grep hello > result;` again and then `fsck;`. The matching lines occupy 3,584 bytes. Large replays can take 25 seconds or more in Firefox.
+5. Use the **Commands** tab to search 49 examples. Click to insert one, edit it and type a semicolon. Some examples depend on a file from a particular sheet or a setup command. Consult the text beneath each entry.
+
+## Editing
+
+The semicolon is literal text. The optional Enter shortcut inserts the same character. A semicolon button is provided for touch screens. Arrow keys, Home, End, Delete and Backspace edit the current draft. Up and Down recall earlier entries. Ctrl/Command + S downloads the UTF-8 document. Ctrl/Command + O opens a saved one. Changes are not autosaved. Save at a command boundary before switching documents.
+
+The expand icon hides the guide, and Escape closes focus mode. The plus and minus controls scale the view while preserving the tested 40 px layout and wrap width. Scroll down for older results, with the newest at the top.
+
+**Help** explains syntax, limits and troubleshooting. **How it works** describes the renderer. The footer downloads the exact TTF and blank prompt document. Use trusted documents only. The journal contains all input in plain text.
+
+## Boundary between editor and font
+
+The original Carbon Copy v1.36.1 font and the Proof layout.wasm are both unchanged. The worker shapes the document, hints glyphs and rasterises them with HarfBuzz and FreeType. The browser receives complete line bitmaps. CSS colours the image. The page does not decode terminal dots, read guest state, emulate the processor, parse commands or calculate answers.
+
+This is a guided, append-oriented single-paragraph editor. The host protects the prompt and display markers, tracks the editable range and history using a configurable separator, estimates slots from the text, and guards input limits. It offers static examples, documents, zoom, download and open controls. These are interface conveniences beyond a stock editor. Text in completed entries is locked, as changing history can invalidate state. Dynamic command completion and direct manipulation of guest files are deliberately absent.
+
+## Reproduce from the Git bundle
+
+Clone the bundle, enter neon/ and use Python 3. The prior Proof version remains in layout/. The new build reads its compiled module and runtime plus the original font and documents in copy/. To rebuild the module see layout/README.md.
+
+    python3 build.py
+    ENGINE=chromium python3 test.py write read audit demo
+    ENGINE=firefox python3 test.py write read audit demo
+    ENGINE=webkit python3 test.py write read audit demo
+    ENGINE=chromium python3 ui_test.py
+    ENGINE=firefox python3 ui_test.py
+    ENGINE=webkit python3 ui_test.py
+    python3 mobile_test.py
+    python3 catalog_test.py
+    python3 control.py
+    python3 verify.py
+
+Tests use Playwright Python with installed browsers. Set CHROMIUM to a custom Chromium executable if needed. The control test uses DejaVu Sans on Linux. The test driver alone reads pixels back to check text. The four stages write from a blank sheet, open in a new browser process and append a note, audit in a third process and open the bundled example independently. The audit reads every byte through font commands and compares with the original input and Unix tr and grep. The included UI tests check example output, navigation, editing, shortcuts and narrow layouts. The mobile test uses WebKit with Playwright's iPhone 15 profile, not Apple hardware.
+
+Timings start at keydown and include worker rendering, line updates and a layout read, excluding hardware and screen refresh. The 1,373 ordinary keys exclude 29 semicolon submissions per browser. Runs overlapped on shared Linux hardware. Results vary. Firefox reports a deprecated WASM exception instruction in the existing WASI build.

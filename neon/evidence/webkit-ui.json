@@ -1,0 +1,82 @@
+{
+  "0": [
+    "$ fsck",
+    "OK",
+    "$ cat msg | lower",
+    "neon",
+    "$ echo NEON > msg",
+    "$ run fib 8",
+    "0 1 1 2 3 5 8 13",
+    "$ echo Hello from a font",
+    "Hello from a font",
+    "",
+    ""
+  ],
+  "0 inserted": [
+    "$ cat msg",
+    "NEON",
+    "$ fsck",
+    "OK",
+    "$ cat msg | lower"
+  ],
+  "1": [
+    "$ ls -l",
+    "log 12 1",
+    "go 7 1",
+    "$ source go",
+    "north",
+    "south",
+    "$ write go cat log",
+    "$ echo south >> log",
+    "$ echo north > log",
+    "",
+    ""
+  ],
+  "1 inserted": [
+    "$ source go",
+    "north",
+    "south",
+    "$ ls -l",
+    "log 12 1"
+  ],
+  "2": [
+    "$ args neon city",
+    "4:neon",
+    "4:city",
+    "$ load args",
+    "LOADED",
+    "$ run fib 8",
+    "0 1 1 2 3 5 8 13",
+    "$ run calc 7+3",
+    "10",
+    "",
+    ""
+  ],
+  "2 inserted": [
+    "$ args one two three",
+    "3:one",
+    "3:two",
+    "5:three",
+    "$ args neon city"
+  ],
+  "3": [
+    "$ table -n -l 2 rgb",
+    "1:cyan",
+    "2:pink",
+    "3:violet",
+    "$ cat rgb",
+    "1:CYAN",
+    "2:PINK",
+    "3:VIOLET",
+    "$ echo 3:VIOLET >> rgb",
+    "$ echo 2:PINK >> rgb",
+    "$ echo 1:CYAN > rgb"
+  ],
+  "3 inserted": [
+    "$ cut -d: -f2 rgb | paste -sd,",
+    "CYAN,PINK,VIOLET",
+    "$ table -n -l 2 rgb",
+    "1:cyan",
+    "2:pink"
+  ]
+}

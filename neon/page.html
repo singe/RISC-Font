@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; worker-src blob:; style-src 'unsafe-inline'">
+<title>Carbon Copy — RISC Font</title><style>@@CSS@@</style></head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
+<symbol id="new" viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H5V3zm8 0v6h5M9 14h6m-3-3v6"/></symbol>
+<symbol id="folder" viewBox="0 0 24 24"><path d="M3 19V5h7l3 3h7v3M3 19h16l3-8H6Z"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></symbol>
+<symbol id="term" viewBox="0 0 24 24"><path d="m4 5 7 7-7 7m9-1h8"/></symbol>
+<symbol id="code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-14-4 18"/></symbol>
+<symbol id="helpicon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 5 2l-2 2v1m0 3h.01"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l13-8z"/></symbol>
+<symbol id="chip" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></symbol>
+<symbol id="pipe" viewBox="0 0 24 24"><path d="M5 8v8a3 3 0 0 0 3 3h7m4-3V8a3 3 0 0 0-3-3H9"/><circle cx="5" cy="5" r="3"/><circle cx="19" cy="19" r="3"/></symbol>
+<symbol id="disk" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14a8 3 0 0 0 16 0V5m-16 7a8 3 0 0 0 16 0"/></symbol>
+</defs></svg>
+<header><div class="wrap flex"><div class="brand"><svg width="38" height="34" viewBox="0 0 38 34" aria-hidden="true"><path fill="#30fcdc" d="M0 5h7v4h4v4h4v8h-4v4H7v4H0v-5h4v-4h4v-6H4v-4H0Z"/><path d="M15 24h21v5H15Z" fill="#ff56c9"/></svg>RISC<span>FONT</span></div>
+<nav><button id="about"><svg><use href="#chip"/></svg>How it works</button><button id="help"><svg><use href="#helpicon"/></svg>Help</button></nav></div></header>
+<main class="wrap">
+<section id="hero">@@CITY@@<div><div class="kicker">TRUETYPE SHELL <b>//</b> V1.36.1</div><h1>Carbon <em>Copy</em></h1><p>A RISC-V computer running inside a single font.</p></div></section>
+<div id="workspace">
+<section id="studio" class="panel">
+<div class="toolbar flex"><div class="filename"><svg><use href="#term"/></svg><span id="name">Welcome.txt</span><i id="dot" hidden title="Unsaved changes"></i></div>
+<nav><button id="fresh" title="Start with a blank document"><svg><use href="#new"/></svg>New</button><button id="open" title="Open a UTF-8 document"><svg><use href="#folder"/></svg>Open</button><input hidden id="file" type="file" accept=".txt,text/plain"><button id="save" title="Download document (Ctrl or Command + S)"><svg><use href="#down"/></svg>Save</button><button id="wide" aria-label="Focus mode" title="Focus mode (Esc to leave)" aria-pressed="false"><svg><use href="#expand"/></svg></button></nav></div>
+<div id="view"><div id="paper"><div id="lines"></div><i id="caret"></i><textarea id="edit" aria-label="Shell input. Type a semicolon to submit." spellcheck="false" autocorrect="off" autocomplete="off" autocapitalize="off"></textarea></div></div>
+<div id="source" hidden><p>UTF-8 document · read only</p><pre id="raw"></pre><p>Private-use markers may look like boxes. Only your input and the markers are saved. The font draws the output on replay.</p></div>
+<div class="tools flex"><div class="keyline"><span>Submit with</span><button id="send" title="Insert semicolon">;</button><label><input type="checkbox" id="shortcut">Enter shortcut</label></div>
+<nav><button id="inspect" aria-pressed="false" title="Inspect document text"><svg><use href="#code"/></svg>Source</button><button id="minus" aria-label="Smaller text">−</button><output id="scale">100%</output><button id="plus" aria-label="Larger text">+</button></nav></div>
+<div class="status flex"><span><i></i><span id="status" role="status">Starting…</span></span><span id="stats"></span></div>
+</section>
+<aside class="panel" id="guide"><div class="tabs"><button id="samples" aria-pressed="true"><svg><use href="#play"/></svg>Demos</button><button id="commands" aria-pressed="false"><svg><use href="#book"/></svg>Commands</button></div>
+<div id="examples"><div class="hint"><div class="label">TRY THIS</div><p id="tip"></p><button id="insert" title="Insert into the prompt"><code id="snippet"></code><span>Insert ←</span></button></div>
+<div class="label" id="gallery">SAMPLE DOCUMENTS</div><div id="list"></div></div>
+<div id="reference" hidden><input type="search" id="search" placeholder="Find a command…" aria-label="Search commands"><p>Click to insert. Add <kbd>;</kbd> to run.</p><div id="entries"></div></div></aside>
+</div>
+<footer class="flex"><span>RV32I &nbsp; / &nbsp; HarfBuzz + FreeType &nbsp; / &nbsp; WASM</span><nav><button id="getfont">Download TTF ↓</button><button id="blank">Blank prompts ↓</button></nav></footer>
+</main>
+<dialog id="modal"><button id="close" aria-label="Close">×</button>
+<div id="manual">
+<div class="label">FIELD GUIDE</div><h2>Using the shell</h2>
+<p>Click the glowing prompt at the top. Type <code>echo hello;</code> without the dollar sign. The newest result appears first. Scroll down for earlier commands.</p>
+<h3>Writing a command</h3>
+<p>A literal <kbd>;</kbd> runs the line. Tap the semicolon under the terminal on mobile. Enable <b>Enter shortcut</b> if you want Return to type that character for you. Use ← →, Home, End, Backspace and Delete in the current draft. ↑ and ↓ recall earlier commands. Paste a single line, including multiple commands separated by semicolons.</p>
+<p>The <b>Commands</b> tab inserts editable examples. It never submits for you. Each demo opens a separate text document. Use <b>New</b> for an empty disk.</p>
+<h3>Keep a file across restarts</h3>
+<p>Type <code>echo neon &gt; note;</code> and save after it finishes. Reopen the downloaded .txt with <b>Open</b> and type <code>cat note;</code>. Save again after editing. There is no autosave. Open only trusted documents because replay runs their commands in the font.</p>
+<h3>Limits and troubleshooting</h3>
+<p>Use printable ASCII and case-sensitive file names up to seven characters long. Each command takes 1–128 characters. Each 29-character chunk uses one of 101 slots. A full document can be reopened, but a new document starts a new disk.</p>
+<p>Up to 32 files share 67,584 bytes. Each file can hold 8,192 bytes. For data over 1,524 bytes use streaming stages such as <code>cat big | lower | wc;</code>. The bundled commands implement subsets of Unix tools. <code>ERR</code> can mean a missing file or unsupported syntax. Check <code>status;</code> for the previous exit code.</p>
+<p>Large documents can take 25 seconds or longer to replay, especially in Firefox. Wait for the ready light. Focus mode hides the guide. Press Esc to return.</p>
+</div>
+<div id="architecture" hidden><div class="label">UNDER THE HOOD</div><h2>A computer in a typeface</h2>
+<p>Try <code>run fib 8;</code>, then choose <b>Source</b>. You’ll see the input, with no Fibonacci numbers after it. The font generates those numbers every time the document is rendered from scratch.</p>
+<h3>01 &nbsp; Shape the text</h3><p>HarfBuzz applies the TTF’s OpenType rules. Sequences of glyphs carry input to the processor. A semicolon completes a command.</p>
+<h3>02 &nbsp; Execute the font</h3><p>FreeType runs TrueType instructions while hinting glyphs. The unchanged Carbon Copy font contains the RV32I processor, shell, programs and virtual disk. The shell has no access to your computer’s filesystem.</p>
+<h3>03 &nbsp; Draw the result</h3><p>A WASM text renderer positions and caches ordinary FreeType bitmaps. JavaScript manages editing, the guide and file downloads, and displays the bitmap rows. It never calculates shell results. The font works offline here because the page carries both text libraries.</p>
+<p>To try a native editor, download the TTF and blank prompts below. In Linux Qt with FreeType, use full native hinting, 40 px text and wrapping around 840 px. Keep the hidden document markers intact.</p>
+<details><summary>Licences</summary><p>Portions of this software are copyright © The FreeType Project (www.freetype.org). All rights reserved.</p><pre>@@LICENSE@@</pre></details></div>
+</dialog>
+<noscript>Enable JavaScript and WebAssembly to run the offline editor.</noscript>
+<script type="application/json" id="assets">@@ASSETS@@</script>
+<script>
+@@JS@@
+</script></body></html>
