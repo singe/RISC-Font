@@ -1,0 +1,27 @@
+{
+  "stage": "read",
+  "version": "26.5",
+  "submissions": [
+    [
+      "stat big",
+      232
+    ],
+    [
+      "stat result",
+      262
+    ],
+    [
+      "fsck",
+      241
+    ],
+    [
+      "echo kept > note",
+      259
+    ],
+    [
+      "cat note",
+      214
+    ]
+  ],
+  "open_ms": 3636
+}

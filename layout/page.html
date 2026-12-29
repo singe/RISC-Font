@@ -1,0 +1,27 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; worker-src blob:; style-src 'unsafe-inline'">
+<title>Proof · Carbon Copy</title>
+<style>
+*{box-sizing:border-box}body{background:#efeee6;color:#153f37;font:16px/1.5 system-ui;margin:0}main{max-width:960px;margin:4vh auto;padding:0 24px}header,footer,nav,.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header,footer{font:600 13px monospace;letter-spacing:.07em;border-bottom:1px solid #9aaaa2;padding:14px 0}h1{font:normal clamp(38px,6vw,60px) Georgia;margin:18px 0}
+button{border:1px solid #77948a;border-radius:6px;background:transparent;padding:9px 13px;color:inherit;font-weight:600;cursor:pointer}button:hover{background:#d7e2d7}button:disabled{opacity:.5}#save{background:#175344;color:white}
+article{padding:18px;background:#102d26;border-radius:9px;margin-top:8px;box-shadow:0 4px 12px #1832}
+#view{height:min(50vh,480px);overflow:auto;cursor:text;position:relative;scrollbar-color:#739488 #102d26}
+#paper{position:relative;max-width:100%}canvas{display:block;width:100%;opacity:.91}
+#caret{position:absolute;width:2px;background:#ffd28c;animation:blink 1.2s steps(1) infinite;pointer-events:none}
+@keyframes blink{60%{opacity:0}}textarea{opacity:0;position:absolute;top:0;left:0;width:1px;height:1px;font-size:16px;padding:0;border:0}#paper:not(:focus-within) #caret{display:none}
+.bar{font:14px monospace;margin:12px 0 20px}#status{color:#935018}code{font-weight:bold}details{font-size:14px;margin-top:14px}pre{white-space:pre-wrap}summary{cursor:pointer}
+</style>
+<main><header>PROOF &nbsp; / &nbsp; WASM TYPESETTER <span>HarfBuzz + FreeType</span></header>
+<nav><h1>Carbon Copy</h1><nav><button id=fresh>New</button><button id=open>Open .txt</button><input hidden id=file type=file><button id=save>Save .txt</button></nav></nav>
+<article><div id=view><div id=paper><div id=lines></div><i id=caret></i><textarea id=edit aria-label="Document" spellcheck=false autocorrect=off autocomplete=off autocapitalize=off></textarea></div></div></article>
+<div class=bar><span id=status role=status>Loading…</span><span id=stats></span></div>
+<nav><button id=example>Open 8 KiB example</button><code>cat big | lower | grep hello &gt; result;</code></nav>
+<p>Type <code>fsck;</code> at the prompt. A semicolon submits. Save after submission and reopen the UTF-8 document to restore the disk. Open only trusted sheets. The example replays a saved document.</p>
+<footer>CARBON COPY 1.36.1 <span>LOCAL &nbsp; / &nbsp; UTF-8</span></footer>
+<details><summary>Document settings and licences</summary><p>This single-paragraph editor inserts text at a fixed distance from the end. Use Backspace to correct a draft. Removing text rebuilds the font cache. Save before closing or replacing a sheet. Carbon Copy supports 101 slots of 29 characters, with at most 128 printable ASCII characters per command. Keep the document markers intact.</p>
+<p>Portions of this software are copyright © The FreeType Project (www.freetype.org). All rights reserved.</p><pre>@@LICENSE@@</pre></details></main>
+<script type=application/json id=assets>@@ASSETS@@</script>
+<script>
+@@JS@@
+</script></html>
