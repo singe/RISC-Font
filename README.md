@@ -1,5 +1,7 @@
 # RISC Font | Editor experiments
 
+**v1.36.2 Chrome Type** — [Chromium field](chrome/Chrome-Type.html) · [local font](chrome/ChromeType1362.ttf) · [installation and tests](chrome/README.md).
+
 **v1.36.1 Carbon Copy** — [Qt restart guide](copy/README.md) · [saved UTF-8 pipeline](copy/Pipeline.txt) · [new font](copy/Copy1361.ttf).
 
 **v1.36 Carbon Paper** — [save and reopen a disk](carbon/demo.html) · [checkpoint format and tests](carbon/README.md).
