@@ -6,13 +6,13 @@ sha=lambda b:hashlib.sha256(b).hexdigest()
 page=Path('Carbon-Copy-Neon.html').read_text()
 config=json.loads(page.split('<script type="application/json" id="assets">')[1].split('</script>')[0])
 font=base64.b64decode(config['font'])
-assert font==Path('../copy/Copy140.ttf').read_bytes()
-assert sha(font)=='a24b02ea3d8d789ebeccceb13869beddea1c789f9fe4e68913490c6087be7fab'
+assert font==Path('../copy/Copy141.ttf').read_bytes()
+assert sha(font)=='1a40edc1e13d41916c2a2944ee34317ca7c26b0845d87ae390dcecffed0e9b9f'
 assert base64.b64decode(config['module'])==Path('../layout/layout.wasm').read_bytes()
 for name,key in [('Prompts','blank'),('Pipeline','example')]:
     assert Path('../copy/'+name+'.txt').read_bytes()==config[key].encode()
 print('Carbon-Copy-Neon.html',sha(page.encode()))
-print('Copy140.ttf',sha(font))
+print('Copy141.ttf',sha(font))
 print('layout.wasm',sha(Path('../layout/layout.wasm').read_bytes()))
 assert json.loads(Path('evidence/control.json').read_text())['scripts_identical']
 print('Historical v1.36.1 measurements from evidence/')

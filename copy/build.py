@@ -1,4 +1,4 @@
-"""Crossroads. Input glyphs, shell checkpoint, and output journal all inside one TTF."""
+"""Wayfinder. Input glyphs, shell checkpoint, and output journal all inside one TTF."""
 from pathlib import Path
 import sys,copy,json
 here=Path(__file__).resolve().parent
@@ -17,7 +17,7 @@ from layout import BAND,CELLS,TILES
 from codec128 import BOOK,packed,fold
 from io import BytesIO
 with tempfile.TemporaryDirectory() as tmp:
-    firmware.build(Path(tmp))
+    firmware.build(Path(tmp),here/'file_find.S')
     programs=json.loads((Path(tmp)/'banks.json').read_text())
     assert list(programs)==firmware.ctasks
     (here/'pool.json').write_bytes((Path(tmp)/'pool.json').read_bytes())
@@ -411,11 +411,12 @@ def occupied():
         v=read(UART+read(OFFSET)+i)
         g.iff(v.ne(0).and_(v.ne(32)),lambda:g.ws(HI,read(OFFSET).q(32)+1))
     g.ws(OFFSET,read(OFFSET)+32)
-import disk,dirs,paths
+import disk,dirs,paths,pathport
 disk.emit(g,dirs,aout.permission)
 disk.commands(g,aout.permission,dirs)
 dirs.emit(g,aout.permission)
 paths.emit(g)
+pathport.emit(g,aout.permission)
 aout.emit(g,TOTAL)
 guide.emit(g,INPUT,TOTAL,X)
 upload.emit(g,INPUT,TOTAL,PAYLOAD,X,Y,J)
@@ -607,7 +608,7 @@ for glyph in glyphs.values():
 fb.setupHorizontalMetrics(metrics)
 fb.setupHorizontalHeader(ascent=800,descent=-200)
 fb.setupNameTable(dict(familyName='RISC Font',styleName='Regular',fullName='RISC Font Regular',
-    uniqueFontIdentifier='RISCFontCopy-v140',psName='RISCFont-Regular',version='Version 1.400 Crossroads'))
+    uniqueFontIdentifier='RISCFontCopy-v141',psName='RISCFont-Regular',version='Version 1.410 Wayfinder'))
 fb.setupOS2(sTypoAscender=800,sTypoDescender=-200,usWinAscent=800,usWinDescent=200)
 fb.setupPost(keepGlyphNames=False);fb.setupMaxp()
 f=fb.font
@@ -740,9 +741,9 @@ chain([spread({c:[anchors[j%BAND]]+[space]*TILES+[gap] for j,c in enumerate(empt
 # Expand after numbering and screen selection. Input continuation
 # markers (reader length W+1) do not execute a command.
 chain([spread({gid:[gid]+trains[i] for gid in group[:1]}) for i,group in enumerate(readers)])
-f.recalcTimestamp=False;f['head'].fontRevision=1.400
+f.recalcTimestamp=False;f['head'].fontRevision=1.410
 f['head'].created=f['head'].modified=base['head'].created
-path=here/'Copy140.ttf'
+path=here/'Copy141.ttf'
 f['maxp'].recalc(f)
 f.recalcBBoxes=False
 fb.save(path.with_suffix(".tmp"))

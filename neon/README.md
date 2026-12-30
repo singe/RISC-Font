@@ -1,4 +1,6 @@
-# RISC Font v1.40 · *Crossroads* · Neon
+# RISC Font v1.41 · *Wayfinder* · Neon
+
+[Guest C filesystem ABI](../wayfinder/README.md) — try `./relay note;` on the [saved C program sheet](../wayfinder/evidence/relay/qt.txt).
 
 [Cross-directory pipeline](../crossroads/README.md) — run `cat /data/big | lower | grep hello > /tmp/result;` on the [saved 8 KiB sheet](../crossroads/Pipeline.txt).
 
@@ -30,7 +32,7 @@ The expand icon hides the guide, and Escape closes focus mode. The plus and minu
 
 ## Boundary between editor and font
 
-The demo embeds RISC Font v1.40 and the unchanged Proof layout.wasm. The worker shapes the document, hints glyphs and rasterises them with HarfBuzz and FreeType. The browser receives complete line bitmaps. CSS colours the image. The page does not decode terminal dots, read guest state, emulate the processor, parse commands or calculate answers.
+The demo embeds RISC Font v1.41 and the unchanged Proof layout.wasm. The worker shapes the document, hints glyphs and rasterises them with HarfBuzz and FreeType. The browser receives complete line bitmaps. CSS colours the image. The page does not decode terminal dots, read guest state, emulate the processor, parse commands or calculate answers.
 
 This is a guided, append-oriented single-paragraph editor. The host protects the prompt and display markers, tracks the editable range and history using a configurable separator, estimates slots from the text, and guards input limits. It offers static examples, documents, zoom, download and open controls. These are interface conveniences beyond a stock editor. Text in completed entries is locked, as changing history can invalidate state. Dynamic command completion and direct manipulation of guest files are deliberately absent.
 

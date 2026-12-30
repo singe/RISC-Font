@@ -68,7 +68,7 @@ def registry():
     return '\n'.join(code+['missend:','li t2 0','ret','checkend:','beq t0 zero resolved','li t1 32','bne t0 t1 missend','resolved:','ret'])
 from paging_plan import catalogue
 table,apps=catalogue(here/"tasks",ctasks)
-def build(out):
+def build(out,path_code=None):
     data=bytearray((root/'rom.bin').read_bytes())
     manifest=json.loads((root/'rom-manifest.json').read_text())
     assert hashlib.sha256(data).hexdigest()=='624abb1e578c0c8537a1bdb4157646dd03dba4712d1d9633874cf600701fc0e5'
@@ -77,7 +77,8 @@ def build(out):
     data.extend(bytes(0x7800-len(data)))
     labels['entry']=len(data)
     code=[]
-    for line in ((here/'filters.S').read_text()+'\n'+(here/'jobs.S').read_text()+'\n'+(here/'scheduler.S').read_text()+'\n'+(here/'streams.S').read_text()+'\n'+registry()+'\n'+(here/'tools.S').read_text()).splitlines():
+    extension=path_code.read_text() if path_code else ''
+    for line in ((here/'filters.S').read_text()+'\n'+(here/'jobs.S').read_text()+'\n'+(here/'scheduler.S').read_text()+'\n'+(here/'streams.S').read_text()+'\n'+registry()+'\n'+(here/'tools.S').read_text()+'\n'+extension).splitlines():
         line=line.partition('#')[0].strip()
         if not line:continue
         if line.endswith(':'):
@@ -115,10 +116,15 @@ def build(out):
         0x580:'j textcap',0x5e8:'j charcap',0x1aa0:'j streamcap',
         0x1a84:'li a2 1524',0x1abc:'j transmit',0x6d14:'j scriptcap'
     }.items():patch(pc,line)
+    if path_code:
+        # The new routine is outside the signed 16-bit JAL range of
+        # this VM. Replace the old validname call with LUI and JALR.
+        patch(0x630,'hi t0 path_find')
+        patch(0x634,'jalr zero t0 '+str((labels['path_find']+2048)%4096-2048))
     for image in images:data.extend(image)
     assert len(data)<=0xc000,hex(len(data))
     manifest['exec_regions'].append(dict(name='busytype',start=0x7800,size=len(code)*4))
     manifest.update(rom_size=len(data),sha256=hashlib.sha256(data).hexdigest())
     (out/'rom.bin').write_bytes(data)
     (out/'manifest.json').write_text(json.dumps(manifest))
-    subprocess.run([sys.executable,'build_font.py','--division','--cabinet','--vm','--paging','--banks','--compact','--room','--contexts','--stream-workspace','--pool-report',str(out/'pool.json'),'--guest',str(out/'rom.bin'),'--manifest',str(out/'manifest.json'),'--output',str(out/'base.ttf')],cwd=root,check=True)
+    subprocess.run([sys.executable,'build_font.py',*(['--path-port'] if path_code else []),'--division','--cabinet','--vm','--paging','--banks','--compact','--room','--contexts','--stream-workspace','--pool-report',str(out/'pool.json'),'--guest',str(out/'rom.bin'),'--manifest',str(out/'manifest.json'),'--output',str(out/'base.ttf')],cwd=root,check=True)

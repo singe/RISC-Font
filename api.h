@@ -3,6 +3,12 @@
 /* Guest-to-guest calls using the RV32I ILP32 C ABI. No host callbacks. */
 #define RISC_API_VERSION 1u
 #define RISC_FS_VERSION 2u
+/* RISC Font v1.41+ resolves guest paths for read_file, write_file,
+   RS_OPEN, RS_VIEW and RS_UNLINK. Limits exclude the terminating NUL.
+   Keep fs_version at 2 for existing binaries that test exact equality. */
+#define R_PATH_MAX 128u
+#define R_NAME_MAX 7u
+#define R_DESCRIPTOR_CAPACITY 1524u
 typedef unsigned int u32;
 typedef unsigned char u8;
 struct RiscAPI {

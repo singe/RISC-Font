@@ -93,6 +93,13 @@ def emit(g,dirs=None,permission=None):
         w(DST,physical(pt(read(REC)+13+read(K))));g.loop(8,158);w(K,read(K)+1)
     def storefile():
         g.call(154)
+        if dirs:
+            # One application can mutate several descriptors. Finalize a
+            # truncated/unlinked record before replacing its rollback slot.
+            def switch_record():
+                g.call(163)
+                g.call(154)
+            g.iff(pt(DIRTY).and_(pt(DIRTY).ne(read(REC))),switch_record)
         g.iff(pt(DIRTY).ne(read(REC)),backup)
         def data():
             w(OFF,read(OFF)-12)

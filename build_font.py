@@ -74,6 +74,7 @@ def elf_text_size(path):
     return next(s[5] for s in sec if names[s[0]:].split(b'\0',1)[0]==b'.text')
 parser=argparse.ArgumentParser()
 parser.add_argument('--stream-workspace',action='store_true',help='map three private 2 KiB scratch areas after the guest files')
+parser.add_argument('--path-port',action='store_true',help='Byte-wide guest pathname device at 0x24000')
 parser.add_argument('--division',action='store_true',help='Wide stream windows and line storage')
 parser.add_argument('--cabinet',action='store_true',help='v1.34 virtual file port')
 parser.add_argument('--vm',action='store_true',help='v1.33 5 KiB virtual instruction ranges')
@@ -286,7 +287,15 @@ def loadop(n,signed=False):
             # Two 8 KiB file apertures, plus private line buffers in evictable frames.
             ok=ok.or_(read(ADH).eq(2).and_(read(ADR).lt(16385-n))).or_(read(ADH).eq(3).and_(read(ADR).lt(49153-n)))
         if n>1:ok=ok.and_(read(ADR).mod(n).eq(0))
-        e.iff(valid,mapped,lambda:e.iff(ok,volume,stop))
+        def other_bank():
+            if args.path_port and n==1:
+                def path_access():
+                    e.call(225)
+                    e.ws(VH,0);extend()
+                port=read(ADH).eq(2).and_(read(ADR).ge(0x4000)).and_(read(ADR).lt(0x4000+2))
+                e.iff(port,path_access,lambda:e.iff(ok,volume,stop))
+            else:e.iff(ok,volume,stop)
+        e.iff(valid,mapped,other_bank)
     else:e.iff(valid,mapped if args.room else memory,stop)
 
 def uart():
@@ -387,7 +396,12 @@ def storeop(n):
             # Two 8 KiB file apertures, plus private line buffers in evictable frames.
             ok=ok.or_(read(ADH).eq(2).and_(read(ADR).lt(16385-n))).or_(read(ADH).eq(3).and_(read(ADR).lt(49153-n)))
         if n>1:ok=ok.and_(read(ADR).mod(n).eq(0))
-        e.iff(aligned,extended,lambda:e.iff(ok,volume,stop))
+        def other_bank():
+            if args.path_port and n==1:
+                port=read(ADH).eq(2).and_(read(ADR).ge(0x4000)).and_(read(ADR).lt(0x4000+129))
+                e.iff(port,lambda:e.call(226),lambda:e.iff(ok,volume,stop))
+            else:e.iff(ok,volume,stop)
+        e.iff(aligned,extended,other_bank)
     else:e.iff(aligned,extended if args.room else ordinary,stop)
 # Runtime decoder. Fetch four *guest RAM bytes*, extract instruction fields
 # with standard TT integer arithmetic, and dispatch only fixed FDEF handlers.
