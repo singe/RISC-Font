@@ -1,4 +1,4 @@
-"""Tandem. Input glyphs, shell checkpoint, and output journal all inside one TTF."""
+"""Kindling. Input glyphs, shell checkpoint, and output journal all inside one TTF."""
 from pathlib import Path
 import sys,copy,json
 here=Path(__file__).resolve().parent
@@ -609,7 +609,7 @@ for glyph in glyphs.values():
 fb.setupHorizontalMetrics(metrics)
 fb.setupHorizontalHeader(ascent=800,descent=-200)
 fb.setupNameTable(dict(familyName='RISC Font',styleName='Regular',fullName='RISC Font Regular',
-    uniqueFontIdentifier='RISCFontCopy-v144',psName='RISCFont-Regular',version='Version 1.440 Tandem'))
+    uniqueFontIdentifier='RISCFontCopy-v145',psName='RISCFont-Regular',version='Version 1.450 Kindling'))
 fb.setupOS2(sTypoAscender=800,sTypoDescender=-200,usWinAscent=800,usWinDescent=200)
 fb.setupPost(keepGlyphNames=False);fb.setupMaxp()
 f=fb.font
@@ -623,7 +623,7 @@ f['prep']=newTable('prep')
 f['prep'].program=prep.program()
 f['fpgm']=newTable('fpgm');f['fpgm'].program=g.program()
 m=f['maxp'];m.maxStorage=65534;m.maxStackElements=4608;m.maxZones=2
-m.maxFunctionDefs=240;m.maxTwilightPoints=aout.LIMIT
+m.maxFunctionDefs=260;m.maxTwilightPoints=aout.LIMIT
 m.maxSizeOfInstructions=max(len(x.program.getBytecode()) for x in glyphs.values() if hasattr(x,'program'))
 
 # Repeat the same cached tiles on each intersecting physical line.
@@ -742,9 +742,9 @@ chain([spread({c:[anchors[j%BAND]]+[space]*TILES+[gap] for j,c in enumerate(empt
 # Expand after numbering and screen selection. Input continuation
 # markers (reader length W+1) do not execute a command.
 chain([spread({gid:[gid]+trains[i] for gid in group[:1]}) for i,group in enumerate(readers)])
-f.recalcTimestamp=False;f['head'].fontRevision=1.440
+f.recalcTimestamp=False;f['head'].fontRevision=1.450
 f['head'].created=f['head'].modified=base['head'].created
-path=here/'Copy144.ttf'
+path=here/'Copy145.ttf'
 f['maxp'].recalc(f)
 f.recalcBBoxes=False
 fb.save(path.with_suffix(".tmp"))

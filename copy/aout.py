@@ -1,7 +1,7 @@
 """Font-resident file decoders, execute bits and the transient ./ loader."""
 from ttasm import read,ex
 from disk import pt,div,physical,blocks,size,INPUT,UART,STATUS,DIRECTORY,WIDTH,REC,COUNT,USED
-import upload,dirs
+import upload,dirs,tinycc
 
 # Gap between the first 192 disk blocks and the saved CPU frame.
 # One execute bit per directory entry survives rename and document replay.
@@ -24,6 +24,7 @@ ENTRY,TEXT,BANK,IMAGE=[256+x for x in (0x2c0c,0x2c10,0x3500,0x3100)]
 EXEC,SCRIPT,OK,MISSING,DENIED,BAD,SYNTAX,FULL,INVALID=range(1,10)
 
 # Immutable executable banks live between the path port and CPU frame.
+COMPILE_ERROR=10
 PIPE,LOADED,SLOT,CURRENT=range(27400,27404)
 TEXTS,SIZES,IMAGES=27404,27408,27416
 assert IMAGES+3*512<=29360  # packed workspaces start here
@@ -99,7 +100,7 @@ def emit(g,total,labels):
         for k in (1,2):
             g.iff((read(AT)+k).lt(read(COUNT_OUT)),lambda:w(WORD,read(WORD)+read(BUF+read(AT)+k).mul(256**k)))
         put(addr(read(DST),read(I)),read(WORD));w(I,read(I)+1)
-    def store():
+    def store(whole=1):
         # Lookup and allocation only after validating every input character.
         lookup(read(END))
         w(DST,read(FOUND))
@@ -115,7 +116,7 @@ def emit(g,total,labels):
                 g.iff(read(COUNT_OUT),lambda:g.loop(div(read(COUNT_OUT)+2,3),203))
                 g.call(162);put(permission(read(DST)),0)
             g.iff((pt(USED)+read(NEED)).gt(COUNT),lambda:mode(FULL),apply)
-        g.iff(read(RC).or_(read(FOUND).and_(dirs.isdir(read(FOUND)))).or_(exactly().not_()).or_(read(DST).eq(read(SRC))),lambda:mode(SYNTAX),
+        g.iff(read(RC).or_(read(FOUND).and_(dirs.isdir(read(FOUND)))).or_(exactly().not_().and_(whole)).or_(read(DST).eq(read(SRC))),lambda:mode(SYNTAX),
             lambda:g.iff(read(DST),update,lambda:mode(FULL)))
     def decode(ishex):
         source(INPUT+10)
@@ -245,6 +246,50 @@ def emit(g,total,labels):
         w(RC,0);g.call(166);w(SRC,read(FOUND))
         g.iff(pt(SLOT).ge(3),lambda:fail(4),lambda:g.iff(read(SRC).and_(dirs.isdir(read(SRC)).not_()),check,lambda:fail(1)))
     g.fdef(228,stage_image);g.fdef(229,detect);g.fdef(230,separator);g.fdef(231,save_pair)
+    tinycc.emit(g,BUF,COUNT_OUT)
+    def source_char():
+        ch=read(INPUT+read(I))
+        w(BUF+read(COUNT_OUT),ch-ch.eq(64).mul(5))
+        w(COUNT_OUT,read(COUNT_OUT)+1);w(I,read(I)+1)
+    g.fdef(241,source_char)
+    def write_source():
+        # An editor command ends at semicolon. Translate @ in this one
+        # input mode only, so the disk contains ordinary C punctuation.
+        w(SRC,0);w(END,INPUT+5);lookup(read(END))
+        w(I,read(BEGIN)+read(LENGTH)-INPUT)
+        def save():
+            w(I,read(I)+1);w(COUNT_OUT,0);g.loop(read(total)-read(I),241)
+            store(False)
+        g.iff(read(I).lt(read(total)-1).and_(read(INPUT+read(I)).eq(32)),save,lambda:mode(SYNTAX))
+    def read_source():
+        g.call(204);w(tinycc.TEXT+read(I)-1,read(C))
+        g.iff(read(C).eq(0).or_(read(C).ge(128)),lambda:mode(COMPILE_ERROR))
+    g.fdef(242,read_source)
+    def compiler():
+        source(INPUT+3)
+        def parse():
+            w(END,read(BEGIN)+read(LENGTH))
+            def default():
+                w(END,dirs.BUFFER)
+                for i,b in enumerate(b'a.out\0'):w(dirs.BUFFER+i,b)
+            def output():
+                for i,b in enumerate(b' -o '):
+                    g.iff(read(read(END)+i).ne(b),lambda:mode(SYNTAX))
+                w(END,read(END)+4)
+            w(ARG,read(END).eq(INPUT+read(total)))
+            g.iff(read(ARG),default,output)
+            w(N,size(read(SRC)))
+            def compile_file():
+                w(I,0);g.loop(read(N),242);w(tinycc.TEXT+read(N),0)
+                g.call(240)
+                g.iff(read(tinycc.FAIL),lambda:mode(COMPILE_ERROR))
+                def publish():
+                    g.iff(read(ARG),default)
+                    store(read(ARG).eq(0))
+                    g.iff(pt(MODE).eq(OK),lambda:put(permission(read(DST)),1))
+                g.iff(pt(MODE).eq(OK),publish)
+            g.iff(read(N).gt(0).and_(read(N).lt(tinycc.MAX_SOURCE+1)),compile_file,lambda:mode(COMPILE_ERROR))
+        g.iff(read(SRC),parse)
     def select():
         mode(0)
         def handle():
@@ -257,10 +302,11 @@ def emit(g,total,labels):
             g.iff(pt(MODE).ge(OK),lambda:w(INPUT,0))
             for i in range(49):w(i,pt(REGS+i))
         def decode_expr():
-            g.iff(prefix('xxd '),lambda:decode(1),lambda:decode(0))
+            g.iff(prefix('cc '),compiler,lambda:g.iff(prefix('csrc '),write_source,
+                  lambda:g.iff(prefix('xxd '),lambda:decode(1),lambda:decode(0))))
         for i in range(49,64):put(REGS+i,read(i))
         g.call(214)
-        match=read(dirs.EXPLICIT).or_(read(dirs.WORK)).or_(prefix('chmod +x ')).or_(prefix('chmod -x ')).or_(prefix('base64 -d ')).or_(prefix('xxd -r -p '))
+        match=prefix('cc ').or_(prefix('csrc ')).or_(read(dirs.EXPLICIT)).or_(read(dirs.WORK)).or_(prefix('chmod +x ')).or_(prefix('chmod -x ')).or_(prefix('base64 -d ')).or_(prefix('xxd -r -p '))
         g.iff(match,handle)
         for i in range(49,64):w(i,pt(REGS+i))
     def finish():
@@ -272,7 +318,7 @@ def emit(g,total,labels):
             g.iff(pt(MODE).eq(EXEC),release)
             g.iff(pt(MODE).ge(OK),lambda:w(STATUS,0))
             for m,code,msg in [(MISSING,127,'No such file'),(DENIED,126,'Permission denied'),(BAD,126,'Exec format error'),
-                               (SYNTAX,2,'Usage error'),(FULL,1,'Disk full'),(INVALID,1,'Invalid input')]:
+                               (SYNTAX,2,'Usage error'),(FULL,1,'Disk full'),(INVALID,1,'Invalid input'),(COMPILE_ERROR,2,'cc: invalid or oversized source')]:
                 def error():
                     w(STATUS,code)
                     for j,c in enumerate(msg.encode()):w(UART+j,c)

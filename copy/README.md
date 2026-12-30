@@ -1,4 +1,6 @@
-# RISC Font v1.44 · *Tandem*
+# RISC Font v1.45 preview · *Kindling*
+
+[In-font C compiler](../kindling/README.md) — try `csrc h.c int main(){puts("Hello")@return 7@};cc h.c;./a.out;status;` or open the [saved compiler sheet](../kindling/evidence/qt/Compiler.txt).
 
 [Multiple C stages](../tandem/README.md) — run `cat /data/big | ./lower | ./grep hello > /tmp/result;` on the [saved Tandem sheet](../tandem/evidence/qt/Pipeline.txt).
 
@@ -24,7 +26,7 @@ Type `uname -a;` for the guest name, version and architecture. End each command 
 
 ## Try the saved disk
 
-1. Use Linux Qt 5 with FreeType. Install Copy144.ttf and select **RISC Font**, 40 pixels, full native hinting. Use a plain text editor with wrap anywhere and an 884-pixel widget width. The tested widget is QPlainTextEdit on Qt 5.15.15, at 1× scaling. Other engines and settings are unverified.
+1. Use Linux Qt 5 with FreeType. Install Copy145.ttf and select **RISC Font**, 40 pixels, full native hinting. Use a plain text editor with wrap anywhere and an 884-pixel widget width. The tested widget is QPlainTextEdit on Qt 5.15.15, at 1× scaling. Other engines and settings are unverified.
 2. In a fresh process open **Pipeline.txt** as UTF-8. Allow time for the first render. You should see the previous filesystem check, the 3,584-byte result and the successful pipeline status.
 3. At the beginning of the document, press **End**, then **Left** once. The insertion point should sit beside the top prompt. Clicking on the prompt can put you before the hidden history. When necessary use Ctrl+Home first.
 4. Type the commands below. The semicolon submits each command. Keep typing at the same caret. Avoid Enter, which inserts a paragraph break.

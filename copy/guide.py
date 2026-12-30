@@ -3,9 +3,9 @@ from textwrap import wrap
 from ttasm import read, ex
 import disk
 
-VERSION = '1.44'
+VERSION = '1.45'
 SYSTEM = 'RISC Font'
-RELEASE = 'Tandem'
+RELEASE = 'Kindling'
 # Each synopsis must fit the 32-column guest display after wrapping.
 GROUPS = {
 'Shell': {
@@ -17,6 +17,7 @@ GROUPS = {
  'source':'source FILE','batch':'batch FILE | batch -','resume':'resume','cancel':'cancel',
  'run':'run NAME [ARGS]','load':'load NAME','unload':'unload NAME','exec':'exec [ARGS] (unnamed image only)'},
 'Files': {
+ 'cc':'cc FILE.c [-o OUT]', 'csrc':'csrc FILE C-TEXT (@ means ;)',
  'mkdir':'mkdir DIR','rmdir':'rmdir DIR','pwd':'pwd','cd':'cd [DIR]',
  'chmod':'chmod +x|-x FILE','./':'./FILE [ARGS]',
  'ls':'ls [-l] [DIR]','df':'df','fsck':'fsck','stat':'stat FILE','du':'du FILE',
