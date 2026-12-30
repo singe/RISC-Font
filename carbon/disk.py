@@ -145,7 +145,7 @@ def hook(g):
         g.iff(cond,lambda:put(COMMAND,i))
     g.iff(pt(COMMAND),lambda:(put(FIRST,read(INPUT)),g.ws(INPUT,0)))
 
-def commands(g):
+def commands(g,permission=None):
     w=g.ws
     def put(i,v):g.put(i,v,'SCFS')
     out,num,started,scan,arg,empty,r1,r2,found,idx,match,length,begin,end,rc,target,source,total,offset,count,at,rem,ok,bad,check,seen,diff,limit,base,sz=range(30)
@@ -207,7 +207,11 @@ def commands(g):
             g.iff(read(match),lambda:char(pt(r+i)))
         text(' ');number(size(r));text(' ');number(pt(r+12))
     def listing():
-        g.iff(pt(read(idx)),lambda:(info(read(idx)),w(out,read(out)+32-(read(out)-UART).mod(32))))
+        def row():
+            if permission:
+                text('-rw');g.iff(pt(permission(read(idx))),lambda:text('x '),lambda:text('- '))
+            info(read(idx));w(out,read(out)+32-(read(out)-UART).mod(32))
+        g.iff(pt(read(idx)),row)
         w(idx,read(idx)+WIDTH)
     def stat():info(read(r1))
     def df():
@@ -241,6 +245,7 @@ def commands(g):
         w(at,pt(USED));g.iff(read(at).lt(COUNT),lambda:g.loop(COUNT-read(at),171))
         g.iff(read(bad).or_(read(seen).ne(COUNT)),lambda:error('BAD FS'),lambda:text('OK'))
     def remove():
+        if permission:put(permission(read(r1)),0)
         put(read(r1),0);setsize(read(r1),ex(0));w(REC,read(r1));g.call(162)
     def move():
         g.iff(read(found),lambda:error('EXISTS'),lambda:name(read(r1)))
@@ -304,6 +309,7 @@ def commands(g):
                 g.iff(read(need).gt(0),lambda:g.loop(read(need),156))
                 g.iff(read(found).eq(0),lambda:name(read(target)))
                 if op=='cp':
+                    if permission:put(permission(read(target)),pt(permission(read(source))))
                     w(at,0);g.iff(pt(read(source)+12),lambda:g.loop(pt(read(source)+12),172))
                 elif op=='truncate':g.iff(read(total).gt(read(sz)),clear)
                 else:g.iff(read(count),lambda:g.loop(read(count),175))

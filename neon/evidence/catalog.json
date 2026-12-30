@@ -9,8 +9,8 @@
   ],
   "uname -a": [
     "$ uname -a",
-    "RISC Font 1.37 rv32i",
-    "Sneakernet",
+    "RISC Font 1.38 rv32i",
+    "a.out",
     "$ commands",
     "End with ;   Try grep -h;",
     "[Shell]"
@@ -19,8 +19,8 @@
     "$ grep -h",
     "Usage: grep [-ivcno] TEXT [FILE]",
     "$ uname -a",
-    "RISC Font 1.37 rv32i",
-    "Sneakernet",
+    "RISC Font 1.38 rv32i",
+    "a.out",
     "$ commands"
   ],
   "fsck": [
@@ -29,7 +29,7 @@
     "$ grep -h",
     "Usage: grep [-ivcno] TEXT [FILE]",
     "$ uname -a",
-    "RISC Font 1.37 rv32i"
+    "RISC Font 1.38 rv32i"
   ],
   "ls -l": [
     "$ ls -l",
@@ -78,6 +78,46 @@
     "10",
     "$ run fib 8",
     "0 1 1 2 3 5 8 13"
+  ],
+  "echo #!/bin/sh > say": [
+    "$ echo #!/bin/sh > say",
+    "",
+    "",
+    "",
+    "",
+    ""
+  ],
+  "echo echo hello >> say": [
+    "$ echo echo hello >> say",
+    "$ echo #!/bin/sh > say",
+    "",
+    "",
+    "",
+    ""
+  ],
+  "chmod +x say": [
+    "$ chmod +x say",
+    "$ echo echo hello >> say",
+    "$ echo #!/bin/sh > say",
+    "",
+    "",
+    ""
+  ],
+  "./say": [
+    "$ ./say",
+    "hello",
+    "$ chmod +x say",
+    "$ echo echo hello >> say",
+    "$ echo #!/bin/sh > say",
+    ""
+  ],
+  "chmod -x say": [
+    "$ chmod -x say",
+    "$ ./say",
+    "hello",
+    "$ chmod +x say",
+    "$ echo echo hello >> say",
+    "$ echo #!/bin/sh > say"
   ],
   "echo cyan > note": [
     "$ echo cyan > note",

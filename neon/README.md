@@ -1,6 +1,6 @@
-# RISC Font v1.37 · *Sneakernet* · Neon
+# RISC Font v1.38 · *a.out* · Neon
 
-[Paste a compiled C program](../sneakernet/README.md) into a running prompt and reopen it from the saved document.
+[Run executable files and scripts](../aout/README.md) with `chmod +x` and `./`. The [v1.37 upload format](../sneakernet/README.md) still works.
 
 End a command with `;` to run it. Enter is off by default. Try `uname -a;`, `commands;` and `grep -h;`. The font handles these standalone requests. The example browser covers a subset of the full command index.
 
@@ -11,8 +11,9 @@ Download Carbon-Copy-Neon.html and open it locally in a browser with JavaScript,
 1. The first screen is a real document. In the top prompt type `cat msg;`. The file still contains NEON, although the earlier pipeline printed neon. Choose **Source** to see what was saved. No program output is stored there. Choose **Shell** to go back.
 2. **New** opens the blank Qt prompts document. Try `echo night > log;echo city >> log;cat log;`. Save, quit, reopen the HTML and choose **Open** to load the downloaded text. Type `cat log;` or `fsck;`.
 3. **Files & scripts** demonstrates a script saved as a file. **RISC-V programs** includes a calculator, Fibonacci and a loaded program that prints argument lengths. **Text pipelines** runs the paged table filter and offers a second field selector to try.
-4. **8 KiB pipeline** opens the original 70-slot Qt sheet. Wait for the ready light. Check `stat big;` and `stat result;`. Try `cat big | lower | grep hello > result;` again and then `fsck;`. The matching lines occupy 3,584 bytes. Large replays can take 25 seconds or more in Firefox.
-5. Use the **Commands** tab to search 52 examples. Click to insert one, edit it and type a semicolon. Some examples depend on a file from a particular sheet or a setup command. Consult the text beneath each entry.
+4. **Executable files** decodes a Base64 file, sets its execute bit and runs `./vowels Johannesburg;`. Try `./vowels AEIOU;`.
+5. **8 KiB pipeline** opens the original 70-slot Qt sheet. Wait for the ready light. Check `stat big;` and `stat result;`. Try `cat big | lower | grep hello > result;` again and then `fsck;`. The matching lines occupy 3,584 bytes. Large replays can take 25 seconds or more in Firefox.
+6. Use the **Commands** tab to search 57 examples. Click to insert one, edit it and type a semicolon. Some examples depend on a file from a particular sheet or a setup command. Consult the text beneath each entry.
 
 ## Editing
 
@@ -24,7 +25,7 @@ The expand icon hides the guide, and Escape closes focus mode. The plus and minu
 
 ## Boundary between editor and font
 
-The demo embeds RISC Font v1.37 and the unchanged Proof layout.wasm. The worker shapes the document, hints glyphs and rasterises them with HarfBuzz and FreeType. The browser receives complete line bitmaps. CSS colours the image. The page does not decode terminal dots, read guest state, emulate the processor, parse commands or calculate answers.
+The demo embeds RISC Font v1.38 and the unchanged Proof layout.wasm. The worker shapes the document, hints glyphs and rasterises them with HarfBuzz and FreeType. The browser receives complete line bitmaps. CSS colours the image. The page does not decode terminal dots, read guest state, emulate the processor, parse commands or calculate answers.
 
 This is a guided, append-oriented single-paragraph editor. The host protects the prompt and display markers, tracks the editable range and history using a configurable separator, estimates slots from the text, and guards input limits. It offers static examples, documents, zoom, download and open controls. These are interface conveniences beyond a stock editor. Text in completed entries is locked, as changing history can invalidate state. Dynamic command completion and direct manipulation of guest files are deliberately absent.
 

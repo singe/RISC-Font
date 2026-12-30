@@ -3,8 +3,8 @@ from pathlib import Path
 import base64,hashlib,os,json,html
 from city import skyline
 os.chdir(Path(__file__).resolve().parent)
-font=Path('../copy/Copy137.ttf').read_bytes()
-assert hashlib.sha256(font).hexdigest()=='e615dd9b848b96e9b59fcf955e899d39a20aa6fd8eba8f2195271a16d47e8ed7'
+font=Path('../copy/Copy138.ttf').read_bytes()
+assert hashlib.sha256(font).hexdigest()=='41a931b52a7a1a9aa9c6c2d5bf60ea3eb201d4438ab4aef5b3eaa5e26b3a6782'
 module=Path('../layout/layout.wasm').read_bytes()
 assert hashlib.sha256(module).hexdigest()=='2006844946dd612f8d8a58512807a52cd7d97ccfe7deaa0d0a27f6c7d3a39bc5'
 def enc(b):return base64.b64encode(b).decode()
@@ -16,6 +16,7 @@ def build(path,font,blank,example,cursor,width,px):
       ['Files & scripts','Write, append and execute','echo north > log;echo south >> log;write go cat log;source go;ls -l;','source go','Run the saved script to read both lines. Try saving and reopening this sheet.'],
       ['RISC-V programs','Run code and load a program','run calc 7+3;run fib 8;load args;args neon city;','args one two three','The loaded program prints the length of each argument.'],
       ['Text pipelines','Select fields and change case','echo 1:CYAN > rgb;echo 2:PINK >> rgb;echo 3:VIOLET >> rgb;cat rgb;table -n -l 2 rgb;','cut -d: -f2 rgb | paste -sd,','Join the second column with commas. Use cat rgb to inspect the original.'],
+      ['Executable files','Decode, chmod and run',Path('../aout/Paste.txt').read_text()+'rm pkg.b64;ls -l;./vowels Johannesburg;','./vowels RISC Font','This C program lives on disk. Try chmod -x vowels and run it again. Restore the bit with chmod +x vowels.'],
       ['8 KiB pipeline','Stream, filter and redirect',None,'stat result','The pipeline filtered 8,192 bytes into 3,584. Run fsck next. Replaying the full sheet can take 25 seconds or more.']
     ]
     demos=[dict(name=n,desc=d,text=sheet(s) if s else example,tryit=t,tip=h) for n,d,s,t,h in records] if demo else []
@@ -23,7 +24,7 @@ def build(path,font,blank,example,cursor,width,px):
                 prefix=blank[:cursor],suffix=blank[cursor:],trailing=len(blank)-cursor,width=width,px=px,
                 separator=';' if demo else '',units=101 if demo else 0,chunk=29,limit=128 if demo else 16384)
     out=Path('page.html').read_text()
-    for key,value in dict(PASTE=html.escape(Path('../sneakernet/Paste.txt').read_text()),ASSETS=json.dumps(config).replace('<',r'\u003c'),CITY=skyline(),CSS=Path('ui.css').read_text(),
+    for key,value in dict(PASTE=html.escape(Path('../aout/Paste.txt').read_text()),ASSETS=json.dumps(config).replace('<',r'\u003c'),CITY=skyline(),CSS=Path('ui.css').read_text(),
        JS=Path('../layout/runtime.js').read_text()+Path('editor.js').read_text(),
        LICENSE=html.escape('\n'.join(Path('../browser/'+k+'-LICENSE').read_text() for k in ['HarfBuzz','FreeType']))).items():
         out=out.replace('@@'+key+'@@',value)

@@ -1,0 +1,209 @@
+"""Font-resident file decoders, execute bits and the transient ./ loader."""
+from ttasm import read,ex
+from disk import pt,div,physical,blocks,size,INPUT,UART,STATUS,DIRECTORY,WIDTH,REC,COUNT,USED
+import upload
+
+# Gap between the first 192 disk blocks and the saved CPU frame.
+# One execute bit per directory entry survives rename and document replay.
+PERM=14000+192*64
+MODE=PERM+32
+SAVED=MODE+1
+REGS=SAVED+129
+LIMIT=upload.LIMIT
+assert REGS+64<=32432
+assert LIMIT<65531
+def permission(record):
+    return PERM+div(record-DIRECTORY,WIDTH)
+
+# These scratch cells are saved and restored before starting the CPU.
+# 5, 8, 11, 12, 14 match the disk directory lookup ABI (FDEF 166).
+EMPTY,FOUND,LENGTH,BEGIN,RC=5,8,11,12,14
+SRC,DST,N,I,C,T,BITS,ACC,VALUE,PAD,END,WORD,AT,ARG,NEED,COUNT_OUT,FORMAT=range(32,49)
+BUF=256+0x5600+4
+ENTRY,TEXT,BANK,IMAGE=[256+x for x in (0x2c0c,0x2c10,0x3500,0x3100)]
+EXEC,SCRIPT,OK,MISSING,DENIED,BAD,SYNTAX,FULL,INVALID=range(1,10)
+
+def emit(g,total):
+    w=g.ws
+    def put(i,v):g.put(i,v,'SCFS')
+    def mode(m):put(MODE,m)
+    def prefix(s):
+        ok=read(total).ge(len(s))
+        for i,b in enumerate(s.encode()):ok=ok.and_(read(INPUT+i).eq(b))
+        return ok
+    def lookup(addr):
+        w(BEGIN,addr);w(RC,0);g.call(166)
+    def source(addr):
+        lookup(addr);w(SRC,read(FOUND))
+        g.iff(read(SRC).eq(0),lambda:mode(MISSING))
+    def exactly():
+        return (read(BEGIN)+read(LENGTH)).eq(INPUT+read(total))
+    def chmod():
+        source(INPUT+9)
+        g.iff(read(SRC),lambda:g.iff(exactly(),lambda:put(permission(read(SRC)),read(INPUT+6).eq(43)),lambda:mode(SYNTAX)))
+
+    # Directory data blocks store three bytes per twilight point.
+    def addr(record,i):
+        return physical(pt(record+13+i.q(64)))+i.mod(64)
+    def getbyte():
+        w(AT,div(read(I),3))
+        w(WORD,pt(addr(read(SRC),read(AT))))
+        lane=read(I)-read(AT).mul(3)
+        g.cases(lane,[(0,lambda:w(C,read(WORD).mod(256))),
+                      (1,lambda:w(C,read(WORD).q(256).mod(256)))],
+                lambda:w(C,read(WORD).q(65536)))
+        w(I,read(I)+1)
+    def stage():
+        g.iff(read(COUNT_OUT).lt(1040),lambda:w(BUF+read(COUNT_OUT),read(VALUE)),lambda:mode(INVALID))
+        w(COUNT_OUT,read(COUNT_OUT)+1)
+    def between(a,b):
+        return read(C).ge(ord(a)).and_(read(C).lt(ord(b)+1))
+    def accept(base,bias):
+        w(T,read(C)-ord(base)+bias)
+    def consume():
+        def hexchar():
+            g.iff(between('0','9'),lambda:accept('0',0),
+                lambda:g.iff(between('a','f'),lambda:accept('a',10),
+                lambda:g.iff(between('A','F'),lambda:accept('A',10),lambda:mode(INVALID))))
+            def low():
+                w(VALUE,read(ACC).mul(16)+read(T));stage();w(BITS,0)
+            g.iff(read(BITS),low,lambda:(w(ACC,read(T)),w(BITS,4)))
+        def sextet():
+            g.iff(read(PAD),lambda:mode(INVALID))
+            g.iff(between('A','Z'),lambda:accept('A',0),
+                lambda:g.iff(between('a','z'),lambda:accept('a',26),
+                lambda:g.iff(between('0','9'),lambda:accept('0',52),
+                lambda:g.cases(read(C),[(43,lambda:w(T,62)),(47,lambda:w(T,63))],lambda:mode(INVALID)))))
+            w(ACC,read(ACC).mul(64)+read(T))
+            def byte(d):
+                w(VALUE,read(ACC).q(d));stage();w(ACC,read(ACC).mod(d))
+            g.cases(read(BITS),[(6,lambda:byte(16)),(4,lambda:byte(4)),(2,lambda:byte(1))],lambda:None)
+            w(BITS,(read(BITS)+6).mod(8))
+        def digit():
+            g.iff(read(FORMAT),hexchar,lambda:g.iff(read(C).eq(61),lambda:w(PAD,read(PAD)+1),sextet))
+        space=read(C).eq(32).or_(read(C).eq(10)).or_(read(C).eq(13)).or_(read(C).eq(9))
+        g.iff(space.not_().and_(pt(MODE).eq(OK)),digit)
+    def decodeword():
+        w(WORD,pt(addr(read(SRC),read(I))))
+        for j in range(3):
+            def one():
+                w(C,read(WORD).q(256**j).mod(256));g.call(201)
+            g.iff((read(I).mul(3)+j).lt(read(N)),one)
+        w(I,read(I)+1)
+    def saveword():
+        w(AT,read(I).mul(3));w(WORD,read(BUF+read(AT)))
+        for k in (1,2):
+            g.iff((read(AT)+k).lt(read(COUNT_OUT)),lambda:w(WORD,read(WORD)+read(BUF+read(AT)+k).mul(256**k)))
+        put(addr(read(DST),read(I)),read(WORD));w(I,read(I)+1)
+    def store():
+        # Lookup and allocation only after validating every input character.
+        lookup(read(END))
+        w(DST,read(FOUND))
+        g.iff(read(DST).eq(0),lambda:w(DST,read(EMPTY)))
+        def update():
+            w(REC,read(DST))
+            w(NEED,blocks(read(COUNT_OUT))-pt(read(REC)+12))
+            def apply():
+                g.iff(read(NEED).gt(0),lambda:g.loop(read(NEED),156))
+                for i in range(8):
+                    g.iff(read(LENGTH).gt(i),lambda:put(read(DST)+i,read(read(END)+i)),lambda:put(read(DST)+i,0))
+                for i in range(4):put(read(DST)+8+i,read(COUNT_OUT).q(256**i).mod(256))
+                w(I,0)
+                g.iff(read(COUNT_OUT),lambda:g.loop(div(read(COUNT_OUT)+2,3),203))
+                g.call(162);put(permission(read(DST)),0)
+            g.iff((pt(USED)+read(NEED)).gt(COUNT),lambda:mode(FULL),apply)
+        g.iff(read(RC).or_(exactly().not_()).or_(read(DST).eq(read(SRC))),lambda:mode(SYNTAX),
+            lambda:g.iff(read(DST),update,lambda:mode(FULL)))
+    def decode(ishex):
+        source(INPUT+10)
+        w(END,INPUT+10+read(LENGTH))
+        valid=read(read(END)).eq(32).and_(read(read(END)+1).eq(62)).and_(read(read(END)+2).eq(32))
+        w(RC,valid);w(END,read(END)+3)
+        def parse():
+            w(FORMAT,ishex);w(N,size(read(SRC)))
+            for r in [COUNT_OUT,BITS,PAD,ACC,I,T]:w(r,0)
+            g.iff(read(N).gt(3072),lambda:mode(INVALID),
+                  lambda:g.iff(read(N),lambda:g.loop(div(read(N)+2,3),202)))
+            bad=read(BITS).ne(0) if ishex else (read(BITS).ne(read(PAD).mul(2)).or_(read(PAD).gt(2)).or_(read(ACC)))
+            g.iff(bad,lambda:mode(INVALID))
+            g.iff(pt(MODE).eq(OK),store)
+        g.iff(read(SRC),lambda:g.iff(read(RC),parse,lambda:mode(SYNTAX)))
+    def copyin():
+        g.call(204);w(BUF+read(I)-1,read(C))
+    def copyimage():
+        w(IMAGE+read(I),read(BUF+16+read(I)));w(I,read(I)+1)
+    def shift():
+        w(INPUT+5+read(I),pt(SAVED+read(ARG)+read(I)));w(I,read(I)+1)
+    # Borrow the unnamed bank only for this guest call. The normal exec
+    # path activates the overlay and propagates the guest return value.
+    def binary():
+        def half(i):return read(BUF+i)+read(BUF+i+1).mul(256)
+        n,t,e=half(4),half(8),half(12)
+        valid=n.eq(read(N)-16).and_(t.lt(n+1)).and_(e.lt(t))
+        for i in [4,8,12]:valid=valid.and_(half(i+2).eq(0)).and_(half(i).mod(4).eq(0))
+        w(ARG,read(LENGTH)+2)
+        g.iff(read(ARG).lt(read(total)),lambda:w(ARG,read(ARG)+1))
+        def run():
+            mode(EXEC)
+            for a,v in [(ENTRY,e+0x2800),(TEXT,t),(BANK,n)]:
+                for j in range(4):w(a+j,v.q(256**j).mod(256))
+            w(I,0);g.loop(n,206)
+            for i,c in enumerate(b'exec '):w(INPUT+i,c)
+            w(I,0);g.loop(read(total)-read(ARG)+1,207)
+        g.iff(valid.and_((read(total)-read(ARG)).lt(124)),run,lambda:mode(BAD))
+    def scriptbyte():
+        c=read(BUF+10+read(I))
+        g.iff(c.eq(0).or_(c.gt(127)),lambda:mode(BAD))
+        w(INPUT+read(I),c);w(I,read(I)+1)
+    def script():
+        mode(SCRIPT);w(I,0)
+        g.iff(read(N).gt(10),lambda:g.loop(read(N)-10,208))
+        w(INPUT+read(I),0)
+    def inspect():
+        def magic(key):
+            ok=ex(1)
+            for i,b in enumerate(key):ok=ok.and_(read(BUF+i).eq(b))
+            return ok
+        w(I,0);g.loop(read(N),205)
+        sh=read(N).lt(139).and_(magic(b'#!/bin/sh\n')).and_(exactly())
+        g.iff(read(N).ge(20).and_(magic(b'RFX4')),binary,lambda:g.iff(sh,script,lambda:mode(BAD)))
+    def launch():
+        source(INPUT+2)
+        def check():
+            w(N,size(read(SRC)))
+            g.iff(pt(permission(read(SRC))),lambda:g.iff(read(N).ge(10).and_(read(N).lt(1041)),inspect,lambda:mode(BAD)),lambda:mode(DENIED))
+        g.iff(read(SRC),check)
+    # Keep the typed command for the transcript. A script substitutes its
+    # body for the input line, a binary substitutes exec plus the arguments.
+    def select():
+        mode(0)
+        def handle():
+            for i in range(64):put(REGS+i,read(i))
+            for i in range(129):put(SAVED+i,read(INPUT+i))
+            mode(OK)
+            g.iff(prefix('./'),launch,
+              lambda:g.iff(prefix('chmod '),chmod,
+              lambda:decode_expr()))
+            g.iff(pt(MODE).ge(OK),lambda:w(INPUT,0))
+            for i in range(64):w(i,pt(REGS+i))
+        def decode_expr():
+            g.iff(prefix('xxd '),lambda:decode(1),lambda:decode(0))
+        match=prefix('./').or_(prefix('chmod +x ')).or_(prefix('chmod -x ')).or_(prefix('base64 -d ')).or_(prefix('xxd -r -p '))
+        g.iff(match,handle)
+    def finish():
+        def restore():
+            for i in range(129):w(INPUT+i,pt(SAVED+i))
+            def release():
+                for a in (ENTRY,TEXT,BANK):
+                    for j in range(4):w(a+j,0)
+            g.iff(pt(MODE).eq(EXEC),release)
+            g.iff(pt(MODE).ge(OK),lambda:w(STATUS,0))
+            for m,code,msg in [(MISSING,127,'No such file'),(DENIED,126,'Permission denied'),(BAD,126,'Exec format error'),
+                               (SYNTAX,2,'Usage error'),(FULL,1,'Disk full'),(INVALID,1,'Invalid input')]:
+                def error():
+                    w(STATUS,code)
+                    for j,c in enumerate(msg.encode()):w(UART+j,c)
+                g.iff(pt(MODE).eq(m),error)
+        g.iff(pt(MODE),restore)
+    for i,fn in enumerate([select,finish,consume,decodeword,saveword,getbyte,copyin,copyimage,shift,scriptbyte],199):
+        g.fdef(i,fn)

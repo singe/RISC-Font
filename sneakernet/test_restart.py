@@ -4,13 +4,43 @@ from pathlib import Path
 here=Path(__file__).resolve().parent
 root=here.parent
 os.chdir(here)
+file_mode='--files' in sys.argv
+if file_mode:
+    sys.argv.remove('--files')
+    here=root/'aout'
 out=here/'evidence'
 out.mkdir(exist_ok=True)
-paste=Path('Paste.txt').read_text()
+paste=(here/'Paste.txt').read_text()
 engine,stage=sys.argv[1:]
 doc=out/(engine+'.txt')
 keys=[]
+installed=['$ chmod +x vowels'] if file_mode else ['$ '+paste.split(';')[-2],'LOADED']
+saved='./vowels Johannesburg' if file_mode else 'vowels Sneakernet'
 def verify_flow():
+    if file_mode:
+        if stage=='write':
+            command('echo live','live')
+            paste_once()
+            command('rm pkg.b64')
+            command('ls -l','-rwx vowels 188 1')
+            command('echo #!/bin/sh > go')
+            command('echo echo works >> go')
+            command('chmod +x go')
+            command(saved,'Vowels: 4')
+        else:
+            command('./go','works')
+            command('./vowels AEIOU','Vowels: 5')
+            command('chmod -x vowels')
+            command('./vowels why','Permission denied')
+            command('status','126')
+            command('chmod +x vowels')
+            command('cp vowels count')
+            command('rm vowels')
+            command('./vowels hello','No such file')
+            command('mv count cnt')
+            command('./cnt hello','Vowels: 2')
+            command('fsck','OK')
+        return
     if stage=='write':
         command('echo live','live')
         paste_once()
@@ -33,17 +63,17 @@ if engine=='qt':
     spec=importlib.util.spec_from_file_location('qt',root/'copy/test_restart.py')
     q=importlib.util.module_from_spec(spec)
     spec.loader.exec_module(q)
-    def command(cmd,reply):q.command(cmd,[reply])
+    def command(cmd,*reply):q.command(cmd,reply)
     def paste_once():
         q.app.clipboard().setText(paste)
         t=time.perf_counter()
         q.QTest.keyClick(q.w,q.Qt.Key_V,q.Qt.ControlModifier)
         q.app.processEvents()
         result['paste_ms']=round((time.perf_counter()-t)*1000,2)
-        q.verify(['$','$ '+paste.split(';')[-2],'LOADED'])
+        q.verify(['$',*installed])
     result['version']=q.QT_VERSION_STR
     result['open_ms']=q.load(root/'copy/Prompts.txt' if stage=='write' else doc)*1000
-    if stage=='read':q.verify(['$','$ vowels Sneakernet','Vowels: 4'])
+    if stage=='read':q.verify(['$','$ '+saved,'Vowels: 4'])
     verify_flow()
     if stage=='write':doc.write_bytes(q.w.toPlainText().encode())
     keys=[ns/1e6 for _,_,c,ns in q.keys if c!=';']
@@ -68,20 +98,20 @@ else:
         if stage=='write':page.click('#fresh')
         else:
             page.set_input_files('#file',doc)
-            page.wait_for_function("()=>edit.value.includes('vowels Sneakernet;')")
+            page.wait_for_function("s=>edit.value.includes(s)",arg=saved+';')
         result['open_ms']=ready(page)
-        if stage=='read':verify(page,['$ vowels Sneakernet','Vowels: 4'])
-        def command(cmd,reply):
+        if stage=='read':verify(page,['$ '+saved,'Vowels: 4'])
+        def command(cmd,*reply):
             for c in cmd+';':
                 page.keyboard.type(c)
                 page.evaluate("()=>finished===version?true:new Promise(r=>document.addEventListener('rendered',()=>r(true),{once:true}))")
-            verify(page,['$ '+cmd,reply])
+            verify(page,['$ '+cmd,*reply])
         def paste_once():
             page.evaluate('s=>navigator.clipboard.writeText(s)',paste)
             page.keyboard.press('Control+v')
-            page.wait_for_function("()=>edit.value.includes('commit ')")
+            page.wait_for_function("s=>edit.value.includes(s)",arg=paste)
             result['paste_ms']=ready(page)
-            verify(page,['$ '+paste.split(';')[-2],'LOADED'])
+            verify(page,installed)
         verify_flow()
         if stage=='write':
             with page.expect_download() as dl:page.click('#save')

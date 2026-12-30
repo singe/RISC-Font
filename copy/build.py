@@ -1,4 +1,4 @@
-"""Sneakernet. Input glyphs, shell checkpoint, and output journal all inside one TTF."""
+"""a.out. Input glyphs, shell checkpoint, and output journal all inside one TTF."""
 from pathlib import Path
 import sys,copy,json
 here=Path(__file__).resolve().parent
@@ -12,7 +12,7 @@ from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 from ttasm import Emitter,Expr,read,ex
 from alphabet import rows
 from layout import EXTRA,POINTS,BLOCKS,N,W,H,PREFIX,STOP,markers,sheet,BULK
-import tempfile,firmware,guide,upload
+import tempfile,firmware,guide,upload,aout
 from layout import BAND,CELLS,TILES
 from codec128 import BOOK,packed,fold
 from io import BytesIO
@@ -91,7 +91,7 @@ def checkpoint(store):
         size=MEM+0x3500+(0 if not i else 12+(i-1)*32)
         # Only load attachments can install new program bytes.
         def image():partial(addr,read(size)+read(size+1).mul(256),1024)
-        if store:g.iff(read(PAYLOAD).or_(read(PAYLOAD+1)),image)
+        if store:g.iff(read(PAYLOAD).or_(read(PAYLOAD+1)).or_(pt(aout.MODE).eq(aout.EXEC) if not i else 0),image)
         else:image()
     copy_region(0x4180,16)
     g.iff(read(MEM+0x4180).or_(read(MEM+0x4181)),lambda:copy_region(0x4190,0x330))
@@ -238,6 +238,7 @@ def schedule():
             g.call(176)
             g.call(193)
             g.call(196)
+            g.call(200)
             # Find the last occupied row, preserving internal blank lines.
             g.ws(HI,0);g.ws(OFFSET,0);g.loop(48,148)
             checkpoint(True)
@@ -374,6 +375,7 @@ def launch():
         g.call(192)
         g.call(194)
         disk.hook(g)
+        g.call(199)
         g.ws(PART,0);g.call(149)
     # Repainting a committed command never appends or runs the guest again.
     g.ws(LO,1)
@@ -409,7 +411,8 @@ def occupied():
     g.ws(OFFSET,read(OFFSET)+32)
 import disk
 disk.emit(g)
-disk.commands(g)
+disk.commands(g,aout.permission)
+aout.emit(g,TOTAL)
 guide.emit(g,INPUT,TOTAL,X)
 upload.emit(g,INPUT,TOTAL,PAYLOAD,X,Y,J)
 g.fdef(148,occupied)
@@ -600,7 +603,7 @@ for glyph in glyphs.values():
 fb.setupHorizontalMetrics(metrics)
 fb.setupHorizontalHeader(ascent=800,descent=-200)
 fb.setupNameTable(dict(familyName='RISC Font',styleName='Regular',fullName='RISC Font Regular',
-    uniqueFontIdentifier='RISCFontCopy-v137',psName='RISCFont-Regular',version='Version 1.370 Sneakernet'))
+    uniqueFontIdentifier='RISCFontCopy-v138',psName='RISCFont-Regular',version='Version 1.380 a.out'))
 fb.setupOS2(sTypoAscender=800,sTypoDescender=-200,usWinAscent=800,usWinDescent=200)
 fb.setupPost(keepGlyphNames=False);fb.setupMaxp()
 f=fb.font
@@ -614,7 +617,7 @@ f['prep']=newTable('prep')
 f['prep'].program=prep.program()
 f['fpgm']=newTable('fpgm');f['fpgm'].program=g.program()
 m=f['maxp'];m.maxStorage=65534;m.maxStackElements=4608;m.maxZones=2
-m.maxFunctionDefs=200;m.maxTwilightPoints=upload.LIMIT
+m.maxFunctionDefs=212;m.maxTwilightPoints=aout.LIMIT
 m.maxSizeOfInstructions=max(len(x.program.getBytecode()) for x in glyphs.values() if hasattr(x,'program'))
 
 # Repeat the same cached tiles on each intersecting physical line.
@@ -733,9 +736,9 @@ chain([spread({c:[anchors[j%BAND]]+[space]*TILES+[gap] for j,c in enumerate(empt
 # Expand after numbering and screen selection. Input continuation
 # markers (reader length W+1) do not execute a command.
 chain([spread({gid:[gid]+trains[i] for gid in group[:1]}) for i,group in enumerate(readers)])
-f.recalcTimestamp=False;f['head'].fontRevision=1.370
+f.recalcTimestamp=False;f['head'].fontRevision=1.380
 f['head'].created=f['head'].modified=base['head'].created
-path=here/'Copy137.ttf'
+path=here/'Copy138.ttf'
 f['maxp'].recalc(f)
 f.recalcBBoxes=False
 fb.save(path.with_suffix(".tmp"))
