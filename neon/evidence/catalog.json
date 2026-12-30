@@ -1,19 +1,43 @@
 {
+  "commands": [
+    "$ commands",
+    "End with ;   Try grep -h;",
+    "[Shell]",
+    "batch cancel commands echo exec",
+    "false get help load programs",
+    "resume run set source status sum"
+  ],
+  "uname -a": [
+    "$ uname -a",
+    "RISC Font 1.36.3 rv32i",
+    "Carbon Copy",
+    "$ commands",
+    "End with ;   Try grep -h;",
+    "[Shell]"
+  ],
+  "grep -h": [
+    "$ grep -h",
+    "Usage: grep [-ivcno] TEXT [FILE]",
+    "$ uname -a",
+    "RISC Font 1.36.3 rv32i",
+    "Carbon Copy",
+    "$ commands"
+  ],
   "fsck": [
     "$ fsck",
     "OK",
-    "",
-    "",
-    "",
-    ""
+    "$ grep -h",
+    "Usage: grep [-ivcno] TEXT [FILE]",
+    "$ uname -a",
+    "RISC Font 1.36.3 rv32i"
   ],
   "ls -l": [
     "$ ls -l",
     "$ fsck",
     "OK",
-    "",
-    "",
-    ""
+    "$ grep -h",
+    "Usage: grep [-ivcno] TEXT [FILE]",
+    "$ uname -a"
   ],
   "df": [
     "$ df",

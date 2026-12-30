@@ -3,8 +3,8 @@ from pathlib import Path
 import base64,hashlib,os,json,html
 from city import skyline
 os.chdir(Path(__file__).resolve().parent)
-font=Path('../copy/Copy1361.ttf').read_bytes()
-assert hashlib.sha256(font).hexdigest()=='0f3adafcbf0aeea7436865f2470a0c19d19acab99e299073c0bd7bf547704a87'
+font=Path('../copy/Copy1363.ttf').read_bytes()
+assert hashlib.sha256(font).hexdigest()=='d4e8245be04e03ca60797728387611853426824e87e560025716481533e7ba5c'
 module=Path('../layout/layout.wasm').read_bytes()
 assert hashlib.sha256(module).hexdigest()=='2006844946dd612f8d8a58512807a52cd7d97ccfe7deaa0d0a27f6c7d3a39bc5'
 def enc(b):return base64.b64encode(b).decode()

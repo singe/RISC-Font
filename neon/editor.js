@@ -136,7 +136,7 @@ edit.onkeydown=e=>{
  if(e.ctrlKey||e.metaKey||e.altKey)return;
  if(k==='Enter'){
   e.preventDefault();
-  if(el('shortcut').checked)submit();else note('Type '+sep+' to run · or enable Enter');return
+  if(el('shortcut').checked)submit();else note('End the command with '+sep+' to run it');return
  }
  if(k===sep&&cursor!==position()){e.preventDefault();submit();return}
  if(['ArrowLeft','ArrowRight','Home','End'].includes(k)){
@@ -154,7 +154,10 @@ edit.onkeydown=e=>{
 };
 el('view').onclick=()=>{focus();reveal()};
 el('send').onclick=submit;
-el('shortcut').onchange=focus;
+el('shortcut').onchange=()=>{
+ el('enterHint').textContent=el('shortcut').checked?'Enter types ; too.':'Enter is off.';
+ focus()
+};
 el('open').onclick=()=>el('file').click();
 el('file').onchange=async e=>{
  const f=e.target.files[0];e.target.value='';if(!f)return;
@@ -171,7 +174,7 @@ el('save').onclick=()=>{
  download(fileName==='Prompts.txt'?'Document.txt':fileName,edit.value);
  dirty=false;el('dot').hidden=true;if(el('source').hidden)focus()
 };
-el('getfont').onclick=()=>download('Copy1361.ttf',font,'font/ttf');
+el('getfont').onclick=()=>download('Copy1363.ttf',font,'font/ttf');
 el('blank').onclick=()=>download('Prompts.txt',config.blank);
 function toggleSource(){
  const show=el('source').hidden;

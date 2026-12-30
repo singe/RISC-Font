@@ -1,10 +1,16 @@
-# RISC-Font v1.36.1 · Carbon Copy
+# RISC Font v1.36.3 · *Carbon Copy*
 
 A UTF-8 text document is now a replayable journal. The TTF rebuilds the filesystem from it when Qt renders the completed sheet in a fresh process. Only the font and one text file are needed. No HTML or runtime plug-in is involved.
 
+## Finding commands
+
+Type `uname -a;` for the guest name, version and architecture. End each command with a literal semicolon. Enter inserts a line break in Qt.
+
+`commands;` and `help;` show the full grouped index. `programs;` starts with the installed programs and includes the index. Some images must be loaded before use. Try `grep -h;`, `help grep;` or `run fib -h;`. These are standalone requests handled by TrueType instructions before guest dispatch. They cannot be piped or redirected. The historical v1.36.1 build remains in Copy1361.ttf.
+
 ## Try the saved disk
 
-1. Use Linux Qt 5 with FreeType. Install Copy1361.ttf and select **RISC Font Carbon Copy**, 40 pixels, full native hinting. Use a plain text editor with wrap anywhere and an 884-pixel widget width. The tested widget is QPlainTextEdit on Qt 5.15.15, at 1× scaling. Other engines and settings are unverified.
+1. Use Linux Qt 5 with FreeType. Install Copy1363.ttf and select **RISC Font**, 40 pixels, full native hinting. Use a plain text editor with wrap anywhere and an 884-pixel widget width. The tested widget is QPlainTextEdit on Qt 5.15.15, at 1× scaling. Other engines and settings are unverified.
 2. In a fresh process open **Pipeline.txt** as UTF-8. Allow time for the first render. You should see the previous filesystem check, the 3,584-byte result and the successful pipeline status.
 3. At the beginning of the document, press **End**, then **Left** once. The insertion point should sit beside the top prompt. Clicking on the prompt can put you before the hidden history. When necessary use Ctrl+Home first.
 4. Type the commands below. The semicolon submits each command. Keep typing at the same caret. Avoid Enter, which inserts a paragraph break.
@@ -24,6 +30,8 @@ At a semicolon boundary the OpenType substitution rules emit the entire sequence
 The sheet is append-only and limited to 101 slots. A command takes at least one slot and another for each additional 29-character chunk. Pipeline.txt uses 70 slots. Save at a completed command boundary. A document reopened mid-draft defers replay until submission. Use one fresh process per sheet to avoid sharing a renderer cache. This release does not implement history-free RFCP import, compaction, corruption detection or unlimited rollover. The v1.36 RFCP transport remains available separately.
 
 ## Verification
+
+See [v1.36.3 restart measurements](../neon/RESULTS-1363.json). The following original measurements describe v1.36.1.
 
 The stock widget received 1,373 ordinary keystrokes and 29 semicolons, including `cat big | lower | grep hello > result;`. The test saved the widget's actual UTF-8 text, exited and opened it in another process. The pre-save and reopened viewports matched byte for byte. The second process checked both lengths and fsck, then wrote and read note and saved again.
 
@@ -50,7 +58,8 @@ For a full build use the Git bundle. The preceding carbon directory supplies unc
 cd copy
 python3 build.py
 sha256sum -c SHA256SUMS
-./verify.sh
+./with-font /usr/bin/python3 test_guide.py
+./with-font ./verify.sh
 ```
 
 The tests regenerate Pipeline.txt and evidence. Trial one places the cursor at the end of the input directly. The test runner also supports positioning with ordinary Qt keyboard navigation in subsequent trials. The audit uses the remaining slots of a separate process and leaves the example unchanged.

@@ -27,6 +27,6 @@ with sync_playwright() as p:
    print(cmd,lines[:3],flush=True)
    results[cmd]=lines
  Path('evidence/catalog.json').write_text(json.dumps(results,indent=2))
- assert len(results)==49
+ assert len(results)==sum(map(len,catalog.values()))
  assert not any('ERR' in v or '!!' in v for v in results.values())
  b.close()

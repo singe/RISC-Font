@@ -1,5 +1,8 @@
 catalog={
 'FIRST STEPS':[
+('commands','List every command, ROM program and loadable image.'),
+('uname -a','Show the system, release and CPU architecture.'),
+('grep -h','Show usage. Try NAME -h or help NAME for other commands.'),
 ('fsck','Check the virtual filesystem. Expect OK.'),
 ('ls -l','List names, byte lengths and block counts.'),
 ('df','Check disk capacity and free space.'),

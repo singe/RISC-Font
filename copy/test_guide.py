@@ -1,0 +1,17 @@
+"""Check the new commands from Qt pixels with no shell-aware editor."""
+# Reuse the restart harness's stock QPlainTextEdit and pixel decoder.
+import test_restart as qt
+import guide
+qt.load(qt.here/'Prompts.txt')
+qt.command('uname',['RISC Font'])
+qt.command('uname -a',['RISC Font 1.36.3 rv32i','Carbon Copy'])
+qt.command('commands',guide.INDEX)
+qt.command('grep -h',['Usage: grep [-ivcno] TEXT [FILE]'])
+qt.command('run fib -h',['Usage: run fib N'])
+qt.command('load args',['LOADED'])
+qt.command('programs',['fib wc calc cp args','','[Above: ROM + loaded images]',*guide.INDEX])
+qt.command('echo safe > a')
+qt.command('rm -h',['Usage: rm FILE'])
+qt.command('cat a',['safe'])
+qt.command('fsck',['OK'])
+print('Qt guide passed')

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; worker-src blob:; style-src 'unsafe-inline'">
-<title>Carbon Copy — RISC Font</title><style>@@CSS@@</style></head>
+<title>RISC Font · v1.36.3 Carbon Copy</title><style>@@CSS@@</style></head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
 <symbol id="new" viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H5V3zm8 0v6h5M9 14h6m-3-3v6"/></symbol>
@@ -20,21 +20,21 @@
 <header><div class="wrap flex"><div class="brand"><svg width="38" height="34" viewBox="0 0 38 34" aria-hidden="true"><path fill="#30fcdc" d="M0 5h7v4h4v4h4v8h-4v4H7v4H0v-5h4v-4h4v-6H4v-4H0Z"/><path d="M15 24h21v5H15Z" fill="#ff56c9"/></svg>RISC<span>FONT</span></div>
 <nav><a href="https://singe.github.io/RISC-Font/blog/" target="_blank" rel="noopener">Blog ↗</a><button id="about"><svg><use href="#chip"/></svg>How it works</button><button id="help"><svg><use href="#helpicon"/></svg>Help</button></nav></div></header>
 <main class="wrap">
-<section id="hero">@@CITY@@<div><div class="kicker">TRUETYPE SHELL <b>//</b> V1.36.1</div><h1>Carbon <em>Copy</em></h1><p>A RISC-V computer running inside a single font.</p></div></section>
+<section id="hero">@@CITY@@<div><div class="kicker">VERSION 1.36.3 <b>//</b> <i>Carbon Copy</i></div><h1>RISC <em>Font</em></h1><p>End each command with <kbd>;</kbd> to run it. <span id="enterHint">Enter is off.</span></p></div></section>
 <div id="workspace">
 <section id="studio" class="panel">
 <div class="toolbar flex"><div class="filename"><svg><use href="#term"/></svg><span id="name">Welcome.txt</span><i id="dot" hidden title="Unsaved changes"></i></div>
 <nav><button id="fresh" title="Start with a blank document"><svg><use href="#new"/></svg>New</button><button id="open" title="Open a UTF-8 document"><svg><use href="#folder"/></svg>Open</button><input hidden id="file" type="file" accept=".txt,text/plain"><button id="save" title="Download document (Ctrl or Command + S)"><svg><use href="#down"/></svg>Save</button><button id="wide" aria-label="Focus mode" title="Focus mode (Esc to leave)" aria-pressed="false"><svg><use href="#expand"/></svg></button></nav></div>
 <div id="view"><div id="paper"><div id="lines"></div><i id="caret"></i><textarea id="edit" aria-label="Shell input. Type a semicolon to submit." spellcheck="false" autocorrect="off" autocomplete="off" autocapitalize="off"></textarea></div></div>
 <div id="source" hidden><p>UTF-8 document · read only</p><pre id="raw"></pre><p>Private-use markers may look like boxes. Only your input and the markers are saved. The font draws the output on replay.</p></div>
-<div class="tools flex"><div class="keyline"><span>Submit with</span><button id="send" title="Insert semicolon">;</button><label><input type="checkbox" id="shortcut">Enter shortcut</label></div>
+<div class="tools flex"><div class="keyline"><span>Run with</span><button id="send" title="Insert semicolon">;</button><label><input type="checkbox" id="shortcut">Use Enter for ;</label></div>
 <nav><button id="inspect" aria-pressed="false" title="Inspect document text"><svg><use href="#code"/></svg>Source</button><button id="minus" aria-label="Smaller text">−</button><output id="scale">100%</output><button id="plus" aria-label="Larger text">+</button></nav></div>
 <div class="status flex"><span><i></i><span id="status" role="status">Starting…</span></span><span id="stats"></span></div>
 </section>
 <aside class="panel" id="guide"><div class="tabs"><button id="samples" aria-pressed="true"><svg><use href="#play"/></svg>Demos</button><button id="commands" aria-pressed="false"><svg><use href="#book"/></svg>Commands</button></div>
 <div id="examples"><div class="hint"><div class="label">TRY THIS</div><p id="tip"></p><button id="insert" title="Insert into the prompt"><code id="snippet"></code><span>Insert ←</span></button></div>
 <div class="label" id="gallery">SAMPLE DOCUMENTS</div><div id="list"></div></div>
-<div id="reference" hidden><input type="search" id="search" placeholder="Find a command…" aria-label="Search commands"><p>Click to insert. Add <kbd>;</kbd> to run.</p><div id="entries"></div></div></aside>
+<div id="reference" hidden><input type="search" id="search" placeholder="Find a command…" aria-label="Search commands"><p>Type <kbd>commands;</kbd> for the full list. Click to insert. Add <kbd>;</kbd> to run.</p><div id="entries"></div></div></aside>
 </div>
 <footer class="flex"><span>RV32I &nbsp; / &nbsp; HarfBuzz + FreeType &nbsp; / &nbsp; WASM</span><nav><button id="getfont">Download TTF ↓</button><button id="blank">Blank prompts ↓</button></nav></footer>
 </main>
@@ -43,8 +43,8 @@
 <div class="label">FIELD GUIDE</div><h2>Using the shell</h2>
 <p>Click the glowing prompt at the top. Type <code>echo hello;</code> without the dollar sign. The newest result appears first. Scroll down for earlier commands.</p>
 <h3>Writing a command</h3>
-<p>A literal <kbd>;</kbd> runs the line. Tap the semicolon under the terminal on mobile. Enable <b>Enter shortcut</b> if you want Return to type that character for you. Use ← →, Home, End, Backspace and Delete in the current draft. ↑ and ↓ recall earlier commands. Paste a single line, including multiple commands separated by semicolons.</p>
-<p>The <b>Commands</b> tab inserts editable examples. It never submits for you. Each demo opens a separate text document. Use <b>New</b> for an empty disk.</p>
+<p>A literal <kbd>;</kbd> runs the line. Tap the semicolon under the terminal on mobile. Enable <b>Use Enter for ;</b> if you want Return to type that character for you. Use ← →, Home, End, Backspace and Delete in the current draft. ↑ and ↓ recall earlier commands. Paste a single line, including multiple commands separated by semicolons.</p>
+<p>Type <code>commands;</code> for the full list, <code>uname -a;</code> for the version and <code>grep -h;</code> for usage. The <b>Commands</b> tab inserts editable examples. It never submits for you. Each demo opens a separate text document. Use <b>New</b> for an empty disk.</p>
 <h3>Keep a file across restarts</h3>
 <p>Type <code>echo neon &gt; note;</code> and save after it finishes. Reopen the downloaded .txt with <b>Open</b> and type <code>cat note;</code>. Save again after editing. There is no autosave. Open only trusted documents because replay runs their commands in the font.</p>
 <h3>Limits and troubleshooting</h3>
@@ -61,7 +61,7 @@
 <small>BRIDGE · FIVE WRITERS FOR “8”</small><div class="digits"><b>1</b><b>0</b><b>2</b><b>3</b><b>4</b></div><p>Their hint programs leave a signature. A reader recovers ASCII <code>0x38</code>.</p>
 <small>GUEST · RV32I INSIDE TRUETYPE</small><code>0 1 1 2 3 5 8 13</code><p>The guest prints bytes. Display glyphs turn those bytes into dots.</p></div>
 <h3>01 &nbsp; GSUB is the input interface</h3>
-<p>Normally, OpenType glyph substitution (GSUB) might replace the letters <code>f</code> and <code>i</code> with one ligature. Carbon Copy uses the same mechanism in reverse, expanding one character into several invisible glyphs.</p>
+<p>Normally, OpenType glyph substitution (GSUB) might replace the letters <code>f</code> and <code>i</code> with one ligature. RISC Font uses the same mechanism in reverse, expanding one character into several invisible glyphs.</p>
 <p>While you type, the draft stays readable. A semicolon changes the context. HarfBuzz now applies the font’s rules for a completed command, splitting it into chunks of up to 29 characters and selecting writer and reader glyphs. The markers in the document also select the glyphs that will display the transcript.</p>
 <h3>02 &nbsp; The bridge is a sequence of side effects</h3>
 <p>A glyph’s hint program has no direct access to your text. For each slot and column, GSUB picks the same five writer glyphs in a different order for each character. Five distinct glyphs have 120 possible orders. This font uses 94 for printable ASCII, reserving the semicolon for submission.</p>

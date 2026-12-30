@@ -1,0 +1,37 @@
+{
+  "release": "1.36.3",
+  "font_sha256": "d4e8245be04e03ca60797728387611853426824e87e560025716481533e7ba5c",
+  "pipeline": "cat big | lower | grep hello > result",
+  "big": {
+    "bytes": 8192,
+    "sha256": "c3d0a27860af6435812c6d90bb118770700a1809525d5a8b34ee89b2267f315f"
+  },
+  "result": {
+    "bytes": 3584,
+    "sha256": "08307d0a7fc31acbc1039af980e8988064eca77ea588ad06d836c4d6b9c24bc6"
+  },
+  "qt": {
+    "version": "5.15.15",
+    "typing": {
+      "n": 1373,
+      "median_ms": 3.635,
+      "p95_ms": 4.566,
+      "at_least_20ms": 1,
+      "max_ms": 22.865
+    },
+    "pipeline_ms": 1396.886514,
+    "reopen_ms": 4706.8
+  },
+  "chromium": {
+    "version": "133.0.6943.0",
+    "typing": {
+      "n": 1373,
+      "median": 4.699999999254942,
+      "p95": 9.5,
+      "max": 83.09999999962747,
+      "at_least_20": 3
+    },
+    "pipeline_ms": 1425.2000000001863,
+    "reopen_ms": 3270
+  }
+}
