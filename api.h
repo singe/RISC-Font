@@ -8,7 +8,7 @@
    Keep fs_version at 2 for existing binaries that test exact equality. */
 #define R_PATH_MAX 128u
 #define R_NAME_MAX 7u
-#define R_DESCRIPTOR_CAPACITY 1524u
+#define R_DESCRIPTOR_CAPACITY 8192u /* v1.42+, via RS_OPEN */
 typedef unsigned int u32;
 typedef unsigned char u8;
 struct RiscAPI {

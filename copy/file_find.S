@@ -34,4 +34,37 @@ slli t1 a0 10
 lui s3 16
 add s3 s3 t0
 add s3 s3 t1
+# RS_OPEN returns to 0x1934. Other callers still use inline data.
+hi t0 0x1934
+lo t0 0x1934
+bne ra t0 path_inline
+jalr zero zero 0x6c4
+path_inline:
 j checksize
+
+# Descriptor syscalls already checked permissions, position and lengths.
+# Bind the same read/write windows as the shell for each transfer. The
+# descriptor holds a stable record pointer, not a pointer into a window.
+fd_read:
+lui t0 5
+sw s4 t0 -1372
+lui t0 32
+add a1 t0 a1
+ret
+fd_write:
+lui t0 5
+sw s4 t0 -1384
+lui t0 34
+add a0 t0 a1
+ret
+fd_seek:
+# Unsigned(offset + 8192) <= 16384 accepts both inclusive endpoints.
+lui t0 2
+add a0 s0 t0
+lui a1 4
+bltu a1 a0 seek_fail
+ret
+seek_fail:
+hi t0 0x1954
+lo t0 0x1954
+jalr zero t0 0

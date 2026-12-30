@@ -92,6 +92,9 @@ parser.add_argument('--no-cache',action='store_true',help='benchmark runtime dec
 parser.add_argument('--output')
 parser.add_argument('--editor', action='store_true', help='build standalone v1.4 editor font')
 args=parser.parse_args()
+# The descriptor firmware allows enough dynamic RV32I instructions for
+# a full 8 KiB transfer in small buffers. The glyph train remains bounded.
+if args.path_port:DYN_BUDGET=8192
 if args.vm and not args.paging:parser.error("--vm requires --paging")
 if args.paging and not (args.banks and args.pool_report and args.compact):
     parser.error('--paging requires --banks --pool-report --compact')

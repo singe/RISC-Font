@@ -1,14 +1,14 @@
 {
-  "rom_bytes": 41288,
-  "executable_bytes": 25844,
-  "addresses": 6738,
-  "instructions": 6461,
-  "distinct": 3449,
-  "index_cells": 6738,
-  "record_cells": 20700,
-  "used_cells": 27438,
+  "rom_bytes": 41376,
+  "executable_bytes": 25932,
+  "addresses": 6760,
+  "instructions": 6483,
+  "distinct": 3458,
+  "index_cells": 6760,
+  "record_cells": 20754,
+  "used_cells": 27514,
   "available_cells": 29664,
-  "additional_unique_bytes": 1268,
-  "address_headroom": 7864,
-  "trap": 30738
+  "additional_unique_bytes": 1224,
+  "address_headroom": 7776,
+  "trap": 30760
 }

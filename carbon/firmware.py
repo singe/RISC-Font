@@ -121,6 +121,13 @@ def build(out,path_code=None):
         # this VM. Replace the old validname call with LUI and JALR.
         patch(0x630,'hi t0 path_find')
         patch(0x634,'jalr zero t0 '+str((labels['path_find']+2048)%4096-2048))
+        # Replace address calculations in fs_call, preserving bytes_copy,
+        # descriptor modes, cursor updates and the length high-water mark.
+        for pc,target in [(0x19cc,'fd_read'),(0x1a10,'fd_write'),(0x196c,'fd_seek')]:
+            patch(pc,'hi t0 '+target)
+            patch(pc+4,'jalr ra t0 '+str((labels[target]+2048)%4096-2048))
+        patch(0x19fc,'lui a0 2')
+        patch(0x1974,'li zero 0')
     for image in images:data.extend(image)
     assert len(data)<=0xc000,hex(len(data))
     manifest['exec_regions'].append(dict(name='busytype',start=0x7800,size=len(code)*4))

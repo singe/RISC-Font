@@ -1,5 +1,7 @@
 # RISC Font | Editor experiments
 
+**v1.42 *Aqueduct*** — [8 KiB C descriptors](aqueduct/README.md) · [RISC Font](copy/Copy142.ttf) · [saved relay sheet](aqueduct/evidence/qt/Relay.txt) · [Neon HTML](neon/Carbon-Copy-Neon.html). Choose **8 KiB C copy** and try `./relay big;`.
+
 **v1.41 *Wayfinder*** — [Open paths from guest C](wayfinder/README.md) · [RISC Font](copy/Copy141.ttf) · [saved C program](wayfinder/evidence/relay/qt.txt) · [Neon HTML](neon/Carbon-Copy-Neon.html). Choose **C filesystem ABI** and try `cat /tmp/note;`.
 
 **v1.40 *Crossroads*** — [Cross-directory utilities and pipelines](crossroads/README.md) · [RISC Font](copy/Copy140.ttf) · [8 KiB sheet](crossroads/Pipeline.txt) · [Neon HTML](neon/Carbon-Copy-Neon.html). Try `stat /tmp/result;` on the saved sheet.

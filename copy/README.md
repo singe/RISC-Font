@@ -1,4 +1,6 @@
-# RISC Font v1.41 · *Wayfinder*
+# RISC Font v1.42 · *Aqueduct*
+
+[8 KiB C copy](../aqueduct/README.md) — run `./relay big;` on the [saved relay sheet](../aqueduct/evidence/qt/Relay.txt).
 
 [Guest C filesystem ABI](../wayfinder/README.md) — try `./relay note;` on the [saved C program sheet](../wayfinder/evidence/relay/qt.txt).
 
@@ -18,7 +20,7 @@ Type `uname -a;` for the guest name, version and architecture. End each command 
 
 ## Try the saved disk
 
-1. Use Linux Qt 5 with FreeType. Install Copy141.ttf and select **RISC Font**, 40 pixels, full native hinting. Use a plain text editor with wrap anywhere and an 884-pixel widget width. The tested widget is QPlainTextEdit on Qt 5.15.15, at 1× scaling. Other engines and settings are unverified.
+1. Use Linux Qt 5 with FreeType. Install Copy142.ttf and select **RISC Font**, 40 pixels, full native hinting. Use a plain text editor with wrap anywhere and an 884-pixel widget width. The tested widget is QPlainTextEdit on Qt 5.15.15, at 1× scaling. Other engines and settings are unverified.
 2. In a fresh process open **Pipeline.txt** as UTF-8. Allow time for the first render. You should see the previous filesystem check, the 3,584-byte result and the successful pipeline status.
 3. At the beginning of the document, press **End**, then **Left** once. The insertion point should sit beside the top prompt. Clicking on the prompt can put you before the hidden history. When necessary use Ctrl+Home first.
 4. Type the commands below. The semicolon submits each command. Keep typing at the same caret. Avoid Enter, which inserts a paragraph break.

@@ -6,13 +6,14 @@ sha=lambda b:hashlib.sha256(b).hexdigest()
 page=Path('Carbon-Copy-Neon.html').read_text()
 config=json.loads(page.split('<script type="application/json" id="assets">')[1].split('</script>')[0])
 font=base64.b64decode(config['font'])
-assert font==Path('../copy/Copy141.ttf').read_bytes()
-assert sha(font)=='1a40edc1e13d41916c2a2944ee34317ca7c26b0845d87ae390dcecffed0e9b9f'
+assert font==Path('../copy/Copy142.ttf').read_bytes()
+assert sha(font)=='7693e28ae1fc279bf821ea8fd5d998d0aac2375732df824ee7fde70f6dc70fe0'
 assert base64.b64decode(config['module'])==Path('../layout/layout.wasm').read_bytes()
 for name,key in [('Prompts','blank'),('Pipeline','example')]:
     assert Path('../copy/'+name+'.txt').read_bytes()==config[key].encode()
+assert next(d["text"] for d in config["demos"] if d["name"]=="8 KiB C copy")==Path("../aqueduct/evidence/qt/Relay.txt").read_text()
 print('Carbon-Copy-Neon.html',sha(page.encode()))
-print('Copy141.ttf',sha(font))
+print('Copy142.ttf',sha(font))
 print('layout.wasm',sha(Path('../layout/layout.wasm').read_bytes()))
 assert json.loads(Path('evidence/control.json').read_text())['scripts_identical']
 print('Historical v1.36.1 measurements from evidence/')

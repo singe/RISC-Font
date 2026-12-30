@@ -1,4 +1,4 @@
-"""Wayfinder. Input glyphs, shell checkpoint, and output journal all inside one TTF."""
+"""Aqueduct. Input glyphs, shell checkpoint, and output journal all inside one TTF."""
 from pathlib import Path
 import sys,copy,json
 here=Path(__file__).resolve().parent
@@ -608,7 +608,7 @@ for glyph in glyphs.values():
 fb.setupHorizontalMetrics(metrics)
 fb.setupHorizontalHeader(ascent=800,descent=-200)
 fb.setupNameTable(dict(familyName='RISC Font',styleName='Regular',fullName='RISC Font Regular',
-    uniqueFontIdentifier='RISCFontCopy-v141',psName='RISCFont-Regular',version='Version 1.410 Wayfinder'))
+    uniqueFontIdentifier='RISCFontCopy-v142',psName='RISCFont-Regular',version='Version 1.420 Aqueduct'))
 fb.setupOS2(sTypoAscender=800,sTypoDescender=-200,usWinAscent=800,usWinDescent=200)
 fb.setupPost(keepGlyphNames=False);fb.setupMaxp()
 f=fb.font
@@ -741,9 +741,9 @@ chain([spread({c:[anchors[j%BAND]]+[space]*TILES+[gap] for j,c in enumerate(empt
 # Expand after numbering and screen selection. Input continuation
 # markers (reader length W+1) do not execute a command.
 chain([spread({gid:[gid]+trains[i] for gid in group[:1]}) for i,group in enumerate(readers)])
-f.recalcTimestamp=False;f['head'].fontRevision=1.410
+f.recalcTimestamp=False;f['head'].fontRevision=1.420
 f['head'].created=f['head'].modified=base['head'].created
-path=here/'Copy141.ttf'
+path=here/'Copy142.ttf'
 f['maxp'].recalc(f)
 f.recalcBBoxes=False
 fb.save(path.with_suffix(".tmp"))
