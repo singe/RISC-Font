@@ -7,8 +7,7 @@ import guide
 # cwd are relative to ROOT, so zero-initialised storage denotes /.
 ROOT=DIRECTORY-WIDTH
 PARENT,KIND,CWD,PATHLEN,PATH=26600,26640,26680,26681,26682
-PREVIOUS,SWITCHED=26760,26761
-assert PATH+64<PREVIOUS and SWITCHED<32432
+assert PATH+64<26800
 OPS=['mkdir','rmdir','cd','pwd','export PATH=','echo $PATH','echo $PWD']
 # The directory scanner shares the disk lookup ABI, FDEFs 166 and 167.
 EMPTY,FOUND,IDX,LENGTH,BEGIN,RC=5,8,9,11,12,14
@@ -24,11 +23,13 @@ def link(g,r,base,kind=0):
     put(g,PARENT+slot(r),base-ROOT)
     put(g,KIND+slot(r),kind)
 def visible(g):
+    import paths
     # A hidden record must still look occupied to the flat firmware's
     # allocator. Its first byte cannot match a printable shell name.
     r=read(REC)
     g.iff(read(OFF).eq(0).and_(read(V)),lambda:
         g.iff(parent(r).ne(cwd()).or_(isdir(r)),lambda:g.ws(V,255)))
+    paths.header(g)
 def created(g,permission):
     r=read(REC)
     g.iff(read(OFF).eq(0).and_(pt(r).eq(0)).and_(read(V)),
@@ -93,13 +94,6 @@ def emit(g,permission):
             c=pt(PATH+i)
             g.iff(c.eq(58).or_(pt(PATHLEN).eq(i)),lambda:w(BUFFER+i,0),lambda:w(BUFFER+i,c))
         g.loop(pt(PATHLEN)+1,212)
-    def word():
-        # Find the last argument of a simple echo redirection.
-        c=read(read(SCAN))
-        g.iff(c.eq(32),lambda:w(PART,read(SCAN)+1))
-        g.iff(c.eq(62),lambda:w(INITIAL,1))
-        g.iff(c.eq(124),lambda:w(TEMP,1))
-        w(SCAN,read(SCAN)+1)
     def classify():
         w(STOP,0);w(EXPLICIT,0);w(WORK,0)
         for i in range(8):
@@ -118,16 +112,6 @@ def emit(g,permission):
                     for i,b in enumerate(key.encode()):cond=cond.and_(read(INPUT+i).eq(b))
                     g.iff(cond,lambda:w(WORK,0))
         g.iff(pt(PATHLEN).and_(read(STOP)).and_(read(STOP).lt(8)).and_(read(EXPLICIT).eq(0)),bare)
-        # The RV32I firmware has seven-byte leaf operands. For simple
-        # cat and echo redirection, bind its view to the operand's parent.
-        def operand():
-            w(PART,INPUT+4);w(INITIAL,0);w(TEMP,0);w(SCAN,INPUT)
-            g.loop(read(65410),218)
-            simple=read(PART).eq(INPUT+4).and_(read(INPUT).eq(99)).or_(read(INITIAL).and_(read(INPUT).eq(101)))
-            g.iff(simple.and_(read(TEMP).eq(0)),lambda:w(WORK,2))
-        cat=read(INPUT).eq(99).and_(read(INPUT+1).eq(97)).and_(read(INPUT+2).eq(116)).and_(read(INPUT+3).eq(32))
-        echo=read(INPUT).eq(101).and_(read(INPUT+1).eq(99)).and_(read(INPUT+2).eq(104)).and_(read(INPUT+3).eq(111)).and_(read(INPUT+4).eq(32))
-        g.iff(cat.or_(echo),operand)
     def ancestor():
         g.iff(read(NODE).ne(ROOT),lambda:(w(BUFFER+read(DEPTH),read(NODE)),
             w(DEPTH,read(DEPTH)+1),w(NODE,parent(read(NODE)))))
@@ -140,7 +124,7 @@ def emit(g,permission):
     def pwd():
         w(NODE,cwd());w(DEPTH,0);g.loop(32,215)
         g.iff(read(DEPTH),lambda:g.loop(read(DEPTH),216),lambda:w(UART,47))
-    for i,fn in enumerate([step,lookup,destination,pathpart,searchpath,classify,ancestor,printpart,pwd,word],209):
+    for i,fn in enumerate([step,lookup,destination,pathpart,searchpath,classify,ancestor,printpart,pwd],209):
         g.fdef(i,fn)
 
 def handle(g,op,arg,idx,error,permission):

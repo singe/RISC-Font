@@ -1,0 +1,22 @@
+{
+  "qt": "5.15.15",
+  "pid": 26,
+  "mode": "read",
+  "trial": "1",
+  "open_seconds": 5.2483,
+  "document_sha256": "127f24dbaa3a59743883af9719c3f6e177bcd46c81185344c077ead81438ecfa",
+  "typing": {
+    "n": 112,
+    "median_ms": 4.467,
+    "p95_ms": 7.416,
+    "at_least_20ms": 1,
+    "max_ms": 22.869
+  },
+  "submission": {
+    "n": 7,
+    "median_ms": 170.56,
+    "p95_ms": 1450.094,
+    "at_least_20ms": 7,
+    "max_ms": 1450.094
+  }
+}

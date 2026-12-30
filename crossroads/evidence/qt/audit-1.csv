@@ -1,0 +1,375 @@
+command,column,key,ns
+dd /data/big p 0 1024,1,d,4425483
+dd /data/big p 0 1024,2,d,4288006
+dd /data/big p 0 1024,3, ,4086522
+dd /data/big p 0 1024,4,/,4089757
+dd /data/big p 0 1024,5,d,4163368
+dd /data/big p 0 1024,6,a,4065771
+dd /data/big p 0 1024,7,t,4114864
+dd /data/big p 0 1024,8,a,4187755
+dd /data/big p 0 1024,9,/,4159883
+dd /data/big p 0 1024,10,b,4088585
+dd /data/big p 0 1024,11,i,4545224
+dd /data/big p 0 1024,12,g,4306434
+dd /data/big p 0 1024,13, ,4161665
+dd /data/big p 0 1024,14,p,4155506
+dd /data/big p 0 1024,15, ,4125291
+dd /data/big p 0 1024,16,0,4152862
+dd /data/big p 0 1024,17, ,4133563
+dd /data/big p 0 1024,18,1,4161966
+dd /data/big p 0 1024,19,0,4163267
+dd /data/big p 0 1024,20,2,4651704
+dd /data/big p 0 1024,21,4,4370481
+dd /data/big p 0 1024,22,;,163061585
+cat p,1,c,4675921
+cat p,2,a,4206072
+cat p,3,t,4227375
+cat p,4, ,4397121
+cat p,5,p,4293975
+cat p,6,;,171458937
+dd /data/big p 1024 1024,1,d,16548744
+dd /data/big p 1024 1024,2,d,4408438
+dd /data/big p 1024 1024,3, ,4409359
+dd /data/big p 1024 1024,4,/,5140942
+dd /data/big p 1024 1024,5,d,5091708
+dd /data/big p 1024 1024,6,a,4895522
+dd /data/big p 1024 1024,7,t,5088413
+dd /data/big p 1024 1024,8,a,4841020
+dd /data/big p 1024 1024,9,/,4851376
+dd /data/big p 1024 1024,10,b,4753177
+dd /data/big p 1024 1024,11,i,4997316
+dd /data/big p 1024 1024,12,g,5005258
+dd /data/big p 1024 1024,13, ,5230707
+dd /data/big p 1024 1024,14,p,5373272
+dd /data/big p 1024 1024,15, ,5477079
+dd /data/big p 1024 1024,16,1,5621147
+dd /data/big p 1024 1024,17,0,5508076
+dd /data/big p 1024 1024,18,2,6051716
+dd /data/big p 1024 1024,19,4,7946913
+dd /data/big p 1024 1024,20, ,5888019
+dd /data/big p 1024 1024,21,1,5172190
+dd /data/big p 1024 1024,22,0,4811715
+dd /data/big p 1024 1024,23,2,5177502
+dd /data/big p 1024 1024,24,4,4696442
+dd /data/big p 1024 1024,25,;,182862007
+cat p,1,c,4769993
+cat p,2,a,4572105
+cat p,3,t,4537923
+cat p,4, ,4483882
+cat p,5,p,4674729
+cat p,6,;,174367163
+dd /data/big p 2048 1024,1,d,17102299
+dd /data/big p 2048 1024,2,d,4471703
+dd /data/big p 2048 1024,3, ,4847420
+dd /data/big p 2048 1024,4,/,4540076
+dd /data/big p 2048 1024,5,d,4547017
+dd /data/big p 2048 1024,6,a,4787189
+dd /data/big p 2048 1024,7,t,4824124
+dd /data/big p 2048 1024,8,a,5339042
+dd /data/big p 2048 1024,9,/,4809282
+dd /data/big p 2048 1024,10,b,4656542
+dd /data/big p 2048 1024,11,i,4704564
+dd /data/big p 2048 1024,12,g,4561609
+dd /data/big p 2048 1024,13, ,4754139
+dd /data/big p 2048 1024,14,p,5617411
+dd /data/big p 2048 1024,15, ,6368112
+dd /data/big p 2048 1024,16,2,5627266
+dd /data/big p 2048 1024,17,0,5031687
+dd /data/big p 2048 1024,18,4,4999229
+dd /data/big p 2048 1024,19,8,4689040
+dd /data/big p 2048 1024,20, ,4809222
+dd /data/big p 2048 1024,21,1,4662991
+dd /data/big p 2048 1024,22,0,4620147
+dd /data/big p 2048 1024,23,2,4875942
+dd /data/big p 2048 1024,24,4,5185049
+dd /data/big p 2048 1024,25,;,170796549
+cat p,1,c,4756843
+cat p,2,a,4934390
+cat p,3,t,4803563
+cat p,4, ,4506876
+cat p,5,p,4674129
+cat p,6,;,177314267
+dd /data/big p 3072 1024,1,d,17732159
+dd /data/big p 3072 1024,2,d,4522779
+dd /data/big p 3072 1024,3, ,4947031
+dd /data/big p 3072 1024,4,/,4578965
+dd /data/big p 3072 1024,5,d,4519315
+dd /data/big p 3072 1024,6,a,4551202
+dd /data/big p 3072 1024,7,t,4788411
+dd /data/big p 3072 1024,8,a,5116205
+dd /data/big p 3072 1024,9,/,4764284
+dd /data/big p 3072 1024,10,b,4603251
+dd /data/big p 3072 1024,11,i,4710774
+dd /data/big p 3072 1024,12,g,4618184
+dd /data/big p 3072 1024,13, ,4583921
+dd /data/big p 3072 1024,14,p,4622841
+dd /data/big p 3072 1024,15, ,4653517
+dd /data/big p 3072 1024,16,3,5222716
+dd /data/big p 3072 1024,17,0,4766517
+dd /data/big p 3072 1024,18,7,4756573
+dd /data/big p 3072 1024,19,2,4738876
+dd /data/big p 3072 1024,20, ,4746417
+dd /data/big p 3072 1024,21,1,4901341
+dd /data/big p 3072 1024,22,0,4787189
+dd /data/big p 3072 1024,23,2,4704264
+dd /data/big p 3072 1024,24,4,5108253
+dd /data/big p 3072 1024,25,;,170068846
+cat p,1,c,18582572
+cat p,2,a,4745697
+cat p,3,t,4683432
+cat p,4, ,6026287
+cat p,5,p,5512413
+cat p,6,;,177285123
+dd /data/big p 4096 1024,1,d,43148815
+dd /data/big p 4096 1024,2,d,4735731
+dd /data/big p 4096 1024,3, ,4749983
+dd /data/big p 4096 1024,4,/,4812707
+dd /data/big p 4096 1024,5,d,4623682
+dd /data/big p 4096 1024,6,a,4594548
+dd /data/big p 4096 1024,7,t,4726768
+dd /data/big p 4096 1024,8,a,4722721
+dd /data/big p 4096 1024,9,/,4922613
+dd /data/big p 4096 1024,10,b,4648570
+dd /data/big p 4096 1024,11,i,4730463
+dd /data/big p 4096 1024,12,g,4813238
+dd /data/big p 4096 1024,13, ,5534085
+dd /data/big p 4096 1024,14,p,4874431
+dd /data/big p 4096 1024,15, ,4690483
+dd /data/big p 4096 1024,16,4,4729862
+dd /data/big p 4096 1024,17,0,4713437
+dd /data/big p 4096 1024,18,9,4734509
+dd /data/big p 4096 1024,19,6,4746006
+dd /data/big p 4096 1024,20, ,4735271
+dd /data/big p 4096 1024,21,1,4775831
+dd /data/big p 4096 1024,22,0,4900821
+dd /data/big p 4096 1024,23,2,4872868
+dd /data/big p 4096 1024,24,4,4758786
+dd /data/big p 4096 1024,25,;,169826556
+cat p,1,c,4776894
+cat p,2,a,4766708
+cat p,3,t,4646356
+cat p,4, ,4620848
+cat p,5,p,4758255
+cat p,6,;,181063610
+dd /data/big p 5120 1024,1,d,4883694
+dd /data/big p 5120 1024,2,d,4821270
+dd /data/big p 5120 1024,3, ,4649141
+dd /data/big p 5120 1024,4,/,4620949
+dd /data/big p 5120 1024,5,d,4742151
+dd /data/big p 5120 1024,6,a,4675660
+dd /data/big p 5120 1024,7,t,4636632
+dd /data/big p 5120 1024,8,a,4744704
+dd /data/big p 5120 1024,9,/,4705576
+dd /data/big p 5120 1024,10,b,4680838
+dd /data/big p 5120 1024,11,i,4821401
+dd /data/big p 5120 1024,12,g,4791886
+dd /data/big p 5120 1024,13, ,4854089
+dd /data/big p 5120 1024,14,p,4752266
+dd /data/big p 5120 1024,15, ,4768861
+dd /data/big p 5120 1024,16,5,4789462
+dd /data/big p 5120 1024,17,1,4764885
+dd /data/big p 5120 1024,18,2,5070165
+dd /data/big p 5120 1024,19,0,4892187
+dd /data/big p 5120 1024,20, ,4804305
+dd /data/big p 5120 1024,21,1,4803713
+dd /data/big p 5120 1024,22,0,5075844
+dd /data/big p 5120 1024,23,2,4926669
+dd /data/big p 5120 1024,24,4,4817795
+dd /data/big p 5120 1024,25,;,172118121
+cat p,1,c,4981151
+cat p,2,a,4742541
+cat p,3,t,4720068
+cat p,4, ,4836935
+cat p,5,p,4762220
+cat p,6,;,179022983
+dd /data/big p 6144 1024,1,d,18781821
+dd /data/big p 6144 1024,2,d,4899378
+dd /data/big p 6144 1024,3, ,4763372
+dd /data/big p 6144 1024,4,/,4979979
+dd /data/big p 6144 1024,5,d,4823283
+dd /data/big p 6144 1024,6,a,5101683
+dd /data/big p 6144 1024,7,t,4837896
+dd /data/big p 6144 1024,8,a,5640124
+dd /data/big p 6144 1024,9,/,7891941
+dd /data/big p 6144 1024,10,b,4976735
+dd /data/big p 6144 1024,11,i,6102762
+dd /data/big p 6144 1024,12,g,7630977
+dd /data/big p 6144 1024,13, ,7084252
+dd /data/big p 6144 1024,14,p,5133410
+dd /data/big p 6144 1024,15, ,5075574
+dd /data/big p 6144 1024,16,6,5587265
+dd /data/big p 6144 1024,17,1,7796787
+dd /data/big p 6144 1024,18,4,6056703
+dd /data/big p 6144 1024,19,4,5055413
+dd /data/big p 6144 1024,20, ,4945277
+dd /data/big p 6144 1024,21,1,4980580
+dd /data/big p 6144 1024,22,0,5152179
+dd /data/big p 6144 1024,23,2,4931036
+dd /data/big p 6144 1024,24,4,5176005
+dd /data/big p 6144 1024,25,;,191580850
+cat p,1,c,5055373
+cat p,2,a,4914100
+cat p,3,t,4768150
+cat p,4, ,4757855
+cat p,5,p,4863133
+cat p,6,;,183263052
+dd /data/big p 7168 1024,1,d,19434296
+dd /data/big p 7168 1024,2,d,5004666
+dd /data/big p 7168 1024,3, ,5153361
+dd /data/big p 7168 1024,4,/,5031938
+dd /data/big p 7168 1024,5,d,4876995
+dd /data/big p 7168 1024,6,a,4833057
+dd /data/big p 7168 1024,7,t,4802031
+dd /data/big p 7168 1024,8,a,4962413
+dd /data/big p 7168 1024,9,/,5081402
+dd /data/big p 7168 1024,10,b,5357228
+dd /data/big p 7168 1024,11,i,5228845
+dd /data/big p 7168 1024,12,g,5135584
+dd /data/big p 7168 1024,13, ,4956143
+dd /data/big p 7168 1024,14,p,5088763
+dd /data/big p 7168 1024,15, ,5104187
+dd /data/big p 7168 1024,16,7,5026199
+dd /data/big p 7168 1024,17,1,5106770
+dd /data/big p 7168 1024,18,6,5071288
+dd /data/big p 7168 1024,19,8,5178508
+dd /data/big p 7168 1024,20, ,5238890
+dd /data/big p 7168 1024,21,1,4981601
+dd /data/big p 7168 1024,22,0,5114673
+dd /data/big p 7168 1024,23,2,5106921
+dd /data/big p 7168 1024,24,4,5064517
+dd /data/big p 7168 1024,25,;,176343092
+cat p,1,c,19821690
+cat p,2,a,5188313
+cat p,3,t,5089805
+cat p,4, ,4866328
+cat p,5,p,4915843
+cat p,6,;,191092683
+dd /tmp/result p 0 896,1,d,21228521
+dd /tmp/result p 0 896,2,d,5066319
+dd /tmp/result p 0 896,3, ,5685914
+dd /tmp/result p 0 896,4,/,7595593
+dd /tmp/result p 0 896,5,t,5364549
+dd /tmp/result p 0 896,6,m,5162585
+dd /tmp/result p 0 896,7,p,5776100
+dd /tmp/result p 0 896,8,/,5061642
+dd /tmp/result p 0 896,9,r,5097257
+dd /tmp/result p 0 896,10,e,5064387
+dd /tmp/result p 0 896,11,s,4963084
+dd /tmp/result p 0 896,12,u,5015983
+dd /tmp/result p 0 896,13,l,5125419
+dd /tmp/result p 0 896,14,t,4964055
+dd /tmp/result p 0 896,15, ,5049094
+dd /tmp/result p 0 896,16,p,5054842
+dd /tmp/result p 0 896,17, ,4961692
+dd /tmp/result p 0 896,18,0,4971617
+dd /tmp/result p 0 896,19, ,5323357
+dd /tmp/result p 0 896,20,8,5009814
+dd /tmp/result p 0 896,21,9,4996535
+dd /tmp/result p 0 896,22,6,5170947
+dd /tmp/result p 0 896,23,;,182913540
+cat p,1,c,19969092
+cat p,2,a,4850734
+cat p,3,t,4919848
+cat p,4, ,4920270
+cat p,5,p,4864035
+cat p,6,;,197286653
+dd /tmp/result p 896 896,1,d,21641353
+dd /tmp/result p 896 896,2,d,5314364
+dd /tmp/result p 896 896,3, ,5124267
+dd /tmp/result p 896 896,4,/,5357429
+dd /tmp/result p 896 896,5,t,5402466
+dd /tmp/result p 896 896,6,m,5209896
+dd /tmp/result p 896 896,7,p,5598311
+dd /tmp/result p 896 896,8,/,6418419
+dd /tmp/result p 896 896,9,r,8285814
+dd /tmp/result p 896 896,10,e,6048220
+dd /tmp/result p 896 896,11,s,5726576
+dd /tmp/result p 896 896,12,u,5235655
+dd /tmp/result p 896 896,13,l,5018729
+dd /tmp/result p 896 896,14,t,5439883
+dd /tmp/result p 896 896,15, ,5076856
+dd /tmp/result p 896 896,16,p,5145089
+dd /tmp/result p 896 896,17, ,6618580
+dd /tmp/result p 896 896,18,8,5193531
+dd /tmp/result p 896 896,19,9,6429926
+dd /tmp/result p 896 896,20,6,5305189
+dd /tmp/result p 896 896,21, ,5376798
+dd /tmp/result p 896 896,22,8,6813755
+dd /tmp/result p 896 896,23,9,5375596
+dd /tmp/result p 896 896,24,6,5868410
+dd /tmp/result p 896 896,25,;,190769316
+cat p,1,c,22305456
+cat p,2,a,8759228
+cat p,3,t,5183536
+cat p,4, ,6391097
+cat p,5,p,8690584
+cat p,6,;,207115224
+dd /tmp/result p 1792 896,1,d,20608676
+dd /tmp/result p 1792 896,2,d,5159770
+dd /tmp/result p 1792 896,3, ,5065629
+dd /tmp/result p 1792 896,4,/,5594607
+dd /tmp/result p 1792 896,5,t,5178849
+dd /tmp/result p 1792 896,6,m,8470953
+dd /tmp/result p 1792 896,7,p,5850623
+dd /tmp/result p 1792 896,8,/,7976988
+dd /tmp/result p 1792 896,9,r,7336853
+dd /tmp/result p 1792 896,10,e,5678112
+dd /tmp/result p 1792 896,11,s,5790472
+dd /tmp/result p 1792 896,12,u,5921719
+dd /tmp/result p 1792 896,13,l,7378336
+dd /tmp/result p 1792 896,14,t,6375043
+dd /tmp/result p 1792 896,15, ,5102925
+dd /tmp/result p 1792 896,16,p,5071067
+dd /tmp/result p 1792 896,17, ,5063466
+dd /tmp/result p 1792 896,18,1,5682809
+dd /tmp/result p 1792 896,19,7,5217869
+dd /tmp/result p 1792 896,20,9,5140892
+dd /tmp/result p 1792 896,21,2,5325239
+dd /tmp/result p 1792 896,22, ,6227791
+dd /tmp/result p 1792 896,23,8,5224148
+dd /tmp/result p 1792 896,24,9,5223887
+dd /tmp/result p 1792 896,25,6,5257017
+dd /tmp/result p 1792 896,26,;,186645707
+cat p,1,c,21557016
+cat p,2,a,6285118
+cat p,3,t,5285851
+cat p,4, ,8436662
+cat p,5,p,5662940
+cat p,6,;,220637604
+dd /tmp/result p 2688 896,1,d,25811502
+dd /tmp/result p 2688 896,2,d,6899223
+dd /tmp/result p 2688 896,3, ,8743595
+dd /tmp/result p 2688 896,4,/,5988761
+dd /tmp/result p 2688 896,5,t,5702469
+dd /tmp/result p 2688 896,6,m,9196327
+dd /tmp/result p 2688 896,7,p,9063608
+dd /tmp/result p 2688 896,8,/,6785682
+dd /tmp/result p 2688 896,9,r,5112770
+dd /tmp/result p 2688 896,10,e,5089715
+dd /tmp/result p 2688 896,11,s,5213051
+dd /tmp/result p 2688 896,12,u,5107051
+dd /tmp/result p 2688 896,13,l,5080731
+dd /tmp/result p 2688 896,14,t,5229666
+dd /tmp/result p 2688 896,15, ,5177277
+dd /tmp/result p 2688 896,16,p,5120180
+dd /tmp/result p 2688 896,17, ,5855309
+dd /tmp/result p 2688 896,18,2,5775138
+dd /tmp/result p 2688 896,19,6,5952837
+dd /tmp/result p 2688 896,20,8,6009011
+dd /tmp/result p 2688 896,21,8,6012626
+dd /tmp/result p 2688 896,22, ,6293910
+dd /tmp/result p 2688 896,23,8,6328954
+dd /tmp/result p 2688 896,24,9,6068671
+dd /tmp/result p 2688 896,25,6,6007839
+dd /tmp/result p 2688 896,26,;,213226179
+cat p,1,c,21669376
+cat p,2,a,5105038
+cat p,3,t,5248614
+cat p,4, ,5127732
+cat p,5,p,5602488
+cat p,6,;,213490803
+fsck,1,f,22028297
+fsck,2,s,5183456
+fsck,3,c,5175995
+fsck,4,k,5100802
+fsck,5,;,183710601

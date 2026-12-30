@@ -182,25 +182,15 @@ def emit(g,total):
         g.iff(read(SRC),check)
     # Keep the typed command for the transcript. A script substitutes its
     # body for the input line, a binary substitutes exec plus the arguments.
-    def operand():
-        lookup(read(dirs.PART))
-        invalid=read(RC).or_(read(FOUND).and_(dirs.isdir(read(FOUND))))
-        def bind():
-            mode(SCRIPT)
-            put(dirs.PREVIOUS,pt(dirs.CWD));put(dirs.SWITCHED,1)
-            put(dirs.CWD,read(dirs.BASE)-dirs.ROOT)
-            for i in range(8):
-                g.iff(read(LENGTH).ge(i),lambda:w(read(dirs.PART)+i,read(read(BEGIN)+i)))
-        g.iff(invalid,lambda:mode(MISSING),bind)
     def select():
-        mode(0);put(dirs.SWITCHED,0)
+        mode(0)
         def handle():
             for i in range(49):put(REGS+i,read(i))
             for i in range(129):put(SAVED+i,read(INPUT+i))
             mode(OK)
-            g.iff(read(dirs.WORK).eq(2),operand,lambda:g.iff(read(dirs.EXPLICIT).or_(read(dirs.WORK)),launch,
+            g.iff(read(dirs.EXPLICIT).or_(read(dirs.WORK)),launch,
               lambda:g.iff(prefix('chmod '),chmod,
-              lambda:decode_expr())))
+              lambda:decode_expr()))
             g.iff(pt(MODE).ge(OK),lambda:w(INPUT,0))
             for i in range(49):w(i,pt(REGS+i))
         def decode_expr():
@@ -213,7 +203,6 @@ def emit(g,total):
     def finish():
         def restore():
             for i in range(129):w(INPUT+i,pt(SAVED+i))
-            g.iff(pt(dirs.SWITCHED),lambda:put(dirs.CWD,pt(dirs.PREVIOUS)))
             def release():
                 for a in (ENTRY,TEXT,BANK):
                     for j in range(4):w(a+j,0)

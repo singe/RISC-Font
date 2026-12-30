@@ -1,4 +1,6 @@
-# RISC Font v1.39 · *Directory* · Neon
+# RISC Font v1.40 · *Crossroads* · Neon
+
+[Cross-directory pipeline](../crossroads/README.md) — run `cat /data/big | lower | grep hello > /tmp/result;` on the [saved 8 KiB sheet](../crossroads/Pipeline.txt).
 
 [Use directories and PATH](../directory/README.md) with `mkdir bin;mv vowels bin;export PATH=/bin;vowels hello;` on the Executable files sheet. The saved [Directory example](../directory/evidence/qt.txt) is ready to run in either editor.
 
@@ -28,7 +30,7 @@ The expand icon hides the guide, and Escape closes focus mode. The plus and minu
 
 ## Boundary between editor and font
 
-The demo embeds RISC Font v1.39 and the unchanged Proof layout.wasm. The worker shapes the document, hints glyphs and rasterises them with HarfBuzz and FreeType. The browser receives complete line bitmaps. CSS colours the image. The page does not decode terminal dots, read guest state, emulate the processor, parse commands or calculate answers.
+The demo embeds RISC Font v1.40 and the unchanged Proof layout.wasm. The worker shapes the document, hints glyphs and rasterises them with HarfBuzz and FreeType. The browser receives complete line bitmaps. CSS colours the image. The page does not decode terminal dots, read guest state, emulate the processor, parse commands or calculate answers.
 
 This is a guided, append-oriented single-paragraph editor. The host protects the prompt and display markers, tracks the editable range and history using a configurable separator, estimates slots from the text, and guards input limits. It offers static examples, documents, zoom, download and open controls. These are interface conveniences beyond a stock editor. Text in completed entries is locked, as changing history can invalidate state. Dynamic command completion and direct manipulation of guest files are deliberately absent.
 

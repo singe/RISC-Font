@@ -1,0 +1,42 @@
+PASS cat
+PASS wc
+PASS grep Hello/
+PASS head -n 1
+PASS tail -n 1
+PASS rev
+PASS tac
+PASS tr / _
+PASS sed s/Hello/Hi/g
+PASS sort
+PASS uniq
+PASS pump
+PASS lower
+PASS upper
+PASS tally
+PASS cut -d: -f2
+PASS fields -d: 2
+PASS table -n -l 2
+PASS paste -sd,
+PASS nl -ba -w1 -s:
+PASS xargs
+PASS fold -w3
+PASS strings -2
+PASS look Aa
+PASS colrm 1 2
+PASS expand
+PASS unexpand
+PASS unix2dos
+PASS dos2unix
+PASS base32
+PASS base64
+PASS xxd -p
+PASS od -An -tx1 -v
+PASS run wc
+PASS cd in;cat ../in/f | lower > ../out/f;cat ../out/f
+PASS pwd
+PASS echo a/b > /out/f;echo c/d >> /out/f;cat /out/f
+PASS cat /absent/f > /out/f;cat /out/f
+PASS cat < /in/f > /out/f;cmp /in/f /out/f;status
+PASS write /out/go echo a/b;source /out/go
+PASS run cp /in/f /out/file;cmp /in/f /out/file;status
+PASS fsck

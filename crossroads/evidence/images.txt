@@ -1,0 +1,28 @@
+PASS mkdir in;mkdir out;echo abc > in/f;cat /in/f
+PASS load read;read /in/f
+PASS unload read
+PASS load rcat;rcat /in/f
+PASS unload rcat
+PASS load rwc;rwc /in/f
+PASS unload rwc
+PASS load rgrep;rgrep a /in/f
+PASS unload rgrep
+PASS load rtr;rtr a b /in/f
+PASS unload rtr
+PASS load rsort;rsort /in/f
+PASS unload rsort
+PASS load runiq;runiq /in/f
+PASS unload runiq
+PASS load stat;run stat /in/f
+PASS unload stat
+PASS load head;run head /in/f
+PASS unload head
+PASS load grep;run grep a /in/f
+PASS unload grep
+PASS load cat;run cat /in/f
+PASS unload cat
+PASS load copy;copy /in/f /out/g;cat /out/g
+PASS base64 /in/f > /out/b;base64 -d /out/b > /in/z;cmp /in/z /in/f
+PASS xxd -p /in/f > /out/h;xxd -r -p /out/h > /in/y;cmp /in/y /in/f
+PASS cat /in/f | lower > /in/f;cat /in/f
+PASS fsck

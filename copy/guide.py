@@ -3,9 +3,9 @@ from textwrap import wrap
 from ttasm import read, ex
 import disk
 
-VERSION = '1.39'
+VERSION = '1.40'
 SYSTEM = 'RISC Font'
-RELEASE = 'Directory'
+RELEASE = 'Crossroads'
 # Each synopsis must fit the 32-column guest display after wrapping.
 GROUPS = {
 'Shell': {

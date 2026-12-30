@@ -3,8 +3,8 @@ from pathlib import Path
 import base64,hashlib,os,json,html
 from city import skyline
 os.chdir(Path(__file__).resolve().parent)
-font=Path('../copy/Copy139.ttf').read_bytes()
-assert hashlib.sha256(font).hexdigest()=='c9a6c73e8af487a808649d85cc4a01d50285d5ffdb159d323f46ad2234488cf9'
+font=Path('../copy/Copy140.ttf').read_bytes()
+assert hashlib.sha256(font).hexdigest()=='a24b02ea3d8d789ebeccceb13869beddea1c789f9fe4e68913490c6087be7fab'
 module=Path('../layout/layout.wasm').read_bytes()
 assert hashlib.sha256(module).hexdigest()=='2006844946dd612f8d8a58512807a52cd7d97ccfe7deaa0d0a27f6c7d3a39bc5'
 def enc(b):return base64.b64encode(b).decode()
@@ -18,6 +18,7 @@ def build(path,font,blank,example,cursor,width,px):
       ['Text pipelines','Select fields and change case','echo 1:CYAN > rgb;echo 2:PINK >> rgb;echo 3:VIOLET >> rgb;cat rgb;table -n -l 2 rgb;','cut -d: -f2 rgb | paste -sd,','Join the second column with commas. Use cat rgb to inspect the original.'],
       ['Executable files','Decode, chmod and run',Path('../aout/Paste.txt').read_text()+'rm pkg.b64;ls -l;./vowels Johannesburg;','./vowels RISC Font','This C program lives on disk. Try chmod -x vowels and run it again. Restore the bit with chmod +x vowels.'],
       ['Directories & PATH','Find an executable by name',Path('../aout/Paste.txt').read_text()+'rm pkg.b64;mkdir bin;mv vowels bin;export PATH=/bin;vowels hello;','vowels AEIOU','The shell searches /bin. Try ls -l /bin or echo $PATH. Save and reopen this sheet to run vowels again.'],
+      ['Cross-directory pipeline','Read /data and write /tmp',Path('../crossroads/Pipeline.txt').read_text()[1:].split(chr(0xe001))[0],'stat /tmp/result','Check the 3,584-byte output. Try ls -l /data or run cat /data/big | lower | grep hello > /tmp/result again. End with a semicolon.'],
       ['8 KiB pipeline','Stream, filter and redirect',None,'stat result','The pipeline filtered 8,192 bytes into 3,584. Run fsck next. Replaying the full sheet can take 25 seconds or more.']
     ]
     demos=[dict(name=n,desc=d,text=sheet(s) if s else example,tryit=t,tip=h) for n,d,s,t,h in records] if demo else []

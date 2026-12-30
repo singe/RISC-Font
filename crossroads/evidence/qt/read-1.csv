@@ -1,0 +1,120 @@
+command,column,key,ns
+cat /data/big | lower | grep hello > /tmp/result,1,c,4444432
+cat /data/big | lower | grep hello > /tmp/result,2,a,4235597
+cat /data/big | lower | grep hello > /tmp/result,3,t,4219743
+cat /data/big | lower | grep hello > /tmp/result,4, ,4117098
+cat /data/big | lower | grep hello > /tmp/result,5,/,4199833
+cat /data/big | lower | grep hello > /tmp/result,6,d,4427316
+cat /data/big | lower | grep hello > /tmp/result,7,a,6680394
+cat /data/big | lower | grep hello > /tmp/result,8,t,4650533
+cat /data/big | lower | grep hello > /tmp/result,9,a,5364529
+cat /data/big | lower | grep hello > /tmp/result,10,/,4574999
+cat /data/big | lower | grep hello > /tmp/result,11,b,4343930
+cat /data/big | lower | grep hello > /tmp/result,12,i,4698315
+cat /data/big | lower | grep hello > /tmp/result,13,g,4376420
+cat /data/big | lower | grep hello > /tmp/result,14, ,4314926
+cat /data/big | lower | grep hello > /tmp/result,15,|,4289097
+cat /data/big | lower | grep hello > /tmp/result,16, ,4628320
+cat /data/big | lower | grep hello > /tmp/result,17,l,4277520
+cat /data/big | lower | grep hello > /tmp/result,18,o,4254966
+cat /data/big | lower | grep hello > /tmp/result,19,w,4239713
+cat /data/big | lower | grep hello > /tmp/result,20,e,4692526
+cat /data/big | lower | grep hello > /tmp/result,21,r,4336329
+cat /data/big | lower | grep hello > /tmp/result,22, ,4252493
+cat /data/big | lower | grep hello > /tmp/result,23,|,4536441
+cat /data/big | lower | grep hello > /tmp/result,24, ,4556510
+cat /data/big | lower | grep hello > /tmp/result,25,g,4270170
+cat /data/big | lower | grep hello > /tmp/result,26,r,4283249
+cat /data/big | lower | grep hello > /tmp/result,27,e,4705545
+cat /data/big | lower | grep hello > /tmp/result,28,p,4485855
+cat /data/big | lower | grep hello > /tmp/result,29, ,4318432
+cat /data/big | lower | grep hello > /tmp/result,30,h,4427867
+cat /data/big | lower | grep hello > /tmp/result,31,e,4998127
+cat /data/big | lower | grep hello > /tmp/result,32,l,4890134
+cat /data/big | lower | grep hello > /tmp/result,33,l,4738635
+cat /data/big | lower | grep hello > /tmp/result,34,o,4700868
+cat /data/big | lower | grep hello > /tmp/result,35, ,4621008
+cat /data/big | lower | grep hello > /tmp/result,36,>,4525043
+cat /data/big | lower | grep hello > /tmp/result,37, ,4398763
+cat /data/big | lower | grep hello > /tmp/result,38,/,4964687
+cat /data/big | lower | grep hello > /tmp/result,39,t,4587448
+cat /data/big | lower | grep hello > /tmp/result,40,m,4452514
+cat /data/big | lower | grep hello > /tmp/result,41,p,4444242
+cat /data/big | lower | grep hello > /tmp/result,42,/,4796152
+cat /data/big | lower | grep hello > /tmp/result,43,r,4597333
+cat /data/big | lower | grep hello > /tmp/result,44,e,6920835
+cat /data/big | lower | grep hello > /tmp/result,45,s,8199425
+cat /data/big | lower | grep hello > /tmp/result,46,u,8135187
+cat /data/big | lower | grep hello > /tmp/result,47,l,8258253
+cat /data/big | lower | grep hello > /tmp/result,48,t,7122861
+cat /data/big | lower | grep hello > /tmp/result,49,;,1450094271
+status,1,s,16505209
+status,2,t,4312773
+status,3,a,4287515
+status,4,t,4652145
+status,5,u,5604181
+status,6,s,6658129
+status,7,;,170560402
+stat /data/big,1,s,4519225
+stat /data/big,2,t,4374446
+stat /data/big,3,a,4107303
+stat /data/big,4,t,4155826
+stat /data/big,5, ,4152862
+stat /data/big,6,/,4113804
+stat /data/big,7,d,4094594
+stat /data/big,8,a,4105281
+stat /data/big,9,t,4123498
+stat /data/big,10,a,4257069
+stat /data/big,11,/,4213443
+stat /data/big,12,b,4249868
+stat /data/big,13,i,4436170
+stat /data/big,14,g,4173743
+stat /data/big,15,;,164726736
+stat /tmp/result,1,s,4502319
+stat /tmp/result,2,t,4539175
+stat /tmp/result,3,a,4264290
+stat /tmp/result,4,t,4440315
+stat /tmp/result,5, ,4392674
+stat /tmp/result,6,/,4482209
+stat /tmp/result,7,t,4296168
+stat /tmp/result,8,m,4227985
+stat /tmp/result,9,p,4388328
+stat /tmp/result,10,/,4309248
+stat /tmp/result,11,r,4291201
+stat /tmp/result,12,e,4334416
+stat /tmp/result,13,s,4931236
+stat /tmp/result,14,u,4918928
+stat /tmp/result,15,l,5156305
+stat /tmp/result,16,t,5039970
+stat /tmp/result,17,;,162553609
+fsck,1,f,4954261
+fsck,2,s,5042995
+fsck,3,c,4714840
+fsck,4,k,4759247
+fsck,5,;,162323382
+echo kept > note,1,e,4811425
+echo kept > note,2,c,5052338
+echo kept > note,3,h,4544553
+echo kept > note,4,o,5295365
+echo kept > note,5, ,4267044
+echo kept > note,6,k,4220715
+echo kept > note,7,e,4422639
+echo kept > note,8,p,4282447
+echo kept > note,9,t,4169497
+echo kept > note,10, ,4174555
+echo kept > note,11,>,4918708
+echo kept > note,12, ,5133091
+echo kept > note,13,n,5656730
+echo kept > note,14,o,5894068
+echo kept > note,15,t,5845595
+echo kept > note,16,e,7416043
+echo kept > note,17,;,176735424
+cat note,1,c,22869335
+cat note,2,a,5017928
+cat note,3,t,6715146
+cat note,4, ,4634348
+cat note,5,n,4222658
+cat note,6,o,4195867
+cat note,7,t,4368808
+cat note,8,e,4427787
+cat note,9,;,182433456

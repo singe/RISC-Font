@@ -1,0 +1,30 @@
+{
+  "qt": "5.15.15",
+  "pid": 34,
+  "mode": "audit",
+  "trial": "1",
+  "open_seconds": 5.0413,
+  "/data/big": {
+    "bytes": 8192,
+    "sha256": "c3d0a27860af6435812c6d90bb118770700a1809525d5a8b34ee89b2267f315f"
+  },
+  "/tmp/result": {
+    "bytes": 3584,
+    "sha256": "08307d0a7fc31acbc1039af980e8988064eca77ea588ad06d836c4d6b9c24bc6"
+  },
+  "document_sha256": "127f24dbaa3a59743883af9719c3f6e177bcd46c81185344c077ead81438ecfa",
+  "typing": {
+    "n": 349,
+    "median_ms": 5.032,
+    "p95_ms": 9.196,
+    "at_least_20ms": 9,
+    "max_ms": 43.149
+  },
+  "submission": {
+    "n": 25,
+    "median_ms": 182.862,
+    "p95_ms": 213.491,
+    "at_least_20ms": 25,
+    "max_ms": 220.638
+  }
+}
