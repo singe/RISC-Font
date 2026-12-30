@@ -1,4 +1,4 @@
-"""Aqueduct. Input glyphs, shell checkpoint, and output journal all inside one TTF."""
+"""Splice. Input glyphs, shell checkpoint, and output journal all inside one TTF."""
 from pathlib import Path
 import sys,copy,json
 here=Path(__file__).resolve().parent
@@ -228,7 +228,8 @@ def schedule():
         def resident():
             for i in range(14,BLOCKS):
                 g.iff(read(65529).lt((BLOCKS-i)*80),quantum)
-        g.iff(pt(ACTIVE).eq(0),resident)
+        # Dynamic RV32I decoding also needs the shorter 14-block slice.
+        g.iff(pt(ACTIVE).eq(0).and_(pt(aout.LOADED).eq(0)),resident)
     g.iff(read(65423).eq(0),more)
     g.iff(read(64).eq(firmware.labels['mapped']).and_(read(65).eq(1)).and_(read(66).eq(1)),fault)
     dispatch(False)
@@ -376,7 +377,7 @@ def launch():
         g.call(192)
         g.call(194)
         disk.hook(g,dirs)
-        g.call(199)
+        g.call(229)
         g.call(219)
         g.ws(PART,0);g.call(149)
     # Repainting a committed command never appends or runs the guest again.
@@ -417,7 +418,7 @@ disk.commands(g,aout.permission,dirs)
 dirs.emit(g,aout.permission)
 paths.emit(g)
 pathport.emit(g,aout.permission)
-aout.emit(g,TOTAL)
+aout.emit(g,TOTAL,firmware.labels)
 guide.emit(g,INPUT,TOTAL,X)
 upload.emit(g,INPUT,TOTAL,PAYLOAD,X,Y,J)
 g.fdef(148,occupied)
@@ -608,7 +609,7 @@ for glyph in glyphs.values():
 fb.setupHorizontalMetrics(metrics)
 fb.setupHorizontalHeader(ascent=800,descent=-200)
 fb.setupNameTable(dict(familyName='RISC Font',styleName='Regular',fullName='RISC Font Regular',
-    uniqueFontIdentifier='RISCFontCopy-v142',psName='RISCFont-Regular',version='Version 1.420 Aqueduct'))
+    uniqueFontIdentifier='RISCFontCopy-v143',psName='RISCFont-Regular',version='Version 1.430 Splice'))
 fb.setupOS2(sTypoAscender=800,sTypoDescender=-200,usWinAscent=800,usWinDescent=200)
 fb.setupPost(keepGlyphNames=False);fb.setupMaxp()
 f=fb.font
@@ -741,9 +742,9 @@ chain([spread({c:[anchors[j%BAND]]+[space]*TILES+[gap] for j,c in enumerate(empt
 # Expand after numbering and screen selection. Input continuation
 # markers (reader length W+1) do not execute a command.
 chain([spread({gid:[gid]+trains[i] for gid in group[:1]}) for i,group in enumerate(readers)])
-f.recalcTimestamp=False;f['head'].fontRevision=1.420
+f.recalcTimestamp=False;f['head'].fontRevision=1.430
 f['head'].created=f['head'].modified=base['head'].created
-path=here/'Copy142.ttf'
+path=here/'Copy143.ttf'
 f['maxp'].recalc(f)
 f.recalcBBoxes=False
 fb.save(path.with_suffix(".tmp"))

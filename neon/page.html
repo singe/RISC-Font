@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; worker-src blob:; style-src 'unsafe-inline'">
-<title>RISC Font · v1.42 Aqueduct</title><style>@@CSS@@</style></head>
+<title>RISC Font · v1.43 Splice</title><style>@@CSS@@</style></head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
 <symbol id="new" viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H5V3zm8 0v6h5M9 14h6m-3-3v6"/></symbol>
@@ -20,7 +20,7 @@
 <header><div class="wrap flex"><div class="brand"><svg width="38" height="34" viewBox="0 0 38 34" aria-hidden="true"><path fill="#30fcdc" d="M0 5h7v4h4v4h4v8h-4v4H7v4H0v-5h4v-4h4v-6H4v-4H0Z"/><path d="M15 24h21v5H15Z" fill="#ff56c9"/></svg>RISC<span>FONT</span></div>
 <nav><a href="https://singe.github.io/RISC-Font/blog/" target="_blank" rel="noopener">Blog ↗</a><button id="about"><svg><use href="#chip"/></svg>How it works</button><button id="help"><svg><use href="#helpicon"/></svg>Help</button></nav></div></header>
 <main class="wrap">
-<section id="hero">@@CITY@@<div><div class="kicker">VERSION 1.42 <b>//</b> <i>Aqueduct</i></div><h1>RISC <em>Font</em></h1><p>End each command with <kbd>;</kbd> to run it. <span id="enterHint">Enter is off.</span></p></div></section>
+<section id="hero">@@CITY@@<div><div class="kicker">VERSION 1.43 <b>//</b> <i>Splice</i></div><h1>RISC <em>Font</em></h1><p>End each command with <kbd>;</kbd> to run it. <span id="enterHint">Enter is off.</span></p></div></section>
 <div id="workspace">
 <section id="studio" class="panel">
 <div class="toolbar flex"><div class="filename"><svg><use href="#term"/></svg><span id="name">Welcome.txt</span><i id="dot" hidden title="Unsaved changes"></i></div>
@@ -46,6 +46,7 @@
 <p>A literal <kbd>;</kbd> runs the line. Tap the semicolon under the terminal on mobile. Enable <b>Use Enter for ;</b> if you want Return to type that character for you. Use ← →, Home, End, Backspace and Delete in the current draft. ↑ and ↓ recall earlier commands. Paste a single line, including multiple commands separated by semicolons.</p>
 <p>Type <code>commands;</code> for the full list, <code>uname -a;</code> for the version and <code>grep -h;</code> for usage. The <b>Commands</b> tab inserts editable examples. It never submits for you. Each demo opens a separate text document. Use <b>New</b> for an empty disk.</p>
 <h3>Run a program by name</h3>
+<p>Open <b>C pipeline stage</b> to see <code>cat /data/big | ./lower | grep hello &gt; /tmp/result;</code>. The slash selects the uploaded C binary. Use one executable path per pipeline. Type <code>stat /tmp/result;</code> to check for 3,584 bytes.</p>
 <p>Open <b>8 KiB C copy</b> and type <code>./relay big;</code>. Expect <code>/tmp/big bytes 8192</code>. The compiled program opens both files in C and copies 32 bytes at a time. Verify with <code>cmp /data/big /tmp/big;</code>.</p>
 <p>Choose <b>C filesystem ABI</b> to run a compiled RISC-V program. Type <code>./relay note;</code> to copy <code>/data/note</code> to <code>/tmp/note</code>. The program constructs both paths in C and opens the files through the guest filesystem.</p>
 <p>Choose <b>Cross-directory pipeline</b> to replay <code>cat /data/big | lower | grep hello &gt; /tmp/result;</code> on an 8 KiB input. Check <code>stat /tmp/result;</code> for 3,584 bytes. Save the sheet and open it again to restore the files.</p>

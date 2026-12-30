@@ -50,9 +50,13 @@ ctasks=sorted(p.stem for p in (here/'tasks').glob('*.c'))
 if set(programs).intersection(ctasks) or set(ctasks).intersection('cat grep wc head tail rev tac tr'.split()):raise ValueError('duplicate stage name')
 programs=sorted(set(programs+ctasks))
 operands={'basename','dirname','test','printf','expr'}
-def registry():
+def registry(stages=False):
     # Generate exact command token matching in guest instructions.
     code=['resolve:', 'li a2 0', 'li a6 1']
+    if stages:
+        # Private token emitted only after path and image validation.
+        code.extend(['lbu t0 a0 0','li t1 9','bne t0 t1 resident',
+                     'addi a1 a0 1','li a6 0','hi t2 disk_stage','lo t2 disk_stage','ret','resident:'])
     entries={name:name for name in programs if name not in ctasks or name=='cut'}
     entries.update(cat='pump',grep='streamgrep',wc='streamwc',head='takehead',tail='taketail',rev='reverse',tac='backlines',tr='translate')
     entries.update({name:name for name in ctasks if name not in entries})
@@ -77,8 +81,24 @@ def build(out,path_code=None):
     data.extend(bytes(0x7800-len(data)))
     labels['entry']=len(data)
     code=[]
-    extension=path_code.read_text() if path_code else ''
-    for line in ((here/'filters.S').read_text()+'\n'+(here/'jobs.S').read_text()+'\n'+(here/'scheduler.S').read_text()+'\n'+(here/'streams.S').read_text()+'\n'+registry()+'\n'+(here/'tools.S').read_text()+'\n'+extension).splitlines():
+    jobs=(here/'jobs.S').read_text()
+    scheduler=(here/'scheduler.S').read_text()
+    extensions=[]
+    if path_code:
+        extensions=[path_code.read_text(),path_code.with_name('stage.S').read_text()]
+        # Keep the historical carbon ROM unchanged without the overlay.
+        def inject(source,old,new):
+            assert source.count(old)==1,old
+            return source.replace(old,new)
+        args=path_code.with_name('stage_args.S').read_text()
+        jobs=inject(jobs,'legacyargs:', 'legacyargs:\n'+args)
+        guard='validate_stage:\nlw t1 t0 4'
+        jobs=inject(jobs,guard,guard+'\nhi t2 disk_stage\nlo t2 disk_stage\nbeq t1 t2 safe_stage')
+        # The extra code takes this jump beyond the emulator's signed 16-bit displacement.
+        scheduler=inject(scheduler,'j 0xf28','lui t0 1\njalr zero t0 -216')
+    sources=[(here/'filters.S').read_text(),jobs,scheduler,(here/'streams.S').read_text(),
+             registry(bool(path_code)),(here/'tools.S').read_text(),*extensions]
+    for line in '\n'.join(sources).splitlines():
         line=line.partition('#')[0].strip()
         if not line:continue
         if line.endswith(':'):

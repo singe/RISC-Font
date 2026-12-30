@@ -1,7 +1,7 @@
 """Bind paths to the flat guest ABI for the lifetime of one command."""
 from ttasm import read
 from disk import INPUT, STATUS, UART, DIRECTORY, WIDTH, pt, REC, OFF, V
-import dirs, guide
+import dirs, guide, aout
 
 # Twilight storage survives a yield. Slot zero is never bound. Bytes 1..8
 # cannot occur in typed names. Header substitution leaves block IDs intact.
@@ -48,6 +48,12 @@ def emit(g):
     def copy():
         w(cursor,read(start));g.loop(read(pos)-read(start),223)
     def classify():
+        def external():
+            w(cmd,0);w(skip,0);w(files,0)
+            w(dirs.BEGIN,read(start));g.call(228)
+            append(9)
+        g.iff(pt(aout.PIPE).and_(read(slash)),external,resident)
+    def resident():
         w(cmd,0);w(skip,0);w(files,0)
         utilities=set(guide.GROUPS['Text and pipelines'])-set('basename dirname printf expr test'.split())
         utilities.update('source batch read write writeln copy cp stat rcat rgrep rwc rsort runiq rtr'.split())
@@ -127,8 +133,11 @@ def emit(g):
             put(ACTIVE,0);w(rec,DIRECTORY);g.loop(32,224)
             for i in range(129):w(INPUT+i,pt(SAVED+i))
             def error():
-                w(STATUS,1)
-                for i,c in enumerate(b'No such file'):w(UART+i,c)
+                for code,msg in enumerate([b'No such file',b'Permission denied',b'Exec format error',b'One disk stage per pipeline'],1):
+                    def show():
+                        w(STATUS,126 if code>1 else 1)
+                        for i,c in enumerate(msg):w(UART+i,c)
+                    g.iff(pt(ERROR).eq(code),show)
             g.iff(pt(ERROR),error)
         g.iff(pt(ACTIVE),restore)
     for i,fn in enumerate([begin,finish,save,scanbyte,copybyte,publish],219):g.fdef(i,fn)

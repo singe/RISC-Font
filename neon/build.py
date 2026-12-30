@@ -3,8 +3,8 @@ from pathlib import Path
 import base64,hashlib,os,json,html
 from city import skyline
 os.chdir(Path(__file__).resolve().parent)
-font=Path('../copy/Copy142.ttf').read_bytes()
-assert hashlib.sha256(font).hexdigest()=='7693e28ae1fc279bf821ea8fd5d998d0aac2375732df824ee7fde70f6dc70fe0'
+font=Path('../copy/Copy143.ttf').read_bytes()
+assert hashlib.sha256(font).hexdigest()=='821c8c88a1420ac6c2888d3b11b8c48219dbd941249b20f50dad7228c4dc43cf'
 module=Path('../layout/layout.wasm').read_bytes()
 assert hashlib.sha256(module).hexdigest()=='2006844946dd612f8d8a58512807a52cd7d97ccfe7deaa0d0a27f6c7d3a39bc5'
 def enc(b):return base64.b64encode(b).decode()
@@ -19,6 +19,7 @@ def build(path,font,blank,example,cursor,width,px):
       ['Executable files','Decode, chmod and run',Path('../aout/Paste.txt').read_text()+'rm pkg.b64;ls -l;./vowels Johannesburg;','./vowels RISC Font','This C program lives on disk. Try chmod -x vowels and run it again. Restore the bit with chmod +x vowels.'],
       ['Directories & PATH','Find an executable by name',Path('../aout/Paste.txt').read_text()+'rm pkg.b64;mkdir bin;mv vowels bin;export PATH=/bin;vowels hello;','vowels AEIOU','The shell searches /bin. Try ls -l /bin or echo $PATH. Save and reopen this sheet to run vowels again.'],
       ['C filesystem ABI','Build paths inside a C program',Path('../wayfinder/relay.txt').read_text()+'rm pkg.b64;mkdir data;mkdir tmp;echo Hello from C > /data/note;./relay note;','cat /tmp/note','Relay built both paths in guest memory. Try echo neon > /data/test; then ./relay test; and cat /tmp/test;'],
+      ['C pipeline stage','Run an uploaded RV32I filter',Path('../splice/evidence/qt/Pipeline.txt').read_text()[1:].split(chr(0xe001))[0],'stat /tmp/result','The compiled ./lower read 8,192 bytes. grep kept 3,584. Type dd /tmp/result p 0 448; then cat p; to see the first block.'],
       ['8 KiB C copy','Copy a full file through descriptors',Path('../aqueduct/evidence/qt/Relay.txt').read_text()[1:].split(chr(0xe001))[0],'./relay big','Relay copies /data/big to /tmp/big in 32-byte chunks. Try cmp /data/big /tmp/big; to verify all 8,192 bytes.'],
       ['Cross-directory pipeline','Read /data and write /tmp',Path('../crossroads/Pipeline.txt').read_text()[1:].split(chr(0xe001))[0],'stat /tmp/result','Check the 3,584-byte output. Try ls -l /data or run cat /data/big | lower | grep hello > /tmp/result again. End with a semicolon.'],
       ['8 KiB pipeline','Stream, filter and redirect',None,'stat result','The pipeline filtered 8,192 bytes into 3,584. Run fsck next. Replaying the full sheet can take 25 seconds or more.']

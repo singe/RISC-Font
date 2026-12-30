@@ -23,7 +23,8 @@ BUF=256+0x5600+4
 ENTRY,TEXT,BANK,IMAGE=[256+x for x in (0x2c0c,0x2c10,0x3500,0x3100)]
 EXEC,SCRIPT,OK,MISSING,DENIED,BAD,SYNTAX,FULL,INVALID=range(1,10)
 
-def emit(g,total):
+PIPE,LOADED=27400,27401
+def emit(g,total,labels):
     w=g.ws
     def put(i,v):g.put(i,v,'SCFS')
     def mode(m):put(MODE,m)
@@ -182,6 +183,43 @@ def emit(g,total):
         g.iff(read(SRC),check)
     # Keep the typed command for the transcript. A script substitutes its
     # body for the input line, a binary substitutes exec plus the arguments.
+    def detect():
+        put(PIPE,0);put(LOADED,0);mode(0)
+        put(REGS,read(I));w(I,0)
+        g.iff(read(INPUT).and_(read(total)),lambda:g.loop(read(total),230))
+        w(I,pt(REGS))
+        g.iff(pt(PIPE).eq(0),lambda:g.call(199))
+    def separator():
+        g.iff(read(INPUT+read(I)).eq(124),lambda:put(PIPE,1))
+        w(I,read(I)+1)
+    def stagebyte():
+        w(256+0x2800+read(I),read(BUF+16+read(I)));w(I,read(I)+1)
+    def stage_image():
+        import paths
+        def fail(code):put(paths.ERROR,code)
+        def half(i):return read(BUF+i)+read(BUF+i+1).mul(256)
+        n,t,e=half(4),half(8),half(12)
+        def activate():
+            # The scheduler receives its own RiscAPI with pipe-backed stdio.
+            api=256+0x4ab0
+            for i,value in enumerate([1,labels['stage_putc'],labels['stage_puts'],labels['stage_putu'],
+                                       0x1648,0x16b8,2,labels['stage_syscall']]):
+                for j,b in enumerate(value.to_bytes(4,'little')):w(api+4*i+j,b)
+            for j in range(4):w(api+40+j,(e+0x2800).q(256**j).mod(256))
+            w(110,t);w(111,0);w(I,0);g.loop(n,231)
+            put(LOADED,1)
+        def inspect_stage():
+            w(I,0);g.loop(read(N),205)
+            valid=n.eq(read(N)-16).and_(t.lt(n+1)).and_(e.lt(t))
+            for i,b in enumerate(b'RFX4'):valid=valid.and_(read(BUF+i).eq(b))
+            for i in (4,8,12):valid=valid.and_(half(i+2).eq(0)).and_(half(i).mod(4).eq(0))
+            g.iff(valid,activate,lambda:fail(3))
+        def check():
+            w(N,size(read(SRC)))
+            g.iff(pt(permission(read(SRC))),lambda:g.iff(read(N).ge(20).and_(read(N).lt(1041)),inspect_stage,lambda:fail(3)),lambda:fail(2))
+        w(RC,0);g.call(166);w(SRC,read(FOUND))
+        g.iff(pt(LOADED),lambda:fail(4),lambda:g.iff(read(SRC).and_(dirs.isdir(read(SRC)).not_()),check,lambda:fail(1)))
+    g.fdef(228,stage_image);g.fdef(229,detect);g.fdef(230,separator);g.fdef(231,stagebyte)
     def select():
         mode(0)
         def handle():
