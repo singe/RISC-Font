@@ -3,6 +3,7 @@
 #include "api.h"
 /* Context-based, freestanding C runtime. File descriptors are guest-only. */
 typedef unsigned int size_t;
+static inline unsigned char *r_workspace(const struct RiscAPI *a){int p=a->syscall(RS_WORKSPACE,0,0,0);return p>0?(unsigned char *)p:0;}
 static inline int r_open(const struct RiscAPI *a,const char *name,u32 flags){return a->syscall(RS_OPEN,(u32)name,flags,0);}
 static inline int r_read(const struct RiscAPI *a,int fd,void *b,u32 n){return a->syscall(RS_READ,(u32)fd,(u32)b,n);}
 static inline int r_write(const struct RiscAPI *a,int fd,const void *b,u32 n){return a->syscall(RS_WRITE,(u32)fd,(u32)b,n);}

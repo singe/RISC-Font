@@ -94,7 +94,7 @@ parser.add_argument('--editor', action='store_true', help='build standalone v1.4
 args=parser.parse_args()
 # Allow per-byte guest transformations across 8 KiB. The glyph train
 # still bounds the combined work of the pipeline and firmware.
-if args.path_port:DYN_BUDGET=131072
+if args.path_port:DYN_BUDGET=262144
 if args.vm and not args.paging:parser.error("--vm requires --paging")
 if args.paging and not (args.banks and args.pool_report and args.compact):
     parser.error('--paging requires --banks --pool-report --compact')
@@ -239,6 +239,11 @@ def jalr():
 def branch(cond):
     def take():signed_off();e.ws(NEXT,read(PC)+read(OFF));check_target()
     e.iff(cond(),take)
+# v1.44 packs the three 2 KiB stage workspaces in twilight points
+# 29360..32431. This keeps them disjoint from path state and code banks.
+def workspace_word(i):
+    return 29360+(read(ADR)-0xc000).q(2)+i
+
 def loadop(n,signed=False):
     address()
     # Contiguous read-only ROM and writable RAM; all multi-byte accesses
@@ -269,6 +274,14 @@ def loadop(n,signed=False):
               lambda:e.iff(read(ADR).ge(EXT_BASE).and_(read(ADR).lt(EXT_DATA_END-n+1)),lambda:wordrom(EXT_MEM,EXT_BASE),stop)))
     def external():
         # The command reader keeps zone 2 on persistent twilight points.
+        if args.path_port:
+            lo=Expr(workspace_word(0).code+[0x46])
+            if n==1:
+                e.iff(read(ADR).mod(2),lambda:e.ws(VL,lo.q(256)),lambda:e.ws(VL,lo.mod(256)))
+            else:e.ws(VL,lo)
+            e.ws(VH,Expr(workspace_word(1).code+[0x46]) if n==4 else 0)
+            extend()
+            return
         def byte(i):return Expr(ex(FILE_POINTS+read(ADR)-FILE_BASE+i).code+[0x46])
         e.ws(VL,byte(0) if n==1 else byte(0)+byte(1).mul(256))
         e.ws(VH,byte(2)+byte(3).mul(256) if n==4 else 0)
@@ -363,6 +376,17 @@ def storeop(n):
     def ordinary():
         e.iff(read(ADR).ge(CATALOGUE_END).and_(read(ADR).lt(RAM_END-n+1)),body,lambda:e.iff(valid,body,notram))
     def file_write():
+        if args.path_port:
+            at=workspace_word(0)
+            if n==1:
+                old=Expr(at.code+[0x46])
+                b=read(BL).mod(256)
+                e.iff(read(ADR).mod(2),lambda:e.put(at,old.mod(256)+b.mul(256),'SCFS'),
+                      lambda:e.put(at,old.q(256).mul(256)+b,'SCFS'))
+            else:
+                e.put(at,read(BL),'SCFS')
+                if n==4:e.put(workspace_word(1),read(BH),'SCFS')
+            return
         for i in range(n):
             limb=read(BL if i<2 else BH)
             e.put(FILE_POINTS+read(ADR)-FILE_BASE+i,limb.q(256) if i%2 else limb.mod(256),'SCFS')
@@ -402,7 +426,8 @@ def storeop(n):
         def other_bank():
             if args.path_port and n==1:
                 port=read(ADH).eq(2).and_(read(ADR).ge(0x4000)).and_(read(ADR).lt(0x4000+129))
-                e.iff(port,lambda:e.call(226),lambda:e.iff(ok,volume,stop))
+                bank=read(ADH).eq(2).and_(read(ADR).eq(0x4081)).and_(read(PC).ge(EXT_BASE))
+                e.iff(bank,lambda:e.call(232),lambda:e.iff(port,lambda:e.call(226),lambda:e.iff(ok,volume,stop)))
             else:e.iff(ok,volume,stop)
         e.iff(aligned,extended,other_bank)
     else:e.iff(aligned,extended if args.room else ordinary,stop)

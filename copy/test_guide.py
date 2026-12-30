@@ -4,7 +4,7 @@ import test_restart as qt
 import guide
 qt.load(qt.here/'Prompts.txt')
 qt.command('uname',['RISC Font'])
-qt.command('uname -a',['RISC Font 1.43 rv32i','Splice'])
+qt.command('uname -a',['RISC Font 1.44 rv32i','Tandem'])
 qt.command('commands',guide.INDEX)
 qt.command('grep -h',['Usage: grep [-ivcno] TEXT [FILE]'])
 qt.command('run fib -h',['Usage: run fib N'])

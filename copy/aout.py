@@ -23,7 +23,10 @@ BUF=256+0x5600+4
 ENTRY,TEXT,BANK,IMAGE=[256+x for x in (0x2c0c,0x2c10,0x3500,0x3100)]
 EXEC,SCRIPT,OK,MISSING,DENIED,BAD,SYNTAX,FULL,INVALID=range(1,10)
 
-PIPE,LOADED=27400,27401
+# Immutable executable banks live between the path port and CPU frame.
+PIPE,LOADED,SLOT,CURRENT=range(27400,27404)
+TEXTS,SIZES,IMAGES=27404,27408,27416
+assert IMAGES+3*512<=29360  # packed workspaces start here
 def emit(g,total,labels):
     w=g.ws
     def put(i,v):g.put(i,v,'SCFS')
@@ -184,7 +187,8 @@ def emit(g,total,labels):
     # Keep the typed command for the transcript. A script substitutes its
     # body for the input line, a binary substitutes exec plus the arguments.
     def detect():
-        put(PIPE,0);put(LOADED,0);mode(0)
+        put(PIPE,0);put(LOADED,0);put(SLOT,0);put(CURRENT,3);mode(0)
+        for k in range(3):put(TEXTS+k,0)
         put(REGS,read(I));w(I,0)
         g.iff(read(INPUT).and_(read(total)),lambda:g.loop(read(total),230))
         w(I,pt(REGS))
@@ -192,8 +196,29 @@ def emit(g,total,labels):
     def separator():
         g.iff(read(INPUT+read(I)).eq(124),lambda:put(PIPE,1))
         w(I,read(I)+1)
-    def stagebyte():
-        w(256+0x2800+read(I),read(BUF+16+read(I)));w(I,read(I)+1)
+    def save_pair():
+        addr=BUF+16+read(I)
+        put(IMAGES+pt(SLOT).mul(512)+read(I).q(2),read(addr)+read(addr+1).mul(256))
+        w(I,read(I)+2)
+    # Decode a word at a time into the read-only RV32I execution window.
+    dst,src=63867,63868
+    def restore_word():
+        for i in range(2):
+            pair=pt(read(src)+i)
+            w(read(dst)+2*i,pair.mod(256));w(read(dst)+2*i+1,pair.q(256))
+        w(dst,read(dst)+4);w(src,read(src)+2)
+    g.fdef(233,restore_word)
+    def switch():
+        # Port 0x24081 receives the scheduler queue offset in BL.
+        slot=read(78).q(4)
+        def activate():
+            put(CURRENT,slot)
+            w(110,pt(TEXTS+slot))
+            w(115,44400);g.loop(16,11)
+            w(dst,256+0x2800);w(src,IMAGES+slot.mul(512))
+            g.loop(pt(SIZES+slot).q(4),233)
+        g.iff(slot.lt(3).and_(pt(CURRENT).ne(slot)).and_(pt(TEXTS+slot).gt(0)),activate)
+    g.fdef(232,switch)
     def stage_image():
         import paths
         def fail(code):put(paths.ERROR,code)
@@ -205,8 +230,8 @@ def emit(g,total,labels):
             for i,value in enumerate([1,labels['stage_putc'],labels['stage_puts'],labels['stage_putu'],
                                        0x1648,0x16b8,2,labels['stage_syscall']]):
                 for j,b in enumerate(value.to_bytes(4,'little')):w(api+4*i+j,b)
-            for j in range(4):w(api+40+j,(e+0x2800).q(256**j).mod(256))
-            w(110,t);w(111,0);w(I,0);g.loop(n,231)
+            for j in range(4):w(api+64+pt(SLOT).mul(4)+j,(e+0x2800).q(256**j).mod(256))
+            put(TEXTS+pt(SLOT),t);put(SIZES+pt(SLOT),n);w(111,0);w(I,0);g.loop(n.q(2),231)
             put(LOADED,1)
         def inspect_stage():
             w(I,0);g.loop(read(N),205)
@@ -218,8 +243,8 @@ def emit(g,total,labels):
             w(N,size(read(SRC)))
             g.iff(pt(permission(read(SRC))),lambda:g.iff(read(N).ge(20).and_(read(N).lt(1041)),inspect_stage,lambda:fail(3)),lambda:fail(2))
         w(RC,0);g.call(166);w(SRC,read(FOUND))
-        g.iff(pt(LOADED),lambda:fail(4),lambda:g.iff(read(SRC).and_(dirs.isdir(read(SRC)).not_()),check,lambda:fail(1)))
-    g.fdef(228,stage_image);g.fdef(229,detect);g.fdef(230,separator);g.fdef(231,stagebyte)
+        g.iff(pt(SLOT).ge(3),lambda:fail(4),lambda:g.iff(read(SRC).and_(dirs.isdir(read(SRC)).not_()),check,lambda:fail(1)))
+    g.fdef(228,stage_image);g.fdef(229,detect);g.fdef(230,separator);g.fdef(231,save_pair)
     def select():
         mode(0)
         def handle():

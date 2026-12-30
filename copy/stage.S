@@ -5,9 +5,13 @@ addi sp sp -16
 sw ra sp 0
 lui a0 5
 addi a0 a0 -1360
-sw s1 a0 32
-sw s2 a0 36
-lw t0 a0 40
+# Queue offset is 0, 4 or 8. Parallel tables begin at 4ad0..4b00.
+lw t1 a0 -48
+add t1 a0 t1
+sw s1 t1 32
+sw s2 t1 48
+sw s4 t1 80
+lw t0 t1 64
 mv a1 s3
 jalr ra t0 0
 # An early return must not leave an upstream producer blocked.
@@ -23,6 +27,14 @@ addi sp sp 16
 ret
 
 stage_syscall:
+li t0 10
+bne a0 t0 stage_io
+lui t0 5
+lw t1 t0 -1408
+add t0 t0 t1
+lw a0 t0 -1280
+ret
+stage_io:
 li t0 2
 bne a0 t0 stage_check_write
 beq a1 zero stage_read
@@ -39,11 +51,15 @@ stage_read:
 mv a0 a2
 mv a1 a3
 lui t0 5
+lw t1 t0 -1408
+add t0 t0 t1
 lw t0 t0 -1328
 jalr zero t0 0
 stage_write:
 lui t0 5
-lw t0 t0 -1324
+lw t1 t0 -1408
+add t0 t0 t1
+lw t0 t0 -1312
 jalr zero t0 0
 stage_delegate:
 # Descriptor operations may temporarily rebind both scheduler windows.

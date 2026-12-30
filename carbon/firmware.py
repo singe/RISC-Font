@@ -94,6 +94,12 @@ def build(out,path_code=None):
         jobs=inject(jobs,'legacyargs:', 'legacyargs:\n'+args)
         guard='validate_stage:\nlw t1 t0 4'
         jobs=inject(jobs,guard,guard+'\nhi t2 disk_stage\nlo t2 disk_stage\nbeq t1 t2 safe_stage')
+        # Select the incoming image while PC is still in resident code.
+        scheduler=inject(scheduler,'lw sp a1 0', """lw sp a1 0
+lui t0 5
+lw t1 t0 -1408
+lui t0 36
+sb t1 t0 129""")
         # The extra code takes this jump beyond the emulator's signed 16-bit displacement.
         scheduler=inject(scheduler,'j 0xf28','lui t0 1\njalr zero t0 -216')
     sources=[(here/'filters.S').read_text(),jobs,scheduler,(here/'streams.S').read_text(),

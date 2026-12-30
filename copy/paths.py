@@ -108,7 +108,7 @@ def emit(g):
                 w(read(pos),0)
                 g.iff(read(pos).gt(read(start)),token)
                 append(c)
-                g.iff(c.eq(124),lambda:(w(cmd,1),w(redirect,0)))
+                g.iff(c.eq(124),lambda:(w(cmd,1),w(redirect,0),put(aout.SLOT,pt(aout.SLOT)+1)))
                 g.iff(c.eq(60).or_(c.eq(62)),lambda:w(redirect,1))
                 g.iff(c.eq(0),lambda:w(done,1))
                 w(start,read(pos)+1);w(slash,0)
@@ -133,7 +133,7 @@ def emit(g):
             put(ACTIVE,0);w(rec,DIRECTORY);g.loop(32,224)
             for i in range(129):w(INPUT+i,pt(SAVED+i))
             def error():
-                for code,msg in enumerate([b'No such file',b'Permission denied',b'Exec format error',b'One disk stage per pipeline'],1):
+                for code,msg in enumerate([b'No such file',b'Permission denied',b'Exec format error',b'Too many pipeline stages'],1):
                     def show():
                         w(STATUS,126 if code>1 else 1)
                         for i,c in enumerate(msg):w(UART+i,c)
