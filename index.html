@@ -52,6 +52,10 @@ body.focused #hero,body.focused #guide,body.focused header,body.focused footer{d
 .trace p{font-size:14px;margin-bottom:0}#architecture summary{cursor:pointer;color:var(--mint);font-weight:550}
 #architecture details{margin:15px 0;padding:10px 12px;border-left:2px solid #8d64c8;background:#1b1c35;font-size:14px}
 #architecture h3{margin-top:24px;color:#ff9ad9}
+header nav a{color:var(--mint);text-decoration:none;font-size:14px;font-weight:600;white-space:nowrap;padding:8px 6px}
+header nav a:hover,header nav a:focus-visible{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:600px){header nav a{font-size:12px;padding:7px 5px}}
+@media(max-width:360px){header .brand svg,header button svg{display:none}header .wrap{gap:2px}}
 </style></head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
@@ -69,7 +73,7 @@ body.focused #hero,body.focused #guide,body.focused header,body.focused footer{d
 <symbol id="disk" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14a8 3 0 0 0 16 0V5m-16 7a8 3 0 0 0 16 0"/></symbol>
 </defs></svg>
 <header><div class="wrap flex"><div class="brand"><svg width="38" height="34" viewBox="0 0 38 34" aria-hidden="true"><path fill="#30fcdc" d="M0 5h7v4h4v4h4v8h-4v4H7v4H0v-5h4v-4h4v-6H4v-4H0Z"/><path d="M15 24h21v5H15Z" fill="#ff56c9"/></svg>RISC<span>FONT</span></div>
-<nav><button id="about"><svg><use href="#chip"/></svg>How it works</button><button id="help"><svg><use href="#helpicon"/></svg>Help</button></nav></div></header>
+<nav><a href="https://singe.github.io/RISC-Font/blog/" target="_blank" rel="noopener">Blog ↗</a><button id="about"><svg><use href="#chip"/></svg>How it works</button><button id="help"><svg><use href="#helpicon"/></svg>Help</button></nav></div></header>
 <main class="wrap">
 <section id="hero"><svg viewBox="0 0 1200 184" preserveAspectRatio="xMaxYMax slice" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
  <defs>

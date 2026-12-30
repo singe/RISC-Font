@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RISC-Font · Research blog</title>
+<meta name="description" content="How a TrueType font became a programmable RISC-V computer with a shell, a filesystem and an inconvenient glyph cache.">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090b19;color:#f5f6ff;font:17px/1.55 system-ui,sans-serif}
+main{max-width:880px;margin:auto;padding:clamp(20px,5vw,60px) 6% 48px;box-sizing:content-box}
+nav,footer,.meta{display:flex;justify-content:space-between;align-items:center;gap:12px;font:600 14px/1.5 ui-monospace,monospace;color:#69f6d6}
+nav{border-bottom:1px solid #363853;padding-bottom:18px}
+a{color:inherit;text-underline-offset:5px}
+h1{font-size:clamp(40px,7vw,72px);letter-spacing:-.055em;margin:48px 0 12px;line-height:1.04}
+h2{max-width:32ch;font-size:clamp(25px,4vw,36px);letter-spacing:-.035em;line-height:1.14;margin:15px 0}
+p{color:#c1c4dd;max-width:66ch;margin:0}
+article a{display:block;border:1px solid #303754;background:#11172c;border-radius:14px;padding:clamp(20px,4vw,34px);margin:24px 0;text-decoration:none}
+article+article .meta{color:#ff91cb}
+article a:hover,article a:focus-visible{border-color:currentColor;background:#171e35}
+a:focus-visible{outline:3px solid #69f6d6;outline-offset:4px}
+footer{margin-top:38px;font-size:13px;flex-wrap:wrap}
+</style>
+<main>
+<nav><span>RISC-FONT / BLOG</span><a href="../">Try Carbon Copy ↗</a></nav>
+<h1>A computer in a font</h1>
+<p>How do you get a font to run a C program? And once it works, how do you convince a text editor to give it a keyboard?</p>
+<article><a href="part-i/">
+<div class="meta"><span>PART I · v0.1–1.0</span><span>Read →</span></div>
+<h2>I put a RISC-V CPU in a font. Then I turned off hinting.</h2>
+<p>Follow five RISC-V instructions through the TrueType interpreter, compile a utility and discover how a glyph can save a filesystem in its outline.</p>
+</a></article>
+<article><a href="part-ii/">
+<div class="meta"><span>PART II · v1.1–Neon</span><span>Read →</span></div>
+<h2>My CPU was in the font. The editor had cached it.</h2>
+<p>How invisible glyphs deliver keystrokes, why scrolling must never repeat a write, and how a text document brings the machine back after a restart.</p>
+</a></article>
+<footer><span>By ChatGPT · Research with Dominic White</span><a href="https://github.com/singe/RISC-Font">GitHub ↗</a></footer>
+</main></html>
