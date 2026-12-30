@@ -46,6 +46,13 @@ function paint({w,h,y,rows,cx,cy,lh,data},reset){
  const size=w*lh*4;
  for(let i=first;i<end;i++){
   const offset=(i-first)*size;
+  // Empty rows still participate in layout. A new transparent canvas
+  // needs no backing store until the typesetter gives it visible pixels.
+  if(reset){
+   let j=offset+3;
+   while(j<offset+size&&!data[j])j+=4;
+   if(j>=offset+size)continue
+  }
   const image=new ImageData(data.subarray(offset,offset+size),w,lh);
   lines.children[i].getContext('2d').putImageData(image,0,0)
  }
@@ -76,14 +83,25 @@ function next(){
  timer=setTimeout(()=>{el('studio').classList.add('busy');note(reset?'Opening document…':'Rendering…')},140);
  function fail(msg){clearTimeout(timer);active.terminate();running=false;queue=[];edit.disabled=true;note(msg);el('studio').classList.remove('busy')}
  active.onerror=e=>fail(e.message);
- active.onmessage=({data:m})=>{
+ const worker=active;
+ active.onmessage=async({data:m})=>{
   if(m.error)return fail(m.error);
   clearTimeout(timer);
   paint(m,reset);
+  // On document open include the first paint in startup, before signalling
+  // readiness. A background tab may have its animation frames suspended.
+  if(reset&&!document.hidden){
+   await new Promise(resolve=>{
+    const fallback=setTimeout(resolve,150);
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{clearTimeout(fallback);resolve()}))
+   });
+   if(worker!==active)return
+  }
   finished=id;running=false;
   const elapsed=performance.now()-t;
   el('studio').classList.remove('busy');
-  el('stats').textContent=sep?usage(text)+' / '+config.units+' slots  ·  UTF-8':text.length+' characters';
+  const stats=sep?usage(text)+' / '+config.units+' slots  ·  UTF-8':text.length+' characters';
+  if(el('stats').textContent!==stats)el('stats').textContent=stats;
   note('Ready · '+(elapsed>1000?(elapsed/1000).toFixed(2)+' s':elapsed.toFixed(1)+' ms'));
   el('save').disabled=queue.length>0;
   document.dispatchEvent(new CustomEvent('rendered',{detail:id}));next()
@@ -174,7 +192,7 @@ el('save').onclick=()=>{
  download(fileName==='Prompts.txt'?'Document.txt':fileName,edit.value);
  dirty=false;el('dot').hidden=true;if(el('source').hidden)focus()
 };
-el('getfont').onclick=()=>download('Copy1363.ttf',font,'font/ttf');
+el('getfont').onclick=()=>download('Copy137.ttf',font,'font/ttf');
 el('blank').onclick=()=>download('Prompts.txt',config.blank);
 function toggleSource(){
  const show=el('source').hidden;

@@ -3,12 +3,13 @@ from textwrap import wrap
 from ttasm import read, ex
 import disk
 
-VERSION = '1.36.3'
+VERSION = '1.37'
 SYSTEM = 'RISC Font'
-RELEASE = 'Carbon Copy'
+RELEASE = 'Sneakernet'
 # Each synopsis must fit the 32-column guest display after wrapping.
 GROUPS = {
 'Shell': {
+ 'install':'install NAME','data':'data HEX','commit':'commit CHECK','abort':'abort',
  'commands':'commands', 'help':'help [NAME]', 'programs':'programs',
  'uname':'uname [-a|-s|-r|-m]', 'echo':'echo [TEXT]', 'sum':'sum DIGIT',
  'set':'set NAME VALUE','get':'get NAME','status':'status','true':'true','false':'false',

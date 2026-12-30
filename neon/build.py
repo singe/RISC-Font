@@ -3,8 +3,8 @@ from pathlib import Path
 import base64,hashlib,os,json,html
 from city import skyline
 os.chdir(Path(__file__).resolve().parent)
-font=Path('../copy/Copy1363.ttf').read_bytes()
-assert hashlib.sha256(font).hexdigest()=='d4e8245be04e03ca60797728387611853426824e87e560025716481533e7ba5c'
+font=Path('../copy/Copy137.ttf').read_bytes()
+assert hashlib.sha256(font).hexdigest()=='e615dd9b848b96e9b59fcf955e899d39a20aa6fd8eba8f2195271a16d47e8ed7'
 module=Path('../layout/layout.wasm').read_bytes()
 assert hashlib.sha256(module).hexdigest()=='2006844946dd612f8d8a58512807a52cd7d97ccfe7deaa0d0a27f6c7d3a39bc5'
 def enc(b):return base64.b64encode(b).decode()
@@ -23,7 +23,7 @@ def build(path,font,blank,example,cursor,width,px):
                 prefix=blank[:cursor],suffix=blank[cursor:],trailing=len(blank)-cursor,width=width,px=px,
                 separator=';' if demo else '',units=101 if demo else 0,chunk=29,limit=128 if demo else 16384)
     out=Path('page.html').read_text()
-    for key,value in dict(ASSETS=json.dumps(config).replace('<',r'\u003c'),CITY=skyline(),CSS=Path('ui.css').read_text(),
+    for key,value in dict(PASTE=html.escape(Path('../sneakernet/Paste.txt').read_text()),ASSETS=json.dumps(config).replace('<',r'\u003c'),CITY=skyline(),CSS=Path('ui.css').read_text(),
        JS=Path('../layout/runtime.js').read_text()+Path('editor.js').read_text(),
        LICENSE=html.escape('\n'.join(Path('../browser/'+k+'-LICENSE').read_text() for k in ['HarfBuzz','FreeType']))).items():
         out=out.replace('@@'+key+'@@',value)

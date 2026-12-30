@@ -1,4 +1,4 @@
-"""Carbon Copy. Input glyphs, shell checkpoint, and output journal all inside one TTF."""
+"""Sneakernet. Input glyphs, shell checkpoint, and output journal all inside one TTF."""
 from pathlib import Path
 import sys,copy,json
 here=Path(__file__).resolve().parent
@@ -12,7 +12,7 @@ from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 from ttasm import Emitter,Expr,read,ex
 from alphabet import rows
 from layout import EXTRA,POINTS,BLOCKS,N,W,H,PREFIX,STOP,markers,sheet,BULK
-import tempfile,firmware,guide
+import tempfile,firmware,guide,upload
 from layout import BAND,CELLS,TILES
 from codec128 import BOOK,packed,fold
 from io import BytesIO
@@ -237,6 +237,7 @@ def schedule():
             g.iff(pt(disk.DIRTY),lambda:g.call(163))
             g.call(176)
             g.call(193)
+            g.call(196)
             # Find the last occupied row, preserving internal blank lines.
             g.ws(HI,0);g.ws(OFFSET,0);g.loop(48,148)
             checkpoint(True)
@@ -288,6 +289,7 @@ def resume():
         context(False);checkpoint(False);restore()
         g.ws(FLAG,pt(1).gt(0))
         install()
+        g.call(195)
         def waitbank():
             write(PENDING+1,read(PART)+1)
             g.iff(read(PART).eq(EXTRA),bad)
@@ -370,6 +372,7 @@ def launch():
         for index in [HITS,VICTIMS,HEADKEY,HEADKEY+1,HEADKEY+2,FAULTS,ACTIVE,CHANGES,MISS,WANT,WANT+1,WANT+2]:write(index,0)
         for i in range(3):g.ws(65414+i,0);g.ws(65427+i,0)
         g.call(192)
+        g.call(194)
         disk.hook(g)
         g.ws(PART,0);g.call(149)
     # Repainting a committed command never appends or runs the guest again.
@@ -408,6 +411,7 @@ import disk
 disk.emit(g)
 disk.commands(g)
 guide.emit(g,INPUT,TOTAL,X)
+upload.emit(g,INPUT,TOTAL,PAYLOAD,X,Y,J)
 g.fdef(148,occupied)
 g.fdef(149,schedule)
 g.fdef(150,resume)
@@ -596,7 +600,7 @@ for glyph in glyphs.values():
 fb.setupHorizontalMetrics(metrics)
 fb.setupHorizontalHeader(ascent=800,descent=-200)
 fb.setupNameTable(dict(familyName='RISC Font',styleName='Regular',fullName='RISC Font Regular',
-    uniqueFontIdentifier='RISCFontCopy-v1363',psName='RISCFont-Regular',version='Version 1.363 Carbon Copy'))
+    uniqueFontIdentifier='RISCFontCopy-v137',psName='RISCFont-Regular',version='Version 1.370 Sneakernet'))
 fb.setupOS2(sTypoAscender=800,sTypoDescender=-200,usWinAscent=800,usWinDescent=200)
 fb.setupPost(keepGlyphNames=False);fb.setupMaxp()
 f=fb.font
@@ -610,7 +614,7 @@ f['prep']=newTable('prep')
 f['prep'].program=prep.program()
 f['fpgm']=newTable('fpgm');f['fpgm'].program=g.program()
 m=f['maxp'];m.maxStorage=65534;m.maxStackElements=4608;m.maxZones=2
-m.maxFunctionDefs=200;m.maxTwilightPoints=disk.LIMIT+8
+m.maxFunctionDefs=200;m.maxTwilightPoints=upload.LIMIT
 m.maxSizeOfInstructions=max(len(x.program.getBytecode()) for x in glyphs.values() if hasattr(x,'program'))
 
 # Repeat the same cached tiles on each intersecting physical line.
@@ -729,9 +733,9 @@ chain([spread({c:[anchors[j%BAND]]+[space]*TILES+[gap] for j,c in enumerate(empt
 # Expand after numbering and screen selection. Input continuation
 # markers (reader length W+1) do not execute a command.
 chain([spread({gid:[gid]+trains[i] for gid in group[:1]}) for i,group in enumerate(readers)])
-f.recalcTimestamp=False;f['head'].fontRevision=1.363
+f.recalcTimestamp=False;f['head'].fontRevision=1.370
 f['head'].created=f['head'].modified=base['head'].created
-path=here/'Copy1363.ttf'
+path=here/'Copy137.ttf'
 f['maxp'].recalc(f)
 f.recalcBBoxes=False
 fb.save(path.with_suffix(".tmp"))

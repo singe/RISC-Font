@@ -1,4 +1,6 @@
-# RISC Font v1.36.3 · *Carbon Copy*
+# RISC Font v1.37 · *Sneakernet*
+
+[Paste a compiled C program](../sneakernet/README.md) into a running prompt and reopen it from the saved document.
 
 A UTF-8 text document is now a replayable journal. The TTF rebuilds the filesystem from it when Qt renders the completed sheet in a fresh process. Only the font and one text file are needed. No HTML or runtime plug-in is involved.
 
@@ -10,7 +12,7 @@ Type `uname -a;` for the guest name, version and architecture. End each command 
 
 ## Try the saved disk
 
-1. Use Linux Qt 5 with FreeType. Install Copy1363.ttf and select **RISC Font**, 40 pixels, full native hinting. Use a plain text editor with wrap anywhere and an 884-pixel widget width. The tested widget is QPlainTextEdit on Qt 5.15.15, at 1× scaling. Other engines and settings are unverified.
+1. Use Linux Qt 5 with FreeType. Install Copy137.ttf and select **RISC Font**, 40 pixels, full native hinting. Use a plain text editor with wrap anywhere and an 884-pixel widget width. The tested widget is QPlainTextEdit on Qt 5.15.15, at 1× scaling. Other engines and settings are unverified.
 2. In a fresh process open **Pipeline.txt** as UTF-8. Allow time for the first render. You should see the previous filesystem check, the 3,584-byte result and the successful pipeline status.
 3. At the beginning of the document, press **End**, then **Left** once. The insertion point should sit beside the top prompt. Clicking on the prompt can put you before the hidden history. When necessary use Ctrl+Home first.
 4. Type the commands below. The semicolon submits each command. Keep typing at the same caret. Avoid Enter, which inserts a paragraph break.

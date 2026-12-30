@@ -1,5 +1,7 @@
 # RISC Font | Editor experiments
 
+**v1.37 *Sneakernet*** — [Install a C program by pasting text](sneakernet/README.md) · [RISC Font](copy/Copy137.ttf) · [installation line](sneakernet/Paste.txt) · [Neon demo](https://singe.github.io/RISC-Font/).
+
 **v1.36.3 *Carbon Copy*** — [RISC Font](copy/Copy1363.ttf) · [Qt setup](copy/README.md) · [Neon demo](https://singe.github.io/RISC-Font/) · [illustrated blog](https://singe.github.io/RISC-Font/blog/). Type `commands;`, `uname -a;` or `grep -h;`. The semicolon runs the command.
 
 **v1.36.2 Chrome Type** — [Chromium field](chrome/Chrome-Type.html) · [local font](chrome/ChromeType1362.ttf) · [installation and tests](chrome/README.md).
