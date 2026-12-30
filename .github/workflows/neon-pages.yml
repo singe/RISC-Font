@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - neon/Carbon-Copy-Neon.html
+      - blog/**
       - .github/workflows/neon-pages.yml
   workflow_dispatch:
 
@@ -20,7 +21,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - name: Publish the current Neon blob and preserve the other Pages files
+      - name: Publish Neon and the blog together, preserving other Pages files
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -30,30 +31,46 @@ jobs:
           main=$(gh api "$repo/git/ref/heads/main" --jq .object.sha)
           blob=$(gh api "$repo/contents/neon/Carbon-Copy-Neon.html?ref=$main" --jq .sha)
           [[ "$blob" =~ ^[0-9a-f]{40}$ ]]
+          source_tree=$(gh api "$repo/git/commits/$main" --jq .tree.sha)
+          blog=$(gh api "$repo/git/trees/$source_tree" --jq '.tree[] | select(.path=="blog" and .type=="tree") | .sha')
+          [[ "$blog" =~ ^[0-9a-f]{40}$ ]]
+          # Pin every check to the same source commit as the demo.
+          echo "$blob /" > expected.txt
+          for path in blog blog/part-i blog/part-ii; do
+            sha=$(gh api "$repo/contents/$path/index.html?ref=$main" --jq .sha)
+            [[ "$sha" =~ ^[0-9a-f]{40}$ ]]
+            echo "$sha /$path/" >> expected.txt
+          done
           head=$(gh api "$repo/git/ref/heads/gh-pages" --jq .object.sha)
           tree=$(gh api "$repo/git/commits/$head" --jq .tree.sha)
-          next=$(jq -n --arg base "$tree" --arg blob "$blob" \
-            '{base_tree:$base,tree:[{path:"index.html",type:"blob",mode:"100644",sha:$blob}]}' |
+          next=$(jq -n --arg base "$tree" --arg blob "$blob" --arg blog "$blog" \
+            '{base_tree:$base,tree:[{path:"index.html",type:"blob",mode:"100644",sha:$blob},{path:"blog",type:"tree",mode:"040000",sha:$blog}]}' |
             gh api "$repo/git/trees" --input - --jq .sha)
           if [[ "$next" != "$tree" ]]; then
             commit=$(jq -n --arg parent "$head" --arg tree "$next" --arg main "$main" \
-              '{message:("Publish Neon from " + $main),tree:$tree,parents:[$parent]}' |
+              '{message:("Publish Neon and blog from " + $main),tree:$tree,parents:[$parent]}' |
               gh api "$repo/git/commits" --input - --jq .sha)
             gh api -X PATCH "$repo/git/refs/heads/gh-pages" -f sha="$commit" -F force=false --silent
           fi
           # GITHUB_TOKEN pushes alone do not trigger a Pages rebuild.
           gh api -X POST "$repo/pages/builds" --silent
-          echo "BLOB=$blob" >> "$GITHUB_ENV"
-      - name: Verify the published HTML against the Git blob
+      - name: Verify published pages against the Git blobs
         run: |
           set -euo pipefail
+          site=https://singe.github.io/RISC-Font
           for attempt in {1..60}; do
-            if curl -fsSL --max-time 20 "https://singe.github.io/RISC-Font/?rev=$BLOB" -o published.html &&
-               [[ "$(git hash-object published.html)" == "$BLOB" ]]; then
-              echo "Verified https://singe.github.io/RISC-Font/ ($BLOB)" >> "$GITHUB_STEP_SUMMARY"
-              exit 0
-            fi
+            while read -r sha path; do
+              if curl -fsSL --max-time 15 "$site$path?rev=$sha" -o published.html &&
+                 [[ "$(git hash-object published.html)" == "$sha" ]]; then
+                echo "Verified $site$path ($sha)" >> "$GITHUB_STEP_SUMMARY"
+              else
+                echo "$sha $path" >> retry.txt
+              fi
+            done < expected.txt
+            [[ -f retry.txt ]] || exit 0
+            mv retry.txt expected.txt
             sleep 10
           done
-          echo "::error::Pages did not serve the expected Neon revision"
+          cat expected.txt
+          echo "::error::Pages did not serve all expected revisions"
           exit 1
