@@ -1,4 +1,4 @@
-"""a.out. Input glyphs, shell checkpoint, and output journal all inside one TTF."""
+"""Directory. Input glyphs, shell checkpoint, and output journal all inside one TTF."""
 from pathlib import Path
 import sys,copy,json
 here=Path(__file__).resolve().parent
@@ -374,7 +374,7 @@ def launch():
         for i in range(3):g.ws(65414+i,0);g.ws(65427+i,0)
         g.call(192)
         g.call(194)
-        disk.hook(g)
+        disk.hook(g,dirs)
         g.call(199)
         g.ws(PART,0);g.call(149)
     # Repainting a committed command never appends or runs the guest again.
@@ -409,9 +409,10 @@ def occupied():
         v=read(UART+read(OFFSET)+i)
         g.iff(v.ne(0).and_(v.ne(32)),lambda:g.ws(HI,read(OFFSET).q(32)+1))
     g.ws(OFFSET,read(OFFSET)+32)
-import disk
-disk.emit(g)
-disk.commands(g,aout.permission)
+import disk,dirs
+disk.emit(g,dirs,aout.permission)
+disk.commands(g,aout.permission,dirs)
+dirs.emit(g,aout.permission)
 aout.emit(g,TOTAL)
 guide.emit(g,INPUT,TOTAL,X)
 upload.emit(g,INPUT,TOTAL,PAYLOAD,X,Y,J)
@@ -603,7 +604,7 @@ for glyph in glyphs.values():
 fb.setupHorizontalMetrics(metrics)
 fb.setupHorizontalHeader(ascent=800,descent=-200)
 fb.setupNameTable(dict(familyName='RISC Font',styleName='Regular',fullName='RISC Font Regular',
-    uniqueFontIdentifier='RISCFontCopy-v138',psName='RISCFont-Regular',version='Version 1.380 a.out'))
+    uniqueFontIdentifier='RISCFontCopy-v139',psName='RISCFont-Regular',version='Version 1.390 Directory'))
 fb.setupOS2(sTypoAscender=800,sTypoDescender=-200,usWinAscent=800,usWinDescent=200)
 fb.setupPost(keepGlyphNames=False);fb.setupMaxp()
 f=fb.font
@@ -617,7 +618,7 @@ f['prep']=newTable('prep')
 f['prep'].program=prep.program()
 f['fpgm']=newTable('fpgm');f['fpgm'].program=g.program()
 m=f['maxp'];m.maxStorage=65534;m.maxStackElements=4608;m.maxZones=2
-m.maxFunctionDefs=212;m.maxTwilightPoints=aout.LIMIT
+m.maxFunctionDefs=222;m.maxTwilightPoints=aout.LIMIT
 m.maxSizeOfInstructions=max(len(x.program.getBytecode()) for x in glyphs.values() if hasattr(x,'program'))
 
 # Repeat the same cached tiles on each intersecting physical line.
@@ -736,9 +737,9 @@ chain([spread({c:[anchors[j%BAND]]+[space]*TILES+[gap] for j,c in enumerate(empt
 # Expand after numbering and screen selection. Input continuation
 # markers (reader length W+1) do not execute a command.
 chain([spread({gid:[gid]+trains[i] for gid in group[:1]}) for i,group in enumerate(readers)])
-f.recalcTimestamp=False;f['head'].fontRevision=1.380
+f.recalcTimestamp=False;f['head'].fontRevision=1.390
 f['head'].created=f['head'].modified=base['head'].created
-path=here/'Copy138.ttf'
+path=here/'Copy139.ttf'
 f['maxp'].recalc(f)
 f.recalcBBoxes=False
 fb.save(path.with_suffix(".tmp"))

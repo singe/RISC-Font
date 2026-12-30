@@ -1,7 +1,7 @@
 """Font-resident file decoders, execute bits and the transient ./ loader."""
 from ttasm import read,ex
 from disk import pt,div,physical,blocks,size,INPUT,UART,STATUS,DIRECTORY,WIDTH,REC,COUNT,USED
-import upload
+import upload,dirs
 
 # Gap between the first 192 disk blocks and the saved CPU frame.
 # One execute bit per directory entry survives rename and document replay.
@@ -35,7 +35,7 @@ def emit(g,total):
         w(BEGIN,addr);w(RC,0);g.call(166)
     def source(addr):
         lookup(addr);w(SRC,read(FOUND))
-        g.iff(read(SRC).eq(0),lambda:mode(MISSING))
+        g.iff(read(SRC).eq(0).or_(dirs.isdir(read(SRC))),lambda:(w(SRC,0),mode(MISSING)))
     def exactly():
         return (read(BEGIN)+read(LENGTH)).eq(INPUT+read(total))
     def chmod():
@@ -105,18 +105,17 @@ def emit(g,total):
             w(NEED,blocks(read(COUNT_OUT))-pt(read(REC)+12))
             def apply():
                 g.iff(read(NEED).gt(0),lambda:g.loop(read(NEED),156))
-                for i in range(8):
-                    g.iff(read(LENGTH).gt(i),lambda:put(read(DST)+i,read(read(END)+i)),lambda:put(read(DST)+i,0))
+                dirs.create_name(g,read(DST))
                 for i in range(4):put(read(DST)+8+i,read(COUNT_OUT).q(256**i).mod(256))
                 w(I,0)
                 g.iff(read(COUNT_OUT),lambda:g.loop(div(read(COUNT_OUT)+2,3),203))
                 g.call(162);put(permission(read(DST)),0)
             g.iff((pt(USED)+read(NEED)).gt(COUNT),lambda:mode(FULL),apply)
-        g.iff(read(RC).or_(exactly().not_()).or_(read(DST).eq(read(SRC))),lambda:mode(SYNTAX),
+        g.iff(read(RC).or_(read(FOUND).and_(dirs.isdir(read(FOUND)))).or_(exactly().not_()).or_(read(DST).eq(read(SRC))),lambda:mode(SYNTAX),
             lambda:g.iff(read(DST),update,lambda:mode(FULL)))
     def decode(ishex):
         source(INPUT+10)
-        w(END,INPUT+10+read(LENGTH))
+        w(END,read(BEGIN)+read(LENGTH))
         valid=read(read(END)).eq(32).and_(read(read(END)+1).eq(62)).and_(read(read(END)+2).eq(32))
         w(RC,valid);w(END,read(END)+3)
         def parse():
@@ -141,7 +140,7 @@ def emit(g,total):
         n,t,e=half(4),half(8),half(12)
         valid=n.eq(read(N)-16).and_(t.lt(n+1)).and_(e.lt(t))
         for i in [4,8,12]:valid=valid.and_(half(i+2).eq(0)).and_(half(i).mod(4).eq(0))
-        w(ARG,read(LENGTH)+2)
+        # ARG is the original command word length, including any path.
         g.iff(read(ARG).lt(read(total)),lambda:w(ARG,read(ARG)+1))
         def run():
             mode(EXEC)
@@ -165,34 +164,56 @@ def emit(g,total):
             for i,b in enumerate(key):ok=ok.and_(read(BUF+i).eq(b))
             return ok
         w(I,0);g.loop(read(N),205)
-        sh=read(N).lt(139).and_(magic(b'#!/bin/sh\n')).and_(exactly())
+        sh=read(N).lt(139).and_(magic(b'#!/bin/sh\n')).and_(read(ARG).eq(read(total)))
         g.iff(read(N).ge(20).and_(magic(b'RFX4')),binary,lambda:g.iff(sh,script,lambda:mode(BAD)))
     def launch():
-        source(INPUT+2)
+        def explicit():
+            source(INPUT)
+            w(ARG,read(BEGIN)+read(LENGTH)-INPUT)
+        def search():
+            g.call(213);w(SRC,read(dirs.COMMAND));w(ARG,read(dirs.STOP))
+            # Delegate unknown names to the normal shell (including named
+            # Sneakernet programs). A non-executable PATH hit returns 126.
+            g.iff(read(SRC).eq(0),lambda:mode(read(dirs.DENIED).mul(DENIED)))
+        g.iff(read(dirs.EXPLICIT),explicit,search)
         def check():
             w(N,size(read(SRC)))
             g.iff(pt(permission(read(SRC))),lambda:g.iff(read(N).ge(10).and_(read(N).lt(1041)),inspect,lambda:mode(BAD)),lambda:mode(DENIED))
         g.iff(read(SRC),check)
     # Keep the typed command for the transcript. A script substitutes its
     # body for the input line, a binary substitutes exec plus the arguments.
+    def operand():
+        lookup(read(dirs.PART))
+        invalid=read(RC).or_(read(FOUND).and_(dirs.isdir(read(FOUND))))
+        def bind():
+            mode(SCRIPT)
+            put(dirs.PREVIOUS,pt(dirs.CWD));put(dirs.SWITCHED,1)
+            put(dirs.CWD,read(dirs.BASE)-dirs.ROOT)
+            for i in range(8):
+                g.iff(read(LENGTH).ge(i),lambda:w(read(dirs.PART)+i,read(read(BEGIN)+i)))
+        g.iff(invalid,lambda:mode(MISSING),bind)
     def select():
-        mode(0)
+        mode(0);put(dirs.SWITCHED,0)
         def handle():
-            for i in range(64):put(REGS+i,read(i))
+            for i in range(49):put(REGS+i,read(i))
             for i in range(129):put(SAVED+i,read(INPUT+i))
             mode(OK)
-            g.iff(prefix('./'),launch,
+            g.iff(read(dirs.WORK).eq(2),operand,lambda:g.iff(read(dirs.EXPLICIT).or_(read(dirs.WORK)),launch,
               lambda:g.iff(prefix('chmod '),chmod,
-              lambda:decode_expr()))
+              lambda:decode_expr())))
             g.iff(pt(MODE).ge(OK),lambda:w(INPUT,0))
-            for i in range(64):w(i,pt(REGS+i))
+            for i in range(49):w(i,pt(REGS+i))
         def decode_expr():
             g.iff(prefix('xxd '),lambda:decode(1),lambda:decode(0))
-        match=prefix('./').or_(prefix('chmod +x ')).or_(prefix('chmod -x ')).or_(prefix('base64 -d ')).or_(prefix('xxd -r -p '))
+        for i in range(49,64):put(REGS+i,read(i))
+        g.call(214)
+        match=read(dirs.EXPLICIT).or_(read(dirs.WORK)).or_(prefix('chmod +x ')).or_(prefix('chmod -x ')).or_(prefix('base64 -d ')).or_(prefix('xxd -r -p '))
         g.iff(match,handle)
+        for i in range(49,64):w(i,pt(REGS+i))
     def finish():
         def restore():
             for i in range(129):w(INPUT+i,pt(SAVED+i))
+            g.iff(pt(dirs.SWITCHED),lambda:put(dirs.CWD,pt(dirs.PREVIOUS)))
             def release():
                 for a in (ENTRY,TEXT,BANK):
                     for j in range(4):w(a+j,0)

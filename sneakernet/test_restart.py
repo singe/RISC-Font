@@ -4,11 +4,13 @@ from pathlib import Path
 here=Path(__file__).resolve().parent
 root=here.parent
 os.chdir(here)
-file_mode='--files' in sys.argv
+dir_mode='--directory' in sys.argv
+if dir_mode:sys.argv.remove('--directory')
+file_mode='--files' in sys.argv or dir_mode
 if file_mode:
-    sys.argv.remove('--files')
+    if not dir_mode:sys.argv.remove('--files')
     here=root/'aout'
-out=here/'evidence'
+out=(root/'directory' if dir_mode else here)/'evidence'
 out.mkdir(exist_ok=True)
 paste=(here/'Paste.txt').read_text()
 engine,stage=sys.argv[1:]
@@ -16,7 +18,35 @@ doc=out/(engine+'.txt')
 keys=[]
 installed=['$ chmod +x vowels'] if file_mode else ['$ '+paste.split(';')[-2],'LOADED']
 saved='./vowels Johannesburg' if file_mode else 'vowels Sneakernet'
+if dir_mode:saved='vowels hello'
+expected='Vowels: 2' if dir_mode else 'Vowels: 4'
 def verify_flow():
+    if dir_mode:
+        if stage=='write':
+            command('echo live','live')
+            paste_once()
+            command('rm pkg.b64')
+            command('mkdir bin')
+            command('mv vowels bin')
+            command('export PATH=/bin')
+            command('vowels hello','Vowels: 2')
+        else:
+            command('vowels AEIOU','Vowels: 5')
+            command('echo $PATH','/bin')
+            command('ls -l /bin','-rwx vowels 188 1')
+            command('cd bin')
+            command('pwd','/bin')
+            command('./vowels why','Vowels: 0')
+            command('cd ..')
+            command('mkdir tools')
+            command('mv bin/vowels tools')
+            command('export PATH=/bin:/tools')
+            command('vowels hello','Vowels: 2')
+            command('chmod -x /tools/vowels')
+            command('vowels hello','Permission denied')
+            command('status','126')
+            command('fsck','OK')
+        return
     if file_mode:
         if stage=='write':
             command('echo live','live')
@@ -73,7 +103,7 @@ if engine=='qt':
         q.verify(['$',*installed])
     result['version']=q.QT_VERSION_STR
     result['open_ms']=q.load(root/'copy/Prompts.txt' if stage=='write' else doc)*1000
-    if stage=='read':q.verify(['$','$ '+saved,'Vowels: 4'])
+    if stage=='read':q.verify(['$','$ '+saved,expected])
     verify_flow()
     if stage=='write':doc.write_bytes(q.w.toPlainText().encode())
     keys=[ns/1e6 for _,_,c,ns in q.keys if c!=';']
@@ -100,7 +130,7 @@ else:
             page.set_input_files('#file',doc)
             page.wait_for_function("s=>edit.value.includes(s)",arg=saved+';')
         result['open_ms']=ready(page)
-        if stage=='read':verify(page,['$ '+saved,'Vowels: 4'])
+        if stage=='read':verify(page,['$ '+saved,expected])
         def command(cmd,*reply):
             for c in cmd+';':
                 page.keyboard.type(c)

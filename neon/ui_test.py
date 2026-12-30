@@ -20,17 +20,17 @@ with sync_playwright() as p:
   page.keyboard.press(k);ready()
  def js(s):return page.evaluate(s)
  checks={}
- for i in range(5):
+ for i in range(6):
   if i:page.locator('.item').nth(i).click();ready()
   text=read(11);print(i,text,flush=True)
   assert 'ERR' not in text and '!!' not in text
-  assert ['OK','-rw- go 7 1','LOADED','3:violet','Vowels: 4'][i] in text
+  assert ['OK','-rw- go 7 1','LOADED','3:violet','Vowels: 4','Vowels: 2'][i] in text
   checks[str(i)]=text
   page.click('#insert');ready()
   assert js('draft()===el("snippet").textContent')
   press(';')
   print('try',read(5),flush=True)
-  assert read(5)[1]==['NEON','north','3:one','CYAN,PINK,VIOLET','Vowels: 2'][i]
+  assert read(5)[1]==['NEON','north','3:one','CYAN,PINK,VIOLET','Vowels: 2','Vowels: 5'][i]
   checks[str(i)+' inserted']=read(5)
  page.click('#fresh');ready()
  typeit('echo ht');press('ArrowLeft');typeit('i');press('Delete');press('End');press(';');verify(['$ echo hi','hi'])

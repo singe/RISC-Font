@@ -15,7 +15,7 @@ def blocks(size):return div(size+191,192)
 def size(r):return pt(r+8)+pt(r+9).mul(256)
 def physical(b):
     return (b-1).mul(64)+14000+b.gt(192).mul(50600-26288)
-def emit(g):
+def emit(g,dirs=None,permission=None):
     w=g.ws
     def put(i,v):g.put(i,v,'SCFS')
     def legacy():
@@ -42,7 +42,10 @@ def emit(g):
             w(OFF,read(OFF)-12)
             g.call(155)
             g.cases(read(LANE),[(0,lambda:w(V,read(WORD).mod(256))),(1,lambda:w(V,read(WORD).q(256).mod(256)))],lambda:w(V,read(WORD).q(65536)))
-        g.iff(read(OFF).lt(12),lambda:w(V,pt(read(REC)+read(OFF))),data)
+        def header():
+            w(V,pt(read(REC)+read(OFF)))
+            if dirs:dirs.visible(g)
+        g.iff(read(OFF).lt(12),header,data)
     def saveword():
         def update(shift):
             scale=256**shift
@@ -97,7 +100,10 @@ def emit(g):
                 g.iff(pt(USED).lt(COUNT),lambda:g.call(156),lambda:put(OOM,1))
             g.iff(div(read(OFF),192).ge(pt(read(REC)+12)),allocate)
             g.iff(pt(OOM).eq(0),lambda:(g.call(155),g.call(161)))
-        g.iff(read(OFF).lt(12),lambda:put(read(REC)+read(OFF),read(V)),data)
+        def header():
+            if dirs:dirs.created(g,permission)
+            put(read(REC)+read(OFF),read(V))
+        g.iff(read(OFF).lt(12),header,data)
     def port(body,writing):
         # Only resident stages can bind a wide job. Evict cache tags
         # on the first byte of each private line workspace.
@@ -134,18 +140,20 @@ def emit(g):
 COMMAND,FIRST=LIMIT,LIMIT+1
 OPS='df fsck ls touch stat du mv cp cmp truncate dd append rm'.split()
 UART,INPUT,STATUS=63872,256+0x5400,256+0x2c08
-def hook(g):
+def hook(g,dirs=None):
     def put(i,v):g.put(i,v,'SCFS')
     put(COMMAND,0)
-    for i,op in enumerate(OPS,1):
-        key='ls -l' if op=='ls' else op
+    for i,op in enumerate(OPS+(dirs.OPS if dirs else []),1):
+        key='ls -l' if op=='ls' and not dirs else op
         cond=read(INPUT+len(key)).eq(0)
-        if op!='ls':cond=cond.or_(read(INPUT+len(key)).eq(32))
+        if op=='export PATH=':cond=ex(1)
+        elif op in ('echo $PATH','echo $PWD','pwd'):pass
+        elif op!='ls' or dirs:cond=cond.or_(read(INPUT+len(key)).eq(32))
         for j,c in enumerate(key):cond=cond.and_(read(INPUT+j).eq(ord(c)))
         g.iff(cond,lambda:put(COMMAND,i))
     g.iff(pt(COMMAND),lambda:(put(FIRST,read(INPUT)),g.ws(INPUT,0)))
 
-def commands(g,permission=None):
+def commands(g,permission=None,dirs=None):
     w=g.ws
     def put(i,v):g.put(i,v,'SCFS')
     out,num,started,scan,arg,empty,r1,r2,found,idx,match,length,begin,end,rc,target,source,total,offset,count,at,rem,ok,bad,check,seen,diff,limit,base,sz=range(30)
@@ -168,6 +176,7 @@ def commands(g,permission=None):
             g.iff(read(arg).lt(4),lambda:w(41+read(arg),INPUT+read(scan)+1)),w(arg,read(arg)+1)))
         w(scan,read(scan)+1)
     def lookup():
+        if dirs:g.call(210);return
         w(empty,0);w(found,0);w(idx,DIRECTORY)
         w(length,0)
         for i in range(8):
@@ -183,10 +192,13 @@ def commands(g,permission=None):
                     g.iff(read(length).gt(i),lambda:g.iff(c.ne(read(read(begin)+i)),lambda:w(match,0)),
                           lambda:g.iff(read(length).eq(i).and_(c.ne(0)),lambda:w(match,0)))
                 g.iff(read(match),lambda:w(found,read(idx)))
-            g.iff(pt(read(idx)).eq(read(read(begin))),compare)
+            hit=pt(read(idx)).eq(read(read(begin)))
+            if dirs:hit=hit.and_(dirs.parent(read(idx)).eq(read(dirs.BASE)))
+            g.iff(hit,compare)
         g.iff(pt(read(idx)),occupied,lambda:g.iff(read(empty).eq(0),lambda:w(empty,read(idx))))
         w(idx,read(idx)+WIDTH)
     def name(r):
+        if dirs:dirs.link(g,r,read(dirs.BASE))
         for i in range(8):
             g.iff(read(length).gt(i),lambda:put(r+i,read(read(begin)+i)),lambda:put(r+i,0))
     def setsize(r,n):
@@ -211,7 +223,17 @@ def commands(g,permission=None):
             if permission:
                 text('-rw');g.iff(pt(permission(read(idx))),lambda:text('x '),lambda:text('- '))
             info(read(idx));w(out,read(out)+32-(read(out)-UART).mod(32))
-        g.iff(pt(read(idx)),row)
+        if dirs:
+            def item():
+                def longrow():
+                    g.iff(dirs.isdir(read(idx)),lambda:(text('drwx '),info(read(idx)),w(out,read(out)+32-(read(out)-UART).mod(32))),row)
+                def shortrow():
+                    for i in range(7):
+                        g.iff(pt(read(idx)+i),lambda:char(pt(read(idx)+i)))
+                    w(out,read(out)+32-(read(out)-UART).mod(32))
+                g.iff(read(dirs.LONG),longrow,shortrow)
+            g.iff(pt(read(idx)).and_(dirs.parent(read(idx)).eq(read(dirs.BASE))),item)
+        else:g.iff(pt(read(idx)),row)
         w(idx,read(idx)+WIDTH)
     def stat():info(read(r1))
     def df():
@@ -248,7 +270,22 @@ def commands(g,permission=None):
         if permission:put(permission(read(r1)),0)
         put(read(r1),0);setsize(read(r1),ex(0));w(REC,read(r1));g.call(162)
     def move():
-        g.iff(read(found),lambda:error('EXISTS'),lambda:name(read(r1)))
+        def rename():
+            if dirs:
+                # Preserve the directory bit while relinking. Reject a
+                # destination beneath the directory being moved.
+                w(dirs.WORK,dirs.isdir(read(r1)))
+                def check():
+                    w(dirs.NODE,read(dirs.BASE))
+                    for _ in range(32):
+                        g.iff(read(dirs.NODE).eq(read(r1)),lambda:w(rc,1))
+                        w(dirs.NODE,dirs.parent(read(dirs.NODE)))
+                g.iff(read(dirs.WORK),check)
+                def apply():
+                    name(read(r1));put(dirs.KIND+dirs.slot(read(r1)),read(dirs.WORK))
+                g.iff(read(rc),error,apply)
+            else:name(read(r1))
+        g.iff(read(found),lambda:error('EXISTS'),rename)
     def touch():
         g.iff(read(found).eq(0),lambda:g.iff(read(empty),lambda:name(read(empty)),lambda:error('DIR FULL')))
     def mapword(r,n):
@@ -318,15 +355,24 @@ def commands(g,permission=None):
         g.iff(read(rc).eq(0),update,lambda:g.iff(read(out).eq(UART),error))
     need=32
     def handle(op):
+        if dirs and op in dirs.OPS+['ls']:dirs.handle(g,op,arg,idx,error,permission);return
         arity={'ls':1,'df':0,'fsck':0,'mv':2,'cmp':2,'cp':2,'truncate':2,'dd':4,'append':2}.get(op,1)
         def valid():
             if op=='df':df();return
             if op=='fsck':fsck();return
             if op=='ls':w(idx,DIRECTORY);g.loop(32,168);return
             w(begin,read(41));g.call(166);w(r1,read(found))
+            if dirs:
+                if op=='mv':g.iff(read(found).eq(dirs.ROOT),lambda:w(rc,1))
+                else:g.iff(read(found).and_(dirs.isdir(read(found))),lambda:w(rc,1))
             if op not in ('touch','truncate'):g.iff(read(found).eq(0),lambda:w(rc,1))
             if op in ('mv','cmp','cp','dd','append'):
-                w(begin,read(42));g.call(166);w(r2,read(found))
+                w(begin,read(42));g.call(166)
+                if dirs:
+                    if op in ('cp','mv'):
+                        g.iff(read(found).and_(dirs.isdir(read(found))).and_(read(rc).eq(0)),lambda:g.call(211))
+                    g.iff(read(found).and_(dirs.isdir(read(found))),lambda:w(rc,1))
+                w(r2,read(found))
                 if op=='cmp':g.iff(read(found).eq(0),lambda:w(rc,1))
             fn={'touch':touch,'rm':remove,'mv':move,'cmp':compare,'stat':stat,
                 'du':lambda:number(pt(read(r1)+12).mul(192))}.get(op,lambda:transfer(op))
@@ -335,7 +381,7 @@ def commands(g,permission=None):
     def execute():
         w(INPUT,pt(FIRST));w(scan,0);w(arg,0);w(rc,0);w(out,UART)
         g.loop(read(65410),165)
-        g.cases(pt(COMMAND),[(i,lambda op=op:handle(op)) for i,op in enumerate(OPS,1)],error)
+        g.cases(pt(COMMAND),[(i,lambda op=op:handle(op)) for i,op in enumerate(OPS+(dirs.OPS if dirs else []),1)],error)
         w(STATUS,read(rc))
     def finish():
         g.iff(pt(COMMAND),execute)

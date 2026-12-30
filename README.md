@@ -1,5 +1,7 @@
 # RISC Font | Editor experiments
 
+**v1.39 *Directory*** — [Directories and PATH](directory/README.md) · [RISC Font](copy/Copy139.ttf) · [saved shell](directory/evidence/qt.txt) · [Neon demo](https://singe.github.io/RISC-Font/). Try `vowels hello;` on the saved sheet.
+
 **v1.38 *a.out*** — [Run files with `./`](aout/README.md) · [RISC Font](copy/Copy138.ttf) · [paste the word counter](aout/Words.txt) · [Neon demo](https://singe.github.io/RISC-Font/).
 
 **v1.37 *Sneakernet*** — [Install a C program by pasting text](sneakernet/README.md) · [RISC Font](copy/Copy137.ttf) · [installation line](sneakernet/Paste.txt) · [Neon demo](https://singe.github.io/RISC-Font/).

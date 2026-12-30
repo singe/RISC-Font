@@ -3,8 +3,8 @@ from pathlib import Path
 import base64,hashlib,os,json,html
 from city import skyline
 os.chdir(Path(__file__).resolve().parent)
-font=Path('../copy/Copy138.ttf').read_bytes()
-assert hashlib.sha256(font).hexdigest()=='41a931b52a7a1a9aa9c6c2d5bf60ea3eb201d4438ab4aef5b3eaa5e26b3a6782'
+font=Path('../copy/Copy139.ttf').read_bytes()
+assert hashlib.sha256(font).hexdigest()=='c9a6c73e8af487a808649d85cc4a01d50285d5ffdb159d323f46ad2234488cf9'
 module=Path('../layout/layout.wasm').read_bytes()
 assert hashlib.sha256(module).hexdigest()=='2006844946dd612f8d8a58512807a52cd7d97ccfe7deaa0d0a27f6c7d3a39bc5'
 def enc(b):return base64.b64encode(b).decode()
@@ -17,6 +17,7 @@ def build(path,font,blank,example,cursor,width,px):
       ['RISC-V programs','Run code and load a program','run calc 7+3;run fib 8;load args;args neon city;','args one two three','The loaded program prints the length of each argument.'],
       ['Text pipelines','Select fields and change case','echo 1:CYAN > rgb;echo 2:PINK >> rgb;echo 3:VIOLET >> rgb;cat rgb;table -n -l 2 rgb;','cut -d: -f2 rgb | paste -sd,','Join the second column with commas. Use cat rgb to inspect the original.'],
       ['Executable files','Decode, chmod and run',Path('../aout/Paste.txt').read_text()+'rm pkg.b64;ls -l;./vowels Johannesburg;','./vowels RISC Font','This C program lives on disk. Try chmod -x vowels and run it again. Restore the bit with chmod +x vowels.'],
+      ['Directories & PATH','Find an executable by name',Path('../aout/Paste.txt').read_text()+'rm pkg.b64;mkdir bin;mv vowels bin;export PATH=/bin;vowels hello;','vowels AEIOU','The shell searches /bin. Try ls -l /bin or echo $PATH. Save and reopen this sheet to run vowels again.'],
       ['8 KiB pipeline','Stream, filter and redirect',None,'stat result','The pipeline filtered 8,192 bytes into 3,584. Run fsck next. Replaying the full sheet can take 25 seconds or more.']
     ]
     demos=[dict(name=n,desc=d,text=sheet(s) if s else example,tryit=t,tip=h) for n,d,s,t,h in records] if demo else []

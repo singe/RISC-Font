@@ -4,13 +4,13 @@
     "End with ;   Try grep -h;",
     "[Shell]",
     "abort batch cancel commands",
-    "commit data echo exec false get",
-    "help install load programs"
+    "commit data echo exec export",
+    "false get help install load"
   ],
   "uname -a": [
     "$ uname -a",
-    "RISC Font 1.38 rv32i",
-    "a.out",
+    "RISC Font 1.39 rv32i",
+    "Directory",
     "$ commands",
     "End with ;   Try grep -h;",
     "[Shell]"
@@ -19,8 +19,8 @@
     "$ grep -h",
     "Usage: grep [-ivcno] TEXT [FILE]",
     "$ uname -a",
-    "RISC Font 1.38 rv32i",
-    "a.out",
+    "RISC Font 1.39 rv32i",
+    "Directory",
     "$ commands"
   ],
   "fsck": [
@@ -29,7 +29,7 @@
     "$ grep -h",
     "Usage: grep [-ivcno] TEXT [FILE]",
     "$ uname -a",
-    "RISC Font 1.38 rv32i"
+    "RISC Font 1.39 rv32i"
   ],
   "ls -l": [
     "$ ls -l",
@@ -78,6 +78,70 @@
     "10",
     "$ run fib 8",
     "0 1 1 2 3 5 8 13"
+  ],
+  "mkdir bin": [
+    "$ mkdir bin",
+    "",
+    "",
+    "",
+    "",
+    ""
+  ],
+  "cd bin": [
+    "$ cd bin",
+    "$ mkdir bin",
+    "",
+    "",
+    "",
+    ""
+  ],
+  "pwd": [
+    "$ pwd",
+    "/bin",
+    "$ cd bin",
+    "$ mkdir bin",
+    "",
+    ""
+  ],
+  "cd ..": [
+    "$ cd ..",
+    "$ pwd",
+    "/bin",
+    "$ cd bin",
+    "$ mkdir bin",
+    ""
+  ],
+  "export PATH=/bin": [
+    "$ export PATH=/bin",
+    "$ cd ..",
+    "$ pwd",
+    "/bin",
+    "$ cd bin",
+    "$ mkdir bin"
+  ],
+  "echo $PATH": [
+    "$ echo $PATH",
+    "/bin",
+    "$ export PATH=/bin",
+    "$ cd ..",
+    "$ pwd",
+    "/bin"
+  ],
+  "ls -l /bin": [
+    "$ ls -l /bin",
+    "$ echo $PATH",
+    "/bin",
+    "$ export PATH=/bin",
+    "$ cd ..",
+    "$ pwd"
+  ],
+  "rmdir bin": [
+    "$ rmdir bin",
+    "$ ls -l /bin",
+    "$ echo $PATH",
+    "/bin",
+    "$ export PATH=/bin",
+    "$ cd .."
   ],
   "echo #!/bin/sh > say": [
     "$ echo #!/bin/sh > say",

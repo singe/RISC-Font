@@ -88,9 +88,9 @@ function next(){
   if(m.error)return fail(m.error);
   clearTimeout(timer);
   paint(m,reset);
-  // On document open include the first paint in startup, before signalling
+  // Include full-page repaints after opening or pasting before signalling
   // readiness. A background tab may have its animation frames suspended.
-  if(reset&&!document.hidden){
+  if((reset||m.rows>m.lh*8)&&!document.hidden){
    await new Promise(resolve=>{
     const fallback=setTimeout(resolve,150);
     requestAnimationFrame(()=>requestAnimationFrame(()=>{clearTimeout(fallback);resolve()}))
@@ -192,7 +192,7 @@ el('save').onclick=()=>{
  download(fileName==='Prompts.txt'?'Document.txt':fileName,edit.value);
  dirty=false;el('dot').hidden=true;if(el('source').hidden)focus()
 };
-el('getfont').onclick=()=>download('Copy138.ttf',font,'font/ttf');
+el('getfont').onclick=()=>download('Copy139.ttf',font,'font/ttf');
 el('blank').onclick=()=>download('Prompts.txt',config.blank);
 function toggleSource(){
  const show=el('source').hidden;
@@ -229,7 +229,7 @@ document.addEventListener('keydown',e=>{
  }
 });
 window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=true}});
-const icons=['term','folder','chip','pipe','term','disk'],tones=['#5efada','#ff7cc9','#afa1ff','#66c8ff','#5efada','#ffb478'];
+const icons=['term','folder','chip','pipe','term','folder','disk'],tones=['#5efada','#ff7cc9','#afa1ff','#66c8ff','#5efada','#ff7cc9','#ffb478'];
 function openDemo(i){const d=config.demos[i];openText(d.text,d.name.replaceAll(' ','-')+'.txt',i)}
 config.demos.forEach((d,i)=>{
  const b=document.createElement('button');b.className='item';b.style.setProperty('--tone',tones[i]);

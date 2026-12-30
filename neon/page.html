@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; worker-src blob:; style-src 'unsafe-inline'">
-<title>RISC Font · v1.38 a.out</title><style>@@CSS@@</style></head>
+<title>RISC Font · v1.39 Directory</title><style>@@CSS@@</style></head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
 <symbol id="new" viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H5V3zm8 0v6h5M9 14h6m-3-3v6"/></symbol>
@@ -20,7 +20,7 @@
 <header><div class="wrap flex"><div class="brand"><svg width="38" height="34" viewBox="0 0 38 34" aria-hidden="true"><path fill="#30fcdc" d="M0 5h7v4h4v4h4v8h-4v4H7v4H0v-5h4v-4h4v-6H4v-4H0Z"/><path d="M15 24h21v5H15Z" fill="#ff56c9"/></svg>RISC<span>FONT</span></div>
 <nav><a href="https://singe.github.io/RISC-Font/blog/" target="_blank" rel="noopener">Blog ↗</a><button id="about"><svg><use href="#chip"/></svg>How it works</button><button id="help"><svg><use href="#helpicon"/></svg>Help</button></nav></div></header>
 <main class="wrap">
-<section id="hero">@@CITY@@<div><div class="kicker">VERSION 1.38 <b>//</b> <i>a.out</i></div><h1>RISC <em>Font</em></h1><p>End each command with <kbd>;</kbd> to run it. <span id="enterHint">Enter is off.</span></p></div></section>
+<section id="hero">@@CITY@@<div><div class="kicker">VERSION 1.39 <b>//</b> <i>Directory</i></div><h1>RISC <em>Font</em></h1><p>End each command with <kbd>;</kbd> to run it. <span id="enterHint">Enter is off.</span></p></div></section>
 <div id="workspace">
 <section id="studio" class="panel">
 <div class="toolbar flex"><div class="filename"><svg><use href="#term"/></svg><span id="name">Welcome.txt</span><i id="dot" hidden title="Unsaved changes"></i></div>
@@ -45,6 +45,9 @@
 <h3>Writing a command</h3>
 <p>A literal <kbd>;</kbd> runs the line. Tap the semicolon under the terminal on mobile. Enable <b>Use Enter for ;</b> if you want Return to type that character for you. Use ← →, Home, End, Backspace and Delete in the current draft. ↑ and ↓ recall earlier commands. Paste a single line, including multiple commands separated by semicolons.</p>
 <p>Type <code>commands;</code> for the full list, <code>uname -a;</code> for the version and <code>grep -h;</code> for usage. The <b>Commands</b> tab inserts editable examples. It never submits for you. Each demo opens a separate text document. Use <b>New</b> for an empty disk.</p>
+<h3>Run a program by name</h3>
+<p>Choose <b>Executable files</b> to start with the compiled vowel counter in the root directory. Paste <code>mkdir bin;mv vowels bin;export PATH=/bin;vowels hello;</code> to move it and run it. Expect <b>Vowels: 2</b>. The <b>Directories &amp; PATH</b> sheet shows the completed example.</p>
+<p>Inspect <code>ls -l /bin;</code> or <code>echo $PATH;</code>. Use <code>cd bin;pwd;cd ..;</code> to explore. Save and reopen the text, then try <code>vowels AEIOU;</code>. PATH searches directories from left to right, as in <code>export PATH=/bin:/tools;</code>.</p>
 <h3>Paste a compiled C program</h3>
 <p>Choose <b>Executable files</b> to try a ready-made example, or start at an empty prompt with 16 free slots. Copy the entire line below, close Help and paste once. It writes Base64 text, decodes a binary on disk and sets its execute bit. Wait for Ready, then try <code>ls -l;</code> and <code>./vowels Johannesburg;</code>. Expect four vowels.</p>
 <textarea readonly aria-label="Vowel counter installation line" rows="3" spellcheck="false" style="display:block;width:100%;background:#080e1c;color:#70ffda;border:1px solid #315064;padding:10px;font:13px/1.5 monospace;user-select:all">@@PASTE@@</textarea>

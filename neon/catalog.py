@@ -10,6 +10,15 @@ catalog={
 ('run fib 8','Compute eight Fibonacci numbers.'),
 ('run calc 7+3','Evaluate a simple expression.'),
 ('status','Read the last exit code. Zero means success.')],
+'DIRECTORIES & PATH':[
+('mkdir bin','Create a directory on a fresh sheet.'),
+('cd bin','Enter the directory.'),
+('pwd','Print your working directory.'),
+('cd ..','Return to the parent directory.'),
+('export PATH=/bin','Search /bin for programs.'),
+('echo $PATH','Show the current search path.'),
+('ls -l /bin','Inspect the contents of /bin.'),
+('rmdir bin','Remove an empty directory.')],
 'EXECUTABLE FILES':[
 ('echo #!/bin/sh > say','Start a shell script.'),
 ('echo echo hello >> say','Append a command.'),

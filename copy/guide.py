@@ -3,12 +3,13 @@ from textwrap import wrap
 from ttasm import read, ex
 import disk
 
-VERSION = '1.38'
+VERSION = '1.39'
 SYSTEM = 'RISC Font'
-RELEASE = 'a.out'
+RELEASE = 'Directory'
 # Each synopsis must fit the 32-column guest display after wrapping.
 GROUPS = {
 'Shell': {
+ 'export':'export PATH=/bin:/tools',
  'install':'install NAME','data':'data HEX','commit':'commit CHECK','abort':'abort',
  'commands':'commands', 'help':'help [NAME]', 'programs':'programs',
  'uname':'uname [-a|-s|-r|-m]', 'echo':'echo [TEXT]', 'sum':'sum DIGIT',
@@ -16,8 +17,9 @@ GROUPS = {
  'source':'source FILE','batch':'batch FILE | batch -','resume':'resume','cancel':'cancel',
  'run':'run NAME [ARGS]','load':'load NAME','unload':'unload NAME','exec':'exec [ARGS] (unnamed image only)'},
 'Files': {
+ 'mkdir':'mkdir DIR','rmdir':'rmdir DIR','pwd':'pwd','cd':'cd [DIR]',
  'chmod':'chmod +x|-x FILE','./':'./FILE [ARGS]',
- 'ls':'ls [-l]','df':'df','fsck':'fsck','stat':'stat FILE','du':'du FILE',
+ 'ls':'ls [-l] [DIR]','df':'df','fsck':'fsck','stat':'stat FILE','du':'du FILE',
  'touch':'touch FILE','rm':'rm FILE','mv':'mv FROM TO','cp':'cp FROM TO','cmp':'cmp A B',
  'write':'write FILE TEXT','writeln':'writeln FILE TEXT','append':'append FROM TO',
  'dd':'dd FROM TO OFFSET COUNT','truncate':'truncate FILE SIZE'},
