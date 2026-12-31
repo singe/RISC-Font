@@ -30,7 +30,7 @@ There is no preprocessor, general function call, array, pointer, else, multiplic
 
 ## From source bytes to guest code
 
-[copy/aout.py](../copy/aout.py) parses the command and reads the source from the guest disk. [tinycc.py](../copy/tinycc.py) generates TrueType functions at font build time. At runtime function 240 resets the symbol table, checks the entry spelling and starts output after the 16-byte header. Input starts at storage 23400, symbols at 23700 and block records at 23732.
+[copy/aout.py](../copy/aout.py) parses the command and reads the source from the guest disk. [tinycc.py](../compiler/tinycc.py) generates TrueType functions at font build time. At runtime function 240 resets the symbol table, checks the entry spelling and starts output after the 16-byte header. Input starts at storage 23400, symbols at 23700 and block records at 23732.
 
 1. The prologue reserves 128 bytes, saves ra at sp + 108 and s0 at sp + 104 and keeps the API pointer in s0. Each letter maps directly to a four-byte stack slot. The expression accumulator is a0 and each new operand uses t1.
 2. For `while(x-70)`, the compiler remembers the test PC, emits the subtraction and reserves one instruction for a conditional branch. At the closing brace it emits a backward branch to the test and patches the reserved branch to skip the body on zero. An if only needs the forward fixup.

@@ -39,7 +39,7 @@ For text filters, a final file generally supplies the first stage. Later stages 
 
 | Name | Usage | Behaviour | Source |
 |---|---|---|---|
-| `cc` | `cc FILE.c [-o OUT]` | Compile a C subset into an executable file. Default output is a.out. Preview only. | [tinycc.py](../copy/tinycc.py) |
+| `cc` | `cc FILE.c [-o OUT]` | Compile a C subset into an executable file. Default output is a.out. Preview only. | [tinycc.py](../compiler/tinycc.py) |
 | `csrc` | `csrc FILE C-TEXT (@ means ;)` | Write one source fragment with @ standing for semicolon. Preview only. | [aout.py](../copy/aout.py) |
 | `mkdir` | `mkdir DIR` | Create a directory entry. | [dirs.py](../copy/dirs.py) |
 | `rmdir` | `rmdir DIR` | Remove an eligible empty directory. | [dirs.py](../copy/dirs.py) |

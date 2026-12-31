@@ -42,7 +42,7 @@ fsck;
 
 ## How the compiler works
 
-[The compiler generator](../../copy/tinycc.py) emits TrueType functions when building the font. At runtime the hint interpreter reads source bytes, tracks declarations, emits RV32I words and patches relative branches. The existing [file loader](../../copy/aout.py) writes a checked RFX4 image and sets its execute bit. The same CPU and scheduler used by v1.44 execute it. No external toolchain, browser compiler or editor callback is needed at the prompt.
+[The compiler generator](../../compiler/tinycc.py) emits TrueType functions when building the font. At runtime the hint interpreter reads source bytes, tracks declarations, emits RV32I words and patches relative branches. The existing [file loader](../../copy/aout.py) writes a checked RFX4 image and sets its execute bit. The same CPU and scheduler used by v1.44 execute it. No external toolchain, browser compiler or editor callback is needed at the prompt.
 
 The single-pass frontend uses a 26-entry symbol table. Locals have stack slots, the accumulator is a0 and t1 holds each operand. Conditional blocks reserve a forward branch and fill the displacement at the closing brace. A while block also branches back to recompute the condition. Calls go through the guest API. This is a compiler written in TrueType instructions, built using Python. It cannot compile itself.
 

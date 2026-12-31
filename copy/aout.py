@@ -1,7 +1,8 @@
 """Font-resident file decoders, execute bits and the transient ./ loader."""
 from ttasm import read,ex
 from disk import pt,div,physical,blocks,size,INPUT,UART,STATUS,DIRECTORY,WIDTH,REC,COUNT,USED
-import upload,dirs,tinycc
+import upload,dirs
+from compiler import tinycc
 
 # Gap between the first 192 disk blocks and the saved CPU frame.
 # One execute bit per directory entry survives rename and document replay.
