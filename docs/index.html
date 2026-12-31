@@ -83,13 +83,13 @@ th{background:var(--soft)}td:first-child{font-weight:550}td code{font-size:.94em
 </ol>
 <h2 id="README-release-material">Release material</h2>
 <p>The manual describes the working tree. The <a href="#file0" title="docs/ROADMAP-v2.md">v2 roadmap</a> describes plans. <a href="#file1" title="docs/HISTORY.md">Original history</a>, <a href="#file2" title="docs/EDITOR-HISTORY.md">editor history</a>, <a href="#file3" title="docs/REPOSITORY.md">v1.0 repository guide</a>, <a href="#file4" title="docs/THIRD_PARTY.md">third-party notices</a> and the <a href="../blog/" title="blog">research articles</a> provide background. The <a href="https://github.com/singe/RISC-Font">project repository</a> is the upstream home. Local branches and published Pages can differ.</p>
-<p>Built from <a href="https://github.com/singe/RISC-Font/tree/fb564113ffc28d84eec0d1821710efd5650b4459/docs">Git revision fb564113</a>. Use Find to search the manual. Code links open the source appendix. Use Back to return.</p><footer><a href="#contents">CONTENTS ↑</a></footer></section><section id="getting-started"><header>RISC FONT &nbsp; / &nbsp; 01</header><h1 id="getting-started-first-session">First session</h1>
+<p>Built from <a href="https://github.com/singe/RISC-Font/tree/0beabbaeb6e200ad38af53bca710a937b338e961/docs">Git revision 0beabbae</a>. Use Find to search the manual. Code links open the source appendix. Use Back to return.</p><footer><a href="#contents">CONTENTS ↑</a></footer></section><section id="getting-started"><header>RISC FONT &nbsp; / &nbsp; 01</header><h1 id="getting-started-first-session">First session</h1>
 <p><a href="#README">Manual</a> · <a href="#shell">Shell</a> · <a href="#limits">Troubleshooting</a></p>
 <h2 id="getting-started-open-a-terminal">Open a terminal</h2>
 <p><strong>Neon.</strong> Download <a href="../" title="neon/Carbon-Copy-Neon.html">the self-contained page</a> and open it locally with JavaScript and WebAssembly enabled. Select a fresh sheet for the exercises below. The page embeds the matching font and renderer. The <a href="https://singe.github.io/RISC-Font/">public demo</a> follows deployments from main, so check <code>uname -a;</code> before using preview features.</p>
 <p><strong>Linux Qt.</strong> From the repository root, with PyQt5 available to your Python interpreter, run</p>
 <pre class="sh"><code>./copy/with-font /usr/bin/python3 copy/editor.py copy/Prompts.txt</code></pre>
-<p>The launcher supplies a temporary Fontconfig setup. The viewer loads the font into a plain text widget and offers Save As with Ctrl+S. For an independent editor, use <a href="https://raw.githubusercontent.com/singe/RISC-Font/fb564113ffc28d84eec0d1821710efd5650b4459/copy/Copy145.ttf" title="copy/Copy145.ttf">Copy145.ttf</a>. Use only one version of the family <strong>RISC Font</strong> at a time. Select 40 <strong>pixels</strong>, full native hinting, wrap anywhere and 1× scale. The reference widget is 884 pixels wide. Native support depends on glyph ordering, caching, shaping and hinting. A font picker alone cannot guarantee compatibility.</p>
+<p>The launcher supplies a temporary Fontconfig setup. The viewer loads the font into a plain text widget and offers Save As with Ctrl+S. For an independent editor, use <a href="https://raw.githubusercontent.com/singe/RISC-Font/0beabbaeb6e200ad38af53bca710a937b338e961/copy/Copy145.ttf" title="copy/Copy145.ttf">Copy145.ttf</a>. Use only one version of the family <strong>RISC Font</strong> at a time. Select 40 <strong>pixels</strong>, full native hinting, wrap anywhere and 1× scale. The reference widget is 884 pixels wide. Native support depends on glyph ordering, caching, shaping and hinting. A font picker alone cannot guarantee compatibility.</p>
 <p>Open <a download="Prompts.txt" href="data:text/plain;base64,7oCA7oCB7oCC7oCD7oCE7oCF7oCG7oCH7oCI7oCJ7oCK7oCL7oCM7oCN7oCO7oCP7oCQ7oCR7oCS7oCT7oCU7oCV7oCW7oCX7oCY7oCZ7oCa7oCb7oCc7oCd7oCe7oCf7oCg7oCh7oCi7oCj7oCk7oCl7oCm7oCn7oCo7oCp7oCq7oCr7oCs7oCt7oCu7oCv7oCw7oCx7oCy7oCz7oC07oC17oC27oC37oC47oC57oC67oC77oC87oC97oC+7oC/7oGA7oGB7oGC7oGD7oGE7oGF7oGG7oGH7oGI7oGJ7oGK7oGL7oGM7oGN7oGO7oGP7oGQ7oGR7oGS7oGT7oGU7oGV7oGW7oGX7oGY7oGZ7oGa7oGb7oGc7oGd7oGe7oGf7oGg7oGh7oGi7oGj7oGk7oGl7oGm7oGn7oGo7oGp7oGq7oGr7oGs7oGt7oGu7oGv7oGw7oGx7oGy7oGz7oG07oG17oG27oG37oG47oG57oG67oG77oG87oG97oG+7oG/7oKA7oKB7oKC7oKD7oKE7oKF7oKG7oKH7oKI7oKJ7oKK7oKL7oKM7oKN7oKO7oKP7oKQ7oKR7oKS7oKT7oKU7oKV7oKW7oKX7oKY7oKZ7oKa7oKb7oKc7oKd7oKe7oKf7oKg7oKh7oKi7oKj7oKk7oKl7oKm7oKn7oKo7oKp7oKq7oKr7oKs7oKt7oKu7oKv7oKw7oKx">Prompts.txt</a> as plain UTF-8. Move to the start with Ctrl+Home, then press End and Left once in the tested Qt widget. You should be beside the top prompt. The paragraph contains invisible characters. Clicking on the visible prompt can land before your history.</p>
 <h2 id="getting-started-type-your-first-commands">Type your first commands</h2>
 <p><strong>Type the final semicolon.</strong> Do not type a leading dollar sign. In Qt, Enter splits the paragraph. Neon can translate Enter to a semicolon. The examples below show separate commands for readability. In Qt, type them consecutively on one line.</p>
@@ -1009,7 +1009,7 @@ rwc n;</code></pre>
 <tr>
 <td>Applications</td>
 <td>Consume arguments, bytes and guest services</td>
-<td><a href="https://github.com/singe/RISC-Font/tree/fb564113ffc28d84eec0d1821710efd5650b4459/apps" title="apps">ROM programs</a>, <a href="https://github.com/singe/RISC-Font/tree/fb564113ffc28d84eec0d1821710efd5650b4459/carbon/tasks" title="carbon/tasks">resident tasks</a>, <a href="https://github.com/singe/RISC-Font/tree/fb564113ffc28d84eec0d1821710efd5650b4459/examples/multi-stage" title="examples/multi-stage">disk stages</a></td>
+<td><a href="https://github.com/singe/RISC-Font/tree/0beabbaeb6e200ad38af53bca710a937b338e961/apps" title="apps">ROM programs</a>, <a href="https://github.com/singe/RISC-Font/tree/0beabbaeb6e200ad38af53bca710a937b338e961/carbon/tasks" title="carbon/tasks">resident tasks</a>, <a href="https://github.com/singe/RISC-Font/tree/0beabbaeb6e200ad38af53bca710a937b338e961/examples/multi-stage" title="examples/multi-stage">disk stages</a></td>
 </tr>
 </tbody>
 </table></div>
@@ -1896,7 +1896,7 @@ status;
 python3 neon/build.py
 python3 neon/verify.py
 git status --short</code></pre>
-<p><a href="#file46" title="copy/build.py">copy/build.py</a> asks <a href="#file66" title="carbon/firmware.py">firmware.py</a> to extend rom.bin, runs <a href="#file72" title="build_font.py">build_font.py</a> with the editor feature flags, then assembles document handling, device functions, glyphs and layout tables. Inspect <a href="#file83" title="copy/pool.json">pool.json</a> and <a href="#file87" title="copy/banks.json">banks.json</a> alongside the font. <a href="#file99" title="neon/build.py">Neon</a> embeds the approved font, <a href="https://raw.githubusercontent.com/singe/RISC-Font/fb564113ffc28d84eec0d1821710efd5650b4459/layout/layout.wasm" title="layout/layout.wasm">layout.wasm</a>, example documents and UI. A changed font triggers a hash assertion. Verify the change before updating the pins in the builder, <a href="#file100" title="neon/verify.py">verifier</a> and <a href="#file101" title="copy/SHA256SUMS">checksum list</a>.</p>
+<p><a href="#file46" title="copy/build.py">copy/build.py</a> asks <a href="#file66" title="carbon/firmware.py">firmware.py</a> to extend rom.bin, runs <a href="#file72" title="build_font.py">build_font.py</a> with the editor feature flags, then assembles document handling, device functions, glyphs and layout tables. Inspect <a href="#file83" title="copy/pool.json">pool.json</a> and <a href="#file87" title="copy/banks.json">banks.json</a> alongside the font. <a href="#file99" title="neon/build.py">Neon</a> embeds the approved font, <a href="https://raw.githubusercontent.com/singe/RISC-Font/0beabbaeb6e200ad38af53bca710a937b338e961/layout/layout.wasm" title="layout/layout.wasm">layout.wasm</a>, example documents and UI. A changed font triggers a hash assertion. Verify the change before updating the pins in the builder, <a href="#file100" title="neon/verify.py">verifier</a> and <a href="#file101" title="copy/SHA256SUMS">checksum list</a>.</p>
 <h2 id="maintenance-change-the-right-layer">Change the right layer</h2>
 <div class="scroll"><table>
 <thead>
@@ -1988,7 +1988,7 @@ python3 scripts/check_pages.py /tmp/manual.html</code></pre>
 </tr>
 <tr>
 <td>Where did an older regression originate?</td>
-<td><a href="https://github.com/singe/RISC-Font/tree/fb564113ffc28d84eec0d1821710efd5650b4459/carbon" title="carbon">Carbon tests</a>, <a href="#file114" title="scripts/verify_history.py">history verifier</a></td>
+<td><a href="https://github.com/singe/RISC-Font/tree/0beabbaeb6e200ad38af53bca710a937b338e961/carbon" title="carbon">Carbon tests</a>, <a href="#file114" title="scripts/verify_history.py">history verifier</a></td>
 <td>Earlier component contracts and release fixtures. Check which font each harness selects</td>
 </tr>
 </tbody>
@@ -2065,7 +2065,7 @@ fsck;</code></pre>
 </tr>
 </tbody>
 </table></div>
-<p>These are <a href="https://github.com/singe/RISC-Font/tree/fb564113ffc28d84eec0d1821710efd5650b4459/examples/multi-stage/evidence" title="examples/multi-stage/evidence">release measurements</a> for one workload. The broader results rule out a hard 20 ms guarantee. Do not transfer a browser result to another renderer or another font version.</p>
+<p>These are <a href="https://github.com/singe/RISC-Font/tree/0beabbaeb6e200ad38af53bca710a937b338e961/examples/multi-stage/evidence" title="examples/multi-stage/evidence">release measurements</a> for one workload. The broader results rule out a hard 20 ms guarantee. Do not transfer a browser result to another renderer or another font version.</p>
 <h2 id="testing-continuous-integration">Continuous integration</h2>
 <p><a href="#file118" title=".github/workflows/checks.yml">Repository checks</a> runs on pull requests and pushes to main with read access. Each matrix job gets a separate checkout with full history. The build job regenerates the font and the offline page before comparing tracked outputs. The compiler and multi-stage jobs run fresh Qt and Chromium processes on every pull request. Sunday and manual runs also cover all other examples, the Carbon suite, the RV32I toolchain and three Neon browser engines. Only the separate Pages workflow publishes.</p>
 <p>Run a single job from a disposable checkout with <code>bash scripts/ci.sh build</code>, substituting <code>legacy</code>, <code>qt</code>, <code>baseline</code>, an example directory name, <code>carbon</code>, <code>full</code> or <code>neon</code>. Use the workflow's Linux packages and a Python virtual environment with system site packages. The Qt launchers that use /usr/bin/python3 need access to the same fontTools and Pillow packages. For the original terminal, use FreeType 2.13.3 if the system renderer returns 0x62. Set FT_LIBRARY to the library path for render.py.</p>
@@ -2116,6 +2116,20 @@ jobs:
             build|legacy|qt|baseline|carbon|full) ;;
             *) python3 -m playwright install --with-deps chromium ;;
           esac
+      - name: Build the reference FreeType for native and Qt checks
+        if: matrix.suite != &#x27;build&#x27; &amp;&amp; matrix.suite != &#x27;neon&#x27;
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl -fsSL --retry 3 https://deb.debian.org/debian/pool/main/f/freetype/freetype_2.13.3+dfsg.orig.tar.xz -o ft.tar.xz
+          echo &#x27;686ec73cbf6783b245dd068a09ce807b729ac0f8a46dd70f7867923c32fdf4de  ft.tar.xz&#x27; | sha256sum -c -
+          tar -xf ft.tar.xz
+          cd freetype-2.13.3
+          ./configure --prefix=&quot;$PWD/installed&quot; --disable-static --without-bzip2 --without-png --without-harfbuzz --without-brotli --without-zlib
+          make -j2
+          make install
+          # render.py opens an explicit path. Qt resolves the shared library by name.
+          echo &quot;FT_LIBRARY=$PWD/installed/lib/libfreetype.so.6&quot; &gt;&gt; &quot;$GITHUB_ENV&quot;
+          echo &quot;LD_LIBRARY_PATH=$PWD/installed/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}&quot; &gt;&gt; &quot;$GITHUB_ENV&quot;
       - name: Run isolated suite
         shell: bash
         run: |
