@@ -2,7 +2,7 @@
 from pathlib import Path
 import sys
 here=Path(__file__).resolve().parent
-sys.path.insert(0,str(here.parents[1]/'copy'))
+sys.path.insert(0,str(here.parents[1]/'tests/journal'))
 import test_restart as q
 q.load(q.here/'Prompts.txt')
 q.app.clipboard().setText((here/'edges.txt').read_text())

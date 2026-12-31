@@ -4,6 +4,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      standard:
+        description: Run only the six standard suites
+        type: boolean
+        default: false
   schedule:
     - cron: "17 3 * * 0"
 
@@ -17,7 +22,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        suite: ${{ fromJSON((github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && '["build","legacy","qt","baseline","compiler","multi-stage","directory-pipeline","executables","file-api","paths","pipeline-stage","stream-copy","upload","carbon","full","neon"]' || '["build","legacy","qt","baseline","compiler","multi-stage"]') }}
+        suite: ${{ fromJSON((github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.standard)) && '["build","legacy","qt","baseline","compiler","multi-stage","directory-pipeline","executables","file-api","paths","pipeline-stage","stream-copy","upload","carbon","full","neon"]' || '["build","legacy","qt","baseline","compiler","multi-stage"]') }}
     steps:
       - uses: actions/checkout@v4
         with:

@@ -5,7 +5,7 @@ from playwright.sync_api import sync_playwright
 sys.path[:0]=['../carbon','..']
 from checks import read,ready
 from catalog import catalog
-from fixture import fixture
+from tests.carbon.fixture import fixture
 from run_results import output_dir
 out=output_dir('neon','chromium')
 with sync_playwright() as p:

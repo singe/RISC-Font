@@ -18,16 +18,16 @@ help:
 	  '  make rebuild        Recompile firmware/ROM and regenerate font and web page' \
 	  '  make wasm           Rebuild FreeType WASM (requires documented WASI setup)'
 
-reference: reference.c mini-rv32ima.h
-	$(HOST_CC) $(HOST_CFLAGS) reference.c -o $@
+reference: tests/terminal/reference.c tests/terminal/mini-rv32ima.h
+	$(HOST_CC) $(HOST_CFLAGS) tests/terminal/reference.c -o $@
 
 reference-build: reference
 
 verify: reference
-	$(PYTHON) verify.py --existing-font
+	$(PYTHON) tests/terminal/verify.py --existing-font
 
 continuation: reference
-	$(PYTHON) continuation_tests.py
+	$(PYTHON) tests/terminal/continuation_tests.py
 
 wasm-compare:
 	$(NODE) web/test_wasm.cjs > wasm-results.json
@@ -38,15 +38,15 @@ smoke: continuation wasm-compare
 
 # Remaining suites create new RV32I binaries and repack ROMs.
 test-full: verify smoke
-	$(PYTHON) isa_tests.py
-	$(PYTHON) runtime_tests.py
-	$(PYTHON) repack_test.py
-	$(PYTHON) fs_tests.py
-	$(PYTHON) session_tests.py
-	$(PYTHON) pipe_tests.py
-	$(PYTHON) catalogue_tests.py
-	$(PYTHON) script_tests.py
-	$(PYTHON) bench.py
+	$(PYTHON) tests/terminal/isa_tests.py
+	$(PYTHON) tests/terminal/runtime_tests.py
+	$(PYTHON) tests/terminal/repack_test.py
+	$(PYTHON) tests/terminal/fs_tests.py
+	$(PYTHON) tests/terminal/session_tests.py
+	$(PYTHON) tests/terminal/pipe_tests.py
+	$(PYTHON) tests/terminal/catalogue_tests.py
+	$(PYTHON) tests/terminal/script_tests.py
+	$(PYTHON) tests/terminal/bench.py
 
 history:
 	$(PYTHON) scripts/verify_history.py

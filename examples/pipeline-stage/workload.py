@@ -3,8 +3,8 @@ import sys,os
 from pathlib import Path
 root=Path(__file__).resolve().parents[2]
 sys.path[:0]=[str(root/'carbon'),str(root)]
-from crossroads_fixture import fixture
-from capacity import wrap
+from tests.carbon.crossroads_fixture import fixture
+from tests.carbon.capacity import wrap
 suite=os.environ.get('SPLICE_SUITE','evidence')
 assert suite in ('evidence','crossroads')
 if suite=='crossroads':

@@ -78,7 +78,7 @@ def build():
         page=page.replace('@@'+key+'@@',base64.b64encode(data).decode())
     page=page.replace('@@RULES@@',json.dumps(rules(path),separators=(',',':'))).replace('@@ABC@@',json.dumps({','.join(map(str,rows(c))):chr(c) for c in range(126,31,-1)}))
     for key in ('draft','ready','cut'):
-        page=page.replace('@@'+key.upper()+'@@',base64.b64encode((here/'fixtures'/(key+'.png')).read_bytes()).decode())
+        page=page.replace('@@'+key.upper()+'@@',base64.b64encode((here.parent/'tests/carbon/fixtures'/(key+'.png')).read_bytes()).decode())
     sheet=(here/'Prompts.txt').read_text(encoding='utf-8')
     page=page.replace('@@PROMPTS@@',json.dumps(sheet))
     from layout import WINDOW,BULK,EXTRA,POINTS,BLOCKS,BAND,CELLS
@@ -88,12 +88,12 @@ def build():
     page=page.replace('@@PREVIEW@@',json.dumps({chr(c):rows(c) for c in range(32,127)}))
     page=page.replace('@@UNIX@@',(report_dir/'unix.json').read_text())
     page=page.replace('@@TESTS@@',(report_dir/'cases.json').read_text())
-    probe=json.loads((here/'fixtures/robin.json').read_text())
-    from capacity import common_file,cut_file,cabinet
+    probe=json.loads((here.parent/'tests/carbon/fixtures/robin.json').read_text())
+    from tests.carbon.capacity import common_file,cut_file,cabinet
     page=page.replace('@@SIZE@@',f'{path.stat().st_size:,}')
     page=page.replace('@@LONGTIMES@@',(report_dir/'long-times.json').read_text())
     page=page.replace('@@DISKJOBS@@',json.dumps(''.join(cmd+';' for cmd,_ in cabinet()[0][:44])+'fsck;df;'))
-    from fixture import fixture,pipeline
+    from tests.carbon.fixture import fixture,pipeline
     jobs=fixture()[0]+['stat big',pipeline,'status','stat result','fsck']
     page=page.replace('@@LONGJOBS@@',json.dumps(';'.join(jobs)+';')).replace('@@LONGCMD@@',json.dumps(pipeline))
     from html import escape

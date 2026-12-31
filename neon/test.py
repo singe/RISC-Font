@@ -4,8 +4,8 @@ import os,json,sys,hashlib,subprocess,statistics,math,time
 
 os.chdir(Path(__file__).resolve().parent)
 sys.path[:0]=['../carbon','..']
-from fixture import fixture,pipeline
-from capacity import wrap
+from tests.carbon.fixture import fixture,pipeline
+from tests.carbon.capacity import wrap
 from run_results import output_dir
 engine=os.environ['ENGINE'];out=output_dir('neon',engine)/engine;out.mkdir(parents=True,exist_ok=True)
 sha=lambda x:hashlib.sha256(x).hexdigest()

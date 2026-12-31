@@ -55,7 +55,7 @@ def verify(wanted):
     got=read_rows(len(wanted))
     assert got==wanted,(got,wanted)
 if engine=='qt':
-    sys.path.insert(0,str(root/'copy'))
+    sys.path.insert(0,str(root/'tests/journal'))
     import test_restart as q
     report['version']=q.QT_VERSION_STR
     report['open_seconds']=q.load(q.here/'Prompts.txt' if stage=='write' else doc)

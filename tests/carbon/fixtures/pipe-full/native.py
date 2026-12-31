@@ -1,0 +1,58 @@
+"""Inspect actual glyph IDs from Qt and hinted outlines from system FreeType."""
+from pathlib import Path
+import json,subprocess,sys
+here=Path(__file__).resolve().parent
+sys.path.insert(0,str(here.parents[3]))
+from render import C,P,Session,fn,check,FaceRec,Slot
+from alphabet import rows
+from layout import PREFIX,STOP,markers,H,BULK,WINDOW,EXTRA,POINTS
+load=fn('FT_Load_Glyph',C.c_int,P,C.c_uint,C.c_int32)
+abc={tuple(rows(c)):chr(c) for c in range(126,31,-1)}
+def shape(*texts):
+    raw=subprocess.check_output([here/'with-font','/usr/bin/python3',here/'shape.py',*texts],text=True)
+    return [json.loads(line) for line in raw.splitlines()]
+SLOTS=6*H
+def parts(commands):
+    # Ask Qt for every normal prefix as well as one unabridged import.
+    texts=[]
+    stream=''
+    for c in commands:
+        stream+=c+';'
+        texts.append(PREFIX+stream+STOP+markers)
+    results=shape(BULK+stream+STOP+markers,*texts)
+    full=results[0]
+    groups=[];pos=1;chunks=[]
+    for i,(cmd,ids) in enumerate(zip(commands,results[1:],strict=True),1):
+        length=3*len(cmd)+(len(cmd)+29)//30+EXTRA
+        groups.append(full[pos:pos+length])
+        pos+=length
+        for j in range(0,len(cmd),30):chunks.append(groups[-1][j//30*91:None if j+30>=len(cmd) else j//30*91+91])
+        start=1+int(len(chunks)>WINDOW)
+        assert ids[start:-SLOTS-2]==sum(chunks[-WINDOW:],[]),(i,cmd)
+    assert len(full)==pos+2+SLOTS and full[-SLOTS:]==results[-1][-SLOTS:]
+    return groups,full[-SLOTS:]
+def outline(session,gids):
+    for gid in gids:check(load(session.face,gid,128))
+    return C.cast(C.cast(session.face,C.POINTER(FaceRec)).contents.glyph,C.POINTER(Slot)).contents.outline
+def run(session,group):
+    for gid in group:
+        o=outline(session,[gid])
+        if o.n_points==POINTS and o.points[0].y!=1:return False
+    assert o.n_points==POINTS
+    return True
+def tile(session,gid):
+    o=outline(session,[gid])
+    if o.n_points==0:return ' '*32
+    assert o.n_points==4480
+    pts=o.points
+    bits=[len({pts[i+j].y for j in range(4)})>1 for i in range(0,4480,4)]
+    return ''.join(abc.get(tuple(sum((16>>k)*bits[i+5*r+k] for k in range(5)) for r in range(7)),'?') for i in range(0,1120,35))
+
+def display(session,screen):
+    result=[]
+    for i in range(0,SLOTS,24):
+        group=screen[i+1:i+5]
+        assert all(screen[i+k+1:i+k+5]==group for k in (6,12,18))
+        tiles=[tile(session,gid) for gid in group]
+        result.extend(''.join(t[j:j+8] for t in tiles).rstrip() for j in range(0,32,8))
+    return result

@@ -90,9 +90,9 @@ def stats():
                 max_ms=round(max(keys),3),at_least_20ms=sum(v>=20 for v in keys))
 result={}
 if engine=='qt':
-    sys.path.insert(0,str(root/'copy'))
+    sys.path.insert(0,str(root/'tests/journal'))
     import importlib.util
-    spec=importlib.util.spec_from_file_location('qt',root/'copy/test_restart.py')
+    spec=importlib.util.spec_from_file_location('qt',root/'tests/journal/test_restart.py')
     q=importlib.util.module_from_spec(spec)
     spec.loader.exec_module(q)
     def command(cmd,*reply):q.command(cmd,reply)

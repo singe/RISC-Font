@@ -3,7 +3,7 @@ import sys
 from pathlib import Path
 root=Path(__file__).resolve().parents[2]
 sys.path[:0]=[str(root/'carbon'),str(root)]
-from capacity import wrap
+from tests.carbon.capacity import wrap
 # Keep the editable document short. The first match straddles byte 64.
 lines=['AbCd'*15+'XYHeLLo'+'T'*12,'other'+'Y'*42,
        'HeLLo'+'Z'*26,'Q'*30+'WoRLd'+'R'*60]

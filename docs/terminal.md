@@ -314,17 +314,17 @@ installed, LLVM 19 Clang/LLD, and a native C compiler:
     python build_font.py
     python web/build_web.py
     make reference-build
-    python verify.py --existing-font
-    python isa_tests.py
-    python runtime_tests.py
-    python repack_test.py
-    python fs_tests.py
-    python session_tests.py
-    python pipe_tests.py
-    python catalogue_tests.py
-    python script_tests.py
-    python continuation_tests.py
-    python bench.py
+    python tests/terminal/verify.py --existing-font
+    python tests/terminal/isa_tests.py
+    python tests/terminal/runtime_tests.py
+    python tests/terminal/repack_test.py
+    python tests/terminal/fs_tests.py
+    python tests/terminal/session_tests.py
+    python tests/terminal/pipe_tests.py
+    python tests/terminal/catalogue_tests.py
+    python tests/terminal/script_tests.py
+    python tests/terminal/continuation_tests.py
+    python tests/terminal/bench.py
 
 Rebuild the WASM bridge using web/build_freetype_wasm.sh, with unmodified
 FreeType 2.13.3, LLVM 19, WASI libc and compiler runtime. Then regenerate

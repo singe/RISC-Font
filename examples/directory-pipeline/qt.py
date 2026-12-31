@@ -14,8 +14,8 @@ from PyQt5.QtWidgets import QApplication,QPlainTextEdit
 from PyQt5.QtGui import QFont,QFontDatabase,QTextOption
 from PyQt5.QtTest import QTest
 from alphabet import rows
-from crossroads_fixture import fixture,pipeline
-from capacity import wrap
+from tests.carbon.crossroads_fixture import fixture,pipeline
+from tests.carbon.capacity import wrap
 
 mode,trial=sys.argv[1:] if __name__=="__main__" else ("guide","1")
 from run_results import output_dir

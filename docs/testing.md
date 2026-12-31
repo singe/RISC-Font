@@ -8,9 +8,9 @@
 |---|---|---|
 | Does the manual match the interface? | `python3 scripts/check_docs.py` | Local links, help signatures, syscall numbers and worked examples |
 | Do saved artefacts agree? | [examples/multi-stage/verify.py](../examples/multi-stage/verify.py), [neon/verify.py](../neon/verify.py) | Stored payloads, journals, hashes and reports. No fresh browser launch |
-| What did the renderer actually draw? | [Qt pixel harness](../copy/test_restart.py) | The widget's visible dots match expected rows |
+| What did the renderer actually draw? | [Qt pixel harness](../tests/journal/test_restart.py) | The widget's visible dots match expected rows |
 | Does the disk survive process exit? | [Tandem](../examples/multi-stage/check.sh), [Kindling](../examples/compiler/check.sh) | New processes open the saved text, exercise the guest and compare documents |
-| Where did an older regression originate? | [Carbon tests](../carbon/), [history verifier](../scripts/verify_history.py) | Earlier component contracts and release fixtures. Check which font each harness selects |
+| Where did an older regression originate? | [Carbon tests](../tests/carbon/), [history verifier](../scripts/verify_history.py) | Earlier component contracts and release fixtures. Check which font each harness selects |
 
 Each example launcher creates a new ignored `results/<suite>/<run>/` directory. The Qt and browser processes share that directory through `RISC_RESULTS`. Keep the printed path to inspect partial results after a failure. The run records the commit, platform and units. Engine files identify the renderer and font hash. Launchers compare newly saved sheets against the checked-in fixtures.
 
@@ -23,7 +23,7 @@ unset RISC_RESULTS
 python3 scripts/check_docs.py
 python3 neon/verify.py
 python3 examples/multi-stage/verify.py
-copy/with-font /usr/bin/python3 copy/test_guide.py
+copy/with-font /usr/bin/python3 tests/journal/test_guide.py
 copy/with-font /usr/bin/python3 examples/multi-stage/test_edges.py
 copy/with-font /usr/bin/python3 examples/compiler/test_edges.py
 sh examples/multi-stage/check.sh

@@ -3,7 +3,7 @@ from pathlib import Path
 import sys
 here=Path(__file__).resolve().parent
 root=here.parents[1]
-sys.path.insert(0,str(root/'copy'))
+sys.path.insert(0,str(root/'tests/journal'))
 import test_restart as q
 q.load(q.here/'Prompts.txt')
 def paste(text):

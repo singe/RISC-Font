@@ -3,7 +3,7 @@ import sys,struct
 from pathlib import Path
 from encode import encode
 here=Path(__file__).resolve().parent
-sys.path.insert(0,str(here.parents[1]/'copy'))
+sys.path.insert(0,str(here.parents[1]/'tests/journal'))
 import test_restart as q
 
 def paste(line,expected):

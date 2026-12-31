@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Run one suite from a disposable repository root.
 set -euo pipefail
+cd "$(dirname "$0")/.."
 unset RISC_RESULTS
 case "$1" in
   build)
@@ -13,7 +14,7 @@ case "$1" in
     (cd copy && sha256sum -c SHA256SUMS)
     python3 neon/build.py
     python3 neon/verify.py
-    python3 copy/report.py
+    python3 tests/journal/report.py
     (cd carbon && python3 page.py && sha256sum -c evidence/SHA256SUMS)
     git diff --exit-code -- copy/Copy145.ttf copy/Prompts.txt copy/Import.txt copy/Pipeline.txt copy/banks.json copy/pool.json neon/Carbon-Copy-Neon.html
     for test in examples/*/verify.py; do python3 "$test"; done
@@ -24,7 +25,7 @@ case "$1" in
     make history
     ;;
   qt)
-    for test in copy/test_guide.py examples/{compiler,multi-stage,pipeline-stage,stream-copy}/test_edges.py; do
+    for test in tests/journal/test_guide.py examples/{compiler,multi-stage,pipeline-stage,stream-copy}/test_edges.py; do
       copy/with-font /usr/bin/python3 "$test"
     done
     ;;
@@ -42,8 +43,8 @@ case "$1" in
     echo "PASS read requires a write in the same run"
     sh examples/compiler/check.sh
     ;;
-  baseline) carbon/benchmark baseline ;;
-  carbon) carbon/verify.sh ;;
+  baseline) tests/carbon/benchmark baseline ;;
+  carbon) tests/carbon/verify.sh ;;
   full)
     mkdir -p results
     for src in examples/*/*.c; do

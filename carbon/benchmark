@@ -1,21 +1,2 @@
 #!/bin/sh
-set -eu
-cd "$(dirname "$0")"
-case "$1" in
-baseline*)
-    # Keep the historical comparison out of the current checkout.
-    base=0699acfdb00841372de95d8dff663388424f53fa  # v1.35-long-division
-    if ! git cat-file -e "$base^{commit}" 2>/dev/null; then
-        echo 'Missing v1.35 baseline. Run git fetch origin tag v1.35-long-division' >&2
-        exit 1
-    fi
-    tmp=$(mktemp -d)
-    trap 'rm -rf "$tmp"' EXIT
-    for file in Division135.ttf with-font; do
-        git show "$base:longdivision/$file" > "$tmp/$file"
-    done
-    TEST_FAMILY='RISC Font Long Division' COMMON_FONT="$tmp/Division135.ttf" \
-        sh "$tmp/with-font" /usr/bin/python3 test_qt.py "$1";;
-vm100) ./with-font /usr/bin/python3 test_qt.py "$1";;
-*) exit 1;;
-esac
+exec "$(dirname "$0")/../tests/carbon/benchmark" "$@"
