@@ -1,11 +1,12 @@
 """Check measured runs and produce the comparison printed in the guide."""
-import hashlib,json
+import hashlib,json,sys
 from pathlib import Path
 here=Path(__file__).resolve().parent
-import sys
 sys.path.insert(0,str(here.parent/'carbon'))
-from run_results import selected
-out=selected('copy')/'qt'
+from run_results import reports
+stored=here/'evidence'
+out=reports('copy',stored)
+if out!=stored:out=out/'qt'
 def get(stem):
     r=json.loads((out/(stem+'.json')).read_text())
     assert r['document_sha256']==hashlib.sha256((here/'Pipeline.txt').read_bytes()).hexdigest()
@@ -25,5 +26,6 @@ for n in range(1,4):
         assert t['n']==(1373 if mode=='write' else 47)
         report.append(f"| {n} | {mode} | {t['n']} | {t['median_ms']:.2f} | {t['p95_ms']:.2f} | {t['at_least_20ms']} | {r['submission']['median_ms']:.2f} | {sec:.2f} |")
         assert t['median_ms']<20,(n,mode,t)
-(out/'timings.md').write_text('\n'.join(report)+'\n')
+if out!=stored:
+    (out/'timings.md').write_text('\n'.join(report)+'\n')
 print(*report,sep='\n')

@@ -68,12 +68,12 @@ def rules(path):
         return dict(ligatures=[gid(k) for k,v in f['GDEF'].table.GlyphClassDef.classDefs.items() if v==2],cmap={chr(k):gid(v) for k,v in f.getBestCmap().items()},classes=classes,passes=passes,maps=maps)
 def build():
     from run_results import reports
-    data=reports('carbon',here/'evidence')
-    target=here if data==here/'evidence' else data
+    report_dir=reports('carbon',here/'evidence')
+    target=here if report_dir==here/'evidence' else report_dir
     path=here/'Carbon136.ttf'
     page=(here/'template.html').read_text()
     page=page.replace("@@BANKNAMES@@",json.dumps({0:"—",**{v["id"]:k for k,v in json.loads((here/"banks.json").read_text()).items()}}))
-    page=page.replace("@@BUDGET@@",(data/"glyph-budget.json").read_text())
+    page=page.replace("@@BUDGET@@",(report_dir/"glyph-budget.json").read_text())
     for key,data in [('FONT',path.read_bytes()),('WASM',renderer())]:
         page=page.replace('@@'+key+'@@',base64.b64encode(data).decode())
     page=page.replace('@@RULES@@',json.dumps(rules(path),separators=(',',':'))).replace('@@ABC@@',json.dumps({','.join(map(str,rows(c))):chr(c) for c in range(126,31,-1)}))
@@ -86,12 +86,12 @@ def build():
     page=page.replace('@@EXTRA@@',str(EXTRA)).replace('@@POINTS@@',str(POINTS)).replace('@@QUANTUM@@',f'{128*BLOCKS:,}')
     page=page.replace('@@WINDOW@@',str(WINDOW)).replace('@@BULK@@',json.dumps(BULK))
     page=page.replace('@@PREVIEW@@',json.dumps({chr(c):rows(c) for c in range(32,127)}))
-    page=page.replace('@@UNIX@@',(data/'unix.json').read_text())
-    page=page.replace('@@TESTS@@',(data/'cases.json').read_text())
+    page=page.replace('@@UNIX@@',(report_dir/'unix.json').read_text())
+    page=page.replace('@@TESTS@@',(report_dir/'cases.json').read_text())
     probe=json.loads((here/'fixtures/robin.json').read_text())
     from capacity import common_file,cut_file,cabinet
     page=page.replace('@@SIZE@@',f'{path.stat().st_size:,}')
-    page=page.replace('@@LONGTIMES@@',(data/'long-times.json').read_text())
+    page=page.replace('@@LONGTIMES@@',(report_dir/'long-times.json').read_text())
     page=page.replace('@@DISKJOBS@@',json.dumps(''.join(cmd+';' for cmd,_ in cabinet()[0][:44])+'fsck;df;'))
     from fixture import fixture,pipeline
     jobs=fixture()[0]+['stat big',pipeline,'status','stat result','fsck']
@@ -102,6 +102,6 @@ def build():
     page=page.replace('@@MIXED@@',json.dumps([cmd[5:-5] for cmd in common_file()[0]]))
     page=page.replace('@@POOL@@',(here/'pool.json').read_text())
     page=page.replace('@@STACKS@@',json.dumps(probe['checkpoints']))
-    page=page.replace('@@TIMINGS@@',(data/'timings.json').read_text())
+    page=page.replace('@@TIMINGS@@',(report_dir/'timings.json').read_text())
     (target/'demo.html').write_text(page)
 if __name__=='__main__':build()

@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Run one suite from a disposable repository root.
 set -euo pipefail
+unset RISC_RESULTS
 case "$1" in
   build)
     python3 scripts/check_docs.py
@@ -12,6 +13,8 @@ case "$1" in
     (cd copy && sha256sum -c SHA256SUMS)
     python3 neon/build.py
     python3 neon/verify.py
+    python3 copy/report.py
+    (cd carbon && python3 page.py && sha256sum -c evidence/SHA256SUMS)
     git diff --exit-code -- copy/Copy145.ttf copy/Prompts.txt copy/Import.txt copy/Pipeline.txt copy/banks.json copy/pool.json neon/Carbon-Copy-Neon.html
     for test in examples/*/verify.py; do python3 "$test"; done
     ;;
@@ -24,6 +27,20 @@ case "$1" in
     for test in copy/test_guide.py examples/{compiler,multi-stage,pipeline-stage,stream-copy}/test_edges.py; do
       copy/with-font /usr/bin/python3 "$test"
     done
+    ;;
+  compiler)
+    # An empty run must never borrow the released sheet.
+    empty=$(python3 carbon/run_results.py compiler)
+    if RISC_RESULTS="$empty" copy/with-font /usr/bin/python3 examples/compiler/test_restart.py qt read >"$empty/read.log" 2>&1; then
+      echo "Read unexpectedly succeeded before write" >&2
+      exit 1
+    fi
+    if ! grep -F "FileNotFoundError" "$empty/read.log" | grep -F "$empty/qt/Compiler.txt" >/dev/null; then
+      cat "$empty/read.log" >&2
+      exit 1
+    fi
+    echo "PASS read requires a write in the same run"
+    sh examples/compiler/check.sh
     ;;
   baseline) carbon/benchmark baseline ;;
   carbon) carbon/verify.sh ;;

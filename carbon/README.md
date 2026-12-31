@@ -56,7 +56,7 @@ cd carbon
 python3 build.py
 python3 page.py
 sha256sum -c evidence/SHA256SUMS
-# Refresh tests, timings and demo
+# Run fresh tests and generate a separate demo under results/
 ./verify.sh
 # Optional with Playwright and chromium on PATH
 python3 test_checkpoint_browser.py

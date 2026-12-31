@@ -29,13 +29,16 @@ def new_run(suite):
     except (OSError, subprocess.CalledProcessError):
         commit = None
     metadata = dict(suite=suite, commit=commit, platform=platform.platform(),
-                    timing_units={'keys': 'ms', '*_ms': 'ms', '*_seconds': 's', '*_s': 's'})
+                    timing_units={'keys': 'ms', '*_ms': 'ms', 'ns': 'ns',
+                                  '*_seconds': 's', '*_s': 's'})
     (path / 'run.json').write_text(json.dumps(metadata, indent=2) + '\n')
     print(f'Fresh results in {path}', file=sys.stderr)
     return path
 
 
 def selected(suite):
+    if not os.environ.get('RISC_RESULTS'):
+        raise ValueError(f'Set RISC_RESULTS to the absolute path of a {suite} run')
     path = Path(os.environ['RISC_RESULTS'])
     if (not path.is_absolute() or path.resolve().parent != RUNS / component(suite)
             or json.loads((path / 'run.json').read_text())['suite'] != suite):
@@ -69,7 +72,8 @@ def reports(suite, stored):
 
 def saved_sheet(directory, engine, name):
     """Only the recorded Qt run has its canonical sheet in fixtures."""
-    if directory.name == 'evidence' and engine == 'qt' and name in ('Relay.txt', 'Pipeline.txt', 'Compiler.txt'):
+    if ('RISC_RESULTS' not in os.environ and directory.name == 'evidence'
+            and engine == 'qt' and name in ('Relay.txt', 'Pipeline.txt', 'Compiler.txt')):
         return directory.parent / 'fixtures' / name
     return directory / engine / name
 

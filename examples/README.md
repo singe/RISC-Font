@@ -1,6 +1,6 @@
 # RISC Font examples
 
-Each example includes its guide, inputs, regression scripts and recorded results. Run the commands in the guides from the repository root. The Qt and Chromium restart scripts rewrite the saved evidence, so use a disposable worktree for those runs. See the [testing guide](../docs/testing.md) for dependencies.
+Each example includes its guide, inputs, regression scripts and recorded results. Run the commands in the guides from the repository root. The restart launchers keep each new Qt and Chromium run under `results/` and print its location. See the [testing guide](../docs/testing.md) for dependencies.
 
 | Task | Guide | Sample |
 |---|---|---|

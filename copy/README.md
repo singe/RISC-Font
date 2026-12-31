@@ -78,4 +78,4 @@ sha256sum -c SHA256SUMS
 ./with-font ./verify.sh
 ```
 
-The tests regenerate Pipeline.txt and evidence. Trial one places the cursor at the end of the input directly. The test runner also supports positioning with ordinary Qt keyboard navigation in subsequent trials. The audit uses the remaining slots of a separate process and leaves the example unchanged.
+The tests save a new Pipeline.txt under `results/copy/` and compare it with the released sheet. Run `python3 report.py` with `RISC_RESULTS` unset to inspect the recorded trials. Trial one places the cursor at the end of the input directly. The test runner also supports positioning with ordinary Qt keyboard navigation in subsequent trials. The audit uses the remaining slots of a separate process and leaves the example unchanged.

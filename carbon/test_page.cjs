@@ -1,8 +1,13 @@
 // Exercise the literal inline script, using minimal DOM and canvas stand-ins.
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
-process.chdir(process.env.RISC_RESULTS || __dirname);
-const data=process.env.RISC_RESULTS ? './' : 'evidence/';
-const page=fs.readFileSync('demo.html','utf8');
+process.chdir(__dirname);
+const results=process.env.RISC_RESULTS;
+if(results!==undefined){
+ assert(require('node:path').isAbsolute(results));
+ assert.equal(JSON.parse(fs.readFileSync(results+'/run.json')).suite,'carbon');
+}
+const data=results===undefined ? 'evidence/' : results+'/';
+const page=fs.readFileSync((results || __dirname)+'/demo.html','utf8');
 class Element{
  constructor(){this.style={};this.children=[];this.clientHeight=360;this.offsetHeight=40;this.scrollTop=0;this.classList={toggle(){}};this.value='';this.dataset={}}
  append(...a){a[0].offsetTop=this.children.length*40;this.children.push(...a)}

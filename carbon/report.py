@@ -4,8 +4,9 @@ from statistics import median,mean
 from math import ceil
 from cases import cases
 import csv,json,sys
-from run_results import selected
-root=selected('carbon')
+from run_results import reports
+stored=Path(__file__).resolve().parent/'evidence'
+root=reports('carbon',stored)
 labels=sys.argv[1:] or ['baseline','vm100']
 assert len(labels)==2
 def read(label):
@@ -31,15 +32,16 @@ for mode in ('typing','commit','all'):
     report[mode]=dict(stats=[stats(select(x)) for x in (a,b)],
                       bins=[[round(median(select(x,i,i+9)),3) for x in (a,b)] for i in range(1,101,10)])
     print(mode,report[mode])
-(root/'timings.json').write_text(json.dumps(report,indent=2)+'\n')
-with (root/'comparison.csv').open('w',newline='') as f:
-    out=csv.writer(f)
-    out.writerow(['command_number','character_position','character','kind','v1.35_ms','v1.36_ms'])
-    col=0
-    for (n,key,old),(_,_,new) in zip(a,b,strict=True):
-        col+=1
-        out.writerow([n,col,key,'commit' if key==';' else 'typing',old,new])
-        if key==';':col=0
+if root!=stored:
+    (root/'timings.json').write_text(json.dumps(report,indent=2)+'\n')
+    with (root/'comparison.csv').open('w',newline='') as f:
+        out=csv.writer(f)
+        out.writerow(['command_number','character_position','character','kind','v1.35_ms','v1.36_ms'])
+        col=0
+        for (n,key,old),(_,_,new) in zip(a,b,strict=True):
+            col+=1
+            out.writerow([n,col,key,'commit' if key==';' else 'typing',old,new])
+            if key==';':col=0
 from fixture import fixture,pipeline
 rows=[]
 for suffix in ('','-2','-3'):
@@ -50,5 +52,6 @@ for suffix in ('','-2','-3'):
     pipe=[int(r['ns'])/1e6 for r in events if r['key']!=';' and int(r['command'])==job]
     commits={int(r['command']):int(r['ns'])/1e6 for r in events if r['key']==';'}
     rows.append(dict(typing=stats(keys),over20=sum(x>=20 for x in keys),pipeline_typing=stats(pipe),job_ms=commits[job],submission=stats(list(commits.values()))))
-(root/'long-times.json').write_text(json.dumps(rows,indent=2)+'\n')
+if root!=stored:
+    (root/'long-times.json').write_text(json.dumps(rows,indent=2)+'\n')
 print(rows)

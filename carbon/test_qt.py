@@ -1,5 +1,5 @@
 """Only text keystrokes after the initial placement. Inspect Qt's caret, text and pixels."""
-from run_results import output_dir, reports
+from run_results import component, output_dir, reports
 run_dir=output_dir('carbon','qt')
 from support import *
 from PyQt5.QtGui import QTextOption
@@ -152,7 +152,7 @@ elif len(sys.argv)==1:
     feed('cat a','world')
     print('PASS typing and scroll')
 else:
-    label=sys.argv[1]
+    label=component(sys.argv[1])
     started=time.monotonic()
     cpu=time.process_time_ns()
     with open(run_dir/(label+'-commands.csv'),'w') as f:

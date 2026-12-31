@@ -1,20 +1,30 @@
-"""Run from the repository root to compare both restart test passes."""
-import json, math,statistics
+"""Compare given restart runs, or the two recorded passes by default."""
+import json, math, os, statistics, sys
 from pathlib import Path
-import sys
+
 base=Path(__file__).resolve().parent
-runs=[Path(x).resolve() for x in sys.argv[1:]] or [base/'serial',base/'evidence']
+sys.path.insert(0,str(base.parents[1]/'carbon'))
+from run_results import selected
+
+runs=[Path(x).resolve() for x in sys.argv[1:]]
+if not runs:
+    runs=[selected('file-api')] if 'RISC_RESULTS' in os.environ else [base/'serial',base/'evidence']
+
+def folder(run,program,engine):
+    if run in (base/'serial',base/'evidence'):
+        return run/program
+    return run/program/engine
+
 for run in runs:
- for engine in ('qt','chromium'):
-    samples=[]
-    for p in ('relay','stamp','probe'):
-        d=run/p
-        def sheet(engine):
-            folder=d/engine if (run/'run.json').exists() else d
-            return (folder/(engine+'.txt')).read_bytes()
-        assert sheet('qt')==sheet('chromium')==(base/'evidence'/p/'qt.txt').read_bytes()
-        for stage in ['write','read']:
-            folder=d/engine if (run/'run.json').exists() else d
-            samples+=json.loads((folder/(engine+'-'+stage+'.json')).read_text())['keys_ms']
-    samples.sort()
-    print(run,engine,len(samples),statistics.median(samples),samples[math.ceil(.95*len(samples))-1],samples[-1],sum(t>=20 for t in samples))
+    for engine in ('qt','chromium'):
+        samples=[]
+        for program in ('relay','stamp','probe'):
+            directory=folder(run,program,engine)
+            sheet=(directory/(engine+'.txt')).read_bytes()
+            assert sheet==(base/'evidence'/program/'qt.txt').read_bytes()
+            for stage in ('write','read'):
+                report=directory/(engine+'-'+stage+'.json')
+                samples+=json.loads(report.read_text())['keys_ms']
+        samples.sort()
+        print(run,engine,len(samples),statistics.median(samples),
+              samples[math.ceil(.95*len(samples))-1],samples[-1],sum(t>=20 for t in samples))
