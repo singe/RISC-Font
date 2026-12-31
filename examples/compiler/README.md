@@ -3,7 +3,7 @@
 Select **Compile C** in [Neon](../../neon/Carbon-Copy-Neon.html), or use Linux Qt with full FreeType hinting.
 
 ```sh
-copy/with-font python3 copy/editor.py examples/compiler/evidence/qt/Compiler.txt
+copy/with-font python3 copy/editor.py examples/compiler/fixtures/Compiler.txt
 ```
 
 ## First program

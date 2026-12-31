@@ -3,7 +3,7 @@
 Open [Neon](../../neon/Carbon-Copy-Neon.html) and select **Two C stages**. Alternatively, open the same UTF-8 sheet in Linux Qt 5 with full FreeType hinting.
 
 ```sh
-copy/with-font python3 copy/editor.py examples/multi-stage/evidence/qt/Pipeline.txt
+copy/with-font python3 copy/editor.py examples/multi-stage/fixtures/Pipeline.txt
 ```
 
 Each semicolon submits one command. The saved sheet already includes a completed run. To repeat it, type

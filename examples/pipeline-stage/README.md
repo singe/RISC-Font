@@ -3,7 +3,7 @@
 Open [Neon](../../neon/Carbon-Copy-Neon.html) and select **C pipeline stage**. For Linux Qt 5 with full FreeType hinting, run this from the project root.
 
 ```sh
-copy/with-font python3 copy/editor.py examples/pipeline-stage/evidence/qt/Pipeline.txt
+copy/with-font python3 copy/editor.py examples/pipeline-stage/fixtures/Pipeline.txt
 ```
 
 The sheet contains an executable and a mixed-case 8,192-byte file. Type at the prompt and finish each command with a literal semicolon.

@@ -47,6 +47,8 @@ The cross-process test saves twice, opens in a fresh process, compares every nam
 
 The four regression suites cover 100 original commands, 44 Linux comparisons, 296 mixed pipelines and 137 filesystem commands. The Qt [8 KiB workload](evidence/long-times.json) recorded ordinary typing medians of 12.15, 11.99 and 6.43 ms. The corresponding 95th percentiles were 26.36, 24.62 and 11.82 ms. These measurements exclude submission and checkpoint time. The Node integration test runs the embedded FreeType WASM with a substitute DOM and compares rendered glyphs against Qt.
 
+With `RISC_RESULTS` unset, `page.py` rebuilds the release page from recorded data and `node test_page.cjs` checks it. The verification launcher writes new timings, checkpoints and a separate demo page under `results/carbon/`. To inspect that page with the Node test, set `RISC_RESULTS` to the absolute directory printed by the launcher.
+
 Use a full clone with Python 3.12, fontTools, Pillow, GCC, Fontconfig, system FreeType, GNU tools, Node 20+ and PyQt5 at /usr/bin/python3. Guest binaries are included. Run from the repository root.
 
 ```sh

@@ -12,11 +12,14 @@
 | Does the disk survive process exit? | [Tandem](../examples/multi-stage/check.sh), [Kindling](../examples/compiler/check.sh) | New processes open the saved text, exercise the guest and compare documents |
 | Where did an older regression originate? | [Carbon tests](../carbon/), [history verifier](../scripts/verify_history.py) | Earlier component contracts and release fixtures. Check which font each harness selects |
 
-Run tests that rewrite evidence in a disposable worktree. Install PyQt5 in the interpreter selected for Qt. The browser runs also need Playwright and Chromium. Check the CHROMIUM and QT_PYTHON overrides in each harness.
+Each example launcher creates a new ignored `results/<suite>/<run>/` directory. The Qt and browser processes share that directory through `RISC_RESULTS`. Keep the printed path to inspect partial results after a failure. The run records the commit, platform and units. Engine files identify the renderer and font hash. Launchers compare newly saved sheets against the checked-in fixtures.
+
+With `RISC_RESULTS` unset, the example and Neon verifiers check the recorded release data. Set it to the absolute path of a matching run to check fresh output. Missing files fail verification. To return to recorded data, run `unset RISC_RESULTS`.
+
+Install PyQt5 in the interpreter selected for Qt. The browser runs also need Playwright and Chromium. Check the CHROMIUM and QT_PYTHON overrides in each harness.
 
 ```sh
-git worktree add --detach ../risc-test HEAD
-cd ../risc-test
+unset RISC_RESULTS
 python3 scripts/check_docs.py
 python3 neon/verify.py
 python3 examples/multi-stage/verify.py
@@ -30,17 +33,22 @@ sh examples/compiler/check.sh
 For Qt alone, run a separate process for each phase in order.
 
 ```sh
+RISC_RESULTS=$(python3 carbon/run_results.py multi-stage) || exit 1
+export RISC_RESULTS
 for phase in write read data tmp repeat; do
   copy/with-font /usr/bin/python3 examples/multi-stage/test_restart.py qt "$phase" || exit 1
 done
+RISC_RESULTS=$(python3 carbon/run_results.py compiler) || exit 1
+export RISC_RESULTS
 for phase in write read; do
   copy/with-font /usr/bin/python3 examples/compiler/test_restart.py qt "$phase" || exit 1
 done
+unset RISC_RESULTS
 ```
 
 ## Manual acceptance test
 
-Open [Pipeline.txt](../examples/multi-stage/evidence/qt/Pipeline.txt). It already has the files and executables. Type each line without Enter.
+Open [Pipeline.txt](../examples/multi-stage/fixtures/Pipeline.txt). It already has the files and executables. Type each line without Enter.
 
 ```text
 stat /data/big;

@@ -45,8 +45,8 @@ The persistent object is a **command journal**. It includes data that was typed 
 | Sheet | Try this | Expect |
 |---|---|---|
 | [Crossroads](../examples/directory-pipeline/Pipeline.txt) | `stat /data/big;` | 8,192 bytes |
-| [Aqueduct](../examples/stream-copy/evidence/qt/Relay.txt) | `./relay big;` | A descriptor-based copy |
-| [Tandem](../examples/multi-stage/evidence/qt/Pipeline.txt) | `stat /tmp/result;` | `result 3584 19` |
-| [Kindling preview](../examples/compiler/evidence/qt/Compiler.txt) | `./a.out \| ./up;` | `HELLO` |
+| [Aqueduct](../examples/stream-copy/fixtures/Relay.txt) | `./relay big;` | A descriptor-based copy |
+| [Tandem](../examples/multi-stage/fixtures/Pipeline.txt) | `stat /tmp/result;` | `result 3584 19` |
+| [Kindling preview](../examples/compiler/fixtures/Compiler.txt) | `./a.out \| ./up;` | `HELLO` |
 
 A sheet has **101 input slots**. A nonempty command costs one slot per 29 characters, rounded up, excluding its terminator. Disk free space and remaining input slots are independent. Deleting a file cannot recover used input slots. See [capacity and recovery](limits.md).

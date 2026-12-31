@@ -53,7 +53,7 @@ def check():
     image = (ROOT / 'examples/pipeline-stage/lower.rfx').read_bytes()
     assert len(image) == 180 and struct.unpack_from('<4sI', image) == (b'RFX4', 164), 'Update abi.md'
     line = 'cat /data/big | ./lower | ./grep hello > /tmp/result;'
-    assert line in (ROOT / 'examples/multi-stage/evidence/qt/Pipeline.txt').read_text()
+    assert line in (ROOT / 'examples/multi-stage/fixtures/Pipeline.txt').read_text()
     assert line in pages['architecture'] and len(line) - 1 == 52
     print(f'{len(pages)} chapters, {links} local links, {len(rows)} help entries, '
           f'{len(calls)} system calls and reference data checked')

@@ -55,7 +55,7 @@ python3 examples/executables/encode.py /tmp/lower.rfx > /tmp/both.txt
 python3 examples/executables/encode.py /tmp/grep.rfx >> /tmp/both.txt
 ```
 
-Paste both.txt in a fresh sheet. Run `echo HeLLo > f;cat f | ./lower | ./grep hello;status;`. Expect hello and zero. For the full 8 KiB test use the [prepared sheet](../examples/multi-stage/evidence/qt/Pipeline.txt).
+Paste both.txt in a fresh sheet. Run `echo HeLLo > f;cat f | ./lower | ./grep hello;status;`. Expect hello and zero. For the full 8 KiB test use the [prepared sheet](../examples/multi-stage/fixtures/Pipeline.txt).
 
 A filter should repeatedly read into a small buffer, transform only the returned bytes, check the write count and stop at EOF. [lower.c](../examples/pipeline-stage/lower.c) needs only 64 bytes. [grep.c](../examples/multi-stage/grep.c) needs to remember an incomplete line across reads and yields. It compacts the unfinished suffix into private workspace. It accepts up to 2,047 text bytes before newline, adds a newline on a final unterminated line and returns 0 for matches, 1 for none and 2 for errors. Treat embedded NUL as outside this filter's text contract.
 

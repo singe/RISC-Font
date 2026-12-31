@@ -12,6 +12,9 @@ for engine in qt chromium; do
     fi
   done
 done
+if [ "${SPLICE_SUITE:-evidence}" = evidence ]; then
+  cmp examples/pipeline-stage/fixtures/Pipeline.txt "$RISC_RESULTS/qt/Pipeline.txt"
+fi
 for sheet in Pipeline Repeated; do
   cmp "$RISC_RESULTS"/qt/$sheet.txt "$RISC_RESULTS"/chromium/$sheet.txt
 done

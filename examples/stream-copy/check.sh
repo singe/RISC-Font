@@ -12,6 +12,7 @@ for engine in qt chromium; do
     fi
   done
 done
+cmp examples/stream-copy/fixtures/Relay.txt "$RISC_RESULTS/qt/Relay.txt"
 for sheet in Relay Repeated; do
   cmp "$RISC_RESULTS"/qt/$sheet.txt "$RISC_RESULTS"/chromium/$sheet.txt
 done

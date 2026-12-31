@@ -79,4 +79,4 @@ Run `python3 examples/file-api/timings.py` for pooled key-to-render results. Eac
 | Qt 5.15.15 | Repeat | 3.77 ms | 6.92 ms | 19.48 ms | 0 |
 | Chromium 133 | Repeat | 5.80 ms | 12.00 ms | 57.00 ms | 2 |
 
-The first pass overlapped regression testing. The second ran all three applications sequentially using `RESULT_DIR=serial examples/file-api/check.sh`. Both passes met a p95 target of 20 ms. Chromium exceeded 20 ms on some individual keys.
+The first pass overlapped regression testing. The second ran all three applications sequentially in the recorded `serial/` run. New runs use `sh examples/file-api/check.sh`. Pass the printed run directories to `python3 examples/file-api/timings.py` to compare them. Both passes met a p95 target of 20 ms. Chromium exceeded 20 ms on some individual keys.

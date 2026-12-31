@@ -12,6 +12,7 @@ for engine in qt chromium; do
     fi
   done
 done
+cmp examples/multi-stage/fixtures/Pipeline.txt "$RISC_RESULTS/qt/Pipeline.txt"
 for sheet in Pipeline Repeated; do
   cmp "$RISC_RESULTS"/qt/$sheet.txt "$RISC_RESULTS"/chromium/$sheet.txt
 done

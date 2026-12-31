@@ -3,7 +3,7 @@
 Choose **8 KiB C copy** in [Neon](../../neon/Carbon-Copy-Neon.html). For Linux Qt with full FreeType hinting and PyQt5, open the saved UTF-8 document from the repository root.
 
 ```sh
-./copy/with-font python3 copy/editor.py examples/stream-copy/evidence/qt/Relay.txt
+./copy/with-font python3 copy/editor.py examples/stream-copy/fixtures/Relay.txt
 ```
 
 In Qt press Ctrl+Home, End and Left once. Each semicolon runs a command. The sheet already contains the program, both directories, an 8,192-byte input and a completed copy. To prove the program recreates the output, try the following on that sheet.

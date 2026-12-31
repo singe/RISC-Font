@@ -1,12 +1,12 @@
 # RISC Font v1.45 preview · *Kindling*
 
-[In-font C compiler](../examples/compiler/README.md) — try `csrc h.c int main(){puts("Hello")@return 7@};cc h.c;./a.out;status;` or open the [saved compiler sheet](../examples/compiler/evidence/qt/Compiler.txt).
+[In-font C compiler](../examples/compiler/README.md) — try `csrc h.c int main(){puts("Hello")@return 7@};cc h.c;./a.out;status;` or open the [saved compiler sheet](../examples/compiler/fixtures/Compiler.txt).
 
-[Multiple C stages](../examples/multi-stage/README.md) — run `cat /data/big | ./lower | ./grep hello > /tmp/result;` on the [saved Tandem sheet](../examples/multi-stage/evidence/qt/Pipeline.txt).
+[Multiple C stages](../examples/multi-stage/README.md) — run `cat /data/big | ./lower | ./grep hello > /tmp/result;` on the [saved Tandem sheet](../examples/multi-stage/fixtures/Pipeline.txt).
 
-[C pipeline stages](../examples/pipeline-stage/README.md) — run `cat /data/big | ./lower | grep hello > /tmp/result;` on the [saved Splice sheet](../examples/pipeline-stage/evidence/qt/Pipeline.txt).
+[C pipeline stages](../examples/pipeline-stage/README.md) — run `cat /data/big | ./lower | grep hello > /tmp/result;` on the [saved Splice sheet](../examples/pipeline-stage/fixtures/Pipeline.txt).
 
-[8 KiB C copy](../examples/stream-copy/README.md) — run `./relay big;` on the [saved relay sheet](../examples/stream-copy/evidence/qt/Relay.txt).
+[8 KiB C copy](../examples/stream-copy/README.md) — run `./relay big;` on the [saved relay sheet](../examples/stream-copy/fixtures/Relay.txt).
 
 [Guest C filesystem ABI](../examples/file-api/README.md) — try `./relay note;` on the [saved C program sheet](../examples/file-api/evidence/relay/qt.txt).
 

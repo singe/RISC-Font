@@ -1,12 +1,12 @@
 # RISC Font v1.45 preview · *Kindling* · Neon
 
-[In-font C compiler](../examples/compiler/README.md) — try `csrc h.c int main(){puts("Hello")@return 7@};cc h.c;./a.out;status;` or open the [saved compiler sheet](../examples/compiler/evidence/qt/Compiler.txt).
+[In-font C compiler](../examples/compiler/README.md) — try `csrc h.c int main(){puts("Hello")@return 7@};cc h.c;./a.out;status;` or open the [saved compiler sheet](../examples/compiler/fixtures/Compiler.txt).
 
-[Multiple C stages](../examples/multi-stage/README.md) — run `cat /data/big | ./lower | ./grep hello > /tmp/result;` on the [saved Tandem sheet](../examples/multi-stage/evidence/qt/Pipeline.txt).
+[Multiple C stages](../examples/multi-stage/README.md) — run `cat /data/big | ./lower | ./grep hello > /tmp/result;` on the [saved Tandem sheet](../examples/multi-stage/fixtures/Pipeline.txt).
 
-[C pipeline stages](../examples/pipeline-stage/README.md) — run `cat /data/big | ./lower | grep hello > /tmp/result;` on the [saved Splice sheet](../examples/pipeline-stage/evidence/qt/Pipeline.txt).
+[C pipeline stages](../examples/pipeline-stage/README.md) — run `cat /data/big | ./lower | grep hello > /tmp/result;` on the [saved Splice sheet](../examples/pipeline-stage/fixtures/Pipeline.txt).
 
-[8 KiB C copy](../examples/stream-copy/README.md) — run `./relay big;` on the [saved relay sheet](../examples/stream-copy/evidence/qt/Relay.txt).
+[8 KiB C copy](../examples/stream-copy/README.md) — run `./relay big;` on the [saved relay sheet](../examples/stream-copy/fixtures/Relay.txt).
 
 [Guest C filesystem ABI](../examples/file-api/README.md) — try `./relay note;` on the [saved C program sheet](../examples/file-api/evidence/relay/qt.txt).
 
@@ -49,6 +49,8 @@ This is a guided, append-oriented single-paragraph editor. The host protects the
 Check out the release, enter neon/ and use Python 3. Neon embeds the [layout module and runtime](../layout/README.md), the current font and [example sheets](../examples/README.md). The earlier Proof demo is available at tag `carbon-copy-proof`.
 
     python3 build.py
+    RISC_RESULTS=$(python3 ../carbon/run_results.py neon) || exit 1
+    export RISC_RESULTS
     python3 guide_test.py
     ENGINE=chromium python3 test.py write read audit demo
     ENGINE=firefox python3 test.py write read audit demo
@@ -60,6 +62,7 @@ Check out the release, enter neon/ and use Python 3. Neon embeds the [layout mod
     python3 catalog_test.py
     python3 control.py
     python3 verify.py
+    unset RISC_RESULTS
 
 Tests use Playwright Python with installed browsers. Set CHROMIUM to a custom Chromium executable if needed. The control test uses DejaVu Sans on Linux. The test driver alone reads pixels back to check text. The four stages write from a blank sheet, open in a new browser process and append a note, audit in a third process and open the bundled example independently. The audit reads every byte through font commands and compares with the original input and Unix tr and grep. The included UI tests check example output, navigation, editing, shortcuts and narrow layouts. The mobile test uses WebKit with Playwright's iPhone 15 profile, not Apple hardware.
 

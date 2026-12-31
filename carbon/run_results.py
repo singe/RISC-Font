@@ -67,5 +67,12 @@ def reports(suite, stored):
     return stored
 
 
+def saved_sheet(directory, engine, name):
+    """Only the recorded Qt run has its canonical sheet in fixtures."""
+    if directory.name == 'evidence' and engine == 'qt' and name in ('Relay.txt', 'Pipeline.txt', 'Compiler.txt'):
+        return directory.parent / 'fixtures' / name
+    return directory / engine / name
+
+
 if __name__ == '__main__':
     print(new_run(sys.argv[1]))

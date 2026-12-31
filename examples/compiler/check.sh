@@ -10,6 +10,7 @@ for mode in write read; do
   python3 examples/compiler/test_restart.py chromium "$mode"
 done
 python3 examples/compiler/test_restart.py chromium demo
+cmp examples/compiler/fixtures/Compiler.txt "$RISC_RESULTS/qt/Compiler.txt"
 for sheet in Compiler Repeated; do
   cmp "$RISC_RESULTS/qt/$sheet.txt" "$RISC_RESULTS/chromium/$sheet.txt"
 done

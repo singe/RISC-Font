@@ -20,7 +20,7 @@ The term **kernel** in this manual means the control and resource-management cod
 
 ## Walk through one command
 
-Open the [Tandem example](../examples/multi-stage/evidence/qt/Pipeline.txt). Its journal creates directories, builds a mixed-case 8 KiB file and installs two RFX4 binaries. Run
+Open the [Tandem example](../examples/multi-stage/fixtures/Pipeline.txt). Its journal creates directories, builds a mixed-case 8 KiB file and installs two RFX4 binaries. Run
 
 ```text
 cat /data/big | ./lower | ./grep hello > /tmp/result;
