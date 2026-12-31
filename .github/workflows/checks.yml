@@ -42,6 +42,20 @@ jobs:
             build|legacy|qt|baseline|carbon|full) ;;
             *) python3 -m playwright install --with-deps chromium ;;
           esac
+      - name: Build the reference FreeType for native and Qt checks
+        if: matrix.suite != 'build' && matrix.suite != 'neon'
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl -fsSL --retry 3 https://deb.debian.org/debian/pool/main/f/freetype/freetype_2.13.3+dfsg.orig.tar.xz -o ft.tar.xz
+          echo '686ec73cbf6783b245dd068a09ce807b729ac0f8a46dd70f7867923c32fdf4de  ft.tar.xz' | sha256sum -c -
+          tar -xf ft.tar.xz
+          cd freetype-2.13.3
+          ./configure --prefix="$PWD/installed" --disable-static --without-bzip2 --without-png --without-harfbuzz --without-brotli --without-zlib
+          make -j2
+          make install
+          # render.py opens an explicit path. Qt resolves the shared library by name.
+          echo "FT_LIBRARY=$PWD/installed/lib/libfreetype.so.6" >> "$GITHUB_ENV"
+          echo "LD_LIBRARY_PATH=$PWD/installed/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" >> "$GITHUB_ENV"
       - name: Run isolated suite
         shell: bash
         run: |
