@@ -1,4 +1,4 @@
-#include "../../api.h"
+#include "api.h"
 
 /* Only the leaf is supplied by the caller. Both paths live on the RV32 stack. */
 static void path(char *out,const char *prefix,const char *leaf) {

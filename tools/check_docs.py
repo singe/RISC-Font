@@ -38,7 +38,7 @@ def check():
     rows = re.findall(r'^\| `([^`]+)` \| `([^`]+)` \|', pages['commands'], re.M)
     assert rows == expected, ('Update commands.md', set(rows) ^ set(expected))
 
-    api = (ROOT / 'api.h').read_text()
+    api = (ROOT / 'include/api.h').read_text()
     ops = re.search(r'enum\s*\{(RS_OPEN=[^}]+)\}', api).group(1)
     assert ops.startswith('RS_OPEN=1,') and ops.count('=') == 1
     calls = re.findall(r'^\| (\d+) \| (RS_\w+) \|', pages['syscalls'], re.M)

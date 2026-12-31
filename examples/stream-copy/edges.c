@@ -1,4 +1,4 @@
-#include "../../minicrt.h"
+#include "minicrt.h"
 
 /* Two independent cursors and two distinct records use the same windows. */
 APP_ENTRY int app_main(const struct RiscAPI *a,const char *args) {

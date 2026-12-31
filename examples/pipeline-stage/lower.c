@@ -1,4 +1,4 @@
-#include "../../minicrt.h"
+#include "minicrt.h"
 
 /* Freestanding RV32I program. No scheduler or directory knowledge. */
 APP_ENTRY int app_main(const struct RiscAPI *api, const char *args) {

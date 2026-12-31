@@ -1,6 +1,6 @@
 #ifndef RISC_STREAM_H
 #define RISC_STREAM_H
-#include "../minicrt.h"
+#include "minicrt.h"
 /* v0.7 input: no filename or "-" selects guest fd 0. */
 static inline int read_source(const struct RiscAPI *a,const char *name,void *dst,u32 cap){
  int fd=R_STDIN;

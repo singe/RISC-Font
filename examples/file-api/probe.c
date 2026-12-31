@@ -1,4 +1,4 @@
-#include "../../api.h"
+#include "api.h"
 
 /* Run in /tmp. Exercise helpers, descriptor state and an embedded NUL. */
 APP_ENTRY int app_main(const struct RiscAPI *a,const char *arg) {

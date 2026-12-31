@@ -13,7 +13,7 @@ def main():
     with tempfile.TemporaryDirectory() as d:
         p=Path(d)
         src=p/'probe.c'
-        src.write_text('#include "'+str(ROOT/'api.h')+'"\n'
+        src.write_text('#include "'+str(ROOT/'include/api.h')+'"\n'
             'APP_ENTRY int app_main(const struct RiscAPI *api,const char *args){'
             'if(api->version!=1)return 99;api->puts("NEW ");api->puts(args);'
             "api->putc('\\n');return 23;}\n")

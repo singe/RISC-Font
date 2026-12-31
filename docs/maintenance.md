@@ -23,7 +23,7 @@ git status --short
 | Command spelling or usage | [guide.py](../copy/guide.py), [command tables](commands.md), parser and dispatch. A guide entry alone implements no behaviour. |
 | Streaming options | [jobs.S](../carbon/jobs.S), [filters.S](../carbon/filters.S), [tools.S](../carbon/tools.S), [streams.S](../carbon/streams.S). Check fallback forms, file operands and exit codes. |
 | Path-aware command | [paths.py](../copy/paths.py), [dirs.py](../copy/dirs.py), [disk.py](../carbon/disk.py). Test duplicate leaf names and relative paths. |
-| Guest service | [api.h](../api.h), [minicrt.h](../minicrt.h), [shell.c](../shell.c), [stage.S](../copy/stage.S). Preserve existing numbers and audit ROM patch locations. |
+| Guest service | [api.h](../include/api.h), [minicrt.h](../include/minicrt.h), [shell.c](../shell.c), [stage.S](../copy/stage.S). Preserve existing numbers and audit ROM patch locations. |
 | CPU operation | Static and dynamic decode, record packing and execution in [build_font.py](../build_font.py), plus the [assembler](../carbon/firmware.py). Compare both decode paths. |
 | Font input or display | [layout.py](../carbon/layout.py), [alphabet.py](../carbon/alphabet.py), [editor build](../copy/build.py). Retest cold replay, drafts, wrap boundaries and repaint. |
 | Browser renderer | [layout.c](../layout/layout.c), [compile.sh](../layout/compile.sh), [runtime.js](../layout/runtime.js). Keep command semantics in the font. |

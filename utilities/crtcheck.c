@@ -1,5 +1,5 @@
 /* Exercise the actual linked minimal C runtime and argc/argv startup. */
-#include "../minicrt.h"
+#include "minicrt.h"
 int risc_main(const struct RiscAPI *a,int argc,char **argv){
  u32 n;char b[8],c[8];
  if(argc!=3||r_uint(argv[1],&n)||strlen(argv[2])!=4)return 2;

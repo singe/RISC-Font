@@ -80,7 +80,7 @@ def main():
     with tempfile.TemporaryDirectory() as d:
         p=Path(d);src=p/'probe.c';exe=p/'probe.elf'
         def compile_body(body):
-            src.write_text('#include "'+str(ROOT/'minicrt.h')+'"\nAPP_ENTRY int app_main(const struct RiscAPI *a,const char *args){'+body+'}\n')
+            src.write_text('#include "'+str(ROOT/'include/minicrt.h')+'"\nAPP_ENTRY int app_main(const struct RiscAPI *a,const char *args){'+body+'}\n')
             return compile_payload(src,exe)
         # Dense maximum-size image exercises every checkpoint executable byte,
         # including the last byte after the final packed group boundary.

@@ -20,7 +20,7 @@ def asm_payload(source,p):
     asm=p/'probe.S';obj=p/'probe.o';exe=p/'probe.elf'
     asm.write_text('.section .text.entry,"ax"\n.globl app_main\napp_main:\n'+source+'\n')
     call(CC,'--target=riscv32-unknown-elf','-march=rv32i','-mabi=ilp32','-c',asm,'-o',obj)
-    call(LD,'--no-relax',f'--defsym=APP_BASE={BASE}','-T',ROOT/'app.ld','-o',exe,obj)
+    call(LD,'--no-relax',f'--defsym=APP_BASE={BASE}','-T',ROOT/'libc/app.ld','-o',exe,obj)
     return encode(exe)
 def verify_ram_isa(p):
     results=[]
@@ -76,7 +76,7 @@ def main():
     # A fresh C program that did not exist when the shipped font was built.
     with tempfile.TemporaryDirectory() as d:
         p=Path(d);src=p/'fresh.c';exe=p/'fresh.elf'
-        src.write_text('#include "'+str(ROOT/'api.h')+'"\n'
+        src.write_text('#include "'+str(ROOT/'include/api.h')+'"\n'
           'APP_ENTRY int app_main(const struct RiscAPI *a,const char *s){'
           'a->puts("FRESH ");a->puts(s);a->putc(10);return 37;}\n')
         fresh=compile_payload(src,exe)

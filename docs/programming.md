@@ -8,7 +8,7 @@
 |---|---|---|
 | Learn at the prompt | [Kindling](compiler.md) | `cc h.c;` on the preview |
 | Ship a standalone program or pipeline stage | [lower.c](../examples/pipeline-stage/lower.c) | Cross-compile to RFX4 and paste |
-| Use argc and argv standalone | [crt0.c](../crt0.c) | Add `--crt` and implement `risc_main` |
+| Use argc and argv standalone | [crt0.c](../libc/crt0.c) | Add `--crt` and implement `risc_main` |
 | Add a permanent paged utility | [stage.h](../carbon/tasks/stage.h) | Rebuild the catalogue and font |
 
 ## Your first cross-compiled program

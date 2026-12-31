@@ -46,7 +46,7 @@ def main():
  # Supply a genuinely new independently compiled image after the final font is built.
  with tempfile.TemporaryDirectory() as d:
   p=Path(d);src=p/'new.c';exe=p/'new.elf'
-  src.write_text('#include "'+str(ROOT/'api.h')+'"\nAPP_ENTRY int app_main(const struct RiscAPI*a,const char*p){a->puts("NEW ");a->puts(p);a->putc(10);return 42;}\n')
+  src.write_text('#include "'+str(ROOT/'include/api.h')+'"\nAPP_ENTRY int app_main(const struct RiscAPI*a,const char*p){a->puts("NEW ");a->puts(p);a->putc(10);return 42;}\n')
   fresh=compile_payload(src,exe)
   tx('load fresh',b'LOADED\n',fresh);tx('fresh WORLD',b'NEW WORLD\n');tx('status',b'42\n')
   tx('run fresh AGAIN',b'NEW AGAIN\n')
@@ -62,7 +62,7 @@ def main():
    faults.append(dict(case='attempted direct write to persistent executable bank',display=visible(lit)[0]))
   tx('rcat a',b'FIRST\nSECOND\n')
   # Illegal instruction after guest file write must not commit.
-  src.write_text('#include "'+str(ROOT/'api.h')+'"\nAPP_ENTRY int app_main(const struct RiscAPI*a,const char*p){a->write_file("a","BROKEN");__asm__ volatile(".word 0xffffffff");return 0;}\n')
+  src.write_text('#include "'+str(ROOT/'include/api.h')+'"\nAPP_ENTRY int app_main(const struct RiscAPI*a,const char*p){a->write_file("a","BROKEN");__asm__ volatile(".word 0xffffffff");return 0;}\n')
   bad=compile_payload(src,exe);tx('load bad',b'LOADED\n',bad)
   prior=cp
   with Session(FONT) as f:

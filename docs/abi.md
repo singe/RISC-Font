@@ -4,7 +4,7 @@
 
 ## Entry and return
 
-The public contract is [api.h](../api.h). Use RV32I ILP32 with 32-bit pointers and integers. Entry receives a0 pointing to a const RiscAPI and a1 pointing to the NUL-terminated argument tail. Return an int in a0. Use 0 for success and stay within 0–255. The ordinary `call_app` path masks the result to eight bits. The last stage supplies pipeline status.
+The public contract is [api.h](../include/api.h). Use RV32I ILP32 with 32-bit pointers and integers. Entry receives a0 pointing to a const RiscAPI and a1 pointing to the NUL-terminated argument tail. Return an int in a0. Use 0 for success and stay within 0–255. The ordinary `call_app` path masks the result to eight bits. The last stage supplies pipeline status.
 
 Keep sp 16-byte aligned and preserve s0–s11 and sp. Save ra before making another call if you need it later. Arguments and temporaries are caller-saved. Keep all guest pointers local to their invocation. A yield can change the active image. There is no heap allocator.
 
@@ -21,11 +21,11 @@ Keep sp 16-byte aligned and preserve s0–s11 and sp. Save ra before making anot
 
 The prefix through write_file is stable. Check the extension version before using it. Version 2 alone does not identify large-file support or the stage workspace. Target a known font release.
 
-[crt0.c](../crt0.c) optionally builds argv with `risc` in slot zero and up to seven user arguments. It prefers the protected script spelling from RS_ARGS and decodes quoted bytes. Its 129-byte input copy and nine pointers already consume 165 bytes before alignment and nested calls. Prefer raw entry for a 256-byte scheduled stack.
+[crt0.c](../libc/crt0.c) optionally builds argv with `risc` in slot zero and up to seven user arguments. It prefers the protected script spelling from RS_ARGS and decodes quoted bytes. Its 129-byte input copy and nine pointers already consume 165 bytes before alignment and nested calls. Prefer raw entry for a 256-byte scheduled stack.
 
 ## Disk image layout
 
-[app.ld](../app.ld) places the entry section first and rejects writable static data and BSS. [tools/rfxpack.py](../tools/rfxpack.py) extracts allocated sections from a linked ELF. The file header is little-endian.
+[app.ld](../libc/app.ld) places the entry section first and rejects writable static data and BSS. [tools/rfxpack.py](../tools/rfxpack.py) extracts allocated sections from a linked ELF. The file header is little-endian.
 
 | Offset | Width | Meaning |
 |---|---|---|

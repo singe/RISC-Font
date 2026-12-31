@@ -1,5 +1,5 @@
 /* Binary-safe copy; unlike ROM cp this uses the descriptor ABI. */
-#include "../minicrt.h"
+#include "minicrt.h"
 int risc_main(const struct RiscAPI *a,int argc,char **argv){
  if(argc!=3)return 2;
  char buf[R_FILE_CAPACITY];

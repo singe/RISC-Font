@@ -94,7 +94,7 @@ def main():
     with tempfile.TemporaryDirectory() as d:
         p=Path(d);src=p/'probe.c';exe=p/'probe.elf'
         def compile_body(body):
-            src.write_text('#include "'+str(ROOT/'minicrt.h')+'"\nAPP_ENTRY int app_main(const struct RiscAPI *a,const char *args){'+body+'}\n')
+            src.write_text('#include "'+str(ROOT/'include/minicrt.h')+'"\nAPP_ENTRY int app_main(const struct RiscAPI *a,const char *args){'+body+'}\n')
             return compile_payload(src,exe)
         # Read from fd0 in chunks, check EOF, zero-length reads and invalid operations.
         chunk=compile_body('u8 b[8];if(r_read(a,0,b,0)!=0)return 1;if(r_read(a,0,b,2)!=2||b[0]!=65||b[1]!=66)return 2;if(r_read(a,0,b,8)!=2||b[0]!=67||b[1]!=10)return 3;if(r_read(a,0,b,8)!=0)return 4;if(r_write(a,0,b,1)!=-1||r_seek(a,0,0,0)!=-1||r_close(a,0)!=-1)return 5;return r_write(a,1,(const u8*)"OK\\n",3)!=3;')

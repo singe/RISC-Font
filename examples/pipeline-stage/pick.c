@@ -1,4 +1,4 @@
-#include "../../minicrt.h"
+#include "minicrt.h"
 
 /* Uneven reads, one-byte writes and a nonzero return status. */
 APP_ENTRY int app_main(const struct RiscAPI *api, const char *args) {

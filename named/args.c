@@ -1,4 +1,4 @@
-#include "../minicrt.h"
+#include "minicrt.h"
 /* Real independent argv consumer, linked after firmware compilation.
    Print each argument on a separate line with its byte length. */
 int risc_main(const struct RiscAPI *a,int argc,char **argv){

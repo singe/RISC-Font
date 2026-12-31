@@ -21,7 +21,7 @@ python3 tools/rfxpack.py --source examples/upload/count.c --output /tmp/vowels.r
 python3 examples/upload/encode.py /tmp/vowels.rfx > /tmp/Paste.txt
 ```
 
-The checked-in example used Clang and LLD from Zig 0.13.0 via the RV_CLANG and RV_LLD wrapper settings. Compiler versions may change the resulting bytes. No font rebuild is involved. Use [count.c](count.c) and [api.h](../../api.h) as a starting point. The ABI is RV32I ILP32, with a flat image linked at 0x2800, up to 1,024 bytes of code and read-only data plus a 16-byte RFX4 header. Use the stack for writable data. Choose an unused name of one to seven characters matching `[a-z][a-z0-9_]{0,6}`. Existing commands and ROM names can take precedence. Pass `--name other` to the encoder to change the name. The shell accepts up to three named images at once.
+The checked-in example used Clang and LLD from Zig 0.13.0 via the RV_CLANG and RV_LLD wrapper settings. Compiler versions may change the resulting bytes. No font rebuild is involved. Use [count.c](count.c) and [api.h](../../include/api.h) as a starting point. The ABI is RV32I ILP32, with a flat image linked at 0x2800, up to 1,024 bytes of code and read-only data plus a 16-byte RFX4 header. Use the stack for writable data. Choose an unused name of one to seven characters matching `[a-z][a-z0-9_]{0,6}`. Existing commands and ROM names can take precedence. Pass `--name other` to the encoder to change the name. The shell accepts up to three named images at once.
 
 ## What the font does
 

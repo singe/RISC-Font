@@ -1,4 +1,4 @@
-#include "../api.h"
+#include "api.h"
 #include "parse.h"
 APP_ENTRY int app_main(const struct RiscAPI *api,const char *args){
     unsigned a,b;

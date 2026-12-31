@@ -2,7 +2,7 @@
 
 [Manual](README.md) · [ABI](abi.md) · [Filesystem](filesystem.md) · [Scheduler](scheduler.md)
 
-Call `api->syscall(op, a, b, c)` through the table. The four words arrive in a0–a3. The signed result comes back in a0. Pointers are 32-bit **guest** addresses. Pass zero for unused arguments. Use [minicrt.h](../minicrt.h) for typed wrappers. Most errors return −1 without errno.
+Call `api->syscall(op, a, b, c)` through the table. The four words arrive in a0–a3. The signed result comes back in a0. Pointers are 32-bit **guest** addresses. Pass zero for unused arguments. Use [minicrt.h](../include/minicrt.h) for typed wrappers. Most errors return −1 without errno.
 
 | ID | Operation | a | b | c | Success |
 |---|---|---|---|---|---|
@@ -45,13 +45,13 @@ Four open-file slots are shared by the guest. Close them promptly. The ordinary 
 - **RS_VIEW** returns a short-view pointer and writes the length separately. With a null path the guest consumes the remaining ordinary input. Use RS_READ for pipes and long files. Never retain the borrowed view across a remapping.
 - **RS_WORKSPACE** returns up to 2,048 private bytes for a scheduled disk stage. Test `r_workspace(api)` for null and initialise the bytes you use. The same slot may have run earlier work.
 
-[stage_syscall](../copy/stage.S) handles workspace and pipe-backed stdin/stdout directly. Other operations go through `stage_delegate`, which saves and restores the file-window bindings. Adding a new operation requires checking both dispatchers, [the public enum](../api.h) and older callers that test fs_version exactly.
+[stage_syscall](../copy/stage.S) handles workspace and pipe-backed stdin/stdout directly. Other operations go through `stage_delegate`, which saves and restores the file-window bindings. Adding a new operation requires checking both dispatchers, [the public enum](../include/api.h) and older callers that test fs_version exactly.
 
 ## Trace a read across a block boundary
 
 Suppose descriptor 3 points to /data/big at offset 184. An uploaded stage requests 32 bytes into its private buffer. This exercises more of the system than reading from its pipe.
 
-1. [r_read](../minicrt.h) calls the function at API offset 28. The registers contain 2, 3, the buffer address and 32. The scheduler's API table begins at guest address 0x4ab0.
+1. [r_read](../include/minicrt.h) calls the function at API offset 28. The registers contain 2, 3, the buffer address and 32. The scheduler's API table begins at guest address 0x4ab0.
 2. [stage_read dispatch](../copy/stage.S) only intercepts descriptor zero. Descriptor 3 goes through stage_delegate. It saves the bindings at 0x4aa4 and 0x4a98 and enters the firmware at 0x16c4.
 3. [fs_call](../shell.c) checks the descriptor, read mode and remaining length. The [patched address calculation](../copy/file_find.S) binds the file's header to the read window. The source address becomes 0x20000 + 184.
 4. [The block device](../carbon/disk.py) translates the first eight bytes through direct entry zero and the remaining 24 through entry one. The physical block numbers need not be adjacent. The destination is guest memory owned by the caller.

@@ -1,4 +1,4 @@
-#include "../../minicrt.h"
+#include "minicrt.h"
 
 /* The caller chooses the path. No paths are embedded in this image. */
 APP_ENTRY int app_main(const struct RiscAPI *api,const char *path) {

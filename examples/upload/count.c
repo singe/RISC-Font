@@ -1,4 +1,4 @@
-#include "../../api.h"
+#include "api.h"
 /* Count ASCII vowels in the argument, including upper case. */
 APP_ENTRY int app_main(const struct RiscAPI *api, const char *args) {
     unsigned n = 0;

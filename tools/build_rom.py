@@ -5,7 +5,7 @@ from pathlib import Path
 from repo_paths import ROOT
 CAT=0x2780; EXT=0x6000; END=0x7800; MAGIC=0x33505352; MAX_APPS=4
 CC=os.environ.get('RV_CLANG','clang'); LD=os.environ.get('RV_LLD','ld.lld')
-FLAGS=['--target=riscv32-unknown-elf','-march=rv32i','-mabi=ilp32','-Oz','-ffreestanding','-fno-builtin','-fno-stack-protector','-msmall-data-limit=0']
+FLAGS=['-I',str(ROOT/'include'),'--target=riscv32-unknown-elf','-march=rv32i','-mabi=ilp32','-Oz','-ffreestanding','-fno-builtin','-fno-stack-protector','-msmall-data-limit=0']
 def call(*args):subprocess.run([str(a) for a in args],check=True)
 def sha(b):return hashlib.sha256(b).hexdigest()
 def elf(path):
@@ -53,7 +53,7 @@ def pack(out,apps,firmware=None):
     for name,source in apps:
         obj=ap/(name+'.o');exe=ap/(name+'.elf')
         call(CC,*FLAGS,'-c',source,'-o',obj)
-        call(LD,'--no-relax',f'--defsym=APP_BASE={next_addr}','-T',ROOT/'app.ld','-o',exe,obj)
+        call(LD,'--no-relax',f'--defsym=APP_BASE={next_addr}','-T',ROOT/'libc/app.ld','-o',exe,obj)
         ent,end,ex=add(exe,name,next_addr)
         binary=bytes(rom[next_addr:end]);(ap/(name+'.bin')).write_bytes(binary)
         entries.append(dict(name=name,base=next_addr,entry=ent,size=len(binary),text_size=sum(r['size'] for r in ex),sha256=sha(binary)))

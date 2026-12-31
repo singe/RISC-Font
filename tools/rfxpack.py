@@ -32,8 +32,8 @@ def compile_payload(source,exe,crt=False):
         if crt:
             for name in ('crt0','minicrt'):
                 o=Path(d)/(name+'.o')
-                call(CC,*FLAGS,*opts,'-c',ROOT/(name+'.c'),'-o',o);objects.append(o)
-        call(LD,'--no-relax','--gc-sections',f'--defsym=APP_BASE={BASE}','-T',ROOT/'app.ld','-o',exe,*objects)
+                call(CC,*FLAGS,*opts,'-c',ROOT/'libc'/(name+'.c'),'-o',o);objects.append(o)
+        call(LD,'--no-relax','--gc-sections',f'--defsym=APP_BASE={BASE}','-T',ROOT/'libc/app.ld','-o',exe,*objects)
     return encode(exe)
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)

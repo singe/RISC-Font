@@ -1,4 +1,4 @@
-#include "../api.h"
+#include "api.h"
 APP_ENTRY int app_main(const struct RiscAPI *api,const char *args){
     char src[8],buf[R_FILE_CAPACITY+1];unsigned n=0;
     while(*args&&*args!=' '&&n<7)src[n++]=*args++;

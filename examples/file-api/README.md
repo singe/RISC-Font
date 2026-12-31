@@ -35,7 +35,7 @@ The TTF contains the CPU, firmware and path handling. The Qt widget and browser 
 
 ### Guest C contract
 
-Use the existing [api.h](../../api.h) or [minicrt.h](../../minicrt.h) entry points. The struct layout, syscall numbers and `fs_version == 2` are unchanged because older startup code checks equality. The header constants describe this release. A version-2 table alone cannot detect path support on older fonts.
+Use the existing [api.h](../../include/api.h) or [minicrt.h](../../include/minicrt.h) entry points. The struct layout, syscall numbers and `fs_version == 2` are unchanged because older startup code checks equality. The header constants describe this release. A version-2 table alone cannot detect path support on older fonts.
 
 ```c
 int fd = r_open(api, "/tmp/log", R_O_WRONLY | R_O_CREAT | R_O_TRUNC);

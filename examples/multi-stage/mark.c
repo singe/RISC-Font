@@ -1,4 +1,4 @@
-#include "../../minicrt.h"
+#include "minicrt.h"
 
 /* The same program runs three times, with distinct markers. */
 APP_ENTRY int app_main(const struct RiscAPI *api, const char *args) {

@@ -310,7 +310,7 @@ The ZIP ships prebuilt font, WASM, RFX4 payloads, source, SDK, test
 oracles, migration fixtures and results. With Python dependencies
 installed, LLVM 19 Clang/LLD, and a native C compiler:
 
-    ./build_guest.sh
+    ./tools/build_guest.sh
     python build_font.py
     python web/build_web.py
     make reference-build

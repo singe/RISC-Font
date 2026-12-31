@@ -26,7 +26,7 @@ a sweeping path refactor purely for cosmetic organization.
 |---|---|
 | `build_font.py`, `ttasm.py`, `bits.py` | TrueType VM generator, instruction emitter and bitmap characters |
 | `shell.c`, `startup.S`, `link.ld`, `tools/build_rom.py`, `tools/build_guest.sh` | Freestanding guest firmware and ROM build |
-| `api.h`, `minicrt.*`, `crt0.c`, `app.ld`, `tools/rfxpack.py` | Guest ABI, minimal C runtime, application SDK and packer |
+| `include/api.h`, `minicrt.*`, `libc/crt0.c`, `libc/app.ld`, `tools/rfxpack.py` | Guest ABI, minimal C runtime, application SDK and packer |
 | `apps/`, `programs/` | Independently compiled ROM application sources and built images |
 | `named/`, `payloads/`, `utilities/` | Separately compiled C applications and shipped RFX4 images |
 | `RISC-Font-v10.ttf`, `rom.bin`, `shell.elf`, `shell.bin`, `rom-manifest.json` | Checked-in release artifacts needed to reproduce/use the font |

@@ -1,6 +1,6 @@
 #ifndef RISC_NAMED_STREAM_H
 #define RISC_NAMED_STREAM_H
-#include "../minicrt.h"
+#include "minicrt.h"
 /* Direct-ABI tools avoid argv copying. A file name is at most seven
    characters; no file or "-" selects stdin. Descriptors close on return. */
 static inline const u8* source(const struct RiscAPI*a,const char*p,int*n){

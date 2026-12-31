@@ -1,4 +1,4 @@
-#include "../../api.h"
+#include "api.h"
 
 /* Count space-delimited words in the guest argument string. */
 APP_ENTRY int app_main(const struct RiscAPI *api, const char *args) {

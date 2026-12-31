@@ -94,7 +94,7 @@ def main():
         }
         for name,body in probes.items():
             src=p/'probe.c';exe=p/'probe.elf'
-            src.write_text('#include "'+str(ROOT/'minicrt.h')+'"\nAPP_ENTRY int app_main(const struct RiscAPI *a,const char *args){'+body+'}\n')
+            src.write_text('#include "'+str(ROOT/'include/minicrt.h')+'"\nAPP_ENTRY int app_main(const struct RiscAPI *a,const char *args){'+body+'}\n')
             b=compile_payload(src,exe)
             c='load;exec;status'
             expected=b'LOADED\n0\n'

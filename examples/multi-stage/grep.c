@@ -1,4 +1,4 @@
-#include "../../minicrt.h"
+#include "minicrt.h"
 
 /* Literal substring filter. The stage workspace is private across yields. */
 APP_ENTRY int app_main(const struct RiscAPI *api, const char *pattern) {
