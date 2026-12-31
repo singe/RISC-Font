@@ -5,6 +5,11 @@ on:
     paths:
       - neon/Carbon-Copy-Neon.html
       - blog/**
+      - docs/**
+      - "**/*.md"
+      - scripts/build_manual.py
+      - scripts/check_docs.py
+      - scripts/check_pages.py
       - .github/workflows/neon-pages.yml
   workflow_dispatch:
 
@@ -21,34 +26,45 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - name: Publish Neon and the blog together, preserving other Pages files
+      # Resolve main at job start so a waiting run cannot roll back newer pages.
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Build and check the manual
+        run: |
+          set -euo pipefail
+          if ! command -v pandoc >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends pandoc
+          fi
+          python3 scripts/build_manual.py "$RUNNER_TEMP/manual.html" --pages-ref "$(git rev-parse HEAD)"
+          python3 scripts/check_pages.py "$RUNNER_TEMP/manual.html"
+      - name: Publish Neon, the blog and the manual together
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           repo="repos/$GITHUB_REPOSITORY"
-          # Read main again to avoid an older queued run reverting a newer release.
-          main=$(gh api "$repo/git/ref/heads/main" --jq .object.sha)
-          blob=$(gh api "$repo/contents/neon/Carbon-Copy-Neon.html?ref=$main" --jq .sha)
-          [[ "$blob" =~ ^[0-9a-f]{40}$ ]]
-          source_tree=$(gh api "$repo/git/commits/$main" --jq .tree.sha)
-          blog=$(gh api "$repo/git/trees/$source_tree" --jq '.tree[] | select(.path=="blog" and .type=="tree") | .sha')
-          [[ "$blog" =~ ^[0-9a-f]{40}$ ]]
-          # Pin every check to the same source commit as the demo.
-          echo "$blob /" > expected.txt
+          main=$(git rev-parse HEAD)
+          blob=$(git rev-parse HEAD:neon/Carbon-Copy-Neon.html)
+          blog=$(git rev-parse HEAD:blog)
+          manual=$(jq -n --rawfile content "$RUNNER_TEMP/manual.html" '{content:$content,encoding:"utf-8"}' |
+            gh api "$repo/git/blobs" --input - --jq .sha)
+          [[ "$manual" == "$(git hash-object "$RUNNER_TEMP/manual.html")" ]]
+          echo "$manual /docs/" > expected.txt
+          echo "$blob /" >> expected.txt
           for path in blog blog/part-i blog/part-ii; do
-            sha=$(gh api "$repo/contents/$path/index.html?ref=$main" --jq .sha)
-            [[ "$sha" =~ ^[0-9a-f]{40}$ ]]
-            echo "$sha /$path/" >> expected.txt
+            echo "$(git rev-parse "HEAD:$path/index.html") /$path/" >> expected.txt
           done
           head=$(gh api "$repo/git/ref/heads/gh-pages" --jq .object.sha)
           tree=$(gh api "$repo/git/commits/$head" --jq .tree.sha)
-          next=$(jq -n --arg base "$tree" --arg blob "$blob" --arg blog "$blog" \
-            '{base_tree:$base,tree:[{path:"index.html",type:"blob",mode:"100644",sha:$blob},{path:"blog",type:"tree",mode:"040000",sha:$blog}]}' |
+          next=$(jq -n --arg base "$tree" --arg blob "$blob" --arg blog "$blog" --arg manual "$manual" \
+            '{base_tree:$base,tree:[{path:"index.html",type:"blob",mode:"100644",sha:$blob},{path:"blog",type:"tree",mode:"040000",sha:$blog},{path:"docs/index.html",type:"blob",mode:"100644",sha:$manual}]}' |
             gh api "$repo/git/trees" --input - --jq .sha)
           if [[ "$next" != "$tree" ]]; then
             commit=$(jq -n --arg parent "$head" --arg tree "$next" --arg main "$main" \
-              '{message:("Publish Neon and blog from " + $main),tree:$tree,parents:[$parent]}' |
+              '{message:("Publish Neon, blog and docs from " + $main),tree:$tree,parents:[$parent]}' |
               gh api "$repo/git/commits" --input - --jq .sha)
             gh api -X PATCH "$repo/git/refs/heads/gh-pages" -f sha="$commit" -F force=false --silent
           fi

@@ -4,6 +4,7 @@ from pathlib import Path
 os.chdir(Path(__file__).resolve().parent)
 sha=lambda b:hashlib.sha256(b).hexdigest()
 page=Path('Carbon-Copy-Neon.html').read_text()
+assert 'href="https://singe.github.io/RISC-Font/docs/"' in page
 config=json.loads(page.split('<script type="application/json" id="assets">')[1].split('</script>')[0])
 font=base64.b64decode(config['font'])
 assert font==Path('../copy/Copy145.ttf').read_bytes()

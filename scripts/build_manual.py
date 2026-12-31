@@ -3,7 +3,7 @@ import base64
 import html
 import re
 import subprocess
-import sys
+import argparse
 from pathlib import Path
 from check_docs import DOCS, ROOT, check, chapters
 
@@ -36,11 +36,13 @@ th{background:var(--soft)}td:first-child{font-weight:550}td code{font-size:.94em
 """
 
 
-def build(target):
+def build(target, pages_ref=None):
     check()
     pages = chapters()
     sources = {}
     nav, content = [], []
+
+    home = '<a href="../">← Neon demo</a><a href="../blog/">Research blog</a>' if pages_ref else ''
 
     def link(match):
         dest = match.group(1)
@@ -51,7 +53,16 @@ def build(target):
             return f'href="#{path.stem}"'
         if path.is_dir() or path.suffix in {'.ttf', '.wasm', '.html'}:
             label = html.escape(str(path.relative_to(ROOT)))
-            return f'href="{dest}" title="Checkout file • {label}"'
+            if pages_ref:
+                if label == 'neon/Carbon-Copy-Neon.html':
+                    dest = '../'
+                elif label == 'blog':
+                    dest = '../blog/'
+                elif path.is_dir():
+                    dest = f'https://github.com/singe/RISC-Font/tree/{pages_ref}/{label}'
+                else:
+                    dest = f'https://raw.githubusercontent.com/singe/RISC-Font/{pages_ref}/{label}'
+            return f'href="{dest}" title="{label}"'
         if path.suffix == '.txt':
             data = base64.b64encode(path.read_bytes()).decode()
             return f'download="{path.name}" href="data:text/plain;base64,{data}"'
@@ -72,7 +83,11 @@ def build(target):
         body = re.sub(r'src="([^"]+)"', figure, body)
         body = body.replace(' id="', f' id="{name}-')
         body = body.replace('<table>', '<div class="scroll"><table>').replace('</table>', '</table></div>')
-        if not i:
+        if not i and pages_ref:
+            body += (f'<p>Built from <a href="https://github.com/singe/RISC-Font/tree/{pages_ref}/docs">'
+                     f'Git revision {pages_ref[:8]}</a>. Use Find to search the manual. '
+                     'Code links open the source appendix. Use Back to return.</p>')
+        elif not i:
             body += ('<p><strong>Offline reader.</strong> Use Find to search the manual. '
                      'Code links open the embedded source appendix. Use Back to return. '
                      'For directory, font, WASM and demo links, open this reader inside '
@@ -86,13 +101,19 @@ def build(target):
     target.write_text(f"""<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RISC Font • System manual</title><style>{STYLE}</style>
-<nav id="contents"><strong>RISC Font</strong><small>v1.44 · v1.45 preview</small>{''.join(nav)}
+<nav id="contents"><strong>RISC Font</strong><small>v1.44 · v1.45 preview</small>{home}{''.join(nav)}
 <a href="#sources"><span>+</span>Source appendix</a></nav>
 <main>{''.join(content)}<section id="sources"><h1>Source appendix</h1>
-<p>Snapshots from this checkout. Expand any file to read it or search within it.</p>
+<p>Source files from the documented revision. Expand any file to read it or search within it.</p>
 {''.join(appendix)}</section></main></html>""", encoding='utf8')
     print(f'{target} includes {len(sources)} source files')
 
 
 if __name__ == '__main__':
-    build(Path(sys.argv[1]))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('target', type=Path)
+    parser.add_argument('--pages-ref', help='Full Git SHA for the GitHub Pages edition')
+    args = parser.parse_args()
+    if args.pages_ref is not None and not re.fullmatch('[0-9a-f]{40}', args.pages_ref):
+        parser.error('Expected a full Git SHA')
+    build(args.target, args.pages_ref)

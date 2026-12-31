@@ -39,6 +39,21 @@ git status --short
 
 [build_rom.py](../build_rom.py) and [link.ld](../link.ld) define the historical base. Before replacing it, disassemble both versions and reconcile every address in the [patch map](kernel.md), including caller return tests and hard-coded guest data. Regenerate the manifest. A matching hash alone cannot validate a relocated patch.
 
-Keep previous fonts for journal compatibility. Update version strings, launcher, examples, hashes and measured evidence together. The [Pages workflow](../.github/workflows/neon-pages.yml) watches Neon HTML, blog content and its own definition on main. Editing docs alone does not publish a website.
+Keep previous fonts for journal compatibility. Update version strings, launcher, examples, hashes and measured evidence together.
+
+## Publish the manual
+
+Edit the Markdown on main. When adding a chapter, include its filename stem in CHAPTERS in [the checker](../scripts/check_docs.py) and add a link from the [manual index](README.md). No generated manual needs to be committed.
+
+The [Pages workflow](../.github/workflows/neon-pages.yml) rebuilds on changes to Markdown, docs, the manual scripts, the workflow, the blog or the Neon HTML on main. It checks the source, renders with Pandoc, [validates the resulting links](../scripts/check_pages.py) and publishes the manual to [Pages](https://singe.github.io/RISC-Font/docs/) alongside the matching demo and blog. The workflow updates gh-pages without replacing unrelated files, requests a Pages build and compares five live responses with the expected Git blobs. A failure during generation leaves the previous deployment intact.
+
+For a local check with Python 3 and Pandoc, run
+
+```sh
+python3 scripts/build_manual.py /tmp/manual.html --pages-ref "$(git rev-parse HEAD)"
+python3 scripts/check_pages.py /tmp/manual.html
+```
+
+For a manual retry use Actions → Publish Neon → Run workflow on main. Review the job summary for the verified URLs. The workflow reads the latest main when it starts.
 
 Run `python3 scripts/check_docs.py` when changing the manual. With Pandoc installed, `python3 scripts/build_manual.py /tmp/manual.html` builds the reader. Regenerate diagrams from docs/figures with Graphviz using `dot -Tsvg machine.dot -o machine.svg` and likewise for tasks.

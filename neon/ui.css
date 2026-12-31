@@ -53,3 +53,4 @@ header nav a{color:var(--mint);text-decoration:none;font-size:14px;font-weight:6
 header nav a:hover,header nav a:focus-visible{text-decoration:underline;text-underline-offset:4px}
 @media(max-width:600px){header nav a{font-size:12px;padding:7px 5px}}
 @media(max-width:360px){header .brand svg,header button svg{display:none}header .wrap{gap:2px}}
+@media(max-width:480px){header .wrap{height:auto;flex-wrap:wrap;justify-content:center;gap:0 12px;padding:6px 0}header nav{flex-wrap:wrap;justify-content:center}header button svg{display:none}}
