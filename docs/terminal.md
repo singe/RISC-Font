@@ -78,7 +78,7 @@ rendering, independently of the WASM terminal. Set the transcript to:
 
 Click **Load / render native glyph**. On the tested Chromium Linux
 build, the font loads and the actual glyph displays YES. Try `run calc 4+5`
-or `set x 7;echo $x`. Select the bundled payloads/hello.rfx and enter
+or `set x 7;echo $x`. Select the bundled userland/payloads/hello.rfx and enter
 `load;exec NATIVE` to demonstrate native runtime RISC-V instruction decoding.
 The native path is **stateless**: CSS offers no checkpoint outline readback
 here. A successful FontFace load alone is not proof of execution; look for
@@ -112,7 +112,7 @@ Try:
     risc> write s 'false || echo SAVED'
     risc> source s
     SAVED
-    risc> :payload named/args.rfx
+    risc> :payload userland/named/args.rfx
     risc> load args
     LOADED
     risc> :payload -
@@ -233,7 +233,7 @@ rebuilding the font. The compiler, not the host renderer, produces RFX4.
 Install Clang/LLD for RV32I (tested 19.1.7). Use RV_CLANG and RV_LLD
 environment overrides if necessary:
 
-    python tools/rfxpack.py --crt --source named/args.c --output myargs.rfx --keep-elf myargs.elf
+    python tools/rfxpack.py --crt --source userland/named/args.c --output myargs.rfx --keep-elf myargs.elf
     python terminal.py --payload myargs.rfx
     risc> load myargs
     risc> :payload -

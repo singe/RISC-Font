@@ -27,7 +27,7 @@ def main():
         if label:frames.append((cmd,label,im,ms))
     tx('set x "HELLO WORLD"')
     tx('echo "$x"',label='Persistent shell variable and quote-aware expansion')
-    tx('load args',(ROOT/'named/args.rfx').read_bytes())
+    tx('load args',(ROOT/'userland/named/args.rfx').read_bytes())
     tx('args "two words" "" XYZ',label='Independent RV32I argv consumer, including an empty argument')
     tx('false && echo NO || echo YES',label='Guest short-circuit control flow')
     tx("write s 'false || echo SAVED'")
@@ -35,7 +35,7 @@ def main():
     tx('unload args')
     tx('writeln a FIRST');tx('writeln a SECOND')
     for name in ['rcat','rgrep','rwc']:
-        tx('load '+name,(ROOT/'named'/f'{name}.rfx').read_bytes())
+        tx('load '+name,(ROOT/'userland/named'/f'{name}.rfx').read_bytes())
     tx('rcat a | rgrep FIRST | rwc',label='Three independent applications in one actual glyph render')
     tx('set x FIRST')
     tx('rgrep "$x" a | rwc',label='Variable expansion and two independent external stages')

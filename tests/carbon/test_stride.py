@@ -6,10 +6,8 @@ from native import here,parts,Session,run,display,outline
 from paging_plan import plan
 with tempfile.TemporaryDirectory(dir=here.parent) as d:
     from pathlib import Path
-    tmp=Path(d)
-    for glob in ('*.py','*.S','*.ld'):
-        for p in here.glob(glob):shutil.copy(p,tmp)
-    shutil.copytree(here/'tasks',tmp/'tasks')
+    from sdk_tree import workspace
+    tmp=workspace(d)
     # The packed catalogue has a separate length ceiling. Swap out table
     # for this experiment and keep the release font untouched.
     for ext in ('bin','c'):(tmp/'tasks'/('table.'+ext)).unlink()
@@ -21,13 +19,13 @@ with tempfile.TemporaryDirectory(dir=here.parent) as d:
     subprocess.run([sys.executable,'-c',"from compile_tasks import *;p=Path('tasks/steps.c');p.with_suffix('.bin').write_bytes(compile_stage(p))"],cwd=tmp,check=True)
     size=(tmp/'tasks/steps.bin').stat().st_size
     assert 4800<size<=5120,size
-    subprocess.run([sys.executable,'build.py'],cwd=tmp,check=True)
-    app=json.loads((tmp/'banks.json').read_text())['steps']
-    os.environ['COMMON_FONT']=str(tmp/'Carbon136.ttf')
+    subprocess.run([sys.executable,'../carbon/build.py'],cwd=tmp,check=True)
+    app=json.loads((tmp.parent/'carbon/banks.json').read_text())['steps']
+    os.environ['COMMON_FONT']=str(tmp.parent/'carbon/Carbon136.ttf')
     cmds=['write f a','steps f | xxd -p','steps f | xxd -p']
     groups,screen=parts(cmds)
     results=[]
-    with Session(tmp/'Carbon136.ttf') as s:
+    with Session(tmp.parent/'carbon/Carbon136.ttf') as s:
         for cmd,ids in zip(cmds,groups,strict=True):
             assert run(s,ids),cmd
             if cmd.startswith('write'):continue

@@ -391,7 +391,7 @@ def launch():
     g.put(1,'SZP2',0,read(LO),'SCFS')
 # The font supplies the optional file attachment a v1.0 host would send.
 def install():
-    for path in sorted(here.parent.glob('*/*.rfx')):
+    for path in sorted(here.parent.glob('userland/*/*.rfx')):
         if path.parent.name not in ('named','utilities','payloads'):continue
         key=('load '+path.stem).encode()
         test=read(TOTAL).eq(len(key))

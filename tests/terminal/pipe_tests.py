@@ -25,7 +25,7 @@ def main():
                input_sha256=sha(old) if old else None,checkpoint_sha256=sha(new),checkpoint_bytes=len(new),
                payload_bytes=len(payload),freetype=ver)
         tests.append(r);print(r,flush=True);return new
-    def app(n):return (ROOT/'utilities'/f'{n}.rfx').read_bytes()
+    def app(n):return (ROOT/'userland/utilities'/f'{n}.rfx').read_bytes()
     s=tx('writeln a FIRST',expected=b'')
     s=tx('writeln a SECOND',s,expected=b'')
     for c,e in [

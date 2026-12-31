@@ -17,7 +17,7 @@ data=json.loads(results.read_text());cp=None
 for case in data['cases']:
  with Session(root/'RISC-Font-v10.ttf') as f:
   raw=case.get('raw_script')
-  p=raw.encode('ascii') if raw is not None else (root/case['name']).read_bytes() if case.get('name') else b''
+  p=raw.encode('ascii') if raw is not None else (root/'userland'/case['name']).read_bytes() if case.get('name') else b''
   im,lit,_,_,cp=f.exchange(case['command'],p,cp)
   assert cp and sha(cp)==case['checkpoint_sha256'],case['command']
   assert sha(bytes(lit))==case['lit_sha256'],case['command']

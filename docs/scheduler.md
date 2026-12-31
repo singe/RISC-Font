@@ -10,7 +10,7 @@ A pipeline runs inside one guest on one emulated CPU. A task keeps its own call 
 
 In [jobs.S](../carbon/jobs.S), follow `jobsingle`, `probe` and `resolve`. The planner chooses eligible commands and binds a source, zero to two pipe connections and a sink. Legacy command forms can follow the original shell path. [aout.py](../copy/aout.py) validates the disk stages before opening the destination. This protects an existing result against an invalid later image. A failure during execution can still leave changes.
 
-Each slot gets 256 stack bytes in the area beginning at 0x47c0. A synthetic frame returns into `startjob`. Registers s0 through s4 supply entry, read, write, argument and workspace. Resident C tasks receive the [stage interface](../carbon/tasks/stage.h). Uploaded programs enter [disk_stage](../copy/stage.S), which publishes callbacks and workspace, then calls the ordinary application entry.
+Each slot gets 256 stack bytes in the area beginning at 0x47c0. A synthetic frame returns into `startjob`. Registers s0 through s4 supply entry, read, write, argument and workspace. Resident C tasks receive the [stage interface](../userland/tasks/stage.h). Uploaded programs enter [disk_stage](../copy/stage.S), which publishes callbacks and workspace, then calls the ordinary application entry.
 
 ## One pass through the queue
 

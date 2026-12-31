@@ -65,14 +65,14 @@ def main():
  # Independent argv app compiled after immutable font creation, using the SDK.
  before=sha(FONT.read_bytes())
  with tempfile.TemporaryDirectory() as d:
-  p=Path(d);b=compile_payload(ROOT/'named/args.c',p/'args.elf',crt=True)
+  p=Path(d);b=compile_payload(ROOT/'userland/named/args.c',p/'args.elf',crt=True)
   tx('load args',b'LOADED\n',b)
   tx('args "two words" "" xyz',b'9:two words\n0:\n3:xyz\n')
   tx('args a b',b'1:a\n1:b\n')
   tx('args "$x"',b'11:HELLO WORLD\n')
   tx('args A""B ""',b'2:AB\n0:\n')
   tx('args "|;" \\ ',b'2:|;\n1: \n')
-  tx('load',b'LOADED\n',(ROOT/'payloads/hello.rfx').read_bytes())
+  tx('load',b'LOADED\n',(ROOT/'userland/payloads/hello.rfx').read_bytes())
   tx('exec "TWO WORDS"',b'HELLO TWO WORDS\n')
   tx('status',b'23\n')
  # Parse errors are ordinary status errors, never native interpreter escape.

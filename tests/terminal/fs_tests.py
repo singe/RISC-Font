@@ -42,7 +42,7 @@ def main():
       ('crtcheck','load;exec 123 test;status',b'LOADED\ntest\n0\n'),
       ('crtcheck','load;exec 65536 test;status',b'LOADED\n2\n'),
     ]
-    for n,c,e in cases:report.append(verify(n,c,e,(ROOT/'utilities'/f'{n}.rfx').read_bytes()))
+    for n,c,e in cases:report.append(verify(n,c,e,(ROOT/'userland/utilities'/f'{n}.rfx').read_bytes()))
     with tempfile.TemporaryDirectory() as d:
         p=Path(d)
         probes={

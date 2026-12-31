@@ -22,7 +22,7 @@ int main(int argc,char **argv){
     samples=[source,b'',b'a:b:c',b'::\na::b\n:none:\nplain\n\n',b'X'*62+b'::bound\n',b'aa\tbb\tcc\n',b'a:'*761+b'X\n']
     with tempfile.TemporaryDirectory() as d:
         exe=d+'/cut'
-        subprocess.run(['gcc','-Os','-x','c','-','-o',exe],input=wrapper.encode(),check=True)
+        subprocess.run(['gcc','-I',here.parent/'userland','-Os','-x','c','-','-o',exe],input=wrapper.encode(),check=True)
         n=0
         for data in samples:
             for options in ['-f1','-f2','-s -f2','-d: -f1','-f2 -d:','-d : -f 3','-s -d: -f4','-d: -f11','-d: -f762','-d: -f1525']:

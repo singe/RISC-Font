@@ -41,7 +41,7 @@ elif case=='banks':
     check('args abc;','$ args abc','3:abc')
     check('exec;','$ exec','NO IMAGE')
 elif case=='status':
-    check(encode((here.parents[1]/'payloads/hello.rfx').read_bytes(),'hi'),'$ chmod +x hi')
+    check(encode((here.parents[1]/'userland/payloads/hello.rfx').read_bytes(),'hi'),'$ chmod +x hi')
     check('./hi world;status;','$ status','23','$ ./hi world','HELLO world')
     check('cp hi alt;rm hi;./alt OK;','$ ./alt OK','HELLO OK')
     check('truncate alt 36;./alt;','$ ./alt','Exec format error')

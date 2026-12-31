@@ -45,8 +45,8 @@ def encode(pc,op,*args):
     if op in ('addi','slli','andi','ori'):return imm()<<20|low|dict(addi=0,slli=1,andi=7,ori=6)[op]<<12|19
     assert op in ('add','sub')
     return (int(op=='sub')<<30)|reg[args[2]]<<20|low|51
-programs=sorted(p.stem for p in (here/'tasks').glob('*.ll'))
-ctasks=sorted(p.stem for p in (here/'tasks').glob('*.c'))
+programs=sorted(p.stem for p in (root/'userland/tasks').glob('*.ll'))
+ctasks=sorted(p.stem for p in (root/'userland/tasks').glob('*.c'))
 if set(programs).intersection(ctasks) or set(ctasks).intersection('cat grep wc head tail rev tac tr'.split()):raise ValueError('duplicate stage name')
 programs=sorted(set(programs+ctasks))
 operands={'basename','dirname','test','printf','expr'}
@@ -71,7 +71,7 @@ def registry(stages=False):
                      f'hi t2 {address}',f'lo t2 {address}','j checkend',miss+':'])
     return '\n'.join(code+['missend:','li t2 0','ret','checkend:','beq t0 zero resolved','li t1 32','bne t0 t1 missend','resolved:','ret'])
 from paging_plan import catalogue
-table,apps=catalogue(here/"tasks",ctasks)
+table,apps=catalogue(root/'userland/tasks',ctasks)
 def build(out,path_code=None):
     data=bytearray((root/'rom.bin').read_bytes())
     manifest=json.loads((root/'rom-manifest.json').read_text())
@@ -114,7 +114,7 @@ sb t1 t0 129""")
     images=[]
     cursor=0x7800+4*len(code)
     for name in programs:
-        raw=(here/'tasks'/(name+'.bin')).read_bytes()
+        raw=(root/'userland/tasks'/(name+'.bin')).read_bytes()
         assert raw and len(raw)%4==0
         if name in ctasks:
             (out/(name+'.bank')).write_bytes(raw)

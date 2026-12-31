@@ -22,7 +22,7 @@ def elf(path):
             result.append((names[name:].split(b'\0',1)[0].decode(),typ,flags,addr,size,b[ofs:ofs+size] if typ!=8 else b''))
     return entry,result
 def pack(out,apps,firmware=None):
-    out.mkdir(parents=True,exist_ok=True); ap=out/'programs';ap.mkdir(exist_ok=True)
+    out.mkdir(parents=True,exist_ok=True); ap=ROOT/'userland/programs' if out==ROOT else out/'programs';ap.mkdir(exist_ok=True)
     if firmware:
         if firmware.resolve()!=(out/'shell.elf').resolve():shutil.copyfile(firmware,out/'shell.elf')
     else:
@@ -76,6 +76,6 @@ if __name__=='__main__':
     p.add_argument('--firmware',type=Path,help='reuse existing firmware ELF unchanged')
     p.add_argument('--app',action='append',metavar='NAME=SOURCE',help='replace default application list')
     a=p.parse_args()
-    apps=[v.split('=',1) for v in a.app] if a.app is not None else [(n,ROOT/'apps'/f'{n}.c') for n in ('fib','wc','calc','cp')]
+    apps=[v.split('=',1) for v in a.app] if a.app is not None else [(n,ROOT/'userland/apps'/f'{n}.c') for n in ('fib','wc','calc','cp')]
     if not 1<=len(apps)<=MAX_APPS or any(not re.fullmatch('[a-z][a-z0-9]{0,6}',n) for n,_ in apps) or len(set(n for n,_ in apps))!=len(apps):p.error('1–4 unique app names, 1–7 lowercase ASCII letters/digits')
     pack(a.output_dir.resolve(),[(n,Path(s).resolve()) for n,s in apps],a.firmware)

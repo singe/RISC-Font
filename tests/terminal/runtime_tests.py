@@ -51,7 +51,7 @@ def verify_ram_isa(p):
     return results
 def main():
     before=sha(FONT);results=[];faults=[];same=[]
-    samples={n:(ROOT/'payloads'/f'{n}.rfx').read_bytes() for n in ('hello','sum','save','read')}
+    samples={n:(ROOT/'userland/payloads'/f'{n}.rfx').read_bytes() for n in ('hello','sum','save','read')}
     tests=[
       ('hello','load;exec WORLD;status',b'LOADED\nHELLO WORLD\n23\n'),
       ('hello','load;exec ONE;exec TWO;status',b'LOADED\nHELLO ONE\nHELLO TWO\n23\n'),

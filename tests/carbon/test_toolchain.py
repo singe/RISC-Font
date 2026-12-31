@@ -2,7 +2,7 @@
 from repo_paths import CARBON, TESTS
 from pathlib import Path
 import subprocess,tempfile,shutil,sys
-from compile_tasks import extract
+from userland.compile_tasks import extract
 from native import parts,Session,run,display,outline
 from capacity import cut_file
 zig=['zig'] if shutil.which('zig') else [sys.executable,'-m','ziglang']
@@ -12,9 +12,9 @@ with tempfile.TemporaryDirectory() as tmp:
     flags=['-target','riscv32-freestanding','-mcpu=generic_rv32','-ffreestanding',
            '-Oz','-mno-relax','-fno-stack-protector','-fno-sanitize=all','-Wl,-T,stage.ld',
            '-Wl,-e,cut','-Wl,--gc-sections','tasks/cut.c','-o',str(out)]
-    subprocess.run(zig+['cc']+flags,check=True)
+    subprocess.run(zig+['cc']+flags,cwd=CARBON.parent/'userland',check=True)
     raw=out.read_bytes()
-    assert extract(raw,0)==(CARBON/'tasks/cut.bin').read_bytes()
+    assert extract(raw,0)==(CARBON.parent/'userland/tasks/cut.bin').read_bytes()
     for offset in [4,18,24,36]:
         changed=bytearray(raw)
         changed[offset]^=1

@@ -30,9 +30,9 @@ git status --short
 
 ## Add a permanent C utility
 
-1. Add a lowercase alphanumeric name in carbon/tasks with a .c suffix. Export the same function name using [stage.h](../carbon/tasks/stage.h). It receives read and write callbacks, a null-terminated argument vector excluding command and file operands, and 1,792 private scratch bytes. Drain input even on early error.
-2. Run `(cd carbon && python3 compile_tasks.py)` with Zig or the RVCC override. [The compiler driver](../carbon/compile_tasks.py) rebuilds every C task. It links at 0 and 4096 and requires identical text, rejecting address dependence, relocations and extra allocated sections. Review unrelated binary changes for toolchain drift.
-3. The registry discovers .c and .ll names. Check reserved aliases, operand rules and generated dispatch. The resident .S files use the project's whitespace-separated assembler syntax. For example `lw t0 sp 4` loads from sp + 4. The .ll inputs follow the separate [IR rebuild path](../carbon/rebuild_ir.py).
+1. Add a lowercase alphanumeric name in carbon/tasks with a .c suffix. Export the same function name using [stage.h](../userland/tasks/stage.h). It receives read and write callbacks, a null-terminated argument vector excluding command and file operands, and 1,792 private scratch bytes. Drain input even on early error.
+2. Run `(cd carbon && python3 compile_tasks.py)` with Zig or the RVCC override. [The compiler driver](../userland/compile_tasks.py) rebuilds every C task. It links at 0 and 4096 and requires identical text, rejecting address dependence, relocations and extra allocated sections. Review unrelated binary changes for toolchain drift.
+3. The registry discovers .c and .ll names. Check reserved aliases, operand rules and generated dispatch. The resident .S files use the project's whitespace-separated assembler syntax. For example `lw t0 sp 4` loads from sp + 4. The .ll inputs follow the separate [IR rebuild path](../userland/rebuild_ir.py).
 4. Update help, path classification and tests. Rebuild and inspect page table space, instruction pool and font size. Exercise the utility alone and in each pipeline position.
 
 ## Change the base or ship a build

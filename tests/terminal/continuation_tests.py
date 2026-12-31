@@ -55,7 +55,7 @@ def test():
   _,lit,_,_,new=f.exchange('',checkpoint=bad);assert new is None and lit==expected_pixels(b'BAD STATE\n')
   # Independent standalone apps, loaded without regenerating the font.
   cp=None
-  for name in ['rsort','runiq','rtr']:tx('load '+name,(ROOT/'named'/f'{name}.rfx').read_bytes(),expected=b'LOADED\n')
+  for name in ['rsort','runiq','rtr']:tx('load '+name,(ROOT/'userland/named'/f'{name}.rfx').read_bytes(),expected=b'LOADED\n')
   for value in ['B','A','A']:tx('writeln a '+value,expected=b'')
   tx('batch',b'rsort a | runiq | rtr A X',expected=b'JOB READY\n');out,n=drive();assert out==b'X\nB\n',out
   print('Independent sorted/unique/translated pipeline:',n,'resumes',out)

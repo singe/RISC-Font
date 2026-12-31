@@ -29,7 +29,7 @@ def main():
         r=dict(command=c,output=out.decode('ascii',errors='backslashreplace'),guest_steps=steps,render_ms=round(ms,3),checkpoint_sha256=sha(new) if new else None,checkpoint_bytes=len(new or b''),input_sha256=sha(old) if old else None,payload_bytes=len(payload),freetype=ver)
         report.append(r);print(r,flush=True)
         return new,im
-    def app(n):return (ROOT/'utilities'/f'{n}.rfx').read_bytes()
+    def app(n):return (ROOT/'userland/utilities'/f'{n}.rfx').read_bytes()
     s,_=tx('writeln a FIRST',expected=b'')
     s,_=tx('writeln a SECOND',s,expected=b'')
     s,_=tx('cat a',s,expected=b'FIRST\nSECOND\n')

@@ -69,7 +69,7 @@ For grep flags, sed, sort and uniq see [the resident filters](../carbon/filters.
 
 | Name | Usage | Behaviour | Source |
 |---|---|---|---|
-| `cat` | `cat [FILE]` | Stream a file or pass through input. | [pump.ll](../carbon/tasks/pump.ll) |
+| `cat` | `cat [FILE]` | Stream a file or pass through input. | [pump.ll](../userland/tasks/pump.ll) |
 | `wc` | `wc [FILE]` | Count lines, words and bytes. See run wc for the distinct ROM operation. | [streams.S](../carbon/streams.S) |
 | `grep` | `grep [-ivcno] TEXT [FILE]` | Select lines by literal substring. Plain streaming and option-bearing forms have different limits. | [streams.S](../carbon/streams.S) |
 | `head` | `head [-n N] [FILE]` | Keep the first lines and drain remaining input. | [tools.S](../carbon/tools.S) |
@@ -80,63 +80,63 @@ For grep flags, sed, sort and uniq see [the resident filters](../carbon/filters.
 | `sed` | `sed s/OLD/NEW/g [FILE]` | Replace a fixed substring with s/old/new/ or s/old/new/g, or delete matching lines with /text/d. | [filters.S](../carbon/filters.S) |
 | `sort` | `sort [-nru] [FILE]` | Order lines with optional numeric, reverse and unique modes. | [filters.S](../carbon/filters.S) |
 | `uniq` | `uniq [-cd] [FILE]` | Process adjacent equal lines. Sort first to group nonadjacent duplicates. | [filters.S](../carbon/filters.S) |
-| `pump` | `pump FILE` | Pass bytes between scheduler callbacks. | [pump.ll](../carbon/tasks/pump.ll) |
-| `lower` | `lower [FILE]` | Convert ASCII uppercase letters to lowercase. | [lower.ll](../carbon/tasks/lower.ll) |
-| `upper` | `upper [FILE]` | Convert ASCII lowercase letters to uppercase. | [upper.ll](../carbon/tasks/upper.ll) |
-| `tally` | `tally [FILE]` | Print the byte count and sum of unsigned bytes. | [tally.ll](../carbon/tasks/tally.ll) |
-| `cut` | `cut -d: -f2 [FILE]` | Extract a selected field. | [cut.c](../carbon/tasks/cut.c) |
-| `fields` | `fields [-dX] LIST [FILE]` | Select one-based columns and ranges in input order. Use -dX and -oY for delimiters. | [fields.c](../carbon/tasks/fields.c) |
-| `table` | `table [-n] [-l or -u] LIST [FILE]` | Select and format columns. Options include case conversion, numbering and delimiters. | [table.c](../carbon/tasks/table.c) |
-| `basename` | `basename PATH` | Extract a final path component as text. | [basename.c](../carbon/tasks/basename.c) |
-| `dirname` | `dirname PATH` | Extract a parent path as text. | [dirname.c](../carbon/tasks/dirname.c) |
-| `expr` | `expr length WORD` | Evaluate the length of one word. | [expr.c](../carbon/tasks/expr.c) |
-| `printf` | `printf FORMAT [ARGS]` | Print a space-free format with %s, %%, backslash-n or backslash-t. | [printf.c](../carbon/tasks/printf.c) |
-| `test` | `test A = B` | Return a string-test status. Inspect it with status. | [test.c](../carbon/tasks/test.c) |
-| `paste` | `paste -sd, [FILE]` | Join lines serially with the requested delimiter. | [paste.c](../carbon/tasks/paste.c) |
-| `nl` | `nl -ba -w1 -s: [FILE]` | Number lines using the supported options. | [nl.c](../carbon/tasks/nl.c) |
-| `xargs` | `xargs [FILE]` | Collapse printable words into one echo-style line. Does not spawn commands. | [xargs.c](../carbon/tasks/xargs.c) |
-| `fold` | `fold -wN [FILE]` | Wrap lines at a byte width. | [fold.c](../carbon/tasks/fold.c) |
-| `strings` | `strings [-N] [FILE]` | Extract printable runs with an optional minimum length. | [strings.c](../carbon/tasks/strings.c) |
-| `look` | `look PREFIX [FILE]` | Select lines with a case-sensitive prefix. | [look.c](../carbon/tasks/look.c) |
-| `colrm` | `colrm START [END] [FILE]` | Delete a range of columns. | [colrm.c](../carbon/tasks/colrm.c) |
-| `expand` | `expand [FILE]` | Expand tabs to spaces. | [expand.c](../carbon/tasks/expand.c) |
-| `unexpand` | `unexpand [FILE]` | Convert eligible space runs to tabs. | [unexpand.c](../carbon/tasks/unexpand.c) |
-| `unix2dos` | `unix2dos [FILE]` | Convert LF endings to CRLF. | [unix2dos.c](../carbon/tasks/unix2dos.c) |
-| `dos2unix` | `dos2unix [FILE]` | Convert CRLF endings to LF. | [dos2unix.c](../carbon/tasks/dos2unix.c) |
-| `base32` | `base32 [FILE]` | Encode bytes in base32. | [base32.c](../carbon/tasks/base32.c) |
-| `base64` | `base64 [FILE] or base64 -d SRC > DST` | Encode input or use the disk decoder with -d and redirection. | [base64.c](../carbon/tasks/base64.c) |
-| `xxd` | `xxd -p [FILE] or xxd -r -p SRC > DST` | Produce plain hex or decode it into a disk file with -r -p. | [xxd.c](../carbon/tasks/xxd.c) |
-| `od` | `od -An -tx1 -v [FILE]` | Dump hexadecimal bytes in the supported 16-byte row format. | [od.c](../carbon/tasks/od.c) |
+| `pump` | `pump FILE` | Pass bytes between scheduler callbacks. | [pump.ll](../userland/tasks/pump.ll) |
+| `lower` | `lower [FILE]` | Convert ASCII uppercase letters to lowercase. | [lower.ll](../userland/tasks/lower.ll) |
+| `upper` | `upper [FILE]` | Convert ASCII lowercase letters to uppercase. | [upper.ll](../userland/tasks/upper.ll) |
+| `tally` | `tally [FILE]` | Print the byte count and sum of unsigned bytes. | [tally.ll](../userland/tasks/tally.ll) |
+| `cut` | `cut -d: -f2 [FILE]` | Extract a selected field. | [cut.c](../userland/tasks/cut.c) |
+| `fields` | `fields [-dX] LIST [FILE]` | Select one-based columns and ranges in input order. Use -dX and -oY for delimiters. | [fields.c](../userland/tasks/fields.c) |
+| `table` | `table [-n] [-l or -u] LIST [FILE]` | Select and format columns. Options include case conversion, numbering and delimiters. | [table.c](../userland/tasks/table.c) |
+| `basename` | `basename PATH` | Extract a final path component as text. | [basename.c](../userland/tasks/basename.c) |
+| `dirname` | `dirname PATH` | Extract a parent path as text. | [dirname.c](../userland/tasks/dirname.c) |
+| `expr` | `expr length WORD` | Evaluate the length of one word. | [expr.c](../userland/tasks/expr.c) |
+| `printf` | `printf FORMAT [ARGS]` | Print a space-free format with %s, %%, backslash-n or backslash-t. | [printf.c](../userland/tasks/printf.c) |
+| `test` | `test A = B` | Return a string-test status. Inspect it with status. | [test.c](../userland/tasks/test.c) |
+| `paste` | `paste -sd, [FILE]` | Join lines serially with the requested delimiter. | [paste.c](../userland/tasks/paste.c) |
+| `nl` | `nl -ba -w1 -s: [FILE]` | Number lines using the supported options. | [nl.c](../userland/tasks/nl.c) |
+| `xargs` | `xargs [FILE]` | Collapse printable words into one echo-style line. Does not spawn commands. | [xargs.c](../userland/tasks/xargs.c) |
+| `fold` | `fold -wN [FILE]` | Wrap lines at a byte width. | [fold.c](../userland/tasks/fold.c) |
+| `strings` | `strings [-N] [FILE]` | Extract printable runs with an optional minimum length. | [strings.c](../userland/tasks/strings.c) |
+| `look` | `look PREFIX [FILE]` | Select lines with a case-sensitive prefix. | [look.c](../userland/tasks/look.c) |
+| `colrm` | `colrm START [END] [FILE]` | Delete a range of columns. | [colrm.c](../userland/tasks/colrm.c) |
+| `expand` | `expand [FILE]` | Expand tabs to spaces. | [expand.c](../userland/tasks/expand.c) |
+| `unexpand` | `unexpand [FILE]` | Convert eligible space runs to tabs. | [unexpand.c](../userland/tasks/unexpand.c) |
+| `unix2dos` | `unix2dos [FILE]` | Convert LF endings to CRLF. | [unix2dos.c](../userland/tasks/unix2dos.c) |
+| `dos2unix` | `dos2unix [FILE]` | Convert CRLF endings to LF. | [dos2unix.c](../userland/tasks/dos2unix.c) |
+| `base32` | `base32 [FILE]` | Encode bytes in base32. | [base32.c](../userland/tasks/base32.c) |
+| `base64` | `base64 [FILE] or base64 -d SRC > DST` | Encode input or use the disk decoder with -d and redirection. | [base64.c](../userland/tasks/base64.c) |
+| `xxd` | `xxd -p [FILE] or xxd -r -p SRC > DST` | Produce plain hex or decode it into a disk file with -r -p. | [xxd.c](../userland/tasks/xxd.c) |
+| `od` | `od -An -tx1 -v [FILE]` | Dump hexadecimal bytes in the supported 16-byte row format. | [od.c](../userland/tasks/od.c) |
 
 ## ROM applications
 
 | Name | Usage | Behaviour | Source |
 |---|---|---|---|
-| `fib` | `run fib N` | Print the first N Fibonacci values, starting at zero. N is 1 through 15. | [fib.c](../apps/fib.c) |
-| `calc` | `run calc 7+3` | Evaluate two unsigned decimal operands joined by + or -. | [calc.c](../apps/calc.c) |
-| `wc` | `run wc FILE` | Print a byte count with the word bytes using the small-file helper. | [wc.c](../apps/wc.c) |
-| `cp` | `run cp FROM TO` | Copy using the original ROM application and its small buffers. | [cp.c](../apps/cp.c) |
+| `fib` | `run fib N` | Print the first N Fibonacci values, starting at zero. N is 1 through 15. | [fib.c](../userland/apps/fib.c) |
+| `calc` | `run calc 7+3` | Evaluate two unsigned decimal operands joined by + or -. | [calc.c](../userland/apps/calc.c) |
+| `wc` | `run wc FILE` | Print a byte count with the word bytes using the small-file helper. | [wc.c](../userland/apps/wc.c) |
+| `cp` | `run cp FROM TO` | Copy using the original ROM application and its small buffers. | [cp.c](../userland/apps/cp.c) |
 
 ## Loadable applications
 
-Run `load NAME;` first. The table follows the on-screen guide. `run` searches the ROM first, so `run wc` selects the ROM counter even if another wc is loaded. [The attachment builder](../copy/build.py) also embeds `utilities/crtcheck.rfx` as a runtime test.
+Run `load NAME;` first. The table follows the on-screen guide. `run` searches the ROM first, so `run wc` selects the ROM counter even if another wc is loaded. [The attachment builder](../copy/build.py) also embeds `userland/utilities/crtcheck.rfx` as a runtime test.
 
 | Name | Usage | Behaviour | Source |
 |---|---|---|---|
-| `args` | `args [WORDS]` | Print the length and value of each argument. | [args.c](../named/args.c) |
-| `hello` | `hello [TEXT]` | Print HELLO and the argument tail. Return 23. | [hello.c](../payloads/hello.c) |
-| `read` | `read FILE` | Read a small file using the text helper. | [read.c](../payloads/read.c) |
-| `save` | `save TEXT` | Store the argument tail in note. | [save.c](../payloads/save.c) |
-| `cat` | `run cat [FILE]` | Print a file or input using the application runtime. | [cat.c](../utilities/cat.c) |
-| `sum` | `run sum DIGIT` | Compute a triangular sum with the separately built image. | [sum.c](../payloads/sum.c) |
-| `copy` | `copy FROM TO` | Copy a source to a destination using the application ABI. | [copy.c](../utilities/copy.c) |
-| `grep` | `run grep TEXT [FILE]` | Select matching lines with the application image. | [grep.c](../utilities/grep.c) |
-| `head` | `run head [-n N] [FILE]` | Print a line prefix with the application image. | [head.c](../utilities/head.c) |
-| `stat` | `run stat FILE` | Print a file length using an open descriptor. | [stat.c](../utilities/stat.c) |
-| `wc` | `wc [FILE]` | Count lines, words and bytes using the application runtime. | [wc.c](../utilities/wc.c) |
-| `rcat` | `rcat [FILE]` | Read through the application buffer-view interface. | [rcat.c](../named/rcat.c) |
-| `rgrep` | `rgrep TEXT [FILE]` | Select matching lines using the loaded image. | [rgrep.c](../named/rgrep.c) |
-| `rwc` | `rwc [FILE]` | Count lines, words and bytes using the loaded image. | [rwc.c](../named/rwc.c) |
-| `rsort` | `rsort [FILE]` | Sort lines using the loaded image. | [rsort.c](../named/rsort.c) |
-| `runiq` | `runiq [FILE]` | Collapse adjacent duplicate lines using the loaded image. | [runiq.c](../named/runiq.c) |
-| `rtr` | `rtr FROM TO [FILE]` | Translate bytes using the loaded image. | [rtr.c](../named/rtr.c) |
+| `args` | `args [WORDS]` | Print the length and value of each argument. | [args.c](../userland/named/args.c) |
+| `hello` | `hello [TEXT]` | Print HELLO and the argument tail. Return 23. | [hello.c](../userland/payloads/hello.c) |
+| `read` | `read FILE` | Read a small file using the text helper. | [read.c](../userland/payloads/read.c) |
+| `save` | `save TEXT` | Store the argument tail in note. | [save.c](../userland/payloads/save.c) |
+| `cat` | `run cat [FILE]` | Print a file or input using the application runtime. | [cat.c](../userland/utilities/cat.c) |
+| `sum` | `run sum DIGIT` | Compute a triangular sum with the separately built image. | [sum.c](../userland/payloads/sum.c) |
+| `copy` | `copy FROM TO` | Copy a source to a destination using the application ABI. | [copy.c](../userland/utilities/copy.c) |
+| `grep` | `run grep TEXT [FILE]` | Select matching lines with the application image. | [grep.c](../userland/utilities/grep.c) |
+| `head` | `run head [-n N] [FILE]` | Print a line prefix with the application image. | [head.c](../userland/utilities/head.c) |
+| `stat` | `run stat FILE` | Print a file length using an open descriptor. | [stat.c](../userland/utilities/stat.c) |
+| `wc` | `wc [FILE]` | Count lines, words and bytes using the application runtime. | [wc.c](../userland/utilities/wc.c) |
+| `rcat` | `rcat [FILE]` | Read through the application buffer-view interface. | [rcat.c](../userland/named/rcat.c) |
+| `rgrep` | `rgrep TEXT [FILE]` | Select matching lines using the loaded image. | [rgrep.c](../userland/named/rgrep.c) |
+| `rwc` | `rwc [FILE]` | Count lines, words and bytes using the loaded image. | [rwc.c](../userland/named/rwc.c) |
+| `rsort` | `rsort [FILE]` | Sort lines using the loaded image. | [rsort.c](../userland/named/rsort.c) |
+| `runiq` | `runiq [FILE]` | Collapse adjacent duplicate lines using the loaded image. | [runiq.c](../userland/named/runiq.c) |
+| `rtr` | `rtr FROM TO [FILE]` | Translate bytes using the loaded image. | [rtr.c](../userland/named/rtr.c) |

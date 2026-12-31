@@ -11,7 +11,7 @@ from paging_plan import plan,STRIDE,FRAME
 font=here/'Carbon136.ttf'
 meta=json.loads((here/'banks.json').read_text())
 app=meta['table']
-assert app['bytes']==(here/'tasks/table.bin').stat().st_size>1600
+assert app['bytes']==(here.parent/'userland/tasks/table.bin').stat().st_size>1600
 assert len(app['bounds'])==4
 for n in [4,796,800,804,1600,1604,2400,2404,3204,4004,4804,STRIDE]:
     cuts=plan(bytes(n))

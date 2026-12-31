@@ -18,7 +18,7 @@ def main():
             'if(api->version!=1)return 99;api->puts("NEW ");api->puts(args);'
             "api->putc('\\n');return 23;}\n")
         subprocess.run([sys.executable,'tools/build_rom.py','--output-dir',str(p),'--firmware','shell.elf',
-                        '--app',f'probe={src}','--app','calc=apps/calc.c'],check=True)
+                        '--app',f'probe={src}','--app','calc=userland/apps/calc.c'],check=True)
         m=json.loads((p/'rom-manifest.json').read_text())
         sha=lambda x:hashlib.sha256(x.read_bytes()).hexdigest()
         assert m['firmware']==orig['firmware']

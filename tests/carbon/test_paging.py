@@ -9,7 +9,7 @@ from paging_plan import plan,STRIDE
 import json, tempfile, subprocess
 from pathlib import Path
 font=here/'Carbon136.ttf'
-image=(here/'tasks/fields.bin').read_bytes()
+image=(here.parent/'userland/tasks/fields.bin').read_bytes()
 catalog=json.loads((here/'banks.json').read_text())
 app=catalog['fields']
 assert len(image)==app['bytes']>800 and app['pages']==2

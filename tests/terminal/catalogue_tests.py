@@ -27,7 +27,7 @@ def main():
   print(tests[-1],flush=True)
   if new:cp=new
   return new
- def image(name):return (ROOT/'named'/f'{name}.rfx').read_bytes()
+ def image(name):return (ROOT/'userland/named'/f'{name}.rfx').read_bytes()
  tx('writeln a FIRST',b'');tx('writeln a SECOND',b'')
  for name in ['rcat','rgrep','rwc']:tx('load '+name,b'LOADED\n',image(name))
  installed=cp
@@ -39,7 +39,7 @@ def main():
  tx('load extra',b'CAT FULL\n',image('rcat'));tx('status',b'1\n')
  tx('load rgrep',b'BAD IMAGE\n',b'NOPE');tx('rcat a | rgrep FIRST | rwc',b'1 1 6\n')
  tx('load BAD',b'BAD NAME\n',image('rcat'))
- tx('load',b'LOADED\n',(ROOT/'payloads/hello.rfx').read_bytes());tx('exec WORLD',b'HELLO WORLD\n')
+ tx('load',b'LOADED\n',(ROOT/'userland/payloads/hello.rfx').read_bytes());tx('exec WORLD',b'HELLO WORLD\n')
  tx('rcat a | rgrep FIRST | rwc',b'1 1 6\n')
  tx('unload rgrep',b'UNLOADED\n');tx('rgrep FIRST',b'ERR\n');tx('status',b'127\n')
  tx('programs',b'fib wc calc cp rcat rwc\n')
