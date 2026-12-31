@@ -37,4 +37,4 @@ Run from the unpacked root. The build and probe scripts use Python with fontTool
 
 The shaping audit intentionally disables hinting for glyph-ID enumeration. Pixel tests enable it. The payload probe changes only a temporary font, replacing the guest pipeline's wc with cat to reveal the difference between actual and representative input. The bitmap display folds case. The tests compare visible output and read component coordinates; they do not trace every guest memory write. See verification.txt and diagnostics.txt. The fixed catalog JSON omits the new generated rules; those are in editor/wc_rules.py.
 
-The extracted tree is ready to use. To import only the new commit on v1.3, use git am v1.4.patch. For the original reconstructed main checkout use v1.0-to-v1.4.patch instead. Do not apply both.
+The original archive offered `v1.4.patch` and `v1.0-to-v1.4.patch` for different starting revisions. Those distribution files are absent from this repository. To reproduce the release from Git, run `git worktree add --detach ../risc-editor-14 v1.4` from the repository root. See [editor provenance](../docs/EDITOR-HISTORY.md).

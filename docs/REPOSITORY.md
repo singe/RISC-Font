@@ -2,7 +2,21 @@
 
 This guide describes the **historical v1.0 source layout**. For the editor OS, start with the [system manual](README.md) and [current source map](maintenance.md). The [history](HISTORY.md) and [provenance](release-provenance.json) record earlier releases.
 
-## Layout
+## Current contributor setup
+
+Clone the project with its history. The Carbon baseline reads two files from the v1.35 commit. For an existing checkout, start at the dependency installation step.
+
+```sh
+git clone https://github.com/singe/RISC-Font.git
+cd RISC-Font
+python3 -m venv --system-site-packages .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python scripts/check_docs.py
+```
+
+See the [build guide](maintenance.md) and [test dependencies](testing.md) for the editor, native and browser suites. The following sections describe the original terminal.
+
+## Historical terminal layout
 
 The original source tree uses predictable relative paths from its Python
 builders and test scripts. We retain those locations rather than introduce
@@ -92,7 +106,9 @@ After installing them, serve/capture via `node web/test_browser.cjs` and
 `node web/test_native_css.cjs OUTPUT_DIR` following the respective script
 arguments. The tests do not require altering browser safety controls.
 
-## Push this repository to GitHub
+## Historical archive import into an empty repository
+
+These instructions document the original distribution process. Contributors using an existing clone already have an origin.
 
 Create an empty repository (no generated README, license or .gitignore).
 Unzip the delivered archive, then run these commands *inside* its RISC-Font
@@ -110,7 +126,9 @@ git push origin --tags
 ```
 
 The accompanying Git bundle provides another way to restore the history if an
-archive utility strips hidden files: `git clone RISC-Font-Docs-Pages.bundle RISC-Font`.
+archive utility strips hidden files. For the Docs Pages bundle use
+`git clone -b docs-pages RISC-Font-Docs-Pages.bundle RISC-Font`.
+That bundle names its tip `docs-pages`. Use `git branch -m main` in the fresh clone before the historical main push above.
 When using that fallback, replace the bundle origin using
 `git remote set-url origin https://github.com/YOUR-ACCOUNT/YOUR-REPO.git`
 instead of adding a new origin.

@@ -2,7 +2,7 @@
 
 RISC Font runs a RISC-V shell inside a TrueType font. Type a command ending in `;` and the font draws the result. Save the text document and reopen it to replay the session.
 
-[Open Neon](https://singe.github.io/RISC-Font/) · [Offline HTML](neon/Carbon-Copy-Neon.html) · [First session](docs/getting-started.md) · [System manual](docs/README.md) · [Command reference](docs/commands.md) · [Blog](https://singe.github.io/RISC-Font/blog/)
+[Open Neon](https://singe.github.io/RISC-Font/) · [Offline HTML](neon/Carbon-Copy-Neon.html) · [First session](docs/getting-started.md) · [System manual](https://singe.github.io/RISC-Font/docs/) · [Markdown](docs/README.md) · [Command reference](docs/commands.md) · [Blog](https://singe.github.io/RISC-Font/blog/)
 
 ## Try it
 
@@ -32,7 +32,7 @@ Press End and then Left once to position the caret. Use trusted sheets because o
 Use `git tag --sort=-version:refname` to find a release. To open an older journal with its matching font and tools, check out the tag in a separate directory.
 
 ```sh
-git worktree add --detach ../risc-tandem v1.44-tandem
+git worktree add --detach ../risc-tandem 10a6c477c06bb23a8313a7e7fdcbd3418435225a  # v1.44 Tandem
 ```
 
 See the [release history](docs/HISTORY.md) and [editor research notes](docs/EDITOR-HISTORY.md) for provenance.
