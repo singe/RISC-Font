@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run one suite from a disposable repository root. Several tests write evidence.
+# Run one suite from a disposable repository root.
 set -euo pipefail
 case "$1" in
   build)
@@ -35,6 +35,8 @@ case "$1" in
     make test-full
     ;;
   neon)
+    RISC_RESULTS=$(python3 carbon/run_results.py neon)
+    export RISC_RESULTS
     cd neon
     python3 build.py
     python3 guide_test.py

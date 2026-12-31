@@ -7,6 +7,8 @@ def read(n):return probe.read(page,n)
 def verify(want):return probe.verify(page,want)
 def ready():return probe.ready(page)
 engine=os.getenv('ENGINE','chromium')
+from run_results import output_dir
+out=output_dir('neon',engine)
 with sync_playwright() as p:
  browser=p.chromium.launch(executable_path=os.getenv('CHROMIUM'),args=['--disable-gpu']) if engine=='chromium' else getattr(p,engine).launch()
  page=browser.new_page(viewport=dict(width=1380,height=980))
@@ -46,7 +48,6 @@ with sync_playwright() as p:
  for w in [360,393,600,768,900,1180]:
   page.set_viewport_size({'width':w,'height':840})
   assert js('document.documentElement.scrollWidth<=innerWidth'),w
- Path('evidence').mkdir(exist_ok=True)
- Path('evidence/'+engine+'-ui.json').write_text(json.dumps(checks,indent=2))
+ (out/(engine+'-ui.json')).write_text(json.dumps(checks,indent=2))
  print('UI PASS')
  browser.close()

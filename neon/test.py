@@ -6,7 +6,8 @@ os.chdir(Path(__file__).resolve().parent)
 sys.path[:0]=['../carbon','..']
 from fixture import fixture,pipeline
 from capacity import wrap
-engine=os.environ['ENGINE'];out=Path('evidence')/engine;out.mkdir(parents=True,exist_ok=True)
+from run_results import output_dir
+engine=os.environ['ENGINE'];out=output_dir('neon',engine)/engine;out.mkdir(parents=True,exist_ok=True)
 sha=lambda x:hashlib.sha256(x).hexdigest()
 import checks
 def read(n):return checks.read(page,n)
@@ -31,7 +32,7 @@ setup,data=fixture()
 for stage in sys.argv[1:] or ['write','read','audit']:
  with sync_playwright() as p:
   browser=p.chromium.launch(executable_path=os.getenv('CHROMIUM'),args=['--disable-gpu']) if engine=='chromium' else getattr(p,'webkit' if engine=='mobile' else engine).launch()
-  page=browser.new_page(**(p.devices['iPhone 15'] if engine=='mobile' else {'viewport':{'width':1100,'height':1000}}))
+  page=browser.new_page(offline=True,**(p.devices['iPhone 15'] if engine=='mobile' else {'viewport':{'width':1100,'height':1000}}))
   page.on('pageerror',lambda e:print(e,flush=True))
   page.on('console',lambda m:print(m.text[:140],flush=True))
   page.add_init_script("""window.samples=[];window.last=0;let t,key;

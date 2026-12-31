@@ -5,6 +5,9 @@ from playwright.sync_api import sync_playwright
 from build import build
 path=Path(sys.argv[1] if len(sys.argv)>1 else '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf')
 font=path.read_bytes()
+sys.path.insert(0,'../carbon')
+from run_results import output_dir
+out=output_dir('neon','chromium',font=path)
 with tempfile.TemporaryDirectory() as tmp,sync_playwright() as p:
     pagefile=Path(tmp)/'control.html'
     build(pagefile,font,'','A long paragraph of ordinary text. '*5,0,360,32)
@@ -38,6 +41,6 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as p:
     assert dl.value.path().read_bytes()==b'A plain paragraph for testing.'
     report['nonzero_pixels_per_line']=first
     report['edit_round_trip']=True
-    Path('evidence/control.json').write_text(json.dumps(report,indent=2))
+    (out/'control.json').write_text(json.dumps(report,indent=2))
     b.close()
     print(report)
