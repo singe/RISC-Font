@@ -1,6 +1,8 @@
 #!/bin/sh
 set -eu
 cd "$(dirname "$0")/../.."
+RISC_RESULTS=$(python3 carbon/run_results.py compiler)
+export RISC_RESULTS
 qt() { copy/with-font "${QT_PYTHON:-/usr/bin/python3}" "$@"; }
 qt examples/compiler/test_edges.py
 for mode in write read; do
@@ -9,5 +11,5 @@ for mode in write read; do
 done
 python3 examples/compiler/test_restart.py chromium demo
 for sheet in Compiler Repeated; do
-  cmp "examples/compiler/evidence/qt/$sheet.txt" "examples/compiler/evidence/chromium/$sheet.txt"
+  cmp "$RISC_RESULTS/qt/$sheet.txt" "$RISC_RESULTS/chromium/$sheet.txt"
 done

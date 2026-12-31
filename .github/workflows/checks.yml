@@ -66,9 +66,11 @@ jobs:
         if: always()
         run: |
           if test -f "$RUNNER_TEMP/start"; then
-            find carbon copy examples neon -type f -newer "$RUNNER_TEMP/start" -path '*/evidence/*' -exec cp --parents {} results/ \;
             find . -maxdepth 1 -name '*results.json' -newer "$RUNNER_TEMP/start" -exec cp {} results/ \;
           fi
+      - name: Check tracked files even on failure
+        if: always()
+        run: git diff --exit-code HEAD --
       - uses: actions/upload-artifact@v4
         if: always()
         with:
