@@ -56,6 +56,7 @@ header nav a{color:var(--mint);text-decoration:none;font-size:14px;font-weight:6
 header nav a:hover,header nav a:focus-visible{text-decoration:underline;text-underline-offset:4px}
 @media(max-width:600px){header nav a{font-size:12px;padding:7px 5px}}
 @media(max-width:360px){header .brand svg,header button svg{display:none}header .wrap{gap:2px}}
+@media(max-width:480px){header .wrap{height:auto;flex-wrap:wrap;justify-content:center;gap:0 12px;padding:6px 0}header nav{flex-wrap:wrap;justify-content:center}header button svg{display:none}}
 </style></head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
@@ -73,7 +74,7 @@ header nav a:hover,header nav a:focus-visible{text-decoration:underline;text-und
 <symbol id="disk" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14a8 3 0 0 0 16 0V5m-16 7a8 3 0 0 0 16 0"/></symbol>
 </defs></svg>
 <header><div class="wrap flex"><div class="brand"><svg width="38" height="34" viewBox="0 0 38 34" aria-hidden="true"><path fill="#30fcdc" d="M0 5h7v4h4v4h4v8h-4v4H7v4H0v-5h4v-4h4v-6H4v-4H0Z"/><path d="M15 24h21v5H15Z" fill="#ff56c9"/></svg>RISC<span>FONT</span></div>
-<nav><a href="https://singe.github.io/RISC-Font/blog/" target="_blank" rel="noopener">Blog ↗</a><button id="about"><svg><use href="#chip"/></svg>How it works</button><button id="help"><svg><use href="#helpicon"/></svg>Help</button></nav></div></header>
+<nav><a href="https://singe.github.io/RISC-Font/docs/" target="_blank" rel="noopener">Docs ↗</a><a href="https://singe.github.io/RISC-Font/blog/" target="_blank" rel="noopener">Blog ↗</a><button id="about"><svg><use href="#chip"/></svg>How it works</button><button id="help"><svg><use href="#helpicon"/></svg>Help</button></nav></div></header>
 <main class="wrap">
 <section id="hero"><svg viewBox="0 0 1200 184" preserveAspectRatio="xMaxYMax slice" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
  <defs>
@@ -120,7 +121,7 @@ header nav a:hover,header nav a:focus-visible{text-decoration:underline;text-und
 <h3>Paste a compiled C program</h3>
 <p>Choose <b>Executable files</b> to try a ready-made example, or start at an empty prompt with 16 free slots. Copy the entire line below, close Help and paste once. It writes Base64 text, decodes a binary on disk and sets its execute bit. Wait for Ready, then try <code>ls -l;</code> and <code>./vowels Johannesburg;</code>. Expect four vowels.</p>
 <textarea readonly aria-label="Vowel counter installation line" rows="3" spellcheck="false" style="display:block;width:100%;background:#080e1c;color:#70ffda;border:1px solid #315064;padding:10px;font:13px/1.5 monospace;user-select:all">echo UkZYNKwAAACgAAAAAAAAABMBAf8jJhEAIySBACMikQATBAUAkwQAAAPFBQBjAgUEk4UVABNlBQITdrUPEwb2+RM2FgCTBnX5 &gt; pkg.b64;echo k7YWABMHFfkTNxcAs2bXADPmxgATBbX4EzUVADNlxQCzhKQAb/Df+4MlhAA3NQAAEwUFiueABQCDJcQAE4UEAOeABQCDJUQA &gt;&gt; pkg.b64;echo EwWgAOeABQATBQAAgyDBAAMkgQCDJEEAEwEBAWeAAABWb3dlbHM6IAAAAAA= &gt;&gt; pkg.b64;base64 -d pkg.b64 &gt; vowels;chmod +x vowels;</textarea>
-<p>Only paste trusted programs. The paste replaces <code>pkg.b64</code> and <code>vowels</code>. Try <code>rm pkg.b64;</code>, save and reopen, then type <code>./vowels AEIOU;</code>. <a href="https://github.com/singe/RISC-Font/tree/main/aout" target="_blank" rel="noopener">C source and encoder ↗</a></p>
+<p>Only paste trusted programs. The paste replaces <code>pkg.b64</code> and <code>vowels</code>. Try <code>rm pkg.b64;</code>, save and reopen, then type <code>./vowels AEIOU;</code>. <a href="https://github.com/singe/RISC-Font/tree/main/examples/executables" target="_blank" rel="noopener">C source and encoder ↗</a></p>
 <h3>Run a shell script</h3>
 <p>Try <code>echo #!/bin/sh &gt; go;echo echo hello &gt;&gt; go;chmod +x go;./go;</code> on a new sheet. A script has up to 128 ASCII bytes after its first line and takes no arguments. Use <code>chmod -x go;</code> to turn execution off.</p>
 <h3>Keep a file across restarts</h3>
