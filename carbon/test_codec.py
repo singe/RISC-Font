@@ -10,7 +10,7 @@ def counts(path,writers,readers,tiles):
     slices=N*(26 if path!=font else EXTRA)
     return dict(total=total,writers=writers,readers=readers,tiles=tiles,slices=slices,
                 other=total-writers-readers-tiles-slices,free=65535-total,bytes=path.stat().st_size)
-before=counts(here.parent/'redirect/Redirect127.ttf',N*W*14,N*30,N*H)
+before=counts(here/'fixtures/Redirect127.ttf',N*W*14,N*30,N*H)
 after=counts(font,N*(W+1)*5,N*2,N*((H+BAND-1)//BAND)*TILES)
 assert (before['total'],after['total'])==(65506,50629)
 chars=list(map(chr,BOOK))

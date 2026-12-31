@@ -74,7 +74,7 @@ RV_CLANG=clang-19 RV_LLD=ld.lld-19 make rebuild
 
 This rebuilds the firmware/ROM, generates the font, then embeds the existing
 WASM and RFX4 payload binaries. For individual guest payloads use the
-`rfxpack.py` examples in the [main README](../README.md). For the optional
+`rfxpack.py` examples in the [terminal guide](terminal.md). For the optional
 WASM rebuild, see [web/build_freetype_wasm.sh](../web/build_freetype_wasm.sh)
 for the required environment variables: a stock FreeType 2.13.3 source tree,
 LLVM 19, WASI sysroot and compiler builtins.
@@ -110,7 +110,7 @@ git push origin --tags
 ```
 
 The accompanying Git bundle provides another way to restore the history if an
-archive utility strips hidden files: `git clone RISC-Font.bundle RISC-Font`.
+archive utility strips hidden files: `git clone RISC-Font-Docs-Pages.bundle RISC-Font`.
 When using that fallback, replace the bundle origin using
 `git remote set-url origin https://github.com/YOUR-ACCOUNT/YOUR-REPO.git`
 instead of adding a new origin.

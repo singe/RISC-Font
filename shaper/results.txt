@@ -1,9 +1,0 @@
-echo something completely new | grep completely "something completely new\n" 2790
-echo something completely new | grep Completely "" 2718
-echo abc def | grep bc "abc def\n" 1613
-echo acb def | grep bc "" 1603
-echo AbC  dEf | grep C "AbC  dEf\n" 1631
-echo AbC  dEf | wc "1 2 9\n" 1492
-echo xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx | grep x "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n" 6269
-echo hello! 29@#$% | grep 29 "hello! 29@#$%\n" 2854
-208 reference comparisons passed plus 6 fallback checks and ROM halt control

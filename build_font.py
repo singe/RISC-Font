@@ -128,7 +128,7 @@ if not args.output:
 GUEST=Path(args.guest).read_bytes(); BUDGET=args.budget
 assert 0<len(GUEST)<=EXT_END and (len(GUEST)<ROM_END or len(GUEST)>EXT_BASE) and 1<=BUDGET<=8192
 if args.pool_report:
-    from grow.rom_pool import pack
+    from rom_pool import pack
     assert len(GUEST)%4==0 and len(GUEST)>=EXT_DATA_END
     if args.banks:SLOT_MAX-=3600
     ceiling=EXT_END

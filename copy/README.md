@@ -1,20 +1,20 @@
 # RISC Font v1.45 preview · *Kindling*
 
-[In-font C compiler](../kindling/README.md) — try `csrc h.c int main(){puts("Hello")@return 7@};cc h.c;./a.out;status;` or open the [saved compiler sheet](../kindling/evidence/qt/Compiler.txt).
+[In-font C compiler](../examples/compiler/README.md) — try `csrc h.c int main(){puts("Hello")@return 7@};cc h.c;./a.out;status;` or open the [saved compiler sheet](../examples/compiler/evidence/qt/Compiler.txt).
 
-[Multiple C stages](../tandem/README.md) — run `cat /data/big | ./lower | ./grep hello > /tmp/result;` on the [saved Tandem sheet](../tandem/evidence/qt/Pipeline.txt).
+[Multiple C stages](../examples/multi-stage/README.md) — run `cat /data/big | ./lower | ./grep hello > /tmp/result;` on the [saved Tandem sheet](../examples/multi-stage/evidence/qt/Pipeline.txt).
 
-[C pipeline stages](../splice/README.md) — run `cat /data/big | ./lower | grep hello > /tmp/result;` on the [saved Splice sheet](../splice/evidence/qt/Pipeline.txt).
+[C pipeline stages](../examples/pipeline-stage/README.md) — run `cat /data/big | ./lower | grep hello > /tmp/result;` on the [saved Splice sheet](../examples/pipeline-stage/evidence/qt/Pipeline.txt).
 
-[8 KiB C copy](../aqueduct/README.md) — run `./relay big;` on the [saved relay sheet](../aqueduct/evidence/qt/Relay.txt).
+[8 KiB C copy](../examples/stream-copy/README.md) — run `./relay big;` on the [saved relay sheet](../examples/stream-copy/evidence/qt/Relay.txt).
 
-[Guest C filesystem ABI](../wayfinder/README.md) — try `./relay note;` on the [saved C program sheet](../wayfinder/evidence/relay/qt.txt).
+[Guest C filesystem ABI](../examples/file-api/README.md) — try `./relay note;` on the [saved C program sheet](../examples/file-api/evidence/relay/qt.txt).
 
-[Cross-directory pipeline](../crossroads/README.md) — run `cat /data/big | lower | grep hello > /tmp/result;` on the [saved 8 KiB sheet](../crossroads/Pipeline.txt).
+[Cross-directory pipeline](../examples/directory-pipeline/README.md) — run `cat /data/big | lower | grep hello > /tmp/result;` on the [saved 8 KiB sheet](../examples/directory-pipeline/Pipeline.txt).
 
-[Use directories and PATH](../directory/README.md) with `mkdir bin;mv vowels bin;export PATH=/bin;vowels hello;` on the Executable files sheet. The saved [Directory example](../directory/evidence/qt.txt) is ready to run in either editor.
+[Use directories and PATH](../examples/paths/README.md) with `mkdir bin;mv vowels bin;export PATH=/bin;vowels hello;` on the Executable files sheet. The saved [Directory example](../examples/paths/evidence/qt.txt) is ready to run in either editor.
 
-[Run executable files and scripts](../aout/README.md) with `chmod +x` and `./`. The [v1.37 upload format](../sneakernet/README.md) still works.
+[Run executable files and scripts](../examples/executables/README.md) with `chmod +x` and `./`. The [v1.37 upload format](../examples/upload/README.md) still works.
 
 A UTF-8 text document is now a replayable journal. The TTF rebuilds the filesystem from it when Qt renders the completed sheet in a fresh process. Only the font and one text file are needed. No HTML or runtime plug-in is involved.
 
@@ -22,7 +22,7 @@ A UTF-8 text document is now a replayable journal. The TTF rebuilds the filesyst
 
 Type `uname -a;` for the guest name, version and architecture. End each command with a literal semicolon. Enter inserts a line break in Qt.
 
-`commands;` and `help;` show the full grouped index. `programs;` starts with the installed programs and includes the index. Some images must be loaded before use. Try `grep -h;`, `help grep;` or `run fib -h;`. These are standalone requests handled by TrueType instructions before guest dispatch. They cannot be piped or redirected. The historical v1.36.1 build remains in Copy1361.ttf.
+`commands;` and `help;` show the full grouped index. `programs;` starts with the installed programs and includes the index. Some images must be loaded before use. Try `grep -h;`, `help grep;` or `run fib -h;`. These are standalone requests handled by TrueType instructions before guest dispatch. They cannot be piped or redirected. The tag `v1.36.1-carbon-copy` contains the historical build.
 
 ## Try the saved disk
 

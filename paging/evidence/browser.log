@@ -1,8 +1,0 @@
-— / fields / — · 0 hits · 1 initial load · 0 initial evictions · 2 page faults
-fields / fields / — · 1 hit · 1 initial load · 0 initial evictions · 4 page faults
-cut -d: -f2 f | paste -sd, · 12 of 27 slices
-cut -d: -f2 f | nl -ba -w1 -s: · 11 of 27 slices
-[0, '$ cut -d: -f2 f | nl -ba -w1 -s:', '1:AMBER']
-1140 overflow 0
-390 overflow 0
-PASS Chromium 143.0.7499.0

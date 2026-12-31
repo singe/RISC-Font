@@ -1,7 +1,0 @@
-$echo abcdef | grep bc; 'ABCDEF'
-#echo ghijkl | grep hi; 'GHIJKL'
-$echo acbdef | grep bc; 'ABCDEF'
-$echo acbdef | grep bc; ''
-#echo banana | grep an; 'BANANA'
-$echo ABCdef | grep bc; ''
-#echo ABCdef | grep BC; 'ABCDEF'

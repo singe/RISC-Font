@@ -21,12 +21,14 @@ The branches twilight, wasm-shaper and twilight-probe start from v1.4. Main merg
     git diff v1.4 v1.5-twilight -- twilight/
     git worktree add --detach ../editor-v12 v1.2
 
-From main, use the following with system Qt5, Python 3, fontTools, Pillow, Node and a C compiler. Use a fresh command prefix in the Qt editor. See twilight/README.md for reproducibility and limitations.
+Run the Twilight and Wasm experiments in their respective worktrees with system Qt5, Python 3, fontTools, Pillow, Node and a C compiler.
 
-    twilight/with-font /usr/bin/python3 twilight/check.py
-    python3 twilight/trace.py
+    git worktree add --detach ../risc-twilight v1.5-twilight
+    git worktree add --detach ../risc-shaper v1.5-wasm
+    (cd ../risc-twilight && twilight/with-font /usr/bin/python3 twilight/check.py)
+    (cd ../risc-twilight && python3 twilight/trace.py)
     make reference
-    node shaper/test.js ./reference
-    python3 shaper/native.py
+    (cd ../risc-shaper && node shaper/test.js "$OLDPWD/reference")
+    (cd ../risc-shaper && python3 shaper/native.py)
 
-The last probe exits 77 if the optional native Wasm backend is unavailable. The JavaScript test supplies the buffer ABI and cannot establish native editor support.
+The last probe exits 77 if the optional native Wasm backend is unavailable.

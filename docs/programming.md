@@ -7,7 +7,7 @@
 | Goal | Starting point | Build |
 |---|---|---|
 | Learn at the prompt | [Kindling](compiler.md) | `cc h.c;` on the preview |
-| Ship a standalone program or pipeline stage | [lower.c](../splice/lower.c) | Cross-compile to RFX4 and paste |
+| Ship a standalone program or pipeline stage | [lower.c](../examples/pipeline-stage/lower.c) | Cross-compile to RFX4 and paste |
 | Use argc and argv standalone | [crt0.c](../crt0.c) | Add `--crt` and implement `risc_main` |
 | Add a permanent paged utility | [stage.h](../carbon/tasks/stage.h) | Rebuild the catalogue and font |
 
@@ -31,7 +31,7 @@ Use a host with Python 3, Clang with a RISC-V backend and LLD. Run in the host s
 
 ```sh
 python3 rfxpack.py --source hello.c --keep-elf /tmp/hello.elf --output /tmp/hello.rfx
-python3 aout/encode.py /tmp/hello.rfx > /tmp/hello.txt
+python3 examples/executables/encode.py /tmp/hello.rfx > /tmp/hello.txt
 ```
 
 Paste the contents of hello.txt into an empty prompt once. It creates pkg.b64, decodes it into hello and sets the execute bit. Use a fresh sheet to avoid overwriting files. Then type
@@ -49,14 +49,14 @@ Expect `Hello Ada`, zero and `hello ada`. Save and reopen the document before tr
 ## Build a pipeline
 
 ```sh
-python3 rfxpack.py --source splice/lower.c --output /tmp/lower.rfx
-python3 rfxpack.py --source tandem/grep.c --output /tmp/grep.rfx
-python3 aout/encode.py /tmp/lower.rfx > /tmp/both.txt
-python3 aout/encode.py /tmp/grep.rfx >> /tmp/both.txt
+python3 rfxpack.py --source examples/pipeline-stage/lower.c --output /tmp/lower.rfx
+python3 rfxpack.py --source examples/multi-stage/grep.c --output /tmp/grep.rfx
+python3 examples/executables/encode.py /tmp/lower.rfx > /tmp/both.txt
+python3 examples/executables/encode.py /tmp/grep.rfx >> /tmp/both.txt
 ```
 
-Paste both.txt in a fresh sheet. Run `echo HeLLo > f;cat f | ./lower | ./grep hello;status;`. Expect hello and zero. For the full 8 KiB test use the [prepared sheet](../tandem/evidence/qt/Pipeline.txt).
+Paste both.txt in a fresh sheet. Run `echo HeLLo > f;cat f | ./lower | ./grep hello;status;`. Expect hello and zero. For the full 8 KiB test use the [prepared sheet](../examples/multi-stage/evidence/qt/Pipeline.txt).
 
-A filter should repeatedly read into a small buffer, transform only the returned bytes, check the write count and stop at EOF. [lower.c](../splice/lower.c) needs only 64 bytes. [grep.c](../tandem/grep.c) needs to remember an incomplete line across reads and yields. It compacts the unfinished suffix into private workspace. It accepts up to 2,047 text bytes before newline, adds a newline on a final unterminated line and returns 0 for matches, 1 for none and 2 for errors. Treat embedded NUL as outside this filter's text contract.
+A filter should repeatedly read into a small buffer, transform only the returned bytes, check the write count and stop at EOF. [lower.c](../examples/pipeline-stage/lower.c) needs only 64 bytes. [grep.c](../examples/multi-stage/grep.c) needs to remember an incomplete line across reads and yields. It compacts the unfinished suffix into private workspace. It accepts up to 2,047 text bytes before newline, adds a newline on a final unterminated line and returns 0 for matches, 1 for none and 2 for errors. Treat embedded NUL as outside this filter's text contract.
 
-For file-to-file work study [relay.c](../wayfinder/relay.c). It constructs paths in local arrays, opens the source before truncating a different destination, copies in 32-byte chunks and closes both descriptors. Exercise missing files, empty input, boundary-crossing matches, output overflow and an early consumer before relying on a stage.
+For file-to-file work study [relay.c](../examples/file-api/relay.c). It constructs paths in local arrays, opens the source before truncating a different destination, copies in 32-byte chunks and closes both descriptors. Exercise missing files, empty input, boundary-crossing matches, output overflow and an early consumer before relying on a stage.

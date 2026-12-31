@@ -2,7 +2,7 @@
 
 RISC Font runs a small computer while a text renderer draws a document. The editor stores what you type. The font turns completed commands into input, executes a RISC-V guest, manages a disk and draws the result. Saving the document gives you a way to reproduce that disk in a fresh process.
 
-This manual covers **v1.44 *Tandem*** and the **v1.45 *Kindling* compiler preview** on `cc-prototype`. The preview adds `cc`, `csrc` and an in-font compiler. See [user space and utility dispatch](userspace.md) for the differences between builtins, ROM entries and disk programs. Use the matching font when reopening a saved sheet. A command journal can produce different results under a different firmware version.
+This manual covers **v1.44 *Tandem*** and the **v1.45 *Kindling* compiler preview** on `main`. The preview adds `cc`, `csrc` and an in-font compiler. See [user space and utility dispatch](userspace.md) for the differences between builtins, ROM entries and disk programs. Use the matching font when reopening a saved sheet. A command journal can produce different results under a different firmware version.
 
 ## Choose a starting point
 

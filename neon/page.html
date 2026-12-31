@@ -57,7 +57,7 @@
 <h3>Paste a compiled C program</h3>
 <p>Choose <b>Executable files</b> to try a ready-made example, or start at an empty prompt with 16 free slots. Copy the entire line below, close Help and paste once. It writes Base64 text, decodes a binary on disk and sets its execute bit. Wait for Ready, then try <code>ls -l;</code> and <code>./vowels Johannesburg;</code>. Expect four vowels.</p>
 <textarea readonly aria-label="Vowel counter installation line" rows="3" spellcheck="false" style="display:block;width:100%;background:#080e1c;color:#70ffda;border:1px solid #315064;padding:10px;font:13px/1.5 monospace;user-select:all">@@PASTE@@</textarea>
-<p>Only paste trusted programs. The paste replaces <code>pkg.b64</code> and <code>vowels</code>. Try <code>rm pkg.b64;</code>, save and reopen, then type <code>./vowels AEIOU;</code>. <a href="https://github.com/singe/RISC-Font/tree/main/aout" target="_blank" rel="noopener">C source and encoder ↗</a></p>
+<p>Only paste trusted programs. The paste replaces <code>pkg.b64</code> and <code>vowels</code>. Try <code>rm pkg.b64;</code>, save and reopen, then type <code>./vowels AEIOU;</code>. <a href="https://github.com/singe/RISC-Font/tree/main/examples/executables" target="_blank" rel="noopener">C source and encoder ↗</a></p>
 <h3>Run a shell script</h3>
 <p>Try <code>echo #!/bin/sh &gt; go;echo echo hello &gt;&gt; go;chmod +x go;./go;</code> on a new sheet. A script has up to 128 ASCII bytes after its first line and takes no arguments. Use <code>chmod -x go;</code> to turn execution off.</p>
 <h3>Keep a file across restarts</h3>

@@ -39,7 +39,7 @@ git status --short
 
 [build_rom.py](../build_rom.py) and [link.ld](../link.ld) define the historical base. Before replacing it, disassemble both versions and reconcile every address in the [patch map](kernel.md), including caller return tests and hard-coded guest data. Regenerate the manifest. A matching hash alone cannot validate a relocated patch.
 
-Keep previous fonts for journal compatibility. Update version strings, launcher, examples, hashes and measured evidence together.
+Tag each release so older journals can be opened with the corresponding font. Retrieve earlier fonts from their tags, for example `git show v1.44-tandem:copy/Copy144.ttf > /tmp/Copy144.ttf`. Update version strings, launcher, examples, hashes and measured evidence together.
 
 ## Publish the manual
 

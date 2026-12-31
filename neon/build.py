@@ -16,14 +16,14 @@ def build(path,font,blank,example,cursor,width,px):
       ['Files & scripts','Write, append and execute','echo north > log;echo south >> log;write go cat log;source go;ls -l;','source go','Run the saved script to read both lines. Try saving and reopening this sheet.'],
       ['RISC-V programs','Run code and load a program','run calc 7+3;run fib 8;load args;args neon city;','args one two three','The loaded program prints the length of each argument.'],
       ['Text pipelines','Select fields and change case','echo 1:CYAN > rgb;echo 2:PINK >> rgb;echo 3:VIOLET >> rgb;cat rgb;table -n -l 2 rgb;','cut -d: -f2 rgb | paste -sd,','Join the second column with commas. Use cat rgb to inspect the original.'],
-      ['Executable files','Decode, chmod and run',Path('../aout/Paste.txt').read_text()+'rm pkg.b64;ls -l;./vowels Johannesburg;','./vowels RISC Font','This C program lives on disk. Try chmod -x vowels and run it again. Restore the bit with chmod +x vowels.'],
-      ['Directories & PATH','Find an executable by name',Path('../aout/Paste.txt').read_text()+'rm pkg.b64;mkdir bin;mv vowels bin;export PATH=/bin;vowels hello;','vowels AEIOU','The shell searches /bin. Try ls -l /bin or echo $PATH. Save and reopen this sheet to run vowels again.'],
-      ['C filesystem ABI','Build paths inside a C program',Path('../wayfinder/relay.txt').read_text()+'rm pkg.b64;mkdir data;mkdir tmp;echo Hello from C > /data/note;./relay note;','cat /tmp/note','Relay built both paths in guest memory. Try echo neon > /data/test; then ./relay test; and cat /tmp/test;'],
-      ['Compile C','Build two programs inside the font',Path('../kindling/evidence/qt/Compiler.txt').read_text()[1:].split(chr(0xe001))[0],'./a.out | ./up | lower','The compiler created both executables from C text. Try cat up.c; to see the filter. It expects lowercase ASCII letters and newlines.'],
-      ['Two C stages','Pipe one uploaded program into another',Path('../tandem/evidence/qt/Pipeline.txt').read_text()[1:].split(chr(0xe001))[0],'stat /tmp/result','Both ./lower and ./grep are uploaded C programs. Expect 3,584 bytes. Try dd /tmp/result p 0 448; then cat p;'],
-      ['C pipeline stage','Run an uploaded RV32I filter',Path('../splice/evidence/qt/Pipeline.txt').read_text()[1:].split(chr(0xe001))[0],'stat /tmp/result','The compiled ./lower read 8,192 bytes. grep kept 3,584. Type dd /tmp/result p 0 448; then cat p; to see the first block.'],
-      ['8 KiB C copy','Copy a full file through descriptors',Path('../aqueduct/evidence/qt/Relay.txt').read_text()[1:].split(chr(0xe001))[0],'./relay big','Relay copies /data/big to /tmp/big in 32-byte chunks. Try cmp /data/big /tmp/big; to verify all 8,192 bytes.'],
-      ['Cross-directory pipeline','Read /data and write /tmp',Path('../crossroads/Pipeline.txt').read_text()[1:].split(chr(0xe001))[0],'stat /tmp/result','Check the 3,584-byte output. Try ls -l /data or run cat /data/big | lower | grep hello > /tmp/result again. End with a semicolon.'],
+      ['Executable files','Decode, chmod and run',Path('../examples/executables/Paste.txt').read_text()+'rm pkg.b64;ls -l;./vowels Johannesburg;','./vowels RISC Font','This C program lives on disk. Try chmod -x vowels and run it again. Restore the bit with chmod +x vowels.'],
+      ['Directories & PATH','Find an executable by name',Path('../examples/executables/Paste.txt').read_text()+'rm pkg.b64;mkdir bin;mv vowels bin;export PATH=/bin;vowels hello;','vowels AEIOU','The shell searches /bin. Try ls -l /bin or echo $PATH. Save and reopen this sheet to run vowels again.'],
+      ['C filesystem ABI','Build paths inside a C program',Path('../examples/file-api/relay.txt').read_text()+'rm pkg.b64;mkdir data;mkdir tmp;echo Hello from C > /data/note;./relay note;','cat /tmp/note','Relay built both paths in guest memory. Try echo neon > /data/test; then ./relay test; and cat /tmp/test;'],
+      ['Compile C','Build two programs inside the font',Path('../examples/compiler/evidence/qt/Compiler.txt').read_text()[1:].split(chr(0xe001))[0],'./a.out | ./up | lower','The compiler created both executables from C text. Try cat up.c; to see the filter. It expects lowercase ASCII letters and newlines.'],
+      ['Two C stages','Pipe one uploaded program into another',Path('../examples/multi-stage/evidence/qt/Pipeline.txt').read_text()[1:].split(chr(0xe001))[0],'stat /tmp/result','Both ./lower and ./grep are uploaded C programs. Expect 3,584 bytes. Try dd /tmp/result p 0 448; then cat p;'],
+      ['C pipeline stage','Run an uploaded RV32I filter',Path('../examples/pipeline-stage/evidence/qt/Pipeline.txt').read_text()[1:].split(chr(0xe001))[0],'stat /tmp/result','The compiled ./lower read 8,192 bytes. grep kept 3,584. Type dd /tmp/result p 0 448; then cat p; to see the first block.'],
+      ['8 KiB C copy','Copy a full file through descriptors',Path('../examples/stream-copy/evidence/qt/Relay.txt').read_text()[1:].split(chr(0xe001))[0],'./relay big','Relay copies /data/big to /tmp/big in 32-byte chunks. Try cmp /data/big /tmp/big; to verify all 8,192 bytes.'],
+      ['Cross-directory pipeline','Read /data and write /tmp',Path('../examples/directory-pipeline/Pipeline.txt').read_text()[1:].split(chr(0xe001))[0],'stat /tmp/result','Check the 3,584-byte output. Try ls -l /data or run cat /data/big | lower | grep hello > /tmp/result again. End with a semicolon.'],
       ['8 KiB pipeline','Stream, filter and redirect',None,'stat result','The pipeline filtered 8,192 bytes into 3,584. Run fsck next. Replaying the full sheet can take 25 seconds or more.']
     ]
     demos=[dict(name=n,desc=d,text=sheet(s) if s else example,tryit=t,tip=h) for n,d,s,t,h in records] if demo else []
@@ -31,9 +31,9 @@ def build(path,font,blank,example,cursor,width,px):
                 prefix=blank[:cursor],suffix=blank[cursor:],trailing=len(blank)-cursor,width=width,px=px,
                 separator=';' if demo else '',units=101 if demo else 0,chunk=29,limit=128 if demo else 16384)
     out=Path('page.html').read_text()
-    for key,value in dict(PASTE=html.escape(Path('../aout/Paste.txt').read_text()),ASSETS=json.dumps(config).replace('<',r'\u003c'),CITY=skyline(),CSS=Path('ui.css').read_text(),
+    for key,value in dict(PASTE=html.escape(Path('../examples/executables/Paste.txt').read_text()),ASSETS=json.dumps(config).replace('<',r'\u003c'),CITY=skyline(),CSS=Path('ui.css').read_text(),
        JS=Path('../layout/runtime.js').read_text()+Path('editor.js').read_text(),
-       LICENSE=html.escape('\n'.join(Path('../browser/'+k+'-LICENSE').read_text() for k in ['HarfBuzz','FreeType']))).items():
+       LICENSE=html.escape('\n'.join(Path('../layout/'+k+'-LICENSE').read_text() for k in ['HarfBuzz','FreeType']))).items():
         out=out.replace('@@'+key+'@@',value)
     Path(path).write_text(out)
 if __name__=='__main__':

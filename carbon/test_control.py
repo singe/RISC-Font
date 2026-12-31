@@ -14,7 +14,7 @@ with Session(here/sys.argv[1]) as s:
     print(json.dumps(display(s,screen)[:10]))
 """,font,json.dumps([c for c,_ in pressure()[:18]])],cwd=directory)
     return json.loads(raw)
-old=check(here.parent/'stream','Stream120.ttf')
+old=check(here/'fixtures/pipe-full','Stream120.ttf')
 new=check(here,'Carbon136.ttf')
 assert old[:4]==['$ status','1','$ cat f | grep V | cat','PIPE FULL'],old
 assert new[:9]==['$ status','0','$ cat f | grep V | cat',*pressure()[16][1]],new

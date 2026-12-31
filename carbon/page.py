@@ -75,7 +75,7 @@ def build():
         page=page.replace('@@'+key+'@@',base64.b64encode(data).decode())
     page=page.replace('@@RULES@@',json.dumps(rules(path),separators=(',',':'))).replace('@@ABC@@',json.dumps({','.join(map(str,rows(c))):chr(c) for c in range(126,31,-1)}))
     for key in ('draft','ready','cut'):
-        page=page.replace('@@'+key.upper()+'@@',base64.b64encode((here.parent/'cabinet/evidence'/(key+'.png')).read_bytes()).decode())
+        page=page.replace('@@'+key.upper()+'@@',base64.b64encode((here/'fixtures'/(key+'.png')).read_bytes()).decode())
     sheet=(here/'Prompts.txt').read_text(encoding='utf-8')
     page=page.replace('@@PROMPTS@@',json.dumps(sheet))
     from layout import WINDOW,BULK,EXTRA,POINTS,BLOCKS,BAND,CELLS
@@ -85,7 +85,7 @@ def build():
     page=page.replace('@@PREVIEW@@',json.dumps({chr(c):rows(c) for c in range(32,127)}))
     page=page.replace('@@UNIX@@',(here/'evidence/unix.json').read_text())
     page=page.replace('@@TESTS@@',(here/'evidence/cases.json').read_text())
-    probe=json.loads((here.parent/'cabinet/evidence/robin.json').read_text())
+    probe=json.loads((here/'fixtures/robin.json').read_text())
     from capacity import common_file,cut_file,cabinet
     page=page.replace('@@SIZE@@',f'{path.stat().st_size:,}')
     page=page.replace('@@LONGTIMES@@',(here/'evidence/long-times.json').read_text())

@@ -9,7 +9,7 @@ def sizes(path):
         out['maxp.numGlyphs']=f['maxp'].numGlyphs
         out['fileBytes']=path.stat().st_size
         return out
-a=sizes(root.parent/'redirect/Redirect127.ttf')
+a=sizes(root/'fixtures/Redirect127.ttf')
 b=sizes(root/'Carbon136.ttf')
 assert a['maxp.numGlyphs']-b['maxp.numGlyphs']==14877
 assert json.loads((root/'pool.json').read_text())['additional_unique_bytes'] > 0

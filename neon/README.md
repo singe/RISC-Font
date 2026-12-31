@@ -1,20 +1,20 @@
 # RISC Font v1.45 preview · *Kindling* · Neon
 
-[In-font C compiler](../kindling/README.md) — try `csrc h.c int main(){puts("Hello")@return 7@};cc h.c;./a.out;status;` or open the [saved compiler sheet](../kindling/evidence/qt/Compiler.txt).
+[In-font C compiler](../examples/compiler/README.md) — try `csrc h.c int main(){puts("Hello")@return 7@};cc h.c;./a.out;status;` or open the [saved compiler sheet](../examples/compiler/evidence/qt/Compiler.txt).
 
-[Multiple C stages](../tandem/README.md) — run `cat /data/big | ./lower | ./grep hello > /tmp/result;` on the [saved Tandem sheet](../tandem/evidence/qt/Pipeline.txt).
+[Multiple C stages](../examples/multi-stage/README.md) — run `cat /data/big | ./lower | ./grep hello > /tmp/result;` on the [saved Tandem sheet](../examples/multi-stage/evidence/qt/Pipeline.txt).
 
-[C pipeline stages](../splice/README.md) — run `cat /data/big | ./lower | grep hello > /tmp/result;` on the [saved Splice sheet](../splice/evidence/qt/Pipeline.txt).
+[C pipeline stages](../examples/pipeline-stage/README.md) — run `cat /data/big | ./lower | grep hello > /tmp/result;` on the [saved Splice sheet](../examples/pipeline-stage/evidence/qt/Pipeline.txt).
 
-[8 KiB C copy](../aqueduct/README.md) — run `./relay big;` on the [saved relay sheet](../aqueduct/evidence/qt/Relay.txt).
+[8 KiB C copy](../examples/stream-copy/README.md) — run `./relay big;` on the [saved relay sheet](../examples/stream-copy/evidence/qt/Relay.txt).
 
-[Guest C filesystem ABI](../wayfinder/README.md) — try `./relay note;` on the [saved C program sheet](../wayfinder/evidence/relay/qt.txt).
+[Guest C filesystem ABI](../examples/file-api/README.md) — try `./relay note;` on the [saved C program sheet](../examples/file-api/evidence/relay/qt.txt).
 
-[Cross-directory pipeline](../crossroads/README.md) — run `cat /data/big | lower | grep hello > /tmp/result;` on the [saved 8 KiB sheet](../crossroads/Pipeline.txt).
+[Cross-directory pipeline](../examples/directory-pipeline/README.md) — run `cat /data/big | lower | grep hello > /tmp/result;` on the [saved 8 KiB sheet](../examples/directory-pipeline/Pipeline.txt).
 
-[Use directories and PATH](../directory/README.md) with `mkdir bin;mv vowels bin;export PATH=/bin;vowels hello;` on the Executable files sheet. The saved [Directory example](../directory/evidence/qt.txt) is ready to run in either editor.
+[Use directories and PATH](../examples/paths/README.md) with `mkdir bin;mv vowels bin;export PATH=/bin;vowels hello;` on the Executable files sheet. The saved [Directory example](../examples/paths/evidence/qt.txt) is ready to run in either editor.
 
-[Run executable files and scripts](../aout/README.md) with `chmod +x` and `./`. The [v1.37 upload format](../sneakernet/README.md) still works.
+[Run executable files and scripts](../examples/executables/README.md) with `chmod +x` and `./`. The [v1.37 upload format](../examples/upload/README.md) still works.
 
 End a command with `;` to run it. Enter is off by default. Try `uname -a;`, `commands;` and `grep -h;`. The font handles these standalone requests. The example browser covers a subset of the full command index.
 
@@ -46,7 +46,7 @@ This is a guided, append-oriented single-paragraph editor. The host protects the
 
 ## Reproduce from the Git bundle
 
-Check out the release, enter neon/ and use Python 3. The prior Proof version remains in layout/. The new build reads its compiled module and runtime plus the current font and documents in copy/. To rebuild the module see layout/README.md.
+Check out the release, enter neon/ and use Python 3. Neon embeds the [layout module and runtime](../layout/README.md), the current font and [example sheets](../examples/README.md). The earlier Proof demo is available at tag `carbon-copy-proof`.
 
     python3 build.py
     python3 guide_test.py

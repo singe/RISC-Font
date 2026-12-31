@@ -1,5 +1,0 @@
-order 0 {'intact': 49, 'bytes corrected': 91, 'repaired': 49, 'rejected': 2}
-order 1 {'intact': 46, 'bytes corrected': 104, 'repaired': 41, 'rejected': 13}
-order 2 {'intact': 46, 'bytes corrected': 105, 'repaired': 42, 'rejected': 12}
-order 3 {'intact': 45, 'bytes corrected': 129, 'repaired': 47, 'rejected': 8}
-PASS length mirror, 36 individual omissions, 16 simultaneous omissions in distinct stripes and two rejection controls

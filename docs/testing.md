@@ -7,9 +7,9 @@
 | Question | Check | What it proves |
 |---|---|---|
 | Does the manual match the interface? | `python3 scripts/check_docs.py` | Local links, help signatures, syscall numbers and worked examples |
-| Do saved artefacts agree? | [tandem/verify.py](../tandem/verify.py), [neon/verify.py](../neon/verify.py) | Stored payloads, journals, hashes and reports. No fresh browser launch |
+| Do saved artefacts agree? | [examples/multi-stage/verify.py](../examples/multi-stage/verify.py), [neon/verify.py](../neon/verify.py) | Stored payloads, journals, hashes and reports. No fresh browser launch |
 | What did the renderer actually draw? | [Qt pixel harness](../copy/test_restart.py) | The widget's visible dots match expected rows |
-| Does the disk survive process exit? | [Tandem](../tandem/check.sh), [Kindling](../kindling/check.sh) | New processes open the saved text, exercise the guest and compare documents |
+| Does the disk survive process exit? | [Tandem](../examples/multi-stage/check.sh), [Kindling](../examples/compiler/check.sh) | New processes open the saved text, exercise the guest and compare documents |
 | Where did an older regression originate? | [Carbon tests](../carbon/), [history verifier](../scripts/verify_history.py) | Earlier component contracts and release fixtures. Check which font each harness selects |
 
 Run tests that rewrite evidence in a disposable worktree. Install PyQt5 in the interpreter selected for Qt. The browser runs also need Playwright and Chromium. Check the CHROMIUM and QT_PYTHON overrides in each harness.
@@ -19,28 +19,28 @@ git worktree add --detach ../risc-test HEAD
 cd ../risc-test
 python3 scripts/check_docs.py
 python3 neon/verify.py
-python3 tandem/verify.py
+python3 examples/multi-stage/verify.py
 copy/with-font /usr/bin/python3 copy/test_guide.py
-copy/with-font /usr/bin/python3 tandem/test_edges.py
-copy/with-font /usr/bin/python3 kindling/test_edges.py
-sh tandem/check.sh
-sh kindling/check.sh
+copy/with-font /usr/bin/python3 examples/multi-stage/test_edges.py
+copy/with-font /usr/bin/python3 examples/compiler/test_edges.py
+sh examples/multi-stage/check.sh
+sh examples/compiler/check.sh
 ```
 
 For Qt alone, run a separate process for each phase in order.
 
 ```sh
 for phase in write read data tmp repeat; do
-  copy/with-font /usr/bin/python3 tandem/test_restart.py qt "$phase" || exit 1
+  copy/with-font /usr/bin/python3 examples/multi-stage/test_restart.py qt "$phase" || exit 1
 done
 for phase in write read; do
-  copy/with-font /usr/bin/python3 kindling/test_restart.py qt "$phase" || exit 1
+  copy/with-font /usr/bin/python3 examples/compiler/test_restart.py qt "$phase" || exit 1
 done
 ```
 
 ## Manual acceptance test
 
-Open [Pipeline.txt](../tandem/evidence/qt/Pipeline.txt). It already has the files and executables. Type each line without Enter.
+Open [Pipeline.txt](../examples/multi-stage/evidence/qt/Pipeline.txt). It already has the files and executables. Type each line without Enter.
 
 ```text
 stat /data/big;
@@ -52,9 +52,9 @@ cat p;
 fsck;
 ```
 
-Expect 8192 bytes and 43 blocks at input, status 0, 3584 bytes and 19 blocks at output, eight matching lines in the sample and OK. Save, quit the process, reopen, truncate the result to seven bytes and rerun the pipeline. This distinguishes recomputation from redisplaying a saved result. For exact bytes use the [workload generator](../tandem/workload.py) and [restart harness](../tandem/test_restart.py). Size alone would miss wrong case conversion.
+Expect 8192 bytes and 43 blocks at input, status 0, 3584 bytes and 19 blocks at output, eight matching lines in the sample and OK. Save, quit the process, reopen, truncate the result to seven bytes and rerun the pipeline. This distinguishes recomputation from redisplaying a saved result. For exact bytes use the [workload generator](../examples/multi-stage/workload.py) and [restart harness](../examples/multi-stage/test_restart.py). Size alone would miss wrong case conversion.
 
-For the compiler, [the restart test](../kindling/test_restart.py) removes the inputs and old output after reopening and runs the generated programs again. This catches a loader that relies on the source files still existing.
+For the compiler, [the restart test](../examples/compiler/test_restart.py) removes the inputs and old output after reopening and runs the generated programs again. This catches a loader that relies on the source files still existing.
 
 ## Interpret timing reports
 
@@ -67,4 +67,4 @@ Separate ordinary typing from paste, the terminating semicolon, repaint and cold
 | Qt broader workload | 677 | 12.32 | 37.97 | 23 |
 | Chromium broader workload | 677 | 16.60 | 39.80 | 11 |
 
-These are [release measurements](../tandem/evidence/) for one workload. The broader results rule out a hard 20 ms guarantee. Do not transfer a browser result to another renderer or another font version.
+These are [release measurements](../examples/multi-stage/evidence/) for one workload. The broader results rule out a hard 20 ms guarantee. Do not transfer a browser result to another renderer or another font version.

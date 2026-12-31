@@ -14,13 +14,13 @@ RISC Font has two instruction sets. FreeType executes TrueType instructions in a
 | Shaper | Map characters to glyphs, substitute sequences, position output tiles | [GSUB and GPOS generation](../copy/build.py), [web layout](../layout/layout.c) |
 | TrueType machine | Run glyph functions, store checkpoints, implement the CPU and devices, serve selected commands | [VM builder](../build_font.py), [editor font builder](../copy/build.py) |
 | Guest firmware | Boot, parse, dispatch, schedule, call applications and manage descriptors | [startup](../startup.S), [shell](../shell.c), [firmware linker](../carbon/firmware.py) |
-| Applications | Consume arguments, bytes and guest services | [ROM programs](../apps/), [resident tasks](../carbon/tasks/), [disk stages](../tandem/) |
+| Applications | Consume arguments, bytes and guest services | [ROM programs](../apps/), [resident tasks](../carbon/tasks/), [disk stages](../examples/multi-stage/) |
 
 The term **kernel** in this manual means the control and resource-management code spread across the guest firmware and TrueType device handlers. There is no privilege switch, host process per task or hardware-enforced user/kernel address separation. The application ABI is a programming contract. The guest has no system call that invokes a host shell.
 
 ## Walk through one command
 
-Open the [Tandem example](../tandem/evidence/qt/Pipeline.txt). Its journal creates directories, builds a mixed-case 8 KiB file and installs two RFX4 binaries. Run
+Open the [Tandem example](../examples/multi-stage/evidence/qt/Pipeline.txt). Its journal creates directories, builds a mixed-case 8 KiB file and installs two RFX4 binaries. Run
 
 ```text
 cat /data/big | ./lower | ./grep hello > /tmp/result;
@@ -29,7 +29,7 @@ cat /data/big | ./lower | ./grep hello > /tmp/result;
 1. **Commit input.** The terminator makes the shaper emit writer glyphs. The reader reconstructs 52 command bytes from two input slots. The visible dollar sign is decoration.
 2. **Bind names.** The path layer resolves /data/big and the target directory. The loader checks execute permission and image headers for both paths containing a slash in command position. Each gets a slot-specific code bank. The line photographed in the transcript retains the original spelling.
 3. **Build tasks.** The resident dispatcher gives cat a file reader and pipe A writer. The lowercase program receives pipe A and pipe B. The literal filter gets pipe B and a file writer.
-4. **Move data.** The first mixed-case match starts at byte 62 of the demo fixture. It crosses a 64-byte boundary. A filter that restarted its search on every read could lose it. The [actual grep](../tandem/grep.c) preserves unfinished lines in its workspace.
+4. **Move data.** The first mixed-case match starts at byte 62 of the demo fixture. It crosses a 64-byte boundary. A filter that restarted its search on every read could lose it. The [actual grep](../examples/multi-stage/grep.c) preserves unfinished lines in its workspace.
 5. **Resume computation.** A full pipe switches tasks. A spent glyph budget suspends the whole processor. These are independent events. On a task switch the return PC is only meaningful with the correct program mapped.
 6. **Finish.** The last stage supplies status zero. The result is 3,584 bytes, requiring 19 disk blocks. `stat /tmp/result;` displays `result 3584 19`. Saving preserves the commands that reproduce the result.
 

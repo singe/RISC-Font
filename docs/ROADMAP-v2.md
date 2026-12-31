@@ -1,3 +1,5 @@
+> Historical roadmap. Use tag `v1.35-long-division` for the source paths cited below. See the [maintainer guide](maintenance.md) for current builds.
+
 # RISC-Font roadmap to v2.0
 **28 December 2026 · Baseline v1.34 Filing Cabinet · Git 8c6f607**
 

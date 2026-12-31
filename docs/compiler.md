@@ -39,4 +39,4 @@ There is no preprocessor, general function call, array, pointer, else, multiplic
 
 ## Bounds to check first
 
-Allow 256 source bytes, 16 whitespace characters between tokens, 16 terms per sum, eight nested blocks and 64 statement or closing-brace passes. The string loop processes at most 64 characters and the image still has to fit 1,024 bytes. A byte-at-a-time loop can spend the entire command allowance on a long stream. For larger filters use [chunked external C](../splice/lower.c). See [compiler tests](../kindling/test_edges.py) for accepted and rejected cases.
+Allow 256 source bytes, 16 whitespace characters between tokens, 16 terms per sum, eight nested blocks and 64 statement or closing-brace passes. The string loop processes at most 64 characters and the image still has to fit 1,024 bytes. A byte-at-a-time loop can spend the entire command allowance on a long stream. For larger filters use [chunked external C](../examples/pipeline-stage/lower.c). See [compiler tests](../examples/compiler/test_edges.py) for accepted and rejected cases.

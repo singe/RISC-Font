@@ -1,8 +1,0 @@
-#!/bin/sh
-set -eu
-cd "$(dirname "$0")"
-case "$1" in
-baseline*) TEST_FAMILY='RISC Font Common Ground' ../common/with-font /usr/bin/python3 test_qt.py "$1";;
-redirect100) ./with-font /usr/bin/python3 test_qt.py "$1";;
-*) exit 1;;
-esac
