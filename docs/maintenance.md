@@ -1,0 +1,44 @@
+# Maintainer guide
+
+[Manual](README.md) · [Architecture](architecture.md) · [Testing](testing.md)
+
+## Reproduce the editor build
+
+Use a clean checkout of the intended branch with Python 3 and fontTools. The repository contains the linked base firmware, utility binaries and WebAssembly renderer. A normal font build reuses those inputs.
+
+```sh
+python3 copy/build.py
+(cd copy && sha256sum -c SHA256SUMS)
+python3 neon/build.py
+python3 neon/verify.py
+git status --short
+```
+
+[copy/build.py](../copy/build.py) asks [firmware.py](../carbon/firmware.py) to extend rom.bin, runs [build_font.py](../build_font.py) with the editor feature flags, then assembles document handling, device functions, glyphs and layout tables. Inspect [pool.json](../copy/pool.json) and [banks.json](../copy/banks.json) alongside the font. [Neon](../neon/build.py) embeds the approved font, [layout.wasm](../layout/layout.wasm), example documents and UI. A changed font triggers a hash assertion. Verify the change before updating the pins in the builder, [verifier](../neon/verify.py) and [checksum list](../copy/SHA256SUMS).
+
+## Change the right layer
+
+| Change | Files and obligations |
+|---|---|
+| Command spelling or usage | [guide.py](../copy/guide.py), [command tables](commands.md), parser and dispatch. A guide entry alone implements no behaviour. |
+| Streaming options | [jobs.S](../carbon/jobs.S), [filters.S](../carbon/filters.S), [tools.S](../carbon/tools.S), [streams.S](../carbon/streams.S). Check fallback forms, file operands and exit codes. |
+| Path-aware command | [paths.py](../copy/paths.py), [dirs.py](../copy/dirs.py), [disk.py](../carbon/disk.py). Test duplicate leaf names and relative paths. |
+| Guest service | [api.h](../api.h), [minicrt.h](../minicrt.h), [shell.c](../shell.c), [stage.S](../copy/stage.S). Preserve existing numbers and audit ROM patch locations. |
+| CPU operation | Static and dynamic decode, record packing and execution in [build_font.py](../build_font.py), plus the [assembler](../carbon/firmware.py). Compare both decode paths. |
+| Font input or display | [layout.py](../carbon/layout.py), [alphabet.py](../carbon/alphabet.py), [editor build](../copy/build.py). Retest cold replay, drafts, wrap boundaries and repaint. |
+| Browser renderer | [layout.c](../layout/layout.c), [compile.sh](../layout/compile.sh), [runtime.js](../layout/runtime.js). Keep command semantics in the font. |
+
+## Add a permanent C utility
+
+1. Add a lowercase alphanumeric name in carbon/tasks with a .c suffix. Export the same function name using [stage.h](../carbon/tasks/stage.h). It receives read and write callbacks, a null-terminated argument vector excluding command and file operands, and 1,792 private scratch bytes. Drain input even on early error.
+2. Run `(cd carbon && python3 compile_tasks.py)` with Zig or the RVCC override. [The compiler driver](../carbon/compile_tasks.py) rebuilds every C task. It links at 0 and 4096 and requires identical text, rejecting address dependence, relocations and extra allocated sections. Review unrelated binary changes for toolchain drift.
+3. The registry discovers .c and .ll names. Check reserved aliases, operand rules and generated dispatch. The resident .S files use the project's whitespace-separated assembler syntax. For example `lw t0 sp 4` loads from sp + 4. The .ll inputs follow the separate [IR rebuild path](../carbon/rebuild_ir.py).
+4. Update help, path classification and tests. Rebuild and inspect page table space, instruction pool and font size. Exercise the utility alone and in each pipeline position.
+
+## Change the base or ship a build
+
+[build_rom.py](../build_rom.py) and [link.ld](../link.ld) define the historical base. Before replacing it, disassemble both versions and reconcile every address in the [patch map](kernel.md), including caller return tests and hard-coded guest data. Regenerate the manifest. A matching hash alone cannot validate a relocated patch.
+
+Keep previous fonts for journal compatibility. Update version strings, launcher, examples, hashes and measured evidence together. The [Pages workflow](../.github/workflows/neon-pages.yml) watches Neon HTML, blog content and its own definition on main. Editing docs alone does not publish a website.
+
+Run `python3 scripts/check_docs.py` when changing the manual. With Pandoc installed, `python3 scripts/build_manual.py /tmp/manual.html` builds the reader. Regenerate diagrams from docs/figures with Graphviz using `dot -Tsvg machine.dot -o machine.svg` and likewise for tasks.

@@ -1,0 +1,14 @@
+digraph tasks {
+ graph [bgcolor="#f4f8fa", pad=.25, nodesep=.65, ranksep=.58]
+ node [shape=box style="rounded,filled" fontname="DejaVu Sans" fontsize=12 margin="0.2,0.12" color="#19746a" fillcolor="#def5ee" fontcolor="#143348"]
+ edge [color="#48576d" fontcolor="#334856" fontname="DejaVu Sans" fontsize=10 arrowsize=.7]
+ run [label="0   Ready or running" fillcolor="#143348" fontcolor=white]
+ full [label="1   Waiting for space"]
+ empty [label="3   Waiting for data"]
+ done [label="2   Retired" fillcolor="#ece6ff" color="#7056a6"]
+ run -> full [label=" write blocks"]
+ full -> run [label=" reader needs more"]
+ run -> done [label=" producer exits"]
+ run -> empty [label=" read blocks"]
+ empty -> run [label=" writer fills or closes"]
+}

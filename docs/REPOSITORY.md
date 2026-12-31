@@ -1,8 +1,6 @@
 # Repository guide
 
-`main` contains the v1.0 implementation and repository-only maintenance
-changes. The original releases, as delivered, remain available at the tags.
-See [history](HISTORY.md) and [provenance](release-provenance.json).
+This guide describes the **historical v1.0 source layout**. For the editor OS, start with the [system manual](README.md) and [current source map](maintenance.md). The [history](HISTORY.md) and [provenance](release-provenance.json) record earlier releases.
 
 ## Layout
 

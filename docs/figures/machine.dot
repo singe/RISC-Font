@@ -1,0 +1,19 @@
+digraph machine {
+ graph [rankdir=TB, bgcolor="#f4f8fa", pad=.25, nodesep=.35, ranksep=.38]
+ node [shape=box style="rounded,filled" fontname="DejaVu Sans" fontsize=12 margin="0.2,0.12" color="#19746a" fillcolor="#def5ee" fontcolor="#143348"]
+ edge [color="#48576d" fontcolor="#334856" fontname="DejaVu Sans" fontsize=10 arrowsize=.7]
+ sheet [label="UTF-8 document\ncommands and markers"]
+ shape [label="HarfBuzz\nGSUB and GPOS"]
+ hint [label="FreeType hint interpreter\nreader and continuations" fillcolor="#143348" fontcolor=white]
+ cpu [label="RV32I guest\nfirmware and programs" fillcolor="#ece6ff" color="#7056a6"]
+ disk [label="Block device\nfiles and directories"]
+ ring [label="Output journal\nrow tiles"]
+ pixels [label="Editor pixels"]
+ sheet -> shape -> hint
+ hint -> cpu [dir=both label=" steps / stops"]
+ cpu -> disk [dir=both label=" guest I/O"]
+ hint -> ring [label=" publish"]
+ ring -> pixels
+ {rank=same; disk; cpu; ring}
+ cpu -> ring [label=" UART" style=dashed]
+}

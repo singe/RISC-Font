@@ -1,5 +1,7 @@
 # RISC Font | Editor experiments
 
+**[Read the RISC Font system manual](docs/README.md)** · [First session](docs/getting-started.md) · [Command reference](docs/commands.md) · [Kernel internals](docs/kernel.md) · [C programming](docs/programming.md)
+
 **v1.45 preview *Kindling*** — [Compile C inside the font](kindling/README.md) · [RISC Font](copy/Copy145.ttf) · [compiler demo sheet](kindling/evidence/qt/Compiler.txt) · [Neon HTML](neon/Carbon-Copy-Neon.html)
 
 **v1.44 *Tandem*** — [Pipe uploaded C programs together](tandem/README.md) · [RISC Font](copy/Copy144.ttf) · [saved pipeline](tandem/evidence/qt/Pipeline.txt) · [Neon HTML](neon/Carbon-Copy-Neon.html)
