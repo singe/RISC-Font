@@ -6,11 +6,11 @@
 
 | Question | Check | What it proves |
 |---|---|---|
-| Does the manual match the interface? | `python3 scripts/check_docs.py` | Local links, help signatures, syscall numbers and worked examples |
+| Does the manual match the interface? | `python3 tools/check_docs.py` | Local links, help signatures, syscall numbers and worked examples |
 | Do saved artefacts agree? | [examples/multi-stage/verify.py](../examples/multi-stage/verify.py), [neon/verify.py](../neon/verify.py) | Stored payloads, journals, hashes and reports. No fresh browser launch |
 | What did the renderer actually draw? | [Qt pixel harness](../tests/journal/test_restart.py) | The widget's visible dots match expected rows |
 | Does the disk survive process exit? | [Tandem](../examples/multi-stage/check.sh), [Kindling](../examples/compiler/check.sh) | New processes open the saved text, exercise the guest and compare documents |
-| Where did an older regression originate? | [Carbon tests](../tests/carbon/), [history verifier](../scripts/verify_history.py) | Earlier component contracts and release fixtures. Check which font each harness selects |
+| Where did an older regression originate? | [Carbon tests](../tests/carbon/), [history verifier](../tools/verify_history.py) | Earlier component contracts and release fixtures. Check which font each harness selects |
 
 Each example launcher creates a new ignored `results/<suite>/<run>/` directory. The Qt and browser processes share that directory through `RISC_RESULTS`. Keep the printed path to inspect partial results after a failure. The run records the commit, platform and units. Engine files identify the renderer and font hash. Launchers compare newly saved sheets against the checked-in fixtures.
 
@@ -20,7 +20,7 @@ Install PyQt5 in the interpreter selected for Qt. The browser runs also need Pla
 
 ```sh
 unset RISC_RESULTS
-python3 scripts/check_docs.py
+python3 tools/check_docs.py
 python3 neon/verify.py
 python3 examples/multi-stage/verify.py
 copy/with-font /usr/bin/python3 tests/journal/test_guide.py
@@ -81,6 +81,6 @@ These are [release measurements](../examples/multi-stage/evidence/) for one work
 
 [Repository checks](../.github/workflows/checks.yml) runs on pull requests and pushes to main with read access. Each matrix job gets a separate checkout with full history. The build job regenerates the font and the offline page before comparing tracked outputs. The compiler and multi-stage jobs run fresh Qt and Chromium processes on every pull request. Sunday and manual runs also cover all other examples, the Carbon suite, the RV32I toolchain and three Neon browser engines. Only the separate Pages workflow publishes.
 
-Run a single job from a disposable checkout with `bash scripts/ci.sh build`, substituting `legacy`, `qt`, `baseline`, an example directory name, `carbon`, `full` or `neon`. Use the workflow's Linux packages and a Python virtual environment with system site packages. The Qt launchers that use /usr/bin/python3 need access to the same fontTools and Pillow packages. For the original terminal, use FreeType 2.13.3 if the system renderer returns 0x62. Set FT_LIBRARY to the library path for render.py.
+Run a single job from a disposable checkout with `bash tools/ci.sh build`, substituting `legacy`, `qt`, `baseline`, an example directory name, `carbon`, `full` or `neon`. Use the workflow's Linux packages and a Python virtual environment with system site packages. The Qt launchers that use /usr/bin/python3 need access to the same fontTools and Pillow packages. For the original terminal, use FreeType 2.13.3 if the system renderer returns 0x62. Set FT_LIBRARY to the library path for render.py.
 
 Download the reports artifact for the job. It contains the command log and evidence files written during that run, including partial results on failure. The compiler and multi-stage reports give ordinary key times in milliseconds under `keys_ms`, with p95, maximum and the count at or above 20 ms under `typing`. Semicolon timings are grouped by command under `submissions`. The write phase records clipboard installation as `paste_ms`. Use `open_seconds` from the read phase for replay. The Qt value measures document loading and the browser value includes file selection through render completion.

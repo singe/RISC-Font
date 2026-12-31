@@ -233,7 +233,7 @@ rebuilding the font. The compiler, not the host renderer, produces RFX4.
 Install Clang/LLD for RV32I (tested 19.1.7). Use RV_CLANG and RV_LLD
 environment overrides if necessary:
 
-    python rfxpack.py --crt --source named/args.c --output myargs.rfx --keep-elf myargs.elf
+    python tools/rfxpack.py --crt --source named/args.c --output myargs.rfx --keep-elf myargs.elf
     python terminal.py --payload myargs.rfx
     risc> load myargs
     risc> :payload -

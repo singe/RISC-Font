@@ -7,7 +7,7 @@ import hashlib,json,subprocess,tempfile,struct
 from pathlib import Path
 from render import Session
 from verify import expected_pixels,visible
-from rfxpack import compile_payload
+from tools.rfxpack import compile_payload
 from runtime_tests import wrap,asm_payload
 FONT=ROOT/'RISC-Font-v10.ttf'
 def sha(b):return hashlib.sha256(b).hexdigest()

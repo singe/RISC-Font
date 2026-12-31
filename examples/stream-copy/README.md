@@ -44,7 +44,7 @@ python3 neon/verify.py
 
 The driver pastes the original installer and types the setup. Separate fresh processes reopen the saved document, overwrite a truncated copy, overwrite a full copy, and audit each file through eight 1,024-byte dd and cat operations. Qt widget pixels and web canvas pixels are decoded independently of the font's memory. The expected pattern has a distinct final line ending in END. Both saved documents match across editors. The four recovered files share SHA-256 `9e9905e8118fd35396cc257cdf7355bbfa6559e034f4e67da42effc007d4d7c1`.
 
-A second cross-compiled [test program](edges.c) checks three descriptors, independent offsets, crossing byte 1,524 with embedded NUL data, signed seeks, EOF, read-only permissions, writing the final byte, and rejecting writes past the end. Rebuild with `python3 rfxpack.py --source examples/stream-copy/edges.c --output examples/stream-copy/edges.rfx` and `python3 examples/executables/encode.py examples/stream-copy/edges.rfx > examples/stream-copy/edges.txt`.
+A second cross-compiled [test program](edges.c) checks three descriptors, independent offsets, crossing byte 1,524 with embedded NUL data, signed seeks, EOF, read-only permissions, writing the final byte, and rejecting writes past the end. Rebuild with `python3 tools/rfxpack.py --source examples/stream-copy/edges.c --output examples/stream-copy/edges.rfx` and `python3 examples/executables/encode.py examples/stream-copy/edges.rfx > examples/stream-copy/edges.txt`.
 
 | Linux editor | Ordinary keys | Median | p95 | Maximum | Keys ≥20 ms | First copy | Copy after truncation |
 |---|---:|---:|---:|---:|---:|---:|---:|

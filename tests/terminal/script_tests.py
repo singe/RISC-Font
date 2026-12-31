@@ -11,7 +11,7 @@ from pathlib import Path
 from render import Session
 from verify import expected_pixels,visible
 from session_tests import oracle
-from rfxpack import compile_payload
+from tools.rfxpack import compile_payload
 from runtime_tests import wrap
 FONT=ROOT/'RISC-Font-v10.ttf'
 sha=lambda b:hashlib.sha256(b).hexdigest()

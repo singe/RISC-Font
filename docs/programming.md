@@ -30,7 +30,7 @@ APP_ENTRY int app_main(const struct RiscAPI *api, const char *args) {
 Use a host with Python 3, Clang with a RISC-V backend and LLD. Run in the host shell.
 
 ```sh
-python3 rfxpack.py --source hello.c --keep-elf /tmp/hello.elf --output /tmp/hello.rfx
+python3 tools/rfxpack.py --source hello.c --keep-elf /tmp/hello.elf --output /tmp/hello.rfx
 python3 examples/executables/encode.py /tmp/hello.rfx > /tmp/hello.txt
 ```
 
@@ -44,13 +44,13 @@ status;
 
 Expect `Hello Ada`, zero and `hello ada`. Save and reopen the document before trying another name. To inspect the executable on the host use `llvm-objdump -d /tmp/hello.elf`. Only the RFX file goes through the encoder.
 
-[build_rom.py](../build_rom.py) supplies RV_CLANG and RV_LLD overrides. Use executable paths or wrapper scripts. The target is riscv32-unknown-elf with -march=rv32i, -mabi=ilp32, -Oz, freestanding compilation and no small-data base. No hosted startup or libc is linked. Even valid C can require missing helpers such as integer division. Inspect undefined symbols and avoid implicit runtime dependencies.
+[tools/build_rom.py](../tools/build_rom.py) supplies RV_CLANG and RV_LLD overrides. Use executable paths or wrapper scripts. The target is riscv32-unknown-elf with -march=rv32i, -mabi=ilp32, -Oz, freestanding compilation and no small-data base. No hosted startup or libc is linked. Even valid C can require missing helpers such as integer division. Inspect undefined symbols and avoid implicit runtime dependencies.
 
 ## Build a pipeline
 
 ```sh
-python3 rfxpack.py --source examples/pipeline-stage/lower.c --output /tmp/lower.rfx
-python3 rfxpack.py --source examples/multi-stage/grep.c --output /tmp/grep.rfx
+python3 tools/rfxpack.py --source examples/pipeline-stage/lower.c --output /tmp/lower.rfx
+python3 tools/rfxpack.py --source examples/multi-stage/grep.c --output /tmp/grep.rfx
 python3 examples/executables/encode.py /tmp/lower.rfx > /tmp/both.txt
 python3 examples/executables/encode.py /tmp/grep.rfx >> /tmp/both.txt
 ```

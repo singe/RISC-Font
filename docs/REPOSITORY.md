@@ -11,7 +11,7 @@ git clone https://github.com/singe/RISC-Font.git
 cd RISC-Font
 python3 -m venv --system-site-packages .venv
 .venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python scripts/check_docs.py
+.venv/bin/python tools/check_docs.py
 ```
 
 See the [build guide](maintenance.md) and [test dependencies](testing.md) for the editor, native and browser suites. The following sections describe the original terminal.
@@ -25,8 +25,8 @@ a sweeping path refactor purely for cosmetic organization.
 | Path | Purpose |
 |---|---|
 | `build_font.py`, `ttasm.py`, `bits.py` | TrueType VM generator, instruction emitter and bitmap characters |
-| `shell.c`, `startup.S`, `link.ld`, `build_rom.py`, `build_guest.sh` | Freestanding guest firmware and ROM build |
-| `api.h`, `minicrt.*`, `crt0.c`, `app.ld`, `rfxpack.py` | Guest ABI, minimal C runtime, application SDK and packer |
+| `shell.c`, `startup.S`, `link.ld`, `tools/build_rom.py`, `tools/build_guest.sh` | Freestanding guest firmware and ROM build |
+| `api.h`, `minicrt.*`, `crt0.c`, `app.ld`, `tools/rfxpack.py` | Guest ABI, minimal C runtime, application SDK and packer |
 | `apps/`, `programs/` | Independently compiled ROM application sources and built images |
 | `named/`, `payloads/`, `utilities/` | Separately compiled C applications and shipped RFX4 images |
 | `RISC-Font-v10.ttf`, `rom.bin`, `shell.elf`, `shell.bin`, `rom-manifest.json` | Checked-in release artifacts needed to reproduce/use the font |
@@ -37,7 +37,7 @@ a sweeping path refactor purely for cosmetic organization.
 | `*_tests.py`, `verify.py`, `bench.py`, `repack_test.py` | Differential suites and boundedness/reproducibility probes |
 | `fixtures/` | Genuine saved-state migration samples |
 | `evidence/v1.0/` | Original archived test output, logs and benchmarks |
-| `docs/`, `scripts/`, `Makefile` | Release history, provenance verifier and development commands |
+| `docs/`, `tools/`, `Makefile` | Release history, provenance verifier and development commands |
 
 Release binaries are intentionally tracked so a checkout runs without an
 RV32 toolchain. Platform-specific native `reference` and transient object
@@ -88,7 +88,7 @@ RV_CLANG=clang-19 RV_LLD=ld.lld-19 make rebuild
 
 This rebuilds the firmware/ROM, generates the font, then embeds the existing
 WASM and RFX4 payload binaries. For individual guest payloads use the
-`rfxpack.py` examples in the [terminal guide](terminal.md). For the optional
+`tools/rfxpack.py` examples in the [terminal guide](terminal.md). For the optional
 WASM rebuild, see [web/build_freetype_wasm.sh](../web/build_freetype_wasm.sh)
 for the required environment variables: a stock FreeType 2.13.3 source tree,
 LLVM 19, WASI sysroot and compiler builtins.

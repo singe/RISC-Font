@@ -7,9 +7,9 @@ on:
       - blog/**
       - docs/**
       - "**/*.md"
-      - scripts/build_manual.py
-      - scripts/check_docs.py
-      - scripts/check_pages.py
+      - tools/build_manual.py
+      - tools/check_docs.py
+      - tools/check_pages.py
       - .github/workflows/neon-pages.yml
   workflow_dispatch:
 
@@ -38,8 +38,8 @@ jobs:
             sudo apt-get update -qq
             sudo apt-get install -y --no-install-recommends pandoc
           fi
-          python3 scripts/build_manual.py "$RUNNER_TEMP/manual.html" --pages-ref "$(git rev-parse HEAD)"
-          python3 scripts/check_pages.py "$RUNNER_TEMP/manual.html"
+          python3 tools/build_manual.py "$RUNNER_TEMP/manual.html" --pages-ref "$(git rev-parse HEAD)"
+          python3 tools/check_pages.py "$RUNNER_TEMP/manual.html"
       - name: Publish Neon, the blog and the manual together
         env:
           GH_TOKEN: ${{ github.token }}

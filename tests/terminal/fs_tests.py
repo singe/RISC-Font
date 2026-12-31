@@ -5,7 +5,7 @@ if __name__ == '__main__':
     os.chdir(ROOT)
 import hashlib,json,tempfile
 from pathlib import Path
-from rfxpack import compile_payload
+from tools.rfxpack import compile_payload
 from verify import trial,native,visible,expected_pixels
 from render import run,Session
 from session_tests import oracle

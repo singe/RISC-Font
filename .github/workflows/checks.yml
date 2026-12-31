@@ -66,7 +66,7 @@ jobs:
         run: |
           mkdir -p results
           touch "$RUNNER_TEMP/start"
-          bash scripts/ci.sh "${{ matrix.suite }}" 2>&1 | tee results/run.log
+          bash tools/ci.sh "${{ matrix.suite }}" 2>&1 | tee results/run.log
       - name: Collect fresh reports even on failure
         if: always()
         run: |

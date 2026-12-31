@@ -25,7 +25,7 @@ The prefix through write_file is stable. Check the extension version before usin
 
 ## Disk image layout
 
-[app.ld](../app.ld) places the entry section first and rejects writable static data and BSS. [rfxpack.py](../rfxpack.py) extracts allocated sections from a linked ELF. The file header is little-endian.
+[app.ld](../app.ld) places the entry section first and rejects writable static data and BSS. [tools/rfxpack.py](../tools/rfxpack.py) extracts allocated sections from a linked ELF. The file header is little-endian.
 
 | Offset | Width | Meaning |
 |---|---|---|

@@ -5,8 +5,8 @@ if __name__ == '__main__':
     os.chdir(ROOT)
 import hashlib,json,os,struct,tempfile
 from pathlib import Path
-from build_rom import CC,LD,call,ROOT
-from rfxpack import compile_payload,encode,BASE,MAX_IMAGE
+from tools.build_rom import CC,LD,call,ROOT
+from tools.rfxpack import compile_payload,encode,BASE,MAX_IMAGE
 from isa_tests import alu_cases,bit_cases,shifts,mem_cases,control
 from verify import trial,visible,expected_pixels
 from render import run,Session

@@ -47,7 +47,7 @@ The first line must be exactly `#!/bin/sh` followed by LF. The body runs through
 From the repository root with Python 3, Clang with the RV32I target and LLD installed, run
 
 ```sh
-python3 rfxpack.py --source examples/executables/words.c --output /tmp/words.rfx
+python3 tools/rfxpack.py --source examples/executables/words.c --output /tmp/words.rfx
 python3 examples/executables/encode.py /tmp/words.rfx --name a.out > /tmp/Words.txt
 python3 examples/executables/encode.py /tmp/words.rfx --name words --hex > /tmp/Hex.txt
 ```

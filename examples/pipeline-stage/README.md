@@ -24,7 +24,7 @@ Expect status 0, `result 3584 19`, eight matching lines and `OK`. Saving the UTF
 Use Clang targeting RV32I and LLD. The packaged samples used Zig 0.13's Clang and LLD with the generic RV32 target. Compiler versions can change the image size and timing.
 
 ```sh
-python3 rfxpack.py --source examples/pipeline-stage/lower.c --output lower.rfx
+python3 tools/rfxpack.py --source examples/pipeline-stage/lower.c --output lower.rfx
 python3 examples/executables/encode.py lower.rfx > paste.txt
 ```
 

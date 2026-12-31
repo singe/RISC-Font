@@ -30,7 +30,7 @@ Ranges below are half-open. The same value may have a different meaning on instr
 | Range or address | Meaning | Owner |
 |---|---|---|
 | 0x0000–0x2780 | Startup, shell, read-only data and guest API | [link.ld](../link.ld), [shell.c](../shell.c) |
-| 0x2780–0x2800 | ROM application catalogue area | [build_rom.py](../build_rom.py) |
+| 0x2780–0x2800 | ROM application catalogue area | [tools/build_rom.py](../tools/build_rom.py) |
 | 0x2800–0x2c00 | 1 KiB executable overlay, with a separate valid text length | [aout.py](../copy/aout.py) |
 | 0x2c00–0x3100 | Session area including version, previous status and variables | [shell.c](../shell.c) |
 | 0x3100–0x3500 | Unnamed image storage | [checkpoint code](../copy/build.py) |
@@ -41,7 +41,7 @@ Ranges below are half-open. The same value may have a different meaning on instr
 | 0x5400, 0x5500, 0x5600 | Command input, session flag and optional attachment | [editor launch](../copy/build.py) |
 | 0x5c00, 0x5c04, 0x5c08 | UART, executable seal and image transfer | [device stores](../build_font.py) |
 | 0x5c0c, 0x5c10, 0x5c14, 0x5c18 | Session commit, activation and bulk output ports | [device stores](../build_font.py) |
-| 0x6000–0x7800 | Script code and extended ROM applications | [ROM builder](../build_rom.py) |
+| 0x6000–0x7800 | Script code and extended ROM applications | [ROM builder](../tools/build_rom.py) |
 | 0x7800–0xc000 | Resident extension window. Only linked code is executable | [firmware.py](../carbon/firmware.py) |
 | 0xc000–0xfc00, fetch | Three 5,120-byte virtual task regions | [paging plan](../carbon/paging_plan.py) |
 | 0xc000–0xd800, data | Three 2,048-byte stage workspaces | [workspace_word](../build_font.py) |

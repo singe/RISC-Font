@@ -1,4 +1,2 @@
 #!/bin/sh
-set -eu
-cd "$(dirname "$0")"
-exec python3 build_rom.py "$@"
+exec "$(dirname "$0")/tools/build_guest.sh" "$@"

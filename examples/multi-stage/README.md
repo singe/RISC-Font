@@ -24,8 +24,8 @@ Expect status 0, `result 3584 19`, eight matching lines and `OK`. Save as UTF-8 
 Use Clang with RV32I support and LLD. The release used Zig 0.13.0's Clang and LLD targeting generic RV32. The 180-byte [lower](../../examples/pipeline-stage/lower.c) image is byte-identical to v1.43. The 476-byte [grep](grep.c) image uses the new stage workspace.
 
 ```sh
-python3 rfxpack.py --source examples/pipeline-stage/lower.c --output lower.rfx
-python3 rfxpack.py --source examples/multi-stage/grep.c --output grep.rfx
+python3 tools/rfxpack.py --source examples/pipeline-stage/lower.c --output lower.rfx
+python3 tools/rfxpack.py --source examples/multi-stage/grep.c --output grep.rfx
 python3 examples/executables/encode.py lower.rfx > install.txt
 python3 examples/executables/encode.py grep.rfx >> install.txt
 ```

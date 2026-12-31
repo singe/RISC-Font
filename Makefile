@@ -49,13 +49,13 @@ test-full: verify smoke
 	$(PYTHON) tests/terminal/bench.py
 
 history:
-	$(PYTHON) scripts/verify_history.py
+	$(PYTHON) tools/verify_history.py
 
 web-page:
 	$(PYTHON) web/build_web.py
 
 rebuild:
-	./build_guest.sh
+	./tools/build_guest.sh
 	$(PYTHON) build_font.py
 	$(PYTHON) web/build_web.py
 

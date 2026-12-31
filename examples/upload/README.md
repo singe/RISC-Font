@@ -17,7 +17,7 @@ Only use trusted programs and journals. Opening a sheet replays its commands. Un
 From the repository root, with Python 3, Clang targeting RISC-V and LLD on PATH, run
 
 ```sh
-python3 rfxpack.py --source examples/upload/count.c --output /tmp/vowels.rfx
+python3 tools/rfxpack.py --source examples/upload/count.c --output /tmp/vowels.rfx
 python3 examples/upload/encode.py /tmp/vowels.rfx > /tmp/Paste.txt
 ```
 

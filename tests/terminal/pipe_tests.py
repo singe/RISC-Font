@@ -8,7 +8,7 @@ from pathlib import Path
 from render import Session
 from verify import expected_pixels,visible
 from session_tests import oracle,sha
-from rfxpack import compile_payload
+from tools.rfxpack import compile_payload
 FONT=ROOT/'RISC-Font-v10.ttf'
 def main():
     before=sha(FONT.read_bytes());tests=[];faults=[]

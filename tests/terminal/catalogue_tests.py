@@ -9,7 +9,7 @@ from render import Session
 from session_tests import oracle
 from verify import expected_pixels,visible
 from runtime_tests import asm_payload
-from rfxpack import compile_payload
+from tools.rfxpack import compile_payload
 
 FONT=ROOT/'RISC-Font-v10.ttf'
 sha=lambda b:hashlib.sha256(b).hexdigest()
