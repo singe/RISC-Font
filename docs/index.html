@@ -83,13 +83,13 @@ th{background:var(--soft)}td:first-child{font-weight:550}td code{font-size:.94em
 </ol>
 <h2 id="README-release-material">Release material</h2>
 <p>The manual describes the working tree. The <a href="#file0" title="docs/ROADMAP-v2.md">v2 roadmap</a> describes plans. <a href="#file1" title="docs/HISTORY.md">Original history</a>, <a href="#file2" title="docs/EDITOR-HISTORY.md">editor history</a>, <a href="#file3" title="docs/REPOSITORY.md">v1.0 repository guide</a>, <a href="#file4" title="docs/THIRD_PARTY.md">third-party notices</a> and the <a href="../blog/" title="blog">research articles</a> provide background. The <a href="https://github.com/singe/RISC-Font">project repository</a> is the upstream home. Local branches and published Pages can differ.</p>
-<p>Built from <a href="https://github.com/singe/RISC-Font/tree/a614672484128084f6e58e28c77d0b51deb0fc10/docs">Git revision a6146724</a>. Use Find to search the manual. Code links open the source appendix. Use Back to return.</p><footer><a href="#contents">CONTENTS ↑</a></footer></section><section id="getting-started"><header>RISC FONT &nbsp; / &nbsp; 01</header><h1 id="getting-started-first-session">First session</h1>
+<p>Built from <a href="https://github.com/singe/RISC-Font/tree/fb564113ffc28d84eec0d1821710efd5650b4459/docs">Git revision fb564113</a>. Use Find to search the manual. Code links open the source appendix. Use Back to return.</p><footer><a href="#contents">CONTENTS ↑</a></footer></section><section id="getting-started"><header>RISC FONT &nbsp; / &nbsp; 01</header><h1 id="getting-started-first-session">First session</h1>
 <p><a href="#README">Manual</a> · <a href="#shell">Shell</a> · <a href="#limits">Troubleshooting</a></p>
 <h2 id="getting-started-open-a-terminal">Open a terminal</h2>
 <p><strong>Neon.</strong> Download <a href="../" title="neon/Carbon-Copy-Neon.html">the self-contained page</a> and open it locally with JavaScript and WebAssembly enabled. Select a fresh sheet for the exercises below. The page embeds the matching font and renderer. The <a href="https://singe.github.io/RISC-Font/">public demo</a> follows deployments from main, so check <code>uname -a;</code> before using preview features.</p>
 <p><strong>Linux Qt.</strong> From the repository root, with PyQt5 available to your Python interpreter, run</p>
 <pre class="sh"><code>./copy/with-font /usr/bin/python3 copy/editor.py copy/Prompts.txt</code></pre>
-<p>The launcher supplies a temporary Fontconfig setup. The viewer loads the font into a plain text widget and offers Save As with Ctrl+S. For an independent editor, use <a href="https://raw.githubusercontent.com/singe/RISC-Font/a614672484128084f6e58e28c77d0b51deb0fc10/copy/Copy145.ttf" title="copy/Copy145.ttf">Copy145.ttf</a>. Use only one version of the family <strong>RISC Font</strong> at a time. Select 40 <strong>pixels</strong>, full native hinting, wrap anywhere and 1× scale. The reference widget is 884 pixels wide. Native support depends on glyph ordering, caching, shaping and hinting. A font picker alone cannot guarantee compatibility.</p>
+<p>The launcher supplies a temporary Fontconfig setup. The viewer loads the font into a plain text widget and offers Save As with Ctrl+S. For an independent editor, use <a href="https://raw.githubusercontent.com/singe/RISC-Font/fb564113ffc28d84eec0d1821710efd5650b4459/copy/Copy145.ttf" title="copy/Copy145.ttf">Copy145.ttf</a>. Use only one version of the family <strong>RISC Font</strong> at a time. Select 40 <strong>pixels</strong>, full native hinting, wrap anywhere and 1× scale. The reference widget is 884 pixels wide. Native support depends on glyph ordering, caching, shaping and hinting. A font picker alone cannot guarantee compatibility.</p>
 <p>Open <a download="Prompts.txt" href="data:text/plain;base64,7oCA7oCB7oCC7oCD7oCE7oCF7oCG7oCH7oCI7oCJ7oCK7oCL7oCM7oCN7oCO7oCP7oCQ7oCR7oCS7oCT7oCU7oCV7oCW7oCX7oCY7oCZ7oCa7oCb7oCc7oCd7oCe7oCf7oCg7oCh7oCi7oCj7oCk7oCl7oCm7oCn7oCo7oCp7oCq7oCr7oCs7oCt7oCu7oCv7oCw7oCx7oCy7oCz7oC07oC17oC27oC37oC47oC57oC67oC77oC87oC97oC+7oC/7oGA7oGB7oGC7oGD7oGE7oGF7oGG7oGH7oGI7oGJ7oGK7oGL7oGM7oGN7oGO7oGP7oGQ7oGR7oGS7oGT7oGU7oGV7oGW7oGX7oGY7oGZ7oGa7oGb7oGc7oGd7oGe7oGf7oGg7oGh7oGi7oGj7oGk7oGl7oGm7oGn7oGo7oGp7oGq7oGr7oGs7oGt7oGu7oGv7oGw7oGx7oGy7oGz7oG07oG17oG27oG37oG47oG57oG67oG77oG87oG97oG+7oG/7oKA7oKB7oKC7oKD7oKE7oKF7oKG7oKH7oKI7oKJ7oKK7oKL7oKM7oKN7oKO7oKP7oKQ7oKR7oKS7oKT7oKU7oKV7oKW7oKX7oKY7oKZ7oKa7oKb7oKc7oKd7oKe7oKf7oKg7oKh7oKi7oKj7oKk7oKl7oKm7oKn7oKo7oKp7oKq7oKr7oKs7oKt7oKu7oKv7oKw7oKx">Prompts.txt</a> as plain UTF-8. Move to the start with Ctrl+Home, then press End and Left once in the tested Qt widget. You should be beside the top prompt. The paragraph contains invisible characters. Clicking on the visible prompt can land before your history.</p>
 <h2 id="getting-started-type-your-first-commands">Type your first commands</h2>
 <p><strong>Type the final semicolon.</strong> Do not type a leading dollar sign. In Qt, Enter splits the paragraph. Neon can translate Enter to a semicolon. The examples below show separate commands for readability. In Qt, type them consecutively on one line.</p>
@@ -1009,7 +1009,7 @@ rwc n;</code></pre>
 <tr>
 <td>Applications</td>
 <td>Consume arguments, bytes and guest services</td>
-<td><a href="https://github.com/singe/RISC-Font/tree/a614672484128084f6e58e28c77d0b51deb0fc10/apps" title="apps">ROM programs</a>, <a href="https://github.com/singe/RISC-Font/tree/a614672484128084f6e58e28c77d0b51deb0fc10/carbon/tasks" title="carbon/tasks">resident tasks</a>, <a href="https://github.com/singe/RISC-Font/tree/a614672484128084f6e58e28c77d0b51deb0fc10/examples/multi-stage" title="examples/multi-stage">disk stages</a></td>
+<td><a href="https://github.com/singe/RISC-Font/tree/fb564113ffc28d84eec0d1821710efd5650b4459/apps" title="apps">ROM programs</a>, <a href="https://github.com/singe/RISC-Font/tree/fb564113ffc28d84eec0d1821710efd5650b4459/carbon/tasks" title="carbon/tasks">resident tasks</a>, <a href="https://github.com/singe/RISC-Font/tree/fb564113ffc28d84eec0d1821710efd5650b4459/examples/multi-stage" title="examples/multi-stage">disk stages</a></td>
 </tr>
 </tbody>
 </table></div>
@@ -1896,7 +1896,7 @@ status;
 python3 neon/build.py
 python3 neon/verify.py
 git status --short</code></pre>
-<p><a href="#file46" title="copy/build.py">copy/build.py</a> asks <a href="#file66" title="carbon/firmware.py">firmware.py</a> to extend rom.bin, runs <a href="#file72" title="build_font.py">build_font.py</a> with the editor feature flags, then assembles document handling, device functions, glyphs and layout tables. Inspect <a href="#file83" title="copy/pool.json">pool.json</a> and <a href="#file87" title="copy/banks.json">banks.json</a> alongside the font. <a href="#file99" title="neon/build.py">Neon</a> embeds the approved font, <a href="https://raw.githubusercontent.com/singe/RISC-Font/a614672484128084f6e58e28c77d0b51deb0fc10/layout/layout.wasm" title="layout/layout.wasm">layout.wasm</a>, example documents and UI. A changed font triggers a hash assertion. Verify the change before updating the pins in the builder, <a href="#file100" title="neon/verify.py">verifier</a> and <a href="#file101" title="copy/SHA256SUMS">checksum list</a>.</p>
+<p><a href="#file46" title="copy/build.py">copy/build.py</a> asks <a href="#file66" title="carbon/firmware.py">firmware.py</a> to extend rom.bin, runs <a href="#file72" title="build_font.py">build_font.py</a> with the editor feature flags, then assembles document handling, device functions, glyphs and layout tables. Inspect <a href="#file83" title="copy/pool.json">pool.json</a> and <a href="#file87" title="copy/banks.json">banks.json</a> alongside the font. <a href="#file99" title="neon/build.py">Neon</a> embeds the approved font, <a href="https://raw.githubusercontent.com/singe/RISC-Font/fb564113ffc28d84eec0d1821710efd5650b4459/layout/layout.wasm" title="layout/layout.wasm">layout.wasm</a>, example documents and UI. A changed font triggers a hash assertion. Verify the change before updating the pins in the builder, <a href="#file100" title="neon/verify.py">verifier</a> and <a href="#file101" title="copy/SHA256SUMS">checksum list</a>.</p>
 <h2 id="maintenance-change-the-right-layer">Change the right layer</h2>
 <div class="scroll"><table>
 <thead>
@@ -1945,7 +1945,7 @@ git status --short</code></pre>
 </ol>
 <h2 id="maintenance-change-the-base-or-ship-a-build">Change the base or ship a build</h2>
 <p><a href="#file79" title="build_rom.py">build_rom.py</a> and <a href="#file78" title="link.ld">link.ld</a> define the historical base. Before replacing it, disassemble both versions and reconcile every address in the <a href="#kernel">patch map</a>, including caller return tests and hard-coded guest data. Regenerate the manifest. A matching hash alone cannot validate a relocated patch.</p>
-<p>Tag each release so older journals can be opened with the corresponding font. Retrieve earlier fonts from their tags, for example <code>git show v1.44-tandem:copy/Copy144.ttf &gt; /tmp/Copy144.ttf</code>. Update version strings, launcher, examples, hashes and measured evidence together.</p>
+<p>Tag each release so older journals can be opened with the corresponding font. Retrieve earlier fonts from their tags, for example <code>git show 10a6c477c06bb23a8313a7e7fdcbd3418435225a:copy/Copy144.ttf &gt; /tmp/Copy144.ttf</code>. Update version strings, launcher, examples, hashes and measured evidence together.</p>
 <h2 id="maintenance-publish-the-manual">Publish the manual</h2>
 <p>Edit the Markdown on main. When adding a chapter, include its filename stem in CHAPTERS in <a href="#file107" title="scripts/check_docs.py">the checker</a> and add a link from the <a href="#README">manual index</a>. No generated manual needs to be committed.</p>
 <p>The <a href="#file108" title=".github/workflows/neon-pages.yml">Pages workflow</a> rebuilds on changes to Markdown, docs, the manual scripts, the workflow, the blog or the Neon HTML on main. It checks the source, renders with Pandoc, <a href="#file109" title="scripts/check_pages.py">validates the resulting links</a> and publishes the manual to <a href="https://singe.github.io/RISC-Font/docs/">Pages</a> alongside the matching demo and blog. The workflow updates gh-pages without replacing unrelated files, requests a Pages build and compares five live responses with the expected Git blobs. A failure during generation leaves the previous deployment intact.</p>
@@ -1988,7 +1988,7 @@ python3 scripts/check_pages.py /tmp/manual.html</code></pre>
 </tr>
 <tr>
 <td>Where did an older regression originate?</td>
-<td><a href="https://github.com/singe/RISC-Font/tree/a614672484128084f6e58e28c77d0b51deb0fc10/carbon" title="carbon">Carbon tests</a>, <a href="#file114" title="scripts/verify_history.py">history verifier</a></td>
+<td><a href="https://github.com/singe/RISC-Font/tree/fb564113ffc28d84eec0d1821710efd5650b4459/carbon" title="carbon">Carbon tests</a>, <a href="#file114" title="scripts/verify_history.py">history verifier</a></td>
 <td>Earlier component contracts and release fixtures. Check which font each harness selects</td>
 </tr>
 </tbody>
@@ -2065,10 +2065,76 @@ fsck;</code></pre>
 </tr>
 </tbody>
 </table></div>
-<p>These are <a href="https://github.com/singe/RISC-Font/tree/a614672484128084f6e58e28c77d0b51deb0fc10/examples/multi-stage/evidence" title="examples/multi-stage/evidence">release measurements</a> for one workload. The broader results rule out a hard 20 ms guarantee. Do not transfer a browser result to another renderer or another font version.</p>
+<p>These are <a href="https://github.com/singe/RISC-Font/tree/fb564113ffc28d84eec0d1821710efd5650b4459/examples/multi-stage/evidence" title="examples/multi-stage/evidence">release measurements</a> for one workload. The broader results rule out a hard 20 ms guarantee. Do not transfer a browser result to another renderer or another font version.</p>
+<h2 id="testing-continuous-integration">Continuous integration</h2>
+<p><a href="#file118" title=".github/workflows/checks.yml">Repository checks</a> runs on pull requests and pushes to main with read access. Each matrix job gets a separate checkout with full history. The build job regenerates the font and the offline page before comparing tracked outputs. The compiler and multi-stage jobs run fresh Qt and Chromium processes on every pull request. Sunday and manual runs also cover all other examples, the Carbon suite, the RV32I toolchain and three Neon browser engines. Only the separate Pages workflow publishes.</p>
+<p>Run a single job from a disposable checkout with <code>bash scripts/ci.sh build</code>, substituting <code>legacy</code>, <code>qt</code>, <code>baseline</code>, an example directory name, <code>carbon</code>, <code>full</code> or <code>neon</code>. Use the workflow's Linux packages and a Python virtual environment with system site packages. The Qt launchers that use /usr/bin/python3 need access to the same fontTools and Pillow packages. For the original terminal, use FreeType 2.13.3 if the system renderer returns 0x62. Set FT_LIBRARY to the library path for render.py.</p>
+<p>Download the reports artifact for the job. It contains the command log and evidence files written during that run, including partial results on failure. The compiler and multi-stage reports give ordinary key times in milliseconds under <code>keys_ms</code>, with p95, maximum and the count at or above 20 ms under <code>typing</code>. Semicolon timings are grouped by command under <code>submissions</code>. The write phase records clipboard installation as <code>paste_ms</code>. Use <code>open_seconds</code> from the read phase for replay. The Qt value measures document loading and the browser value includes file selection through render completion.</p>
 <footer><a href="#contents">CONTENTS ↑</a></footer></section><section id="sources"><h1>Source appendix</h1>
 <p>Source files from the documented revision. Expand any file to read it or search within it.</p>
-<details><summary>.github/workflows/neon-pages.yml</summary><div id="file108"><pre>name: Publish Neon
+<details><summary>.github/workflows/checks.yml</summary><div id="file118"><pre>name: Repository checks
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: &quot;17 3 * * 0&quot;
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: ${{ fromJSON((github.event_name == &#x27;schedule&#x27; || github.event_name == &#x27;workflow_dispatch&#x27;) &amp;&amp; &#x27;[&quot;build&quot;,&quot;legacy&quot;,&quot;qt&quot;,&quot;baseline&quot;,&quot;compiler&quot;,&quot;multi-stage&quot;,&quot;directory-pipeline&quot;,&quot;executables&quot;,&quot;file-api&quot;,&quot;paths&quot;,&quot;pipeline-stage&quot;,&quot;stream-copy&quot;,&quot;upload&quot;,&quot;carbon&quot;,&quot;full&quot;,&quot;neon&quot;]&#x27; || &#x27;[&quot;build&quot;,&quot;legacy&quot;,&quot;qt&quot;,&quot;baseline&quot;,&quot;compiler&quot;,&quot;multi-stage&quot;]&#x27;) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install native and Python dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y build-essential clang lld pandoc python3-venv python3-pyqt5 fontconfig fonts-dejavu-core libfreetype6
+          /usr/bin/python3 -m venv --system-site-packages &quot;$RUNNER_TEMP/venv&quot;
+          source &quot;$RUNNER_TEMP/venv/bin/activate&quot;
+          python3 -m pip install -r requirements.txt playwright
+          echo &quot;$VIRTUAL_ENV/bin&quot; &gt;&gt; &quot;$GITHUB_PATH&quot;
+          # Some Qt launchers explicitly use /usr/bin/python3.
+          echo &quot;PYTHONPATH=$(python3 -c &#x27;import sysconfig; print(sysconfig.get_path(&quot;purelib&quot;))&#x27;)&quot; &gt;&gt; &quot;$GITHUB_ENV&quot;
+          case &quot;${{ matrix.suite }}&quot; in
+            neon) python3 -m playwright install --with-deps chromium firefox webkit ;;
+            build|legacy|qt|baseline|carbon|full) ;;
+            *) python3 -m playwright install --with-deps chromium ;;
+          esac
+      - name: Run isolated suite
+        shell: bash
+        run: |
+          mkdir -p results
+          touch &quot;$RUNNER_TEMP/start&quot;
+          bash scripts/ci.sh &quot;${{ matrix.suite }}&quot; 2&gt;&amp;1 | tee results/run.log
+      - name: Collect fresh reports even on failure
+        if: always()
+        run: |
+          if test -f &quot;$RUNNER_TEMP/start&quot;; then
+            find carbon copy examples neon -type f -newer &quot;$RUNNER_TEMP/start&quot; -path &#x27;*/evidence/*&#x27; -exec cp --parents {} results/ \;
+            find . -maxdepth 1 -name &#x27;*results.json&#x27; -newer &quot;$RUNNER_TEMP/start&quot; -exec cp {} results/ \;
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reports-${{ matrix.suite }}
+          path: results/
+</pre></div></details><details><summary>.github/workflows/neon-pages.yml</summary><div id="file108"><pre>name: Publish Neon
 on:
   push:
     branches: [main]
@@ -9409,7 +9475,21 @@ from the original delivery; extracted file bytes are the same.
 
 This guide describes the **historical v1.0 source layout**. For the editor OS, start with the [system manual](README.md) and [current source map](maintenance.md). The [history](HISTORY.md) and [provenance](release-provenance.json) record earlier releases.
 
-## Layout
+## Current contributor setup
+
+Clone the project with its history. The Carbon baseline reads two files from the v1.35 commit. For an existing checkout, start at the dependency installation step.
+
+```sh
+git clone https://github.com/singe/RISC-Font.git
+cd RISC-Font
+python3 -m venv --system-site-packages .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python scripts/check_docs.py
+```
+
+See the [build guide](maintenance.md) and [test dependencies](testing.md) for the editor, native and browser suites. The following sections describe the original terminal.
+
+## Historical terminal layout
 
 The original source tree uses predictable relative paths from its Python
 builders and test scripts. We retain those locations rather than introduce
@@ -9499,7 +9579,9 @@ After installing them, serve/capture via `node web/test_browser.cjs` and
 `node web/test_native_css.cjs OUTPUT_DIR` following the respective script
 arguments. The tests do not require altering browser safety controls.
 
-## Push this repository to GitHub
+## Historical archive import into an empty repository
+
+These instructions document the original distribution process. Contributors using an existing clone already have an origin.
 
 Create an empty repository (no generated README, license or .gitignore).
 Unzip the delivered archive, then run these commands *inside* its RISC-Font
@@ -9517,7 +9599,9 @@ git push origin --tags
 ```
 
 The accompanying Git bundle provides another way to restore the history if an
-archive utility strips hidden files: `git clone RISC-Font-Docs-Pages.bundle RISC-Font`.
+archive utility strips hidden files. For the Docs Pages bundle use
+`git clone -b docs-pages RISC-Font-Docs-Pages.bundle RISC-Font`.
+That bundle names its tip `docs-pages`. Use `git branch -m main` in the fresh clone before the historical main push above.
 When using that fallback, replace the bundle origin using
 `git remote set-url origin https://github.com/YOUR-ACCOUNT/YOUR-REPO.git`
 instead of adding a new origin.
@@ -9702,6 +9786,7 @@ print(&#x27;PASS arithmetic, loops, conditions, literals, paths, rejected input 
 </pre></div></details><details><summary>examples/compiler/test_restart.py</summary><div id="file117"><pre>&quot;&quot;&quot;Each invocation is a new Qt or browser process, using visible pixels only.&quot;&quot;&quot;
 import os,sys,json,math,statistics,hashlib
 from pathlib import Path
+from time import perf_counter
 from workload import root,install,run,head,pipeline,body
 engine,stage=sys.argv[1:]
 out=Path(__file__).resolve().parent/&#x27;evidence&#x27;/engine
@@ -9715,7 +9800,9 @@ def issue(cmd):
     if cmd==pipeline:report[&#x27;pipeline_keys&#x27;]=keys[before:]
 def exercise():
     if stage==&#x27;write&#x27;:
+        started=perf_counter()
         paste()
+        report[&quot;paste_ms&quot;]=round((perf_counter()-started)*1000,3)
         verify([&#x27;$ cc up.c -o up&#x27;])
         for cmd in run:issue(cmd)
         verify(head)
@@ -9768,12 +9855,14 @@ else:
           });&quot;&quot;&quot;)
         page.goto((root/&#x27;neon/Carbon-Copy-Neon.html&#x27;).as_uri())
         checks.ready(page)
+        started=perf_counter()
         if stage==&#x27;write&#x27;:page.click(&#x27;#fresh&#x27;)
         elif stage==&#x27;demo&#x27;:page.locator(&#x27;.item&#x27;,has_text=&#x27;Compile C&#x27;).click()
         else:
             page.set_input_files(&#x27;#file&#x27;,doc)
             page.wait_for_function(&quot;()=&gt;edit.value.includes(&#x27;./a.out | ./up&#x27;)&quot;)
-        report[&#x27;open_seconds&#x27;]=checks.ready(page)/1000
+        checks.ready(page)
+        report[&#x27;open_seconds&#x27;]=perf_counter()-started
         def paste():
             page.evaluate(&#x27;s=&gt;navigator.clipboard.writeText(s)&#x27;,install)
             page.keyboard.press(&#x27;Control+v&#x27;)
@@ -10002,6 +10091,7 @@ APP_ENTRY int app_main(const struct RiscAPI *api, const char *pattern) {
 </pre></div></details><details><summary>examples/multi-stage/test_restart.py</summary><div id="file116"><pre>&quot;&quot;&quot;Each invocation is a new Qt or browser process, using visible pixels only.&quot;&quot;&quot;
 import os,sys,json,math,statistics,hashlib
 from pathlib import Path
+from time import perf_counter
 from workload import root,install,result,wrap,run,head,pipeline,body,data
 engine,stage=sys.argv[1:]
 out=Path(__file__).resolve().parent/&#x27;evidence&#x27;/engine
@@ -10015,7 +10105,9 @@ def issue(cmd):
     if cmd==pipeline:report[&#x27;pipeline_keys&#x27;]=keys[before:]
 def exercise():
     if stage==&#x27;write&#x27;:
+        started=perf_counter()
         paste()
+        report[&quot;paste_ms&quot;]=round((perf_counter()-started)*1000,3)
         issue(&#x27;stat /data/big&#x27;)
         verify([&#x27;$ stat /data/big&#x27;,&#x27;big 8192 43&#x27;])
     else:verify(head)
@@ -10087,12 +10179,14 @@ else:
           });&quot;&quot;&quot;)
         page.goto((root/&#x27;neon/Carbon-Copy-Neon.html&#x27;).as_uri())
         checks.ready(page)
+        started=perf_counter()
         if stage==&#x27;write&#x27;:page.click(&#x27;#fresh&#x27;)
         elif stage==&#x27;demo&#x27;:page.locator(&#x27;.item&#x27;,has_text=&#x27;Two C stages&#x27;).click()
         else:
             page.set_input_files(&#x27;#file&#x27;,doc)
             page.wait_for_function(&quot;()=&gt;edit.value.includes(&#x27;./lower | ./grep hello&#x27;)&quot;)
-        report[&#x27;open_seconds&#x27;]=checks.ready(page)/1000
+        checks.ready(page)
+        report[&#x27;open_seconds&#x27;]=perf_counter()-started
         def paste():
             page.evaluate(&#x27;s=&gt;navigator.clipboard.writeText(s)&#x27;,install)
             page.keyboard.press(&#x27;Control+v&#x27;)
