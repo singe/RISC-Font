@@ -4,7 +4,9 @@ from pathlib import Path
 here=Path(__file__).resolve().parent
 root=here.parents[1]
 program,engine,stage=sys.argv[1:]
-out=here/os.getenv('RESULT_DIR','evidence')/program
+sys.path.insert(0,str(root/'carbon'))
+from run_results import output_dir, component
+out=output_dir('file-api',engine)/component(program)/engine
 out.mkdir(exist_ok=True,parents=True)
 paste=(here/(program+'.txt')).read_text()
 doc=out/(engine+'.txt')

@@ -23,3 +23,7 @@ node_modules/
 
 # Disposable CI reports and cross-compiled samples
 /results/
+
+# Fontconfig caches from local Qt runs
+/copy/cache/
+/carbon/cache/

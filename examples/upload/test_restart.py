@@ -10,10 +10,12 @@ file_mode='--files' in sys.argv or dir_mode
 if file_mode:
     if not dir_mode:sys.argv.remove('--files')
     here=root/'examples/executables'
-out=(root/'examples/paths' if dir_mode else here)/'evidence'
+sys.path.insert(0,str(root/'carbon'))
+from run_results import output_dir
+engine,stage=sys.argv[1:]
+out=output_dir('paths' if dir_mode else here.name,engine)/engine
 out.mkdir(exist_ok=True)
 paste=(here/'Paste.txt').read_text()
-engine,stage=sys.argv[1:]
 doc=out/(engine+'.txt')
 keys=[]
 installed=['$ chmod +x vowels'] if file_mode else ['$ '+paste.split(';')[-2],'LOADED']

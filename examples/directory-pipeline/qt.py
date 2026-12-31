@@ -18,10 +18,11 @@ from crossroads_fixture import fixture,pipeline
 from capacity import wrap
 
 mode,trial=sys.argv[1:] if __name__=="__main__" else ("guide","1")
-out=base/'evidence'/'qt'
+from run_results import output_dir
+out=output_dir('directory-pipeline','qt')/'qt'
 out.mkdir(parents=True,exist_ok=True)
 stem=mode+'-'+trial
-file=base/'Pipeline.txt'
+file=out/'Pipeline.txt'
 app=QApplication([])
 font_id=QFontDatabase.addApplicationFont(str(here/'Copy145.ttf'))
 assert font_id>=0

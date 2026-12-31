@@ -4,7 +4,9 @@ from pathlib import Path
 from time import perf_counter
 from workload import root,install,result,wrap,run,head,pipeline,body,data
 engine,stage=sys.argv[1:]
-out=Path(__file__).resolve().parent/'evidence'/engine
+sys.path.insert(0,str(root/'carbon'))
+from run_results import output_dir
+out=output_dir('multi-stage',engine)/engine
 out.mkdir(parents=True,exist_ok=True)
 doc=out/('Repeated.txt' if stage=='repeat' else 'Pipeline.txt')
 report=dict(engine=engine,stage=stage,submissions={})

@@ -17,10 +17,12 @@ from fixture import fixture,pipeline
 from capacity import wrap
 
 mode,trial=sys.argv[1:] if __name__=="__main__" else ("guide","1")
-out=here/'evidence'
-out.mkdir(exist_ok=True)
+from run_results import output_dir
+if __name__=='__main__':
+    out=output_dir('copy','qt')/'qt'
+    out.mkdir(exist_ok=True)
+    file=out/'Pipeline.txt'
 stem=mode+'-'+trial
-file=here/'Pipeline.txt'
 app=QApplication([])
 font_id=QFontDatabase.addApplicationFont(str(here/'Copy145.ttf'))
 assert font_id>=0

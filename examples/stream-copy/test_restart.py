@@ -3,7 +3,9 @@ import os,sys,json,time,math,statistics,hashlib
 from pathlib import Path
 from workload import root,install,setup,run,head,relay,body,data
 engine,stage=sys.argv[1:]
-out=Path(__file__).resolve().parent/'evidence'/engine
+sys.path.insert(0,str(root/'carbon'))
+from run_results import output_dir
+out=output_dir('stream-copy',engine)/engine
 out.mkdir(parents=True,exist_ok=True)
 doc=out/'Relay.txt'
 report=dict(engine=engine,stage=stage,submissions={})

@@ -6,7 +6,8 @@ os.chdir(Path(__file__).resolve().parents[2]/'neon')
 sys.path[:0]=['.','../carbon','..']
 from crossroads_fixture import fixture,pipeline
 from capacity import wrap
-engine=os.environ['ENGINE'];out=Path('../examples/directory-pipeline/evidence')/engine;out.mkdir(parents=True,exist_ok=True)
+from run_results import output_dir
+engine=os.environ['ENGINE'];out=output_dir('directory-pipeline',engine)/engine;out.mkdir(parents=True,exist_ok=True)
 sha=lambda x:hashlib.sha256(x).hexdigest()
 import checks
 def read(n):return checks.read(page,n)

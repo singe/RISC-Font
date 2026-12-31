@@ -4,7 +4,9 @@ from workload import root,body,install,binary,data
 sys.path.insert(0,str(root/'examples/executables'))
 from encode import encode
 assert encode(binary,'relay')==install
-ev=root/'examples/stream-copy/evidence'
+sys.path.insert(0,str(root/'carbon'))
+from run_results import reports
+ev=reports('stream-copy',root/'examples/stream-copy/evidence')
 for name in ['Relay.txt','Repeated.txt']:
     assert (ev/'qt'/name).read_bytes()==(ev/'chromium'/name).read_bytes()
 assert (ev/'qt/Relay.txt').read_text()==(root/'copy/Prompts.txt').read_text().replace(chr(0xe001),body+chr(0xe001))

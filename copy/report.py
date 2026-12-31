@@ -2,7 +2,10 @@
 import hashlib,json
 from pathlib import Path
 here=Path(__file__).resolve().parent
-out=here/'evidence'
+import sys
+sys.path.insert(0,str(here.parent/'carbon'))
+from run_results import selected
+out=selected('copy')/'qt'
 def get(stem):
     r=json.loads((out/(stem+'.json')).read_text())
     assert r['document_sha256']==hashlib.sha256((here/'Pipeline.txt').read_bytes()).hexdigest()

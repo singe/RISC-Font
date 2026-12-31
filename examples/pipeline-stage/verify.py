@@ -6,7 +6,9 @@ from encode import encode
 for program in ('lower','tag','pick'):
     image=root/'examples/pipeline-stage'/program
     assert encode(image.with_suffix('.rfx').read_bytes(),program)==image.with_suffix('.txt').read_text()
-ev=root/'examples/pipeline-stage'/suite
+sys.path.insert(0,str(root/'carbon'))
+from run_results import reports
+ev=reports('pipeline-stage',root/'examples/pipeline-stage'/suite)
 repeated=body+'truncate /tmp/result 7;stat /tmp/result;'+';'.join(run)+';'
 for name,commands in [('Pipeline.txt',body),('Repeated.txt',repeated)]:
     expected=(root/'copy/Prompts.txt').read_text().replace(chr(0xe001),commands+chr(0xe001))

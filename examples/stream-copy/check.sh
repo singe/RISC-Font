@@ -1,8 +1,9 @@
 #!/bin/sh
 set -eu
 cd "$(dirname "$0")/../.."
+RISC_RESULTS=$(python3 carbon/run_results.py stream-copy)
+export RISC_RESULTS
 for engine in qt chromium; do
-  if [ "$engine" = chromium ]; then python3 neon/build.py; fi
   for stage in write read overwrite data tmp; do
     if [ "$engine" = qt ]; then
       copy/with-font "${QT_PYTHON:-/usr/bin/python3}" examples/stream-copy/test_restart.py qt "$stage"
@@ -12,7 +13,7 @@ for engine in qt chromium; do
   done
 done
 for sheet in Relay Repeated; do
-  cmp examples/stream-copy/evidence/qt/$sheet.txt examples/stream-copy/evidence/chromium/$sheet.txt
+  cmp "$RISC_RESULTS"/qt/$sheet.txt "$RISC_RESULTS"/chromium/$sheet.txt
 done
 python3 examples/stream-copy/test_restart.py chromium demo
 copy/with-font "${QT_PYTHON:-/usr/bin/python3}" examples/stream-copy/test_edges.py
