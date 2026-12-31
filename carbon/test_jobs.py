@@ -1,4 +1,5 @@
 """Exercise every ordered composition, checking the rendered journal and status."""
+from run_results import output_dir
 from itertools import product
 from native import Session,run,parts,display,outline,here,H,json
 from capacity import volume,wrap
@@ -47,4 +48,4 @@ assert len(results)==168
 check([('echo AbC > f',[]),('lower < f | upper',['ABC']),('tally < f',['4 240']),
        ('pump f | unknown',['ERR']),('status',['1']),('lower f | upper x',['ERR']),
        ('status',['1']),('pump f | tally | tally',['6 244']),('status',['0'])])
-(here/'evidence/jobs.json').write_text(json.dumps(results,indent=2)+'\n')
+(output_dir('carbon','native')/'jobs.json').write_text(json.dumps(results,indent=2)+'\n')

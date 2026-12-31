@@ -1,4 +1,5 @@
 """Exercise compiled task pairs against independent byte and character references."""
+from run_results import output_dir
 from native import *
 from capacity import context_pairs,wrap
 import tempfile
@@ -86,4 +87,4 @@ for n in [1,36,37,38,63,64,65,96,97,98,127,128,129,193,257]:
     lines=[('AzZ0!B'+str(i)+'xY')*10 for i in range((n+58)//59)]
     lines=[v[:min(59,n-59*i)-1] for i,v in enumerate(lines)]
     test(['echo '+x+' >> f' if x else 'echo >> f' for x in lines],''.join(x+'\n' for x in lines).encode())
-(here/'evidence/contexts.json').write_text(json.dumps(dict(results=results,checkpoints=trace),indent=2)+'\n')
+(output_dir('carbon','native')/'contexts.json').write_text(json.dumps(dict(results=results,checkpoints=trace),indent=2)+'\n')

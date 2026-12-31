@@ -1,4 +1,5 @@
 """Audit cache identities, the GSUB encoder and FreeType's in-font decoder."""
+from run_results import output_dir
 from itertools import permutations
 from fontTools.ttLib import TTFont
 from codec128 import BOOK,fold,packed
@@ -47,5 +48,5 @@ for i in range(10):
         assert run(s,g)
 result=dict(before=before,after=after,reclaimed=before['total']-after['total'],
             codes=len(BOOK),unused_orders=120-len(BOOK),lengths=W,omission_retries=10)
-(here/'evidence/glyph-budget.json').write_text(json.dumps(result,indent=2)+'\n')
+(output_dir('carbon','native')/'glyph-budget.json').write_text(json.dumps(result,indent=2)+'\n')
 print('PASS',result)

@@ -1,4 +1,5 @@
 """All 12 x 12 ordered pairs, same full 1,524-byte input, default counts."""
+from run_results import output_dir
 import json
 from concurrent.futures import ProcessPoolExecutor
 from test_pairs import ops,reference
@@ -15,5 +16,5 @@ if __name__=='__main__':
     with ProcessPoolExecutor(2) as pool:
         results=[record for group in pool.map(test_op,commands) for record in group]
     assert len(results)==144
-    (here/'evidence/full-pairs.json').write_text(json.dumps(results,indent=2)+'\n')
+    (output_dir('carbon','native')/'full-pairs.json').write_text(json.dumps(results,indent=2)+'\n')
     print('PASS',len(results),'full-file pairs')

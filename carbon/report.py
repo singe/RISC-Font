@@ -4,7 +4,8 @@ from statistics import median,mean
 from math import ceil
 from cases import cases
 import csv,json,sys
-root=Path(__file__).resolve().parent/'evidence'
+from run_results import selected
+root=selected('carbon')
 labels=sys.argv[1:] or ['baseline','vm100']
 assert len(labels)==2
 def read(label):

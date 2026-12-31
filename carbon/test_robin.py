@@ -1,4 +1,5 @@
 """Match the three-task release against GNU tr and inspect all stacks at glyph boundaries."""
+from run_results import output_dir
 from native import *
 from capacity import round_robin,wrap
 from fontTools.ttLib import TTFont
@@ -80,4 +81,4 @@ for n in [1,31,32,33,63,64,65,95,96,127,128,129,191,192,193,255,256,257]:
     lines=[('AzZ0!B'+str(i)+'xY')*10 for i in range((n+58)//59)]
     lines=[v[:min(59,n-59*i)-1] for i,v in enumerate(lines)]
     test(['echo '+x+' >> f' if x else 'echo >> f' for x in lines],''.join(x+'\n' for x in lines).encode())
-(here/'evidence/robin.json').write_text(json.dumps(dict(results=results,checkpoints=trace),indent=2)+'\n')
+(output_dir('carbon','native')/'robin.json').write_text(json.dumps(dict(results=results,checkpoints=trace),indent=2)+'\n')

@@ -1,4 +1,5 @@
 """Fresh GNU references, real Qt shaping and release FreeType outlines."""
+from run_results import output_dir
 from native import Session,here,parts,run,outline,display,H,EXTRA
 from capacity import pipeline,wrap
 from pathlib import Path
@@ -49,5 +50,5 @@ with Session(here/'Carbon136.ttf') as s:
             for ids in reversed(groups):assert run(s,ids)
         for i,(actual,want) in enumerate(zip(display(s,screen),(expected+['']*H)[:H],strict=True)):
             assert actual==want,(i,actual,want)
-(here/'evidence/pipeline.json').write_text(json.dumps(checks,indent=2)+'\n')
+(output_dir('carbon','native')/'pipeline.json').write_text(json.dumps(checks,indent=2)+'\n')
 print('PASS',len(checks),'GNU comparisons, redirection, fallback, replay')

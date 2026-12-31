@@ -1,4 +1,5 @@
 """Exercise the real three-page binary, its cache and LRU replacements."""
+from run_results import output_dir
 from native import Session,parts,here,run,outline,display
 from capacity import cut_file,wrap
 from fontTools.ttLib import TTFont
@@ -57,5 +58,5 @@ with tempfile.TemporaryDirectory() as d,TTFont(font,recalcBBoxes=False) as f:
     tmp=Path(d)/'no-format.ttf';f.save(tmp)
     with Session(tmp) as s:assert run(s,small[0]) and not run(s,small[1])
     with Session(font) as s:assert all(run(s,g) for g in small)
-(here/'evidence/vm.json').write_text(json.dumps(dict(program=app,full=trace,lru=lru,missing_third_rejected=True),indent=2)+'\n')
+(output_dir('carbon','native')/'vm.json').write_text(json.dumps(dict(program=app,full=trace,lru=lru,missing_third_rejected=True),indent=2)+'\n')
 print('PASS third-page control, full file, hot and cold execution, LRU and replay')

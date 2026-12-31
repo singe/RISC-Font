@@ -1,4 +1,5 @@
 """Run the release unchanged, then repeat with a read-only test outline for byte checks."""
+from run_results import output_dir
 import hashlib,subprocess,tempfile
 from native import *
 from capacity import processing,wrap
@@ -64,5 +65,5 @@ with tempfile.TemporaryDirectory() as tmp:
     assert exercise(test,gid)==trace
 result=dict(slices=trace,maximum_per_slice=128*BLOCKS,bytes_checked=len(target),
             source_sha256=hashlib.sha256(source).hexdigest(),result_sha256=hashlib.sha256(target).hexdigest())
-(here/'evidence/slices.json').write_text(json.dumps(result,indent=2)+'\n')
+(output_dir('carbon','native')/'slices.json').write_text(json.dumps(result,indent=2)+'\n')
 print('PASS source and result bytes before and after replay')

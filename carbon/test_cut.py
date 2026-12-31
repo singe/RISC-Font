@@ -1,4 +1,5 @@
 """Run the same C source under GCC and in the font against GNU cut."""
+from run_results import output_dir
 from capacity import cut_file
 from test_redirect import batch,here
 import tempfile,subprocess,json,os
@@ -50,5 +51,5 @@ for value in ['a::c',':mid:', 'noDelimiter','']:
     cmds=['write f'+(' '+value if value else '')]
     subset=[('cut '+op+' f > g',gnu(data,op),0,[]) for op in ('-d: -f1','-d: -f2','-d: -f3','-s -d: -f2')]
     traces+=batch(subset,cmds,data)
-(here/'evidence/cut.json').write_text(json.dumps(traces,indent=2)+'\n')
+(output_dir('carbon','native')/'cut.json').write_text(json.dumps(traces,indent=2)+'\n')
 print('PASS',len(traces),'cut checkpoints on release and readback fonts')

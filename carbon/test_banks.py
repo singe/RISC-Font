@@ -1,4 +1,5 @@
 """Read the in-font cache counters and independently check rendered output."""
+from run_results import output_dir
 import json, tempfile,base64
 from fontTools.ttLib import TTFont
 from native import Session,parts,here,run,outline,display
@@ -44,5 +45,5 @@ with tempfile.TemporaryDirectory() as d,TTFont(font,recalcBBoxes=False) as f:
     tmp=Path(d)/'control.ttf'
     f.save(tmp)
     with Session(tmp) as s:assert not run(s,g)
-(here/'evidence/banks.json').write_text(json.dumps(dict(trace=report,missing_loader_rejected=True),indent=2)+'\n')
+(output_dir('carbon','native')/'banks.json').write_text(json.dumps(dict(trace=report,missing_loader_rejected=True),indent=2)+'\n')
 print('PASS cold, warm, partial replacement and reuse, missing library')

@@ -1,8 +1,9 @@
 """Run actual Qt-shaped command glyphs. Compare physical files with Unix."""
+from run_results import output_dir
 import subprocess,os,json,hashlib
 from test_filesystem import check,results,here
 from fixture import fixture,pipeline
-evidence=here/'evidence'
+evidence=output_dir('carbon','native')
 def reference(src):
     env=dict(os.environ,LC_ALL='C')
     data=subprocess.check_output(['tr','A-Z','a-z'],input=src,env=env)

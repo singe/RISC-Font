@@ -1,4 +1,5 @@
 """Independent writer for interoperability, malformed inputs and full binary coverage."""
+from run_results import output_dir
 from paper import *
 from checkpoint import RECORD
 import json
@@ -42,5 +43,5 @@ with Session(font) as live:
         else:raise AssertionError(label)
         assert save(live)==baseline
         print('PASS reject',label)
-(here/'evidence/rejection.json').write_text(json.dumps(list(bad),indent=2)+'\n')
+(output_dir('carbon','native')/'rejection.json').write_text(json.dumps(list(bad),indent=2)+'\n')
 print('PASS independent 8192 binary bytes, 256 byte values and live volume preservation')

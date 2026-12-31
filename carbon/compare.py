@@ -1,7 +1,9 @@
 """Read dot centres from the Qt test capture."""
 import json
 from PIL import Image
-im=Image.open('evidence/editor.png').convert('L')
+from pathlib import Path
+from run_results import reports
+im=Image.open(reports('carbon',Path(__file__).resolve().parent/'evidence')/'editor.png').convert('L')
 print(json.dumps([[f'{x},{y}' for col in range(32)
                    for k in range(5) for r in range(7)
                    for x,y in [(1+col*24+k*4,3+r*4)]

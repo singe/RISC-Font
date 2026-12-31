@@ -1,3 +1,4 @@
+from run_results import output_dir, reports
 from native import *
 from cases import cases
 from layout import N
@@ -18,8 +19,9 @@ def verify(batch,save=False):
             assert run(s,g[-1:]) and run(s,g)
         assert display(s,screen)==expected
         if save:
-            (here/'evidence/glyphs.json').write_text(json.dumps([groups,screen],separators=(',',':'))+'\n')
-            (here/'evidence/cases.json').write_text(json.dumps(batch,indent=1)+'\n')
+            dest=output_dir('carbon','native')
+            (dest/'glyphs.json').write_text(json.dumps([groups,screen],separators=(',',':'))+'\n')
+            (dest/'cases.json').write_text(json.dumps(batch,indent=1)+'\n')
         print('PASS',len(batch),'commands and',len(transcript),'rows, replay and scrollback',flush=True)
 verify(cases,True)
 # Fill beyond the ring and the visible window. All 100 ordinals remain distinct.
@@ -42,4 +44,4 @@ verify([('load args','LOADED'),('load rwc','LOADED'),('load hello','LOADED'),
         ('load rcat','LOADED'),('rcat fruit','pear\npear\napple\npear'),('sort -u fruit > o',''),
         ('cat o','apple\npear'),('sed s/p/b/ o > p',''),('cat p','abple\nbear'),
         ('sort -z','ERR'),('status','2'),('sed s/a','ERR'),('status','2'),('grep -o','ERR'),('status','2')])
-verify(json.loads((here/'evidence/unix.json').read_text()))
+verify(json.loads((reports('carbon',here/'evidence')/'unix.json').read_text()))

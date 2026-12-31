@@ -1,4 +1,5 @@
 """Exercise release outlines first. Decode physical blocks with a separate diagnostic font."""
+from run_results import output_dir
 from native import *
 from capacity import cabinet,wrap
 from disk import COUNT,DIRECTORY,WIDTH,STACK,USED
@@ -95,4 +96,4 @@ if __name__=='__main__':
          ('rm a',''),('cp b k',''),('cmp k b','SAME'),('fsck','OK')])
     jobs,names,content=cabinet()
     check('full nonzero volume',jobs,dict.fromkeys(names,content))
-    (here/'evidence/filesystem.json').write_text(json.dumps(results,indent=2)+'\n')
+    (output_dir('carbon','native')/'filesystem.json').write_text(json.dumps(results,indent=2)+'\n')

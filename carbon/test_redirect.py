@@ -1,6 +1,7 @@
 """Compare the actual file records to GNU streams in a diagnostic font copy.
 Also exercise the identical commands on the untouched TTF and verify replay.
 """
+from run_results import output_dir
 from native import *
 from capacity import common_file,wrap
 from fontTools.ttLib import TTFont
@@ -98,5 +99,5 @@ def batch(subset,setup=setup,source=source):
     return trace
 if __name__=="__main__":
     trace=batch(checks[:11])+batch(checks[11:])
-    (here/'evidence/redirect.json').write_text(json.dumps(trace,indent=2)+'\n')
+    (output_dir('carbon','native')/'redirect.json').write_text(json.dumps(trace,indent=2)+'\n')
     print('PASS',len(trace),'file checkpoints, statuses and replay')

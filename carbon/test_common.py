@@ -1,4 +1,5 @@
 """Compare actual mixed-job outlines, status and replay with independent byte streams."""
+from run_results import output_dir
 from itertools import product
 from functools import lru_cache
 import subprocess,os,json
@@ -67,5 +68,5 @@ matrix=[ops for n in (2,3) for ops in product(classic+compiled,repeat=n)
 assert len(matrix)==276
 for i in range(0,len(matrix),24):
     check(['echo hEllO abc > f','echo hi >> f'],b'hEllO abc\nhi\n',matrix[i:i+24])
-(here/'evidence/common.json').write_text(json.dumps(results,indent=2)+'\n')
+(output_dir('carbon','native')/'common.json').write_text(json.dumps(results,indent=2)+'\n')
 print('PASS',len(results),'comparisons')

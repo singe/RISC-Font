@@ -1,4 +1,5 @@
 """Run the identical paragraph through both release fonts and compare their outlines."""
+from run_results import output_dir
 import subprocess,json,sys
 from capacity import pressure
 from pathlib import Path
@@ -18,5 +19,5 @@ old=check(here/'fixtures/pipe-full','Stream120.ttf')
 new=check(here,'Carbon136.ttf')
 assert old[:4]==['$ status','1','$ cat f | grep V | cat','PIPE FULL'],old
 assert new[:9]==['$ status','0','$ cat f | grep V | cat',*pressure()[16][1]],new
-(here/'evidence/control.json').write_text(json.dumps({'v1.20':old,'v1.36':new},indent=2)+'\n')
+(output_dir('carbon','native')/'control.json').write_text(json.dumps({'v1.20':old,'v1.36':new},indent=2)+'\n')
 print('PASS same commands, v1.20 PIPE FULL, v1.36 six rows and status zero')

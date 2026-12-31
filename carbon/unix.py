@@ -67,5 +67,6 @@ def generate():
     return steps
 if __name__=='__main__':
     steps=generate()
-    Path('evidence/unix.json').write_text(json.dumps(steps,indent=1)+'\n')
+    from run_results import output_dir
+    (output_dir('carbon','unix')/'unix.json').write_text(json.dumps(steps,indent=1)+'\n')
     print(len(commands),'Linux reference pipelines;',len(steps),'steps with setup and exit codes')

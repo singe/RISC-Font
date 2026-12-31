@@ -1,4 +1,5 @@
 """Compare the release font's visible output and real pipe drain counts with GNU references."""
+from run_results import output_dir
 from capacity import volume,wrap
 from native import Session,here,parts,run,outline,display,H,EXTRA
 import os,subprocess,json
@@ -58,5 +59,5 @@ for n in (127,128,129,255,256,257):
     src=('\n'.join(lines)+'\n').encode()
     assert len(src)==n
     exercise(writes,src,['cat f | cat','cat f | grep -v zz | cat'])
-(here/'evidence/pressure.json').write_text(json.dumps(checks,indent=2)+'\n')
+(output_dir('carbon','native')/'pressure.json').write_text(json.dumps(checks,indent=2)+'\n')
 print('PASS',len(checks),'GNU output and drain comparisons with replay')

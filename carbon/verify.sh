@@ -2,6 +2,8 @@
 # Run from a full checkout with Linux Qt and FreeType. Rebuild first if needed.
 set -eu
 cd "$(dirname "$0")"
+RISC_RESULTS=$(python3 run_results.py carbon)
+export RISC_RESULTS
 export PYTHONUNBUFFERED=1
 python3 unix.py
 python3 test_native.py

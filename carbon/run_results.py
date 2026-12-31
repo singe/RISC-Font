@@ -1,4 +1,5 @@
 """Shared run directory for launchers, independent editor processes and reports."""
+from functools import lru_cache
 import hashlib
 import json
 import os
@@ -28,7 +29,7 @@ def new_run(suite):
     except (OSError, subprocess.CalledProcessError):
         commit = None
     metadata = dict(suite=suite, commit=commit, platform=platform.platform(),
-                    timing_units={'keys': 'ms', '*_ms': 'ms', '*_seconds': 's'})
+                    timing_units={'keys': 'ms', '*_ms': 'ms', '*_seconds': 's', '*_s': 's'})
     (path / 'run.json').write_text(json.dumps(metadata, indent=2) + '\n')
     print(f'Fresh results in {path}', file=sys.stderr)
     return path
@@ -42,12 +43,17 @@ def selected(suite):
     return path
 
 
+@lru_cache(maxsize=None)
+def standalone(suite):
+    return new_run(suite)
+
+
 def output_dir(suite, engine, *, font=None):
-    path = selected(suite) if 'RISC_RESULTS' in os.environ else new_run(suite)
+    path = selected(suite) if 'RISC_RESULTS' in os.environ else standalone(suite)
     if font is None:
         font = (Path(os.environ.get('COMMON_FONT', ROOT / 'carbon/Carbon136.ttf'))
                 if suite == 'carbon' else ROOT / 'copy/Copy145.ttf')
-    renderer = {'qt': 'Qt', 'native': 'FreeType', 'node': 'FreeType WASM'}.get(engine, 'Playwright')
+    renderer = {'qt': 'Qt', 'native': 'FreeType', 'unix': 'Unix tools', 'node': 'FreeType WASM'}.get(engine, 'Playwright')
     metadata = dict(engine=component(engine), renderer=renderer, font=font.name,
                     font_sha256=hashlib.sha256(font.read_bytes()).hexdigest())
     (path / f'{engine}-{font.stem}.json').write_text(json.dumps(metadata, indent=2) + '\n')

@@ -1,6 +1,7 @@
 // Exercise the literal inline script, using minimal DOM and canvas stand-ins.
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
-process.chdir(__dirname);
+process.chdir(process.env.RISC_RESULTS || __dirname);
+const data=process.env.RISC_RESULTS ? './' : 'evidence/';
 const page=fs.readFileSync('demo.html','utf8');
 class Element{
  constructor(){this.style={};this.children=[];this.clientHeight=360;this.offsetHeight=40;this.scrollTop=0;this.classList={toggle(){}};this.value='';this.dataset={}}
@@ -48,7 +49,7 @@ const lines=(n)=>Array.from(run('screen.slice(0,'+n+').map(r=>r.text)'));
  }
  assert.equal(run('bulk+sheet.slice(1)'),fs.readFileSync('Import.txt','utf8'));
  assert.equal(run('sheet'),fs.readFileSync('Prompts.txt','utf8'));
- const empty=fs.readFileSync('evidence/empty.rfcp.txt','utf8');
+ const empty=fs.readFileSync(data+'empty.rfcp.txt','utf8');
  assert.equal(run('load.saveDisk()'),empty);
  run("append('echo Hello > note;touch A;')");
  const saved=run('load.saveDisk()');
@@ -68,7 +69,7 @@ const lines=(n)=>Array.from(run('screen.slice(0,'+n+').map(r=>r.text)'));
   assert.equal(lines(6)[5],'Hello');
  }
  console.log('PASS fresh WASM restart and atomic rejection of damaged documents');
- const fragmented=fs.readFileSync('evidence/fragmented.rfcp.txt','utf8');
+ const fragmented=fs.readFileSync(data+'fragmented.rfcp.txt','utf8');
  await openText(fragmented);
  assert.equal(run('load.saveDisk()')===fragmented,true,elements.paperState.textContent);
  run("append('cat a;stat result;stat big;fsck;')");
@@ -85,7 +86,7 @@ const lines=(n)=>Array.from(run('screen.slice(0,'+n+').map(r=>r.text)'));
  await elements.diskReset.onclick();
  elements.diskFill.onclick();
  assert.deepEqual(lines(5),['$ df','TOTAL USED FREE','67584 67584 0','$ fsck','OK'],elements.note.textContent);
- const full=fs.readFileSync('evidence/full.rfcp.txt','utf8');
+ const full=fs.readFileSync(data+'full.rfcp.txt','utf8');
  assert.equal(run('load.saveDisk()')===full,true,'Full disk differs from native');
  await openText(full);
  assert.equal(run('historyRows.length'),0,elements.paperState.textContent);
@@ -126,8 +127,8 @@ const lines=(n)=>Array.from(run('screen.slice(0,'+n+').map(r=>r.text)'));
  run("append('rm BAZ;ls;cat baz;')");
  assert.deepEqual(lines(5),['$ cat baz','foo bar','baz quux','$ ls','baz']);
  await elements.reset.onclick();
- const cases=JSON.parse(fs.readFileSync('evidence/cases.json'));
- const [groups,screen]=JSON.parse(fs.readFileSync('evidence/glyphs.json'));
+ const cases=JSON.parse(fs.readFileSync(data+'cases.json'));
+ const [groups,screen]=JSON.parse(fs.readFileSync(data+'glyphs.json'));
  let transcript=[];
  for(const [i,[cmd,want]] of cases.entries()){
   elements.entry.value=cmd+';';elements.entry.oninput();
@@ -292,7 +293,7 @@ const lines=(n)=>Array.from(run('screen.slice(0,'+n+').map(r=>r.text)'));
  await elements.reset.onclick();
  await elements.process.onclick();
  assert.match(elements.note.textContent,/Full file passed/);
- assert.deepEqual(Array.from(run('historyRows.slice(-5).map(r=>r.slices)')),JSON.parse(fs.readFileSync('evidence/slices.json')).slices.slice(-5).map(x=>x[1]));
+ assert.deepEqual(Array.from(run('historyRows.slice(-5).map(r=>r.slices)')),JSON.parse(fs.readFileSync(data+'slices.json')).slices.slice(-5).map(x=>x[1]));
  assert.equal(lines(49).at(-1),'47'+'Z'.repeat(17));
  elements.replay.onclick();assert.match(elements.note.textContent,/All rows match/);
  await elements.reset.onclick();

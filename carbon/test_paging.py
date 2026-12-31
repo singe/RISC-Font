@@ -1,4 +1,5 @@
 """Check both execution pages, the returned PC and an absent continuation."""
+from run_results import output_dir
 from native import Session,parts,here,run,outline,display,shape,PREFIX,STOP,markers
 from capacity import cut_file,wrap
 from fontTools.ttLib import TTFont
@@ -66,6 +67,6 @@ with tempfile.TemporaryDirectory() as d,TTFont(font,recalcBBoxes=False) as f:
     with Session(tmp) as s:assert run(s,pair[0])
     with Session(tmp) as s:assert run(s,small[0]) and not run(s,small[1])
     with Session(font) as s:assert all(run(s,g) for g in small)
-(here/'evidence/paging.json').write_text(json.dumps(dict(program=app,results=results,
+(output_dir('carbon','native')/'paging.json').write_text(json.dumps(dict(program=app,results=results,
         missing_second_page_rejected=True,draft_glyphs=len(draft),submitted_glyphs=len(done)),indent=2)+'\n')
 print('PASS page refill in each stage, repeat, replay, draft, second-page control')

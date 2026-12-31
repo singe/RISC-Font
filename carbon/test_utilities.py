@@ -1,4 +1,5 @@
 """Test real glyph execution, then check every byte of the guest files on replay."""
+from run_results import output_dir
 from test_redirect import batch,here
 from capacity import cut_file
 import base64,subprocess,json,os
@@ -61,5 +62,5 @@ add('cut -d: -f2 f|unix2dos|dos2unix',fields)
 add('paste -sd, f',unix('paste -sd,',src))
 add('look 00 f',src.splitlines(True)[0])
 flush()
-(here/'evidence/utilities.json').write_text(json.dumps(reports,indent=2)+'\n')
+(output_dir('carbon','native')/'utilities.json').write_text(json.dumps(reports,indent=2)+'\n')
 print('PASS',len(reports),'utility checks including full file, status, file bytes and replay')

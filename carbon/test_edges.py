@@ -1,4 +1,5 @@
 """Independent regressions for unterminated lines, rollback and disk pressure."""
+from run_results import output_dir
 from test_filesystem import check,results,here
 from fixture import pipeline
 import json
@@ -15,4 +16,4 @@ check('large file rollback',setup+[
     ('df',['TOTAL USED FREE','67584 67584 0']),('cat big | lower > result',['DISK FULL']),
     ('status',['1']),('cmp saved result',['SAME']),('fsck',['OK']),
     ('rm x',[]),('cat big | lower > result',[]),('cmp result big',['SAME']),('fsck',['OK'])])
-(here/'evidence/edges.json').write_text(json.dumps(results,indent=2)+'\n')
+(output_dir('carbon','native')/'edges.json').write_text(json.dumps(results,indent=2)+'\n')

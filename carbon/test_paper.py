@@ -1,10 +1,11 @@
 """Cross-process acceptance. Only the UTF-8 document travels to the new face."""
-import sys,subprocess,hashlib,json,time
+from run_results import output_dir
+import os,sys,subprocess,hashlib,json,time
 from paper import *
 from capacity import cabinet
 from fixture import fixture,pipeline
 from test_filesystem import check,results
-out=here/'evidence'
+out=output_dir('carbon','native')
 def case(name):
     if name=='full':
         jobs,names,data=cabinet()
@@ -49,4 +50,4 @@ if __name__=='__main__':
     else:
         for name in ['empty','fragmented','full']:
             for mode in ['save','load']:
-                subprocess.run([sys.executable,'-u',__file__,mode,name],check=True)
+                subprocess.run([sys.executable,'-u',__file__,mode,name],check=True,env=dict(os.environ,RISC_RESULTS=str(out)))

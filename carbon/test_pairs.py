@@ -1,4 +1,5 @@
 """Exercise every ordered pair with redirection, compact wc and last-stage status."""
+from run_results import output_dir
 from functools import lru_cache
 import subprocess,os
 from native import *
@@ -35,4 +36,4 @@ if __name__=="__main__":
                     assert actual==expected[i],(a,i,actual,expected[i],expected[max(0,i-3):i+5])
         print('PASS',a,len(ops),flush=True)
     assert len(checks)==144
-    (here/'evidence/pairs.json').write_text(json.dumps(checks,indent=2)+'\n')
+    (output_dir('carbon','native')/'pairs.json').write_text(json.dumps(checks,indent=2)+'\n')

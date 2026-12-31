@@ -2,7 +2,8 @@
 import csv, math
 from statistics import median
 from pathlib import Path
-root=Path(__file__).resolve().parent/'evidence'
+from run_results import selected
+root=selected('carbon')
 table=['| File workload | Median typing ms | p95 ms | Median submit ms |','|---|---:|---:|---:|']
 runs=[]
 for suffix in ('','-2','-3'):

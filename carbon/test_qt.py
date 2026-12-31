@@ -1,4 +1,6 @@
 """Only text keystrokes after the initial placement. Inspect Qt's caret, text and pixels."""
+from run_results import output_dir, reports
+run_dir=output_dir('carbon','qt')
 from support import *
 from PyQt5.QtGui import QTextOption
 from layout import *
@@ -15,7 +17,7 @@ abc={tuple(rows(c)):chr(c) for c in range(126,31,-1)}
 def snap(i=0,path=None):
     w.verticalScrollBar().setValue(i);app.processEvents()
     im=w.viewport().grab().toImage()
-    if path:assert im.save('evidence/'+path+'.png')
+    if path:assert im.save(str(run_dir/(path+'.png')))
     def read(n):
         block=w.document().firstBlock()
         y=int(w.blockBoundingGeometry(block).translated(w.contentOffset()).top()+block.layout().lineAt(n).y())+5
@@ -54,7 +56,7 @@ def feed(cmd,out,paste=False):
     return caret(0)
 if sys.argv[-1]=='unix':
     import json
-    steps=json.loads(Path('evidence/unix.json').read_text())
+    steps=json.loads((reports('carbon',Path('evidence'))/'unix.json').read_text())
     checks=[]
     for i,(cmd,out) in enumerate(steps):
         feed(cmd,out)
@@ -71,7 +73,7 @@ if sys.argv[-1]=='unix':
         r=snap(i+1)
         for j in range(i,min(i+10,len(history),H)):
             assert r(j+1)==history[j],(j,r(j+1),history[j])
-    with open('evidence/unix-results.csv','w',newline='') as f:
+    with open(run_dir/'unix-results.csv','w',newline='') as f:
         log=csv.writer(f)
         log.writerow(['command','linux_output','font_output','linux_status','font_status','result'])
         log.writerows(checks)
@@ -113,7 +115,7 @@ elif sys.argv[-1]=='distinct':
     for i in range(1,H+1):
         r=snap(i)
         assert r(i)==history[i-1],(i,r(i),history[i-1])
-    with open('evidence/distinct-keys.csv','w') as f:
+    with open(run_dir/'distinct-keys.csv','w') as f:
         log=csv.writer(f)
         log.writerow(['command','column','key','ns'])
         log.writerows(m[:4] for m in measurements)
@@ -153,7 +155,7 @@ else:
     label=sys.argv[1]
     started=time.monotonic()
     cpu=time.process_time_ns()
-    with open('evidence/'+label+'-commands.csv','w') as f:
+    with open(run_dir/(label+'-commands.csv'),'w') as f:
         log=csv.writer(f);log.writerow(['number','command','expected_output','verified_caret_x','source_position'])
         for n,(cmd,out) in enumerate(cases,1):
             x=feed(cmd,out,sys.argv[1]=='insert')
@@ -162,7 +164,7 @@ else:
     for i in range(0,len(history),10):
         r=snap(i+1)
         for j in range(i,min(i+10,len(history))):assert r(j+1)==history[j],(j,r(j+1),history[j])
-    with open('evidence/'+label+'-keys.csv','w') as f:
+    with open(run_dir/(label+'-keys.csv'),'w') as f:
         log=csv.writer(f);log.writerow(['command','column','key','ns','cumulative_cpu_ns'])
         log.writerows((n,i,k,t,c-cpu) for n,i,k,t,c in measurements)
     print('PASS all',len(history),'transcript rows')

@@ -1,4 +1,5 @@
 """Disposable seven-page C traversal, with a visible result from every addition."""
+from run_results import output_dir
 import json,os,shutil,subprocess,sys,tempfile
 from native import here,parts,Session,run,display,outline
 from paging_plan import plan
@@ -35,5 +36,5 @@ with tempfile.TemporaryDirectory(dir=here.parent) as d:
             assert rows[1]==f'{(1+sum(range(1,count+1)))%256:02x}',rows[:3]
             assert faults==app['pages']-1 and hits==0 and evictions>=4
             results.append(dict(slices=slices,faults=faults,hits=hits,evictions=evictions,output=rows[1]))
-    (here/'evidence/stride.json').write_text(json.dumps(dict(image=app,runs=results),indent=2)+'\n')
+    (output_dir('carbon','native')/'stride.json').write_text(json.dumps(dict(image=app,runs=results),indent=2)+'\n')
     print('PASS seven-page traversal',app,results)

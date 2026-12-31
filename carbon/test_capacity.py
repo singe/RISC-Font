@@ -113,7 +113,7 @@ for i in range(0,min(H,len(history)),10):
     r=snap(i+1)
     for j in range(i,min(i+10,len(history),H)):
         assert r(j+1)==history[j],(j,r(j+1),history[j])
-with open('evidence/'+mode+os.environ.get('RUN_SUFFIX','')+'-keys.csv','w') as f:
+with open(run_dir/(mode+os.environ.get('RUN_SUFFIX','')+'-keys.csv'),'w') as f:
     log=csv.writer(f);log.writerow(['command','column','key','ns']);log.writerows(measurements)
 for keytype in (False,True):
     times=sorted(t/1e6 for n,j,key,t in measurements if (key==';')==keytype)

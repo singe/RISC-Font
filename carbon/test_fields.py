@@ -1,4 +1,5 @@
 """Compare the paged C program with GNU cut, including redirected bytes."""
+from run_results import output_dir
 import subprocess,json
 from test_redirect import batch,here
 lines=['a:b:c:d','x::z','plain',':start','end:','one,two,three']
@@ -15,5 +16,5 @@ for opts,spec,args in [
 for spec in ('0','129','3-2','1,,2','1,','-x 1'):
     cases.append(('fields '+spec+' f > g',b'',2,[]))
 records=batch(cases,setup,src)
-(here/'evidence/fields.json').write_text(json.dumps(records,indent=2)+'\n')
+(output_dir('carbon','native')/'fields.json').write_text(json.dumps(records,indent=2)+'\n')
 print('PASS',len(records),'paged fields outputs, status, byte-for-byte files and replay')
