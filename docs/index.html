@@ -83,13 +83,13 @@ th{background:var(--soft)}td:first-child{font-weight:550}td code{font-size:.94em
 </ol>
 <h2 id="README-release-material">Release material</h2>
 <p>The manual describes the working tree. The <a href="#file0" title="docs/ROADMAP-v2.md">v2 roadmap</a> describes plans. <a href="#file1" title="docs/HISTORY.md">Original history</a>, <a href="#file2" title="docs/EDITOR-HISTORY.md">editor history</a>, <a href="#file3" title="docs/REPOSITORY.md">v1.0 repository guide</a>, <a href="#file4" title="docs/THIRD_PARTY.md">third-party notices</a> and the <a href="../blog/" title="blog">research articles</a> provide background. The <a href="https://github.com/singe/RISC-Font">project repository</a> is the upstream home. Local branches and published Pages can differ.</p>
-<p>Built from <a href="https://github.com/singe/RISC-Font/tree/0beabbaeb6e200ad38af53bca710a937b338e961/docs">Git revision 0beabbae</a>. Use Find to search the manual. Code links open the source appendix. Use Back to return.</p><footer><a href="#contents">CONTENTS ↑</a></footer></section><section id="getting-started"><header>RISC FONT &nbsp; / &nbsp; 01</header><h1 id="getting-started-first-session">First session</h1>
+<p>Built from <a href="https://github.com/singe/RISC-Font/tree/8d9c85428e8f8b5a4538f7442fb5fdc3916a4ca2/docs">Git revision 8d9c8542</a>. Use Find to search the manual. Code links open the source appendix. Use Back to return.</p><footer><a href="#contents">CONTENTS ↑</a></footer></section><section id="getting-started"><header>RISC FONT &nbsp; / &nbsp; 01</header><h1 id="getting-started-first-session">First session</h1>
 <p><a href="#README">Manual</a> · <a href="#shell">Shell</a> · <a href="#limits">Troubleshooting</a></p>
 <h2 id="getting-started-open-a-terminal">Open a terminal</h2>
 <p><strong>Neon.</strong> Download <a href="../" title="neon/Carbon-Copy-Neon.html">the self-contained page</a> and open it locally with JavaScript and WebAssembly enabled. Select a fresh sheet for the exercises below. The page embeds the matching font and renderer. The <a href="https://singe.github.io/RISC-Font/">public demo</a> follows deployments from main, so check <code>uname -a;</code> before using preview features.</p>
 <p><strong>Linux Qt.</strong> From the repository root, with PyQt5 available to your Python interpreter, run</p>
 <pre class="sh"><code>./copy/with-font /usr/bin/python3 copy/editor.py copy/Prompts.txt</code></pre>
-<p>The launcher supplies a temporary Fontconfig setup. The viewer loads the font into a plain text widget and offers Save As with Ctrl+S. For an independent editor, use <a href="https://raw.githubusercontent.com/singe/RISC-Font/0beabbaeb6e200ad38af53bca710a937b338e961/copy/Copy145.ttf" title="copy/Copy145.ttf">Copy145.ttf</a>. Use only one version of the family <strong>RISC Font</strong> at a time. Select 40 <strong>pixels</strong>, full native hinting, wrap anywhere and 1× scale. The reference widget is 884 pixels wide. Native support depends on glyph ordering, caching, shaping and hinting. A font picker alone cannot guarantee compatibility.</p>
+<p>The launcher supplies a temporary Fontconfig setup. The viewer loads the font into a plain text widget and offers Save As with Ctrl+S. For an independent editor, use <a href="https://raw.githubusercontent.com/singe/RISC-Font/8d9c85428e8f8b5a4538f7442fb5fdc3916a4ca2/copy/Copy145.ttf" title="copy/Copy145.ttf">Copy145.ttf</a>. Use only one version of the family <strong>RISC Font</strong> at a time. Select 40 <strong>pixels</strong>, full native hinting, wrap anywhere and 1× scale. The reference widget is 884 pixels wide. Native support depends on glyph ordering, caching, shaping and hinting. A font picker alone cannot guarantee compatibility.</p>
 <p>Open <a download="Prompts.txt" href="data:text/plain;base64,7oCA7oCB7oCC7oCD7oCE7oCF7oCG7oCH7oCI7oCJ7oCK7oCL7oCM7oCN7oCO7oCP7oCQ7oCR7oCS7oCT7oCU7oCV7oCW7oCX7oCY7oCZ7oCa7oCb7oCc7oCd7oCe7oCf7oCg7oCh7oCi7oCj7oCk7oCl7oCm7oCn7oCo7oCp7oCq7oCr7oCs7oCt7oCu7oCv7oCw7oCx7oCy7oCz7oC07oC17oC27oC37oC47oC57oC67oC77oC87oC97oC+7oC/7oGA7oGB7oGC7oGD7oGE7oGF7oGG7oGH7oGI7oGJ7oGK7oGL7oGM7oGN7oGO7oGP7oGQ7oGR7oGS7oGT7oGU7oGV7oGW7oGX7oGY7oGZ7oGa7oGb7oGc7oGd7oGe7oGf7oGg7oGh7oGi7oGj7oGk7oGl7oGm7oGn7oGo7oGp7oGq7oGr7oGs7oGt7oGu7oGv7oGw7oGx7oGy7oGz7oG07oG17oG27oG37oG47oG57oG67oG77oG87oG97oG+7oG/7oKA7oKB7oKC7oKD7oKE7oKF7oKG7oKH7oKI7oKJ7oKK7oKL7oKM7oKN7oKO7oKP7oKQ7oKR7oKS7oKT7oKU7oKV7oKW7oKX7oKY7oKZ7oKa7oKb7oKc7oKd7oKe7oKf7oKg7oKh7oKi7oKj7oKk7oKl7oKm7oKn7oKo7oKp7oKq7oKr7oKs7oKt7oKu7oKv7oKw7oKx">Prompts.txt</a> as plain UTF-8. Move to the start with Ctrl+Home, then press End and Left once in the tested Qt widget. You should be beside the top prompt. The paragraph contains invisible characters. Clicking on the visible prompt can land before your history.</p>
 <h2 id="getting-started-type-your-first-commands">Type your first commands</h2>
 <p><strong>Type the final semicolon.</strong> Do not type a leading dollar sign. In Qt, Enter splits the paragraph. Neon can translate Enter to a semicolon. The examples below show separate commands for readability. In Qt, type them consecutively on one line.</p>
@@ -1009,7 +1009,7 @@ rwc n;</code></pre>
 <tr>
 <td>Applications</td>
 <td>Consume arguments, bytes and guest services</td>
-<td><a href="https://github.com/singe/RISC-Font/tree/0beabbaeb6e200ad38af53bca710a937b338e961/apps" title="apps">ROM programs</a>, <a href="https://github.com/singe/RISC-Font/tree/0beabbaeb6e200ad38af53bca710a937b338e961/carbon/tasks" title="carbon/tasks">resident tasks</a>, <a href="https://github.com/singe/RISC-Font/tree/0beabbaeb6e200ad38af53bca710a937b338e961/examples/multi-stage" title="examples/multi-stage">disk stages</a></td>
+<td><a href="https://github.com/singe/RISC-Font/tree/8d9c85428e8f8b5a4538f7442fb5fdc3916a4ca2/apps" title="apps">ROM programs</a>, <a href="https://github.com/singe/RISC-Font/tree/8d9c85428e8f8b5a4538f7442fb5fdc3916a4ca2/carbon/tasks" title="carbon/tasks">resident tasks</a>, <a href="https://github.com/singe/RISC-Font/tree/8d9c85428e8f8b5a4538f7442fb5fdc3916a4ca2/examples/multi-stage" title="examples/multi-stage">disk stages</a></td>
 </tr>
 </tbody>
 </table></div>
@@ -1896,7 +1896,7 @@ status;
 python3 neon/build.py
 python3 neon/verify.py
 git status --short</code></pre>
-<p><a href="#file46" title="copy/build.py">copy/build.py</a> asks <a href="#file66" title="carbon/firmware.py">firmware.py</a> to extend rom.bin, runs <a href="#file72" title="build_font.py">build_font.py</a> with the editor feature flags, then assembles document handling, device functions, glyphs and layout tables. Inspect <a href="#file83" title="copy/pool.json">pool.json</a> and <a href="#file87" title="copy/banks.json">banks.json</a> alongside the font. <a href="#file99" title="neon/build.py">Neon</a> embeds the approved font, <a href="https://raw.githubusercontent.com/singe/RISC-Font/0beabbaeb6e200ad38af53bca710a937b338e961/layout/layout.wasm" title="layout/layout.wasm">layout.wasm</a>, example documents and UI. A changed font triggers a hash assertion. Verify the change before updating the pins in the builder, <a href="#file100" title="neon/verify.py">verifier</a> and <a href="#file101" title="copy/SHA256SUMS">checksum list</a>.</p>
+<p><a href="#file46" title="copy/build.py">copy/build.py</a> asks <a href="#file66" title="carbon/firmware.py">firmware.py</a> to extend rom.bin, runs <a href="#file72" title="build_font.py">build_font.py</a> with the editor feature flags, then assembles document handling, device functions, glyphs and layout tables. Inspect <a href="#file83" title="copy/pool.json">pool.json</a> and <a href="#file87" title="copy/banks.json">banks.json</a> alongside the font. <a href="#file99" title="neon/build.py">Neon</a> embeds the approved font, <a href="https://raw.githubusercontent.com/singe/RISC-Font/8d9c85428e8f8b5a4538f7442fb5fdc3916a4ca2/layout/layout.wasm" title="layout/layout.wasm">layout.wasm</a>, example documents and UI. A changed font triggers a hash assertion. Verify the change before updating the pins in the builder, <a href="#file100" title="neon/verify.py">verifier</a> and <a href="#file101" title="copy/SHA256SUMS">checksum list</a>.</p>
 <h2 id="maintenance-change-the-right-layer">Change the right layer</h2>
 <div class="scroll"><table>
 <thead>
@@ -1988,14 +1988,15 @@ python3 scripts/check_pages.py /tmp/manual.html</code></pre>
 </tr>
 <tr>
 <td>Where did an older regression originate?</td>
-<td><a href="https://github.com/singe/RISC-Font/tree/0beabbaeb6e200ad38af53bca710a937b338e961/carbon" title="carbon">Carbon tests</a>, <a href="#file114" title="scripts/verify_history.py">history verifier</a></td>
+<td><a href="https://github.com/singe/RISC-Font/tree/8d9c85428e8f8b5a4538f7442fb5fdc3916a4ca2/carbon" title="carbon">Carbon tests</a>, <a href="#file114" title="scripts/verify_history.py">history verifier</a></td>
 <td>Earlier component contracts and release fixtures. Check which font each harness selects</td>
 </tr>
 </tbody>
 </table></div>
-<p>Run tests that rewrite evidence in a disposable worktree. Install PyQt5 in the interpreter selected for Qt. The browser runs also need Playwright and Chromium. Check the CHROMIUM and QT_PYTHON overrides in each harness.</p>
-<pre class="sh"><code>git worktree add --detach ../risc-test HEAD
-cd ../risc-test
+<p>Each example launcher creates a new ignored <code>results/&lt;suite&gt;/&lt;run&gt;/</code> directory. The Qt and browser processes share that directory through <code>RISC_RESULTS</code>. Keep the printed path to inspect partial results after a failure. The run records the commit, platform and units. Engine files identify the renderer and font hash. Launchers compare newly saved sheets against the checked-in fixtures.</p>
+<p>With <code>RISC_RESULTS</code> unset, the example and Neon verifiers check the recorded release data. Set it to the absolute path of a matching run to check fresh output. Missing files fail verification. To return to recorded data, run <code>unset RISC_RESULTS</code>.</p>
+<p>Install PyQt5 in the interpreter selected for Qt. The browser runs also need Playwright and Chromium. Check the CHROMIUM and QT_PYTHON overrides in each harness.</p>
+<pre class="sh"><code>unset RISC_RESULTS
 python3 scripts/check_docs.py
 python3 neon/verify.py
 python3 examples/multi-stage/verify.py
@@ -2005,12 +2006,17 @@ copy/with-font /usr/bin/python3 examples/compiler/test_edges.py
 sh examples/multi-stage/check.sh
 sh examples/compiler/check.sh</code></pre>
 <p>For Qt alone, run a separate process for each phase in order.</p>
-<pre class="sh"><code>for phase in write read data tmp repeat; do
+<pre class="sh"><code>RISC_RESULTS=$(python3 carbon/run_results.py multi-stage) || exit 1
+export RISC_RESULTS
+for phase in write read data tmp repeat; do
   copy/with-font /usr/bin/python3 examples/multi-stage/test_restart.py qt &quot;$phase&quot; || exit 1
 done
+RISC_RESULTS=$(python3 carbon/run_results.py compiler) || exit 1
+export RISC_RESULTS
 for phase in write read; do
   copy/with-font /usr/bin/python3 examples/compiler/test_restart.py qt &quot;$phase&quot; || exit 1
-done</code></pre>
+done
+unset RISC_RESULTS</code></pre>
 <h2 id="testing-manual-acceptance-test">Manual acceptance test</h2>
 <p>Open <a download="Pipeline.txt" href="data:text/plain;base64,7oCAZWNobyBVa1pZTktRQUFBQ2tBQUFBQUFBQUFCTUJBZnNqSmhFRUl5U0JCQ01pa1FRaklDRUZFd1FGQUJNSmtBRURKOFFCRXdVZ0FCTUdBUUNUQmdBRWt3VUFBT2NBQndDVEJBVUEgPiBwa2cuYjY0O2VjaG8gWTFpZ0JCTUZBUUN6QlpVQUEwWUZBSk1HOXZ1VDl2WVBZMmJaQUJObUJnSWpBTVVBRXdVVkFPTVN0ZjRESjhRQkV3VXdBSk1GRUFBVEJnRUFrNFlFQU9jQUJ3RGpBSlg2ID4+IHBrZy5iNjQ7ZWNobyBFd1VnQUc4QWdBQXpOWkFBZ3lEQkJBTWtnUVNESkVFRUF5a0JCQk1CQVFWbmdBQUEgPj4gcGtnLmI2NDtiYXNlNjQgLWQgcGtnLmI2NCA+IGxvd2VyO2NobW9kICt4IGxvd2VyO2VjaG8gVWtaWU5Nd0JBQURNQVFBQUFBQUFBQk1CQWYwakpoRUNJeVNCQWlNaWtRSWpJQ0VESXk0eEFTTXNRUUVqS2xFQkl5aGhBU01tY1FFakpJRUJJeUtSQVNNZ29RRVRCQVVBID4gcGtnLmI2NDtlY2hvIEF5ZkZBWk9FQlFBVEJhQUFrd3FnQUpNRkFBQVRCZ0FBa3dZQUFPY0FCd0JqVnFBU0V3a0ZBSk1NQUFBVGl4UUFFd3dRQUpNYnZBQ1RDU0FBQXlmRUFUTUttUUd6aHB0QiA+PiBwa2cuYjY0O2VjaG8gRXdVZ0FKTUZBQUFUQmdvQTV3QUhBR05NQlE1akdBVUFZNFlNRWlNQVdnRVRCUkFBa3dVQUFETU5sUUV6QlprQkEwWUZBR01hVmdVakFBVUFnOFlFQURNR3VRQmppQVlFID4+IHBrZy5iNjQ7ZWNobyBFd2NHQUpNSEN3QVRDQWNBazRnR0FJTkNDQUNUK1BnUFk1eFlBSVBJQndBVENCZ0FrNGNYQU9PVUNQNXZBQUFDZzBjSEFCTUhGd0RqbGdmOGJ3Q0FBNU9NSEFEandLejcgPj4gcGtnLmI2NDtlY2hvIGJ3Q0FBeU1BVlFFREo4UUJNNHE4UUJNS0dnQVRCVEFBa3dVUUFKTUdDZ0RuQUFjQVl4cEZCUk1NQUFDVGpCd0FrNFVNQU9QRXJQZGppQVVDTXdXOVFHTlNvQUl6QnFrQiA+PiBwa2cuYjY0O2VjaG8gTXdhMlFKTUdDUUF6aDdZQUEwY0hBQ09BNWdDVGhoWUE0NWpHL2hNTkJRQ1REQTBBNHh4OTcyOEFnQUNUQ1NBQUU0VUpBSU1nd1FJREpJRUNneVJCQWdNcEFRS0RLY0VCID4+IHBrZy5iNjQ7ZWNobyBBeXFCQVlNcVFRRURLd0VCZ3l2QkFBTXNnUUNETEVFQUF5MEJBQk1CQVFObmdBQUFrd2tNQUcvd0gvdz0gPj4gcGtnLmI2NDtiYXNlNjQgLWQgcGtnLmI2NCA+IGdyZXA7Y2htb2QgK3ggZ3JlcDtybSBwa2cuYjY0O21rZGlyIGRhdGE7bWtkaXIgdG1wO2VjaG8gQWJDZEFiQ2RBYkNkQWJDZEFiQ2RBYkNkQWJDZEFiQ2RBYkNkQWJDZEFiQ2RBYkNkQWJDZEFiQ2RBYkNkWFlIZUxMb1RUVFRUVFRUVFRUVCA+IHM7ZWNobyBvdGhlcllZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWSA+PiBzO2VjaG8gSGVMTG9aWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWiA+PiBzO2VjaG8gUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRV29STGRSUlJSUlJSUlJSUlJSUlJSUlJSUlJSUlJSUlJSUlJSUlJSUlJSUlJSUlJSUlJSUlJSUlJSUlJSUlJSUlIgPj4gcztjcCBzIHQ7YXBwZW5kIHQgcztjcCBzIHQ7YXBwZW5kIHQgcztjcCBzIC9kYXRhL2JpZzthcHBlbmQgcyAvZGF0YS9iaWc7YXBwZW5kIHMgL2RhdGEvYmlnO2FwcGVuZCBzIC9kYXRhL2JpZzthcHBlbmQgcyAvZGF0YS9iaWc7YXBwZW5kIHMgL2RhdGEvYmlnO2FwcGVuZCBzIC9kYXRhL2JpZzthcHBlbmQgcyAvZGF0YS9iaWc7c3RhdCAvZGF0YS9iaWc7Y2F0IC9kYXRhL2JpZyB8IC4vbG93ZXIgfCAuL2dyZXAgaGVsbG8gPiAvdG1wL3Jlc3VsdDtzdGF0dXM7c3RhdCAvdG1wL3Jlc3VsdDtmc2NrO+6Age6Agu6Ag+6AhO6Ahe6Ahu6Ah+6AiO6Aie6Aiu6Ai+6AjO6Aje6Aju6Aj+6AkO6Ake6Aku6Ak+6AlO6Ale6Alu6Al+6AmO6Ame6Amu6Am+6AnO6Ane6Anu6An+6AoO6Aoe6Aou6Ao+6ApO6Ape6Apu6Ap+6AqO6Aqe6Aqu6Aq+6ArO6Are6Aru6Ar+6AsO6Ase6Asu6As+6AtO6Ate6Atu6At+6AuO6Aue6Auu6Au+6AvO6Ave6Avu6Av+6BgO6Bge6Bgu6Bg+6BhO6Bhe6Bhu6Bh+6BiO6Bie6Biu6Bi+6BjO6Bje6Bju6Bj+6BkO6Bke6Bku6Bk+6BlO6Ble6Blu6Bl+6BmO6Bme6Bmu6Bm+6BnO6Bne6Bnu6Bn+6BoO6Boe6Bou6Bo+6BpO6Bpe6Bpu6Bp+6BqO6Bqe6Bqu6Bq+6BrO6Bre6Bru6Br+6BsO6Bse6Bsu6Bs+6BtO6Bte6Btu6Bt+6BuO6Bue6Buu6Bu+6BvO6Bve6Bvu6Bv+6CgO6Cge6Cgu6Cg+6ChO6Che6Chu6Ch+6CiO6Cie6Ciu6Ci+6CjO6Cje6Cju6Cj+6CkO6Cke6Cku6Ck+6ClO6Cle6Clu6Cl+6CmO6Cme6Cmu6Cm+6CnO6Cne6Cnu6Cn+6CoO6Coe6Cou6Co+6CpO6Cpe6Cpu6Cp+6CqO6Cqe6Cqu6Cq+6CrO6Cre6Cru6Cr+6CsO6CsQ==">Pipeline.txt</a>. It already has the files and executables. Type each line without Enter.</p>
 <pre class="text"><code>stat /data/big;
@@ -2065,7 +2071,7 @@ fsck;</code></pre>
 </tr>
 </tbody>
 </table></div>
-<p>These are <a href="https://github.com/singe/RISC-Font/tree/0beabbaeb6e200ad38af53bca710a937b338e961/examples/multi-stage/evidence" title="examples/multi-stage/evidence">release measurements</a> for one workload. The broader results rule out a hard 20 ms guarantee. Do not transfer a browser result to another renderer or another font version.</p>
+<p>These are <a href="https://github.com/singe/RISC-Font/tree/8d9c85428e8f8b5a4538f7442fb5fdc3916a4ca2/examples/multi-stage/evidence" title="examples/multi-stage/evidence">release measurements</a> for one workload. The broader results rule out a hard 20 ms guarantee. Do not transfer a browser result to another renderer or another font version.</p>
 <h2 id="testing-continuous-integration">Continuous integration</h2>
 <p><a href="#file118" title=".github/workflows/checks.yml">Repository checks</a> runs on pull requests and pushes to main with read access. Each matrix job gets a separate checkout with full history. The build job regenerates the font and the offline page before comparing tracked outputs. The compiler and multi-stage jobs run fresh Qt and Chromium processes on every pull request. Sunday and manual runs also cover all other examples, the Carbon suite, the RV32I toolchain and three Neon browser engines. Only the separate Pages workflow publishes.</p>
 <p>Run a single job from a disposable checkout with <code>bash scripts/ci.sh build</code>, substituting <code>legacy</code>, <code>qt</code>, <code>baseline</code>, an example directory name, <code>carbon</code>, <code>full</code> or <code>neon</code>. Use the workflow's Linux packages and a Python virtual environment with system site packages. The Qt launchers that use /usr/bin/python3 need access to the same fontTools and Pillow packages. For the original terminal, use FreeType 2.13.3 if the system renderer returns 0x62. Set FT_LIBRARY to the library path for render.py.</p>
@@ -2140,9 +2146,11 @@ jobs:
         if: always()
         run: |
           if test -f &quot;$RUNNER_TEMP/start&quot;; then
-            find carbon copy examples neon -type f -newer &quot;$RUNNER_TEMP/start&quot; -path &#x27;*/evidence/*&#x27; -exec cp --parents {} results/ \;
             find . -maxdepth 1 -name &#x27;*results.json&#x27; -newer &quot;$RUNNER_TEMP/start&quot; -exec cp {} results/ \;
           fi
+      - name: Check tracked files even on failure
+        if: always()
+        run: git diff --exit-code HEAD --
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -8937,10 +8945,12 @@ from fixture import fixture,pipeline
 from capacity import wrap
 
 mode,trial=sys.argv[1:] if __name__==&quot;__main__&quot; else (&quot;guide&quot;,&quot;1&quot;)
-out=here/&#x27;evidence&#x27;
-out.mkdir(exist_ok=True)
+from run_results import output_dir
+if __name__==&#x27;__main__&#x27;:
+    out=output_dir(&#x27;copy&#x27;,&#x27;qt&#x27;)/&#x27;qt&#x27;
+    out.mkdir(exist_ok=True)
+    file=out/&#x27;Pipeline.txt&#x27;
 stem=mode+&#x27;-&#x27;+trial
-file=here/&#x27;Pipeline.txt&#x27;
 app=QApplication([])
 font_id=QFontDatabase.addApplicationFont(str(here/&#x27;Copy145.ttf&#x27;))
 assert font_id&gt;=0
@@ -9752,6 +9762,8 @@ before public distribution; retain applicable third-party notices.
 </pre></div></details><details><summary>examples/compiler/check.sh</summary><div id="file113"><pre>#!/bin/sh
 set -eu
 cd &quot;$(dirname &quot;$0&quot;)/../..&quot;
+RISC_RESULTS=$(python3 carbon/run_results.py compiler)
+export RISC_RESULTS
 qt() { copy/with-font &quot;${QT_PYTHON:-/usr/bin/python3}&quot; &quot;$@&quot;; }
 qt examples/compiler/test_edges.py
 for mode in write read; do
@@ -9759,8 +9771,9 @@ for mode in write read; do
   python3 examples/compiler/test_restart.py chromium &quot;$mode&quot;
 done
 python3 examples/compiler/test_restart.py chromium demo
+cmp examples/compiler/fixtures/Compiler.txt &quot;$RISC_RESULTS/qt/Compiler.txt&quot;
 for sheet in Compiler Repeated; do
-  cmp &quot;examples/compiler/evidence/qt/$sheet.txt&quot; &quot;examples/compiler/evidence/chromium/$sheet.txt&quot;
+  cmp &quot;$RISC_RESULTS/qt/$sheet.txt&quot; &quot;$RISC_RESULTS/chromium/$sheet.txt&quot;
 done
 </pre></div></details><details><summary>examples/compiler/test_edges.py</summary><div id="file98"><pre>&quot;&quot;&quot;Compile and execute in a stock Qt widget. Read the visible glyphs.&quot;&quot;&quot;
 from pathlib import Path
@@ -9803,7 +9816,9 @@ from pathlib import Path
 from time import perf_counter
 from workload import root,install,run,head,pipeline,body
 engine,stage=sys.argv[1:]
-out=Path(__file__).resolve().parent/&#x27;evidence&#x27;/engine
+sys.path.insert(0,str(root/&#x27;carbon&#x27;))
+from run_results import output_dir
+out=output_dir(&#x27;compiler&#x27;,engine)/engine
 out.mkdir(parents=True,exist_ok=True)
 doc=out/&#x27;Compiler.txt&#x27;
 report=dict(engine=engine,stage=stage,submissions={})
@@ -10044,6 +10059,8 @@ APP_ENTRY int app_main(const struct RiscAPI *api,const char *leaf) {
 </pre></div></details><details><summary>examples/multi-stage/check.sh</summary><div id="file112"><pre>#!/bin/sh
 set -eu
 cd &quot;$(dirname &quot;$0&quot;)/../..&quot;
+RISC_RESULTS=$(python3 carbon/run_results.py multi-stage)
+export RISC_RESULTS
 for engine in qt chromium; do
   for stage in write read data tmp repeat; do
     if [ &quot;$engine&quot; = qt ]; then
@@ -10053,8 +10070,9 @@ for engine in qt chromium; do
     fi
   done
 done
+cmp examples/multi-stage/fixtures/Pipeline.txt &quot;$RISC_RESULTS/qt/Pipeline.txt&quot;
 for sheet in Pipeline Repeated; do
-  cmp examples/multi-stage/evidence/qt/$sheet.txt examples/multi-stage/evidence/chromium/$sheet.txt
+  cmp &quot;$RISC_RESULTS&quot;/qt/$sheet.txt &quot;$RISC_RESULTS&quot;/chromium/$sheet.txt
 done
 python3 examples/multi-stage/test_restart.py chromium demo
 copy/with-font &quot;${QT_PYTHON:-/usr/bin/python3}&quot; examples/multi-stage/test_edges.py
@@ -10108,7 +10126,9 @@ from pathlib import Path
 from time import perf_counter
 from workload import root,install,result,wrap,run,head,pipeline,body,data
 engine,stage=sys.argv[1:]
-out=Path(__file__).resolve().parent/&#x27;evidence&#x27;/engine
+sys.path.insert(0,str(root/&#x27;carbon&#x27;))
+from run_results import output_dir
+out=output_dir(&#x27;multi-stage&#x27;,engine)/engine
 out.mkdir(parents=True,exist_ok=True)
 doc=out/(&#x27;Repeated.txt&#x27; if stage==&#x27;repeat&#x27; else &#x27;Pipeline.txt&#x27;)
 report=dict(engine=engine,stage=stage,submissions={})
@@ -10233,12 +10253,14 @@ from encode import encode
 for image in (root/&#x27;examples/pipeline-stage/lower&#x27;,root/&#x27;examples/pipeline-stage/tag&#x27;,root/&#x27;examples/multi-stage/grep&#x27;,root/&#x27;examples/multi-stage/mark&#x27;):
     program=image.name
     assert encode(image.with_suffix(&#x27;.rfx&#x27;).read_bytes(),program)==image.with_suffix(&#x27;.txt&#x27;).read_text()
-ev=root/&#x27;examples/multi-stage/evidence&#x27;
+sys.path.insert(0,str(root/&#x27;carbon&#x27;))
+from run_results import reports, saved_sheet
+ev=reports(&#x27;multi-stage&#x27;,root/&#x27;examples/multi-stage/evidence&#x27;)
 repeated=body+&#x27;truncate /tmp/result 7;stat /tmp/result;&#x27;+&#x27;;&#x27;.join(run)+&#x27;;&#x27;
 for name,commands in [(&#x27;Pipeline.txt&#x27;,body),(&#x27;Repeated.txt&#x27;,repeated)]:
     expected=(root/&#x27;copy/Prompts.txt&#x27;).read_text().replace(chr(0xe001),commands+chr(0xe001))
     for engine in [&#x27;qt&#x27;,&#x27;chromium&#x27;]:
-        assert (ev/engine/name).read_bytes()==expected.encode()
+        assert saved_sheet(ev,engine,name).read_bytes()==expected.encode()
 for engine in [&#x27;qt&#x27;,&#x27;chromium&#x27;]:
     times=[]
     pipe=[]
@@ -10647,10 +10669,10 @@ def build(path,font,blank,example,cursor,width,px):
       [&#x27;Executable files&#x27;,&#x27;Decode, chmod and run&#x27;,Path(&#x27;../examples/executables/Paste.txt&#x27;).read_text()+&#x27;rm pkg.b64;ls -l;./vowels Johannesburg;&#x27;,&#x27;./vowels RISC Font&#x27;,&#x27;This C program lives on disk. Try chmod -x vowels and run it again. Restore the bit with chmod +x vowels.&#x27;],
       [&#x27;Directories &amp; PATH&#x27;,&#x27;Find an executable by name&#x27;,Path(&#x27;../examples/executables/Paste.txt&#x27;).read_text()+&#x27;rm pkg.b64;mkdir bin;mv vowels bin;export PATH=/bin;vowels hello;&#x27;,&#x27;vowels AEIOU&#x27;,&#x27;The shell searches /bin. Try ls -l /bin or echo $PATH. Save and reopen this sheet to run vowels again.&#x27;],
       [&#x27;C filesystem ABI&#x27;,&#x27;Build paths inside a C program&#x27;,Path(&#x27;../examples/file-api/relay.txt&#x27;).read_text()+&#x27;rm pkg.b64;mkdir data;mkdir tmp;echo Hello from C &gt; /data/note;./relay note;&#x27;,&#x27;cat /tmp/note&#x27;,&#x27;Relay built both paths in guest memory. Try echo neon &gt; /data/test; then ./relay test; and cat /tmp/test;&#x27;],
-      [&#x27;Compile C&#x27;,&#x27;Build two programs inside the font&#x27;,Path(&#x27;../examples/compiler/evidence/qt/Compiler.txt&#x27;).read_text()[1:].split(chr(0xe001))[0],&#x27;./a.out | ./up | lower&#x27;,&#x27;The compiler created both executables from C text. Try cat up.c; to see the filter. It expects lowercase ASCII letters and newlines.&#x27;],
-      [&#x27;Two C stages&#x27;,&#x27;Pipe one uploaded program into another&#x27;,Path(&#x27;../examples/multi-stage/evidence/qt/Pipeline.txt&#x27;).read_text()[1:].split(chr(0xe001))[0],&#x27;stat /tmp/result&#x27;,&#x27;Both ./lower and ./grep are uploaded C programs. Expect 3,584 bytes. Try dd /tmp/result p 0 448; then cat p;&#x27;],
-      [&#x27;C pipeline stage&#x27;,&#x27;Run an uploaded RV32I filter&#x27;,Path(&#x27;../examples/pipeline-stage/evidence/qt/Pipeline.txt&#x27;).read_text()[1:].split(chr(0xe001))[0],&#x27;stat /tmp/result&#x27;,&#x27;The compiled ./lower read 8,192 bytes. grep kept 3,584. Type dd /tmp/result p 0 448; then cat p; to see the first block.&#x27;],
-      [&#x27;8 KiB C copy&#x27;,&#x27;Copy a full file through descriptors&#x27;,Path(&#x27;../examples/stream-copy/evidence/qt/Relay.txt&#x27;).read_text()[1:].split(chr(0xe001))[0],&#x27;./relay big&#x27;,&#x27;Relay copies /data/big to /tmp/big in 32-byte chunks. Try cmp /data/big /tmp/big; to verify all 8,192 bytes.&#x27;],
+      [&#x27;Compile C&#x27;,&#x27;Build two programs inside the font&#x27;,Path(&#x27;../examples/compiler/fixtures/Compiler.txt&#x27;).read_text()[1:].split(chr(0xe001))[0],&#x27;./a.out | ./up | lower&#x27;,&#x27;The compiler created both executables from C text. Try cat up.c; to see the filter. It expects lowercase ASCII letters and newlines.&#x27;],
+      [&#x27;Two C stages&#x27;,&#x27;Pipe one uploaded program into another&#x27;,Path(&#x27;../examples/multi-stage/fixtures/Pipeline.txt&#x27;).read_text()[1:].split(chr(0xe001))[0],&#x27;stat /tmp/result&#x27;,&#x27;Both ./lower and ./grep are uploaded C programs. Expect 3,584 bytes. Try dd /tmp/result p 0 448; then cat p;&#x27;],
+      [&#x27;C pipeline stage&#x27;,&#x27;Run an uploaded RV32I filter&#x27;,Path(&#x27;../examples/pipeline-stage/fixtures/Pipeline.txt&#x27;).read_text()[1:].split(chr(0xe001))[0],&#x27;stat /tmp/result&#x27;,&#x27;The compiled ./lower read 8,192 bytes. grep kept 3,584. Type dd /tmp/result p 0 448; then cat p; to see the first block.&#x27;],
+      [&#x27;8 KiB C copy&#x27;,&#x27;Copy a full file through descriptors&#x27;,Path(&#x27;../examples/stream-copy/fixtures/Relay.txt&#x27;).read_text()[1:].split(chr(0xe001))[0],&#x27;./relay big&#x27;,&#x27;Relay copies /data/big to /tmp/big in 32-byte chunks. Try cmp /data/big /tmp/big; to verify all 8,192 bytes.&#x27;],
       [&#x27;Cross-directory pipeline&#x27;,&#x27;Read /data and write /tmp&#x27;,Path(&#x27;../examples/directory-pipeline/Pipeline.txt&#x27;).read_text()[1:].split(chr(0xe001))[0],&#x27;stat /tmp/result&#x27;,&#x27;Check the 3,584-byte output. Try ls -l /data or run cat /data/big | lower | grep hello &gt; /tmp/result again. End with a semicolon.&#x27;],
       [&#x27;8 KiB pipeline&#x27;,&#x27;Stream, filter and redirect&#x27;,None,&#x27;stat result&#x27;,&#x27;The pipeline filtered 8,192 bytes into 3,584. Run fsck next. Replaying the full sheet can take 25 seconds or more.&#x27;]
     ]
@@ -10934,9 +10956,12 @@ function search(){
 el(&#x27;search&#x27;).oninput=search;search();
 if(config.demos.length)openDemo(0);else openText(config.blank)
 </pre></div></details><details><summary>neon/verify.py</summary><div id="file100"><pre>&quot;&quot;&quot;Release integrity checks and human-readable figures from recorded runs.&quot;&quot;&quot;
-import json,base64,hashlib,os
+import sys,json,base64,hashlib,os
 from pathlib import Path
 os.chdir(Path(__file__).resolve().parent)
+sys.path.insert(0,&#x27;../carbon&#x27;)
+from run_results import reports
+data=reports(&#x27;neon&#x27;,Path(&#x27;evidence&#x27;))
 sha=lambda b:hashlib.sha256(b).hexdigest()
 page=Path(&#x27;Carbon-Copy-Neon.html&#x27;).read_text()
 assert &#x27;href=&quot;https://singe.github.io/RISC-Font/docs/&quot;&#x27; in page
@@ -10947,19 +10972,19 @@ assert sha(font)==&#x27;d9a958764dbe191f05f15daafc7ae9fa9439fd6025481615069be57d
 assert base64.b64decode(config[&#x27;module&#x27;])==Path(&#x27;../layout/layout.wasm&#x27;).read_bytes()
 for name,key in [(&#x27;Prompts&#x27;,&#x27;blank&#x27;),(&#x27;Pipeline&#x27;,&#x27;example&#x27;)]:
     assert Path(&#x27;../copy/&#x27;+name+&#x27;.txt&#x27;).read_bytes()==config[key].encode()
-assert next(d[&quot;text&quot;] for d in config[&quot;demos&quot;] if d[&quot;name&quot;]==&quot;Compile C&quot;)==Path(&quot;../examples/compiler/evidence/qt/Compiler.txt&quot;).read_text()
-assert next(d[&quot;text&quot;] for d in config[&quot;demos&quot;] if d[&quot;name&quot;]==&quot;Two C stages&quot;)==Path(&quot;../examples/multi-stage/evidence/qt/Pipeline.txt&quot;).read_text()
-assert next(d[&quot;text&quot;] for d in config[&quot;demos&quot;] if d[&quot;name&quot;]==&quot;C pipeline stage&quot;)==Path(&quot;../examples/pipeline-stage/evidence/qt/Pipeline.txt&quot;).read_text()
-assert next(d[&quot;text&quot;] for d in config[&quot;demos&quot;] if d[&quot;name&quot;]==&quot;8 KiB C copy&quot;)==Path(&quot;../examples/stream-copy/evidence/qt/Relay.txt&quot;).read_text()
+assert next(d[&quot;text&quot;] for d in config[&quot;demos&quot;] if d[&quot;name&quot;]==&quot;Compile C&quot;)==Path(&quot;../examples/compiler/fixtures/Compiler.txt&quot;).read_text()
+assert next(d[&quot;text&quot;] for d in config[&quot;demos&quot;] if d[&quot;name&quot;]==&quot;Two C stages&quot;)==Path(&quot;../examples/multi-stage/fixtures/Pipeline.txt&quot;).read_text()
+assert next(d[&quot;text&quot;] for d in config[&quot;demos&quot;] if d[&quot;name&quot;]==&quot;C pipeline stage&quot;)==Path(&quot;../examples/pipeline-stage/fixtures/Pipeline.txt&quot;).read_text()
+assert next(d[&quot;text&quot;] for d in config[&quot;demos&quot;] if d[&quot;name&quot;]==&quot;8 KiB C copy&quot;)==Path(&quot;../examples/stream-copy/fixtures/Relay.txt&quot;).read_text()
 print(&#x27;Carbon-Copy-Neon.html&#x27;,sha(page.encode()))
 print(&#x27;Copy145.ttf&#x27;,sha(font))
 print(&#x27;layout.wasm&#x27;,sha(Path(&#x27;../layout/layout.wasm&#x27;).read_bytes()))
-assert json.loads(Path(&#x27;evidence/control.json&#x27;).read_text())[&#x27;scripts_identical&#x27;]
-print(&#x27;Historical v1.36.1 measurements from evidence/&#x27;)
+assert json.loads((data/&#x27;control.json&#x27;).read_text())[&#x27;scripts_identical&#x27;]
+print(&#x27;Measurements from&#x27;,data)
 print(&#x27;Engine,version,keys,median_ms,p95_ms,max_ms,at_least_20ms,pipeline_ms,replay_ms&#x27;)
 hashes=set()
 for engine in (&#x27;chromium&#x27;,&#x27;firefox&#x27;,&#x27;webkit&#x27;):
-    d=Path(&#x27;evidence&#x27;)/engine
+    d=data/engine
     write,read,audit,demo=[json.loads((d/(k+&#x27;.json&#x27;)).read_text()) for k in (&#x27;write&#x27;,&#x27;read&#x27;,&#x27;audit&#x27;,&#x27;demo&#x27;)]
     assert (d/&#x27;Pipeline.txt&#x27;).read_bytes()==config[&#x27;example&#x27;].encode()
     assert audit[&#x27;big&#x27;][&#x27;bytes&#x27;]==8192 and audit[&#x27;result&#x27;][&#x27;bytes&#x27;]==3584
@@ -10970,9 +10995,9 @@ for engine in (&#x27;chromium&#x27;,&#x27;firefox&#x27;,&#x27;webkit&#x27;):
     print(engine,write[&#x27;version&#x27;],t[&#x27;n&#x27;],round(t[&#x27;median&#x27;],2),round(t[&#x27;p95&#x27;],2),round(t[&#x27;max&#x27;],2),t[&#x27;at_least_20&#x27;],round(ms,2),read[&#x27;open_ms&#x27;],sep=&#x27;,&#x27;)
 assert len(hashes)==1
 for k,v in zip((&#x27;big&#x27;,&#x27;result&#x27;,&#x27;Continued.txt&#x27;),hashes.pop()):print(k,v)
-assert len({sha(p.read_bytes()) for p in Path(&#x27;evidence&#x27;).glob(&#x27;*-ui.json&#x27;)})==1
-assert len(list(Path(&#x27;evidence&#x27;).glob(&#x27;*-ui.json&#x27;)))==3
-bank=json.loads(Path(&#x27;evidence/catalog.json&#x27;).read_text())
+assert len({sha(p.read_bytes()) for p in data.glob(&#x27;*-ui.json&#x27;)})==1
+assert len(list(data.glob(&#x27;*-ui.json&#x27;)))==3
+bank=json.loads((data/&#x27;catalog.json&#x27;).read_text())
 assert set(bank)=={s for items in config[&#x27;catalog&#x27;].values() for s,_ in items}
 assert not any(&#x27;ERR&#x27; in rows or &#x27;!!&#x27; in rows for rows in bank.values())
 print(&#x27;Reference entries tested in Chromium&#x27;,len(bank))
@@ -11101,7 +11126,7 @@ def check():
     image = (ROOT / &#x27;examples/pipeline-stage/lower.rfx&#x27;).read_bytes()
     assert len(image) == 180 and struct.unpack_from(&#x27;&lt;4sI&#x27;, image) == (b&#x27;RFX4&#x27;, 164), &#x27;Update abi.md&#x27;
     line = &#x27;cat /data/big | ./lower | ./grep hello &gt; /tmp/result;&#x27;
-    assert line in (ROOT / &#x27;examples/multi-stage/evidence/qt/Pipeline.txt&#x27;).read_text()
+    assert line in (ROOT / &#x27;examples/multi-stage/fixtures/Pipeline.txt&#x27;).read_text()
     assert line in pages[&#x27;architecture&#x27;] and len(line) - 1 == 52
     print(f&#x27;{len(pages)} chapters, {links} local links, {len(rows)} help entries, &#x27;
           f&#x27;{len(calls)} system calls and reference data checked&#x27;)
