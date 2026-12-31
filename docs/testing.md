@@ -68,3 +68,11 @@ Separate ordinary typing from paste, the terminating semicolon, repaint and cold
 | Chromium broader workload | 677 | 16.60 | 39.80 | 11 |
 
 These are [release measurements](../examples/multi-stage/evidence/) for one workload. The broader results rule out a hard 20 ms guarantee. Do not transfer a browser result to another renderer or another font version.
+
+## Continuous integration
+
+[Repository checks](../.github/workflows/checks.yml) runs on pull requests and pushes to main with read access. Each matrix job gets a separate checkout with full history. The build job regenerates the font and the offline page before comparing tracked outputs. The compiler and multi-stage jobs run fresh Qt and Chromium processes on every pull request. Sunday and manual runs also cover all other examples, the Carbon suite, the RV32I toolchain and three Neon browser engines. Only the separate Pages workflow publishes.
+
+Run a single job from a disposable checkout with `bash scripts/ci.sh build`, substituting `legacy`, `qt`, `baseline`, an example directory name, `carbon`, `full` or `neon`. Use the workflow's Linux packages and a Python virtual environment with system site packages. The Qt launchers that use /usr/bin/python3 need access to the same fontTools and Pillow packages. For the original terminal, use FreeType 2.13.3 if the system renderer returns 0x62. Set FT_LIBRARY to the library path for render.py.
+
+Download the reports artifact for the job. It contains the command log and evidence files written during that run, including partial results on failure. The compiler and multi-stage reports give ordinary key times in milliseconds under `keys_ms`, with p95, maximum and the count at or above 20 ms under `typing`. Semicolon timings are grouped by command under `submissions`. The write phase records clipboard installation as `paste_ms`. Use `open_seconds` from the read phase for replay. The Qt value measures document loading and the browser value includes file selection through render completion.

@@ -1,6 +1,7 @@
 """Each invocation is a new Qt or browser process, using visible pixels only."""
 import os,sys,json,math,statistics,hashlib
 from pathlib import Path
+from time import perf_counter
 from workload import root,install,run,head,pipeline,body
 engine,stage=sys.argv[1:]
 out=Path(__file__).resolve().parent/'evidence'/engine
@@ -14,7 +15,9 @@ def issue(cmd):
     if cmd==pipeline:report['pipeline_keys']=keys[before:]
 def exercise():
     if stage=='write':
+        started=perf_counter()
         paste()
+        report["paste_ms"]=round((perf_counter()-started)*1000,3)
         verify(['$ cc up.c -o up'])
         for cmd in run:issue(cmd)
         verify(head)
@@ -67,12 +70,14 @@ else:
           });""")
         page.goto((root/'neon/Carbon-Copy-Neon.html').as_uri())
         checks.ready(page)
+        started=perf_counter()
         if stage=='write':page.click('#fresh')
         elif stage=='demo':page.locator('.item',has_text='Compile C').click()
         else:
             page.set_input_files('#file',doc)
             page.wait_for_function("()=>edit.value.includes('./a.out | ./up')")
-        report['open_seconds']=checks.ready(page)/1000
+        checks.ready(page)
+        report['open_seconds']=perf_counter()-started
         def paste():
             page.evaluate('s=>navigator.clipboard.writeText(s)',install)
             page.keyboard.press('Control+v')

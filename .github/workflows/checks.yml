@@ -1,0 +1,62 @@
+name: Repository checks
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: "17 3 * * 0"
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: ${{ fromJSON((github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && '["build","legacy","qt","baseline","compiler","multi-stage","directory-pipeline","executables","file-api","paths","pipeline-stage","stream-copy","upload","carbon","full","neon"]' || '["build","legacy","qt","baseline","compiler","multi-stage"]') }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install native and Python dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y build-essential clang lld pandoc python3-venv python3-pyqt5 fontconfig fonts-dejavu-core libfreetype6
+          /usr/bin/python3 -m venv --system-site-packages "$RUNNER_TEMP/venv"
+          source "$RUNNER_TEMP/venv/bin/activate"
+          python3 -m pip install -r requirements.txt playwright
+          echo "$VIRTUAL_ENV/bin" >> "$GITHUB_PATH"
+          # Some Qt launchers explicitly use /usr/bin/python3.
+          echo "PYTHONPATH=$(python3 -c 'import sysconfig; print(sysconfig.get_path("purelib"))')" >> "$GITHUB_ENV"
+          case "${{ matrix.suite }}" in
+            neon) python3 -m playwright install --with-deps chromium firefox webkit ;;
+            build|legacy|qt|baseline|carbon|full) ;;
+            *) python3 -m playwright install --with-deps chromium ;;
+          esac
+      - name: Run isolated suite
+        shell: bash
+        run: |
+          mkdir -p results
+          touch "$RUNNER_TEMP/start"
+          bash scripts/ci.sh "${{ matrix.suite }}" 2>&1 | tee results/run.log
+      - name: Collect fresh reports even on failure
+        if: always()
+        run: |
+          if test -f "$RUNNER_TEMP/start"; then
+            find carbon copy examples neon -type f -newer "$RUNNER_TEMP/start" -path '*/evidence/*' -exec cp --parents {} results/ \;
+            find . -maxdepth 1 -name '*results.json' -newer "$RUNNER_TEMP/start" -exec cp {} results/ \;
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reports-${{ matrix.suite }}
+          path: results/

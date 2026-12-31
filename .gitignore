@@ -20,3 +20,6 @@ node_modules/
 /render-output.png
 /execution-evidence.png
 /test-state.png
+
+# Disposable CI reports and cross-compiled samples
+/results/
