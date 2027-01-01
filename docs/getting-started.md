@@ -12,7 +12,7 @@
 ./copy/with-font /usr/bin/python3 copy/editor.py copy/Prompts.txt
 ```
 
-The launcher supplies a temporary Fontconfig setup. The viewer loads the font into a plain text widget and offers Save As with Ctrl+S. For an independent editor, use [RISCFont-v1.48.1.ttf](../copy/RISCFont-v1.48.1.ttf). Use only one version of the family **RISC Font** at a time. Select 40 **pixels**, full native hinting, wrap anywhere and 1× scale. The reference widget is 884 pixels wide. Native support depends on glyph ordering, caching, shaping and hinting. A font picker alone cannot guarantee compatibility.
+The launcher supplies a temporary Fontconfig setup. The viewer loads the font into a plain text widget and offers Save As with Ctrl+S. For an independent editor, use [RISCFont-v1.49.ttf](../copy/RISCFont-v1.49.ttf). Use only one version of the family **RISC Font** at a time. Select 40 **pixels**, full native hinting, wrap anywhere and 1× scale. The reference widget is 884 pixels wide. Native support depends on glyph ordering, caching, shaping and hinting. A font picker alone cannot guarantee compatibility.
 
 Open [Prompts.txt](../copy/Prompts.txt) as plain UTF-8. Move to the start with Ctrl+Home, then press End and Left once in the tested Qt widget. You should be beside the top prompt. The paragraph contains invisible characters. Clicking on the visible prompt can land before your history.
 
@@ -50,6 +50,12 @@ The persistent object is a **command journal**. It includes data that was typed 
 | [Kindling preview](../examples/compiler/fixtures/Compiler.txt) | `./a.out \| ./up;` | `HELLO` |
 
 A sheet has **101 ordinary input slots** plus one reserved for [rollover](bridge.md). A nonempty command costs one slot per 29 characters, rounded up, excluding its terminator. Disk free space and remaining input slots are independent. Deleting a file cannot recover used input slots. See [capacity and recovery](limits.md).
+
+## Edit your first file
+
+On a new sheet type `ed note;`. The prompt changes from `$` to `>`. Type `a;red;blue;.;` to append two lines and finish text entry. Type `i 2;green;p;` to see red, green and blue. Save the **sheet** now and close the process. Open that sheet again and type `p;` to verify the unsaved draft. Type `w;q;` to write the **guest file** and quit. At `$` run `cat note;`.
+
+For a program, choose **Fine Editor** in Neon or open [Fine.txt](../examples/fine/Fine.txt) in Qt. Type `p;` then `c 2;`. Enter `:puts("Hello@@Neon")@;`. Use `p;v;` to compare the draft and saved source. Finish with `w;q;cc hi.c;./a.out;` and expect Hello@Neon. See [editor commands](shell.md).
 
 ## Save a conversation
 

@@ -2,7 +2,7 @@
 
 [Manual](README.md) · [Writing programs](programming.md) · [RFX4 format](abi.md)
 
-**Compiler preview in v1.48.1.** Select Compile C in the matching Neon page, or open a blank sheet with RISCFont-v1.48.1.ttf for this example.
+**Compiler preview in v1.49.** Select Compile C in the matching Neon page, or open a blank sheet with RISCFont-v1.49.ttf for this example.
 
 ```text
 csrc l.c int main(void){int x=65@while(x-70){putchar(x)@x=x+1@}return x-28@};
@@ -13,7 +13,7 @@ status;
 ./letters | lower;
 ```
 
-Expect ABCDE, 42 and abcde. The condition becomes zero when x reaches 70, before printing F. The file contains ordinary semicolons. The `csrc` writer converts **every** @, even inside strings, because a typed semicolon submits the command. Use the [file decoder](abi.md) to supply literal @ or a longer file. Without `-o`, cc writes a.out.
+Expect ABCDE, 42 and abcde. The condition becomes zero when x reaches 70, before printing F. The file contains ordinary semicolons. The `csrc` writer converts **every** @, even inside strings, because a typed semicolon submits the command. For multiline input use [Fine Editor](shell.md). Only colon-prefixed input lines decode @ and @@ there. The [file decoder](abi.md) also accepts encoded source. Without `-o`, cc writes a.out.
 
 ## Language accepted
 

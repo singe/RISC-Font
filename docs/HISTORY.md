@@ -1,5 +1,9 @@
 # Development history
 
+## v1.49 · Fine Editor
+
+[Fine Editor](../examples/fine/README.md) adds a foreground line editor. The journal can replay an unsaved draft, a pending change or a failed write. The original remains readable until the write succeeds. The compiler preview and older csrc journals still work.
+
 ## v1.48.1 · Awaiting Input
 
 The live prompt and transcript distinguish shell commands (`$`) from foreground answers (`>`). The download is now `RISCFont-v1.48.1.ttf`, matching `uname -r`. The older Copy filename came from Carbon Copy. The installed family stays **RISC Font** and the sheet format is unchanged.

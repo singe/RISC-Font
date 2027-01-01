@@ -150,6 +150,7 @@ def emit(g,dirs=None,permission=None):
 
 # Standalone block commands run in the hint interpreter on the guest's
 # commit path. CPU registers 0..63 are dead here. No browser callback.
+REMOVE_FILE,REMOVE_RECORD=271,6
 COMMAND,FIRST=LIMIT,LIMIT+1
 OPS='df fsck ls touch stat du mv cp cmp truncate dd append rm'.split()
 UART,INPUT,STATUS=63872,256+0x5400,256+0x2c08
@@ -283,6 +284,9 @@ def commands(g,permission=None,dirs=None):
     def remove():
         if permission:put(permission(read(r1)),0)
         put(read(r1),0);setsize(read(r1),ex(0));w(REC,read(r1));g.call(162)
+    if dirs:
+        assert r1==REMOVE_RECORD
+        g.fdef(REMOVE_FILE,remove)
     def move():
         def rename():
             if dirs:

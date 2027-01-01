@@ -4,7 +4,7 @@ set -eu
 dir=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
-cp "${COMMON_FONT:-$dir/RISCFont-v1.48.1.ttf}" "$tmp/"
+cp "${COMMON_FONT:-$dir/RISCFont-v1.49.ttf}" "$tmp/"
 cat >"$tmp/active.conf" <<EOF
 <fontconfig>
 <include>/etc/fonts/fonts.conf</include>

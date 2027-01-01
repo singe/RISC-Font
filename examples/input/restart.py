@@ -5,7 +5,7 @@ import sys
 here=Path(__file__).resolve().parent
 root=here.parents[1]
 sys.path.insert(0,str(root))
-from tests.journal.renderers import drive, blank
+from tests.journal.renderers import drive, blank, dialogue, LITERAL
 from tests.carbon.capacity import wrap
 from carbon.run_results import output_dir
 
@@ -18,34 +18,20 @@ previous={'first':'launch','second':'first','reopen':'second','empty':'launch',
           'cancel':'first','eof':'launch','quoted':'launch','long':'launch'}
 source=out/(previous[phase]+'.txt') if phase in previous else blank
 one='one | cat > f $x & "hi" @'
-two=':two@three@@four'
+two,literal=LITERAL
 initial=['$ ./ask','first','INPUT']
 after=['> '+one,one,'second','INPUT',*initial]
-finished=['> '+two,'two;three@four','done',*after]
+finished=['> '+two,literal,'done',*after]
 
 def run(screen,paste,save,type_command):
     prompt='>' if phase in ('first','second','empty','eof','cancel','quoted','long') else '$'
-    def check_prompt():
-        got=screen(1,0)
-        assert got==[prompt],(phase,got,prompt)
-    check_prompt()
-    def expect(rows):
-        got=screen(len(rows))
-        assert got==rows,(got,rows)
+    submit=dialogue(screen,type_command,report,prompt)
     def repaint(rows):
         before=screen(32)
         assert before[:len(rows)]==rows,(before,rows)
         assert screen(32)==before
     def send(s,*rows):
-        nonlocal prompt
-        check_prompt()
-        def check_draft():
-            line=screen(1,0)[0]
-            assert line.startswith(prompt+' '),(phase,s,line,prompt)
-        report['submissions'][s]=type_command(s,check_draft)
-        expect([*wrap(prompt+' '+s),*rows])
-        prompt='>' if rows and rows[-1].startswith('INPUT') else '$'
-        check_prompt()
+        submit(s,*rows,next_prompt='>' if rows and rows[-1].startswith('INPUT') else '$')
     def next_prompt(code):
         send('status',str(code))
         send('echo ready','ready')
@@ -60,13 +46,13 @@ def run(screen,paste,save,type_command):
         repaint(after)
     elif phase=='second':
         repaint(after)
-        send(two,'two;three@four','done')
+        send(two,literal,'done')
         repaint(finished)
     elif phase=='reopen':
         repaint(finished)
         next_prompt(0)
         send('stat f','ERR')
-        send('uname -r','1.48.1')
+        send('uname -r','1.49')
     elif phase=='empty':
         send(':','','second','INPUT')
         send('last','last','done')

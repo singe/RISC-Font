@@ -1,4 +1,4 @@
-"""Awaiting Input. Input glyphs, shell checkpoint, and output journal all inside one TTF."""
+"""Fine Editor. Input glyphs, shell checkpoint, and output journal all inside one TTF."""
 from pathlib import Path
 import sys,copy,json
 from repo_paths import COPY as here
@@ -386,7 +386,9 @@ def launch():
         g.iff(read(S).gt(0),lambda:checkpoint(False))
         # Capture the owner before the submission can suspend or exit.
         write(foreground.PROMPT,prompt_code(foreground.WAIT))
-        g.iff(pt(foreground.WAIT),tty_submit,lambda:bridge_dispatch(ordinary))
+        def dispatch_owner():
+            g.iff(pt(foreground.WAIT),tty_submit,lambda:bridge_dispatch(lambda:ed_dispatch(ordinary)))
+        g.iff(pt(fine.ACTIVE),lambda:g.call(fine.REPLY),dispatch_owner)
     def ordinary():
         tty_begin()
         install()
@@ -431,7 +433,7 @@ def occupied():
         v=read(UART+read(OFFSET)+i)
         g.iff(v.ne(0).and_(v.ne(32)),lambda:g.ws(HI,read(OFFSET).q(32)+1))
     g.ws(OFFSET,read(OFFSET)+32)
-from kernel import disk,dirs,paths,pathport
+from kernel import disk,dirs,paths,pathport,fine
 disk.emit(g,dirs,aout.permission)
 disk.commands(g,aout.permission,dirs)
 dirs.emit(g,aout.permission)
@@ -445,6 +447,7 @@ g.fdef(bridge.PUBLISH,publish_response)
 bridge_dispatch,bridge_resume=bridge.emit(g,FRAME,START+SIZE,STRIDE,S,TOTAL,L,PART,PENDING)
 tty_begin,tty_bind,tty_halted,tty_done,tty_submit=foreground.emit(
     g,TOTAL,S,PART,context,checkpoint,transfer,firmware.labels['terminal_resume'])
+ed_dispatch=fine.emit(g,FRAME,TOTAL,S)
 g.fdef(149,schedule)
 g.fdef(150,resume)
 g.fdef(151,relocate)
@@ -651,7 +654,7 @@ for glyph in glyphs.values():
 fb.setupHorizontalMetrics(metrics)
 fb.setupHorizontalHeader(ascent=800,descent=-200)
 fb.setupNameTable(dict(familyName='RISC Font',styleName='Regular',fullName='RISC Font Regular',
-    uniqueFontIdentifier='RISCFont-v1.48.1',psName='RISCFont-Regular',version='Version 1.48.1 Awaiting Input'))
+    uniqueFontIdentifier='RISCFont-v1.49',psName='RISCFont-Regular',version='Version 1.49 Fine Editor'))
 fb.setupOS2(sTypoAscender=800,sTypoDescender=-200,usWinAscent=800,usWinDescent=200)
 fb.setupPost(keepGlyphNames=False);fb.setupMaxp()
 f=fb.font
@@ -665,7 +668,7 @@ f['prep']=newTable('prep')
 f['prep'].program=prep.program()
 f['fpgm']=newTable('fpgm');f['fpgm'].program=g.program()
 m=f['maxp'];m.maxStorage=65534;m.maxStackElements=4608;m.maxZones=2
-m.maxFunctionDefs=270;m.maxTwilightPoints=aout.LIMIT
+m.maxFunctionDefs=fine.LAST+1;m.maxTwilightPoints=aout.LIMIT
 m.maxSizeOfInstructions=max(len(x.program.getBytecode()) for x in glyphs.values() if hasattr(x,'program'))
 
 # Repeat the same cached tiles on each intersecting physical line.
@@ -791,9 +794,9 @@ lookups[active[-1]].LookupFlag=4
 # Expand after numbering and screen selection. Input continuation
 # markers (reader length W+1) do not execute a command.
 chain([spread({gid:[gid]+trains[i] for gid in group[:1]}) for i,group in enumerate(readers)])
-f.recalcTimestamp=False;f['head'].fontRevision=1.481
+f.recalcTimestamp=False;f['head'].fontRevision=1.490
 f['head'].created=f['head'].modified=base['head'].created
-path=here/'RISCFont-v1.48.1.ttf'
+path=here/'RISCFont-v1.49.ttf'
 f['maxp'].recalc(f)
 f.recalcBBoxes=False
 fb.save(path.with_suffix(".tmp"))

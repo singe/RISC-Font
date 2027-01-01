@@ -72,3 +72,30 @@ Launch an executable from disk, for example `./ask;`. At **INPUT** the next subm
 In quoted input (a leading colon), a single @ represents the submission delimiter and @@ represents one @. In plain input @ stays literal. Each submission is limited to 128 printable ASCII characters including the optional colon. A bare semicolon is an empty command in the editor grammar, so use `:;` for an empty answer.
 
 Save just after a semicolon, close the entire process and open that same UTF-8 sheet in a fresh process. The font replays the launch and completed replies up to the outstanding read. Answer only the current prompt. Replaying a document rebuilds the disk, so retain only trusted sheets. The disk-only snapshot format cannot represent a suspended reader. Leave enough ordinary slots for answers and cancellation. If they run out, return to a saved pre-launch sheet and roll over there.
+
+## Fine Editor
+
+Type `ed FILE;` at `$` to edit a file in the font. Use a relative or absolute path. A missing file starts an empty buffer and takes no directory entry until you write it. The top prompt changes to `>`. The editor starts in command mode. Each entry below includes its submission terminator.
+
+| Entry | Effect |
+|---|---|
+| `p;` | Print the current buffer. |
+| `v;` | View the saved file without changing the buffer. |
+| `a;` | Append lines until a standalone `.;`. |
+| `i 2;` | Insert the next line before line 2. |
+| `c 2;` | Replace line 2 with the next line. |
+| `d 2;` | Delete line 2. Lines are numbered from 1. |
+| `w;` | Write the buffer and stay in the editor. A successful write clears the execute bit. |
+| `q;` | Quit if clean. A dirty buffer stays open. |
+| `Q;` | Discard unsaved changes and quit. |
+| `cancel;` | Abandon the edit from any mode with status 130. `eof;` discards and returns 0. |
+
+During text entry use `:;` for a blank line, `:.;` for a literal dot and `:cancel;` to store the word cancel. A standalone dot also cancels a pending insert or change. Type quotes and shell punctuation directly. Only a leading colon enables the foreground escapes. For example, `:puts("a@@b")@;` stores `puts("a@b");` followed by LF. Bare @ is literal without the colon. Prefix reserved words such as `roll` and `snap` with a colon to store them.
+
+The buffer holds **256 bytes including LF**, at most 32 lines of up to 128 printable ASCII characters. Each submission has a 128-character limit including escape characters. Untouched final lines keep a missing LF. New lines end with LF. Appending after an unterminated line also inserts the missing separator. An over-limit edit leaves the previous buffer intact. End text entry with `.;` before issuing more commands.
+
+### Recover a failed save
+
+If you see **DISK FULL - BUFFER KEPT**, compare `p;` and `v;`. Save the whole sheet to preserve the draft across process restarts. After an allocation failure only, `rm spare;` removes another file named spare immediately. Use it only on an expendable file. Even `Q;` cannot undo that removal. The open file is protected, including through an alias. Retry `w;`, then `q;fsck;`.
+
+The font stages edits in memory and checks free blocks and directory capacity before writing. No temporary disk file is needed. Reserve journal slots for the retry and quit. A full journal and a full disk are different conditions. Disk-only rollover cannot carry an open editor. See [capacity](limits.md).
