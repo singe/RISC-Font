@@ -1,5 +1,5 @@
 """TrueType block device. Physical numbers start at one. Zero means unmapped."""
-from ttasm import Expr,ex,read
+from font.ttasm import Expr,ex,read
 COUNT=352
 DIRECTORY=60900
 WIDTH=56 # name[8], length[4], allocated count, 43 direct block numbers

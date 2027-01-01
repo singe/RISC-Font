@@ -6,9 +6,9 @@
 
 The useful boundaries are the reader, guest entry, dispatch, a stop and publication. Python builds the instructions for the font. A debugger attached to the builder sees code generation. To observe a running command, trace the generated machine or instrument its storage cells.
 
-1. In [copy/build.py](../copy/build.py), the reader (TrueType function 51) reconstructs input, initialises volatile state and selects a session checkpoint. Some operations end on the font side. Guide lookup (192), upload processing (194), the [disk hook](../kernel/disk.py), pipeline detection (229), standalone loading (199) and path translation (219) can answer or transform a request.
+1. In [font/build.py](../font/build.py), the reader (TrueType function 51) reconstructs input, initialises volatile state and selects a session checkpoint. Some operations end on the font side. Guide lookup (192), upload processing (194), the [disk hook](../kernel/disk.py), pipeline detection (229), standalone loading (199) and path translation (219) can answer or transform a request.
 2. [startup.S](../kernel/startup.S) sets sp to 0x5000, calls the guest shell and ends at EBREAK. In [shell.c](../kernel/shell.c), follow `shell` through state recovery, `pending_control` and `transcript`. A pending job restricts dispatch. Otherwise the parser builds a stage or pipeline plan.
-3. Guest calls use ordinary RV32I calls. Device loads and stores take the interpreter through the [memory handlers](../build_font.py). For example, a character written to 0x5c00 goes to the UART buffer. Output only becomes visible when the display glyphs render.
+3. Guest calls use ordinary RV32I calls. Device loads and stores take the interpreter through the [memory handlers](../font/build_font.py). For example, a character written to 0x5c00 goes to the UART buffer. Output only becomes visible when the display glyphs render.
 4. The guest signals SESSION_COMMIT. Values 2, 1 and 3 distinguish an active job, a retained job snapshot and the no-job case. A nonzero commit and normal stop allow finalisation. Disk, path, upload and loader handlers reconcile their state, then the display and completed command ordinal can advance. An ordinary application error can still complete a command.
 
 ## Which firmware is running?

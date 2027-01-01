@@ -15,7 +15,7 @@ def main():
     before=hashlib.sha256(FONT.read_bytes()).hexdigest();report=[]
     with tempfile.TemporaryDirectory() as d:
         p=Path(d);uncached=p/'uncached.ttf'
-        subprocess.run([sys.executable,'build_font.py','--no-cache','--output',str(uncached)],check=True,stdout=subprocess.DEVNULL)
+        subprocess.run([sys.executable,'font/build_font.py','--no-cache','--output',str(uncached)],check=True,stdout=subprocess.DEVNULL)
         for n in (100,300,600):
             b=asm_payload(f'li t0,{n}\nloop: addi t0,t0,-1\nbnez t0,loop\nli a0,42\nret',p)
             out,steps=native('load;exec;status',payload=b);assert out==b'LOADED\n42\n'

@@ -25,7 +25,7 @@ The input has one newline, two words and eight bytes. The built-in counter and l
 | rwc after load | [Named image](../userland/named/rwc.c) | [source helper](../userland/named/stream.h) obtains a borrowed view |
 | ./wc | [Disk loader](../kernel/aout.py) | Requires an executable file named wc. The program itself decides what to count |
 
-`programs;` describes available ROM and installed image names. `commands;` describes syntax. The guide in [guide.py](../copy/guide.py) groups names by use, so a spelling can occur more than once. For example, its loadable wc row does not override the ordinary command's dispatch priority.
+`programs;` describes available ROM and installed image names. `commands;` describes syntax. The guide in [guide.py](../font/guide.py) groups names by use, so a spelling can occur more than once. For example, its loadable wc row does not override the ordinary command's dispatch priority.
 
 ## Choosing a pipeline implementation
 

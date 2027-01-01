@@ -3,7 +3,7 @@ from repo_paths import CARBON, TESTS
 import json
 from PIL import Image
 from pathlib import Path
-from run_results import reports
+from carbon.run_results import reports
 im=Image.open(reports('carbon',CARBON/'evidence')/'editor.png').convert('L')
 print(json.dumps([[f'{x},{y}' for col in range(32)
                    for k in range(5) for r in range(7)

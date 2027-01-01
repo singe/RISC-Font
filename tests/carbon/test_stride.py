@@ -1,6 +1,6 @@
 """Disposable seven-page C traversal, with a visible result from every addition."""
 from repo_paths import CARBON, TESTS
-from run_results import output_dir
+from carbon.run_results import output_dir
 import json,os,shutil,subprocess,sys,tempfile
 from native import here,parts,Session,run,display,outline
 from kernel.paging_plan import plan

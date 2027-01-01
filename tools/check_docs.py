@@ -30,7 +30,7 @@ def check():
             assert ROOT in path.parents and path.exists(), (name, dest)
             links += 1
 
-    tree = ast.parse((ROOT / 'copy/guide.py').read_text())
+    tree = ast.parse((ROOT / 'font/guide.py').read_text())
     groups = next(ast.literal_eval(n.value) for n in tree.body
                   if isinstance(n, ast.Assign) and getattr(n.targets[0], 'id', '') == 'GROUPS')
     expected = [(k, ' '.join(v.replace('|', ' or ').split()))

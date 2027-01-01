@@ -5,8 +5,8 @@ import json,subprocess,sys
 here=CARBON
 sys.path.insert(0,str(here.parent))
 from render import C,P,Session,fn,check,FaceRec,Slot
-from alphabet import rows
-from layout import BAND,CELLS,TILES,PREFIX,STOP,markers,H,BULK,WINDOW,EXTRA,POINTS,W
+from font.alphabet import rows
+from font.layout import BAND,CELLS,TILES,PREFIX,STOP,markers,H,BULK,WINDOW,EXTRA,POINTS,W
 load=fn('FT_Load_Glyph',C.c_int,P,C.c_uint,C.c_int32)
 abc={tuple(rows(c)):chr(c) for c in range(126,31,-1)}
 def shape(*texts):

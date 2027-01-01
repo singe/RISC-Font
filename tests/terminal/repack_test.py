@@ -26,7 +26,7 @@ def main():
         assert sha(p/'shell.bin')==sha(ROOT/'shell.bin')
         assert m['applications'][1]['base']!=orig['applications'][2]['base']
         font=p/'repack.ttf';rom=p/'rom.bin'
-        subprocess.run([sys.executable,'build_font.py','--guest',str(rom),'--manifest',str(p/'rom-manifest.json'),'--output',str(font)],check=True)
+        subprocess.run([sys.executable,'font/build_font.py','--guest',str(rom),'--manifest',str(p/'rom-manifest.json'),'--output',str(font)],check=True)
         cases=[('programs',b'probe calc\n'),('run probe hello;status',b'NEW hello\n23\n'),('run calc 8+9;run probe OK;status',b'17\nNEW OK\n23\n'),('run fib 8;status',b'NO APP\n127\n')]
         results=[trial(c,font=font,guest=rom,expected=e) for c,e in cases]
         report=dict(firmware_sha256=m['firmware']['sha256'],firmware_elf_sha256=sha(p/'shell.elf'),

@@ -10,7 +10,7 @@ case "$1" in
     trap 'rm -f "$manual"' EXIT
     python3 tools/build_manual.py "$manual" --pages-ref "$(git rev-parse HEAD)"
     python3 tools/check_pages.py "$manual"
-    python3 copy/build.py
+    python3 font/build.py
     (cd copy && sha256sum -c SHA256SUMS)
     python3 neon/build.py
     python3 neon/verify.py

@@ -1,5 +1,5 @@
 from repo_paths import CARBON, TESTS
-from run_results import output_dir, reports
+from carbon.run_results import output_dir, reports
 run_dir=output_dir('carbon','chromium')
 from playwright.sync_api import sync_playwright
 from pathlib import Path

@@ -1,10 +1,10 @@
 """Match the three-task release against GNU tr and inspect all stacks at glyph boundaries."""
 from repo_paths import CARBON, TESTS
-from run_results import output_dir
+from carbon.run_results import output_dir
 from native import *
 from capacity import round_robin,wrap
 from fontTools.ttLib import TTFont
-from ttasm import Emitter,Expr,ex
+from font.ttasm import Emitter,Expr,ex
 import tempfile
 font=here/'Carbon136.ttf'
 results=[]

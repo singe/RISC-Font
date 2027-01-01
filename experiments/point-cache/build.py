@@ -1,6 +1,6 @@
 from fontTools.ttLib import TTFont
 from fontTools.pens.ttGlyphPen import TTGlyphPen
-from ttasm import Emitter
+from font.ttasm import Emitter
 f=TTFont('editor/RISC-Font-v1.4.ttf')
 f['maxp'].maxTwilightPoints=8
 del f['GSUB']

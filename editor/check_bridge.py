@@ -1,7 +1,7 @@
 import os,random
 os.environ.setdefault('QT_QPA_PLATFORM','offscreen')
 from bridge import Transport,QApplication
-from bits import rows
+from font.bits import rows
 app=QApplication([])
 b=Transport()
 rng=random.Random(1313)

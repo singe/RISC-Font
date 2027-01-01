@@ -7,31 +7,31 @@
 Use a clean checkout of the intended branch with Python 3 and fontTools. The repository contains the linked base firmware, utility binaries and WebAssembly renderer. A normal font build reuses those inputs.
 
 ```sh
-python3 copy/build.py
+python3 font/build.py
 (cd copy && sha256sum -c SHA256SUMS)
 python3 neon/build.py
 python3 neon/verify.py
 git status --short
 ```
 
-[copy/build.py](../copy/build.py) asks [firmware.py](../kernel/firmware.py) to extend rom.bin, runs [build_font.py](../build_font.py) with the editor feature flags, then assembles document handling, device functions, glyphs and layout tables. Inspect [pool.json](../copy/pool.json) and [banks.json](../copy/banks.json) alongside the font. [Neon](../neon/build.py) embeds the approved font, [layout.wasm](../layout/layout.wasm), example documents and UI. A changed font triggers a hash assertion. Verify the change before updating the pins in the builder, [verifier](../neon/verify.py) and [checksum list](../copy/SHA256SUMS).
+[font/build.py](../font/build.py) asks [firmware.py](../kernel/firmware.py) to extend rom.bin, runs [build_font.py](../font/build_font.py) with the editor feature flags, then assembles document handling, device functions, glyphs and layout tables. Inspect [pool.json](../copy/pool.json) and [banks.json](../copy/banks.json) alongside the font. [Neon](../neon/build.py) embeds the approved font, [layout.wasm](../layout/layout.wasm), example documents and UI. A changed font triggers a hash assertion. Verify the change before updating the pins in the builder, [verifier](../neon/verify.py) and [checksum list](../copy/SHA256SUMS).
 
 ## Change the right layer
 
 | Change | Files and obligations |
 |---|---|
-| Command spelling or usage | [guide.py](../copy/guide.py), [command tables](commands.md), parser and dispatch. A guide entry alone implements no behaviour. |
+| Command spelling or usage | [guide.py](../font/guide.py), [command tables](commands.md), parser and dispatch. A guide entry alone implements no behaviour. |
 | Streaming options | [jobs.S](../kernel/jobs.S), [filters.S](../kernel/filters.S), [tools.S](../kernel/tools.S), [streams.S](../kernel/streams.S). Check fallback forms, file operands and exit codes. |
 | Path-aware command | [paths.py](../kernel/paths.py), [dirs.py](../kernel/dirs.py), [disk.py](../kernel/disk.py). Test duplicate leaf names and relative paths. |
 | Guest service | [api.h](../include/api.h), [minicrt.h](../include/minicrt.h), [shell.c](../kernel/shell.c), [stage.S](../kernel/stage.S). Preserve existing numbers and audit ROM patch locations. |
-| CPU operation | Static and dynamic decode, record packing and execution in [build_font.py](../build_font.py), plus the [assembler](../kernel/firmware.py). Compare both decode paths. |
-| Font input or display | [layout.py](../carbon/layout.py), [alphabet.py](../carbon/alphabet.py), [editor build](../copy/build.py). Retest cold replay, drafts, wrap boundaries and repaint. |
+| CPU operation | [Static decode](../cpu/isa.py), [dynamic decode and execution](../cpu/execute.py), [record packing](../cpu/rom_pool.py), plus the [assembler](../kernel/firmware.py). Compare both decode paths. |
+| Font input or display | [layout.py](../font/layout.py), [alphabet.py](../font/alphabet.py), [editor build](../font/build.py). Retest cold replay, drafts, wrap boundaries and repaint. |
 | Browser renderer | [layout.c](../layout/layout.c), [compile.sh](../layout/compile.sh), [runtime.js](../layout/runtime.js). Keep command semantics in the font. |
 
 ## Add a permanent C utility
 
-1. Add a lowercase alphanumeric name in carbon/tasks with a .c suffix. Export the same function name using [stage.h](../userland/tasks/stage.h). It receives read and write callbacks, a null-terminated argument vector excluding command and file operands, and 1,792 private scratch bytes. Drain input even on early error.
-2. Run `(cd carbon && python3 compile_tasks.py)` with Zig or the RVCC override. [The compiler driver](../userland/compile_tasks.py) rebuilds every C task. It links at 0 and 4096 and requires identical text, rejecting address dependence, relocations and extra allocated sections. Review unrelated binary changes for toolchain drift.
+1. Add a lowercase alphanumeric name in userland/tasks with a .c suffix. Export the same function name using [stage.h](../userland/tasks/stage.h). It receives read and write callbacks, a null-terminated argument vector excluding command and file operands, and 1,792 private scratch bytes. Drain input even on early error.
+2. Run `python3 userland/compile_tasks.py` with Zig or the RVCC override. [The compiler driver](../userland/compile_tasks.py) rebuilds every C task. It links at 0 and 4096 and requires identical text, rejecting address dependence, relocations and extra allocated sections. Review unrelated binary changes for toolchain drift.
 3. The registry discovers .c and .ll names. Check reserved aliases, operand rules and generated dispatch. The resident .S files use the project's whitespace-separated assembler syntax. For example `lw t0 sp 4` loads from sp + 4. The .ll inputs follow the separate [IR rebuild path](../userland/rebuild_ir.py).
 4. Update help, path classification and tests. Rebuild and inspect page table space, instruction pool and font size. Exercise the utility alone and in each pipeline position.
 

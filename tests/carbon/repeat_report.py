@@ -3,7 +3,7 @@ from repo_paths import CARBON, TESTS
 import csv, math
 from statistics import median
 from pathlib import Path
-from run_results import selected
+from carbon.run_results import selected
 root=selected('carbon')
 table=['| File workload | Median typing ms | p95 ms | Median submit ms |','|---|---:|---:|---:|']
 runs=[]

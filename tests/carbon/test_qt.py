@@ -1,10 +1,10 @@
 """Only text keystrokes after the initial placement. Inspect Qt's caret, text and pixels."""
 from repo_paths import CARBON, TESTS
-from run_results import component, output_dir, reports
+from carbon.run_results import component, output_dir, reports
 run_dir=output_dir('carbon','qt')
 from support import *
 from PyQt5.QtGui import QTextOption
-from layout import *
+from font.layout import *
 from cases import cases
 import csv,time
 w=editor(QFont.PreferFullHinting)

@@ -5,7 +5,7 @@ from statistics import median,mean
 from math import ceil
 from cases import cases
 import csv,json,sys
-from run_results import reports
+from carbon.run_results import reports
 stored=CARBON/'evidence'
 root=reports('carbon',stored)
 labels=sys.argv[1:] or ['baseline','vm100']

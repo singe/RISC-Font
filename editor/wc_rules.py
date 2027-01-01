@@ -3,7 +3,7 @@ are deliberately lossy: reduce to (length, word count, last-is-space).
 No result digits or guest output are built into the rules.
 """
 from fontTools.pens.ttGlyphPen import TTGlyphPen
-from ttasm import Emitter, Expr
+from font.ttasm import Emitter, Expr
 
 def install(glyphs,metrics,cmap,alphabet,launch,sizes):
     def add(name,pen,program=None,width=0):

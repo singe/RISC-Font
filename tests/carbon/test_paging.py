@@ -1,10 +1,10 @@
 """Check both execution pages, the returned PC and an absent continuation."""
 from repo_paths import CARBON, TESTS
-from run_results import output_dir
+from carbon.run_results import output_dir
 from native import Session,parts,here,run,outline,display,shape,PREFIX,STOP,markers
 from capacity import cut_file,wrap
 from fontTools.ttLib import TTFont
-from ttasm import read
+from font.ttasm import read
 from kernel.paging_plan import plan,STRIDE
 import json, tempfile, subprocess
 from pathlib import Path

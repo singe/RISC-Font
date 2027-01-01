@@ -28,7 +28,7 @@ The recording shows simulated typing in the stock QGIS rich-text editor widget, 
 
 Run from the unpacked root. The build and probe scripts use Python with fontTools and Pillow. Pixel tests use system PyQt5 and a light 1x offscreen theme.
 
-    python3 build_font.py --editor
+    python3 font/build_font.py --editor
     ./editor/with-font /usr/bin/python3 editor/test_wc.py
     python3 editor/probe_composite.py editor/RISC-Font-v1.4.ttf
     python3 editor/probe_payload.py

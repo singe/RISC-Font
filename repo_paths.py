@@ -10,6 +10,3 @@ TESTS = ROOT / 'tests'
 # Entry point directories link here so qualified imports work from any cwd.
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
-
-# Legacy Carbon modules still live beside the historical font.
-sys.path.append(str(CARBON))

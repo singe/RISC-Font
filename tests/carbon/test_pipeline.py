@@ -1,6 +1,6 @@
 """Fresh GNU references, real Qt shaping and release FreeType outlines."""
 from repo_paths import CARBON, TESTS
-from run_results import output_dir
+from carbon.run_results import output_dir
 from native import Session,here,parts,run,outline,display,H,EXTRA
 from capacity import pipeline,wrap
 from pathlib import Path

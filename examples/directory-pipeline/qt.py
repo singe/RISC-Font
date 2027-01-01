@@ -13,7 +13,7 @@ from PyQt5.QtCore import QT_VERSION_STR, Qt
 from PyQt5.QtWidgets import QApplication,QPlainTextEdit
 from PyQt5.QtGui import QFont,QFontDatabase,QTextOption
 from PyQt5.QtTest import QTest
-from alphabet import rows
+from font.alphabet import rows
 from tests.carbon.crossroads_fixture import fixture,pipeline
 from tests.carbon.capacity import wrap
 

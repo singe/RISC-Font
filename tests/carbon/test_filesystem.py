@@ -1,10 +1,10 @@
 """Exercise release outlines first. Decode physical blocks with a separate diagnostic font."""
 from repo_paths import CARBON, TESTS
-from run_results import output_dir
+from carbon.run_results import output_dir
 from native import *
 from capacity import cabinet,wrap
 from kernel.disk import COUNT,DIRECTORY,WIDTH,STACK,USED
-from ttasm import Emitter,read,ex,Expr
+from font.ttasm import Emitter,read,ex,Expr
 from fontTools.ttLib import TTFont
 import tempfile,hashlib
 font=here/'Carbon136.ttf'

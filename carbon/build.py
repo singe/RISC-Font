@@ -9,13 +9,13 @@ from fontTools.otlLib import builder as otb
 from fontTools.fontBuilder import FontBuilder
 from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
-from ttasm import Emitter,Expr,read,ex
-from alphabet import rows
-from layout import EXTRA,POINTS,BLOCKS,N,W,H,PREFIX,STOP,markers,sheet,WINDOW,BULK
+from font.ttasm import Emitter,Expr,read,ex
+from font.alphabet import rows
+from font.layout import EXTRA,POINTS,BLOCKS,N,W,H,PREFIX,STOP,markers,sheet,WINDOW,BULK
 import tempfile
 from kernel import firmware
-from layout import BAND,CELLS,TILES
-from codec128 import BOOK,packed,fold
+from font.layout import BAND,CELLS,TILES
+from font.codec128 import BOOK,packed,fold
 from io import BytesIO
 with tempfile.TemporaryDirectory() as tmp:
     firmware.build(Path(tmp))

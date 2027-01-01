@@ -5,7 +5,7 @@ if __name__ == '__main__':
     os.chdir(ROOT)
 import json, subprocess, sys, tempfile, struct, statistics, os, shutil
 from pathlib import Path
-from bits import rows,PAT
+from font.bits import rows,PAT
 from render import run,Session
 COLS,ROWS=32,4
 def screen_bytes(out):
@@ -76,7 +76,7 @@ cases=[
 ('write a HELLO;run cp a b;rm a;run wc b',b'5 bytes\n'),
 ]
 def build(guest,text_size,budget,font):
-    subprocess.run([sys.executable,'build_font.py','--guest',str(guest),'--text-size',str(text_size),'--budget',str(budget),'--output',str(font)],check=True,stdout=subprocess.DEVNULL)
+    subprocess.run([sys.executable,'font/build_font.py','--guest',str(guest),'--text-size',str(text_size),'--budget',str(budget),'--output',str(font)],check=True,stdout=subprocess.DEVNULL)
 def benchmark():
     stats=[]
     with tempfile.TemporaryDirectory() as d:
@@ -101,7 +101,7 @@ def benchmark():
 if __name__=='__main__':
     if '--existing-font' not in sys.argv:
         subprocess.run([os.getenv('HOST_CC','gcc'),'-O2','-Wall','tests/terminal/reference.c','-o','reference'],check=True)
-        subprocess.run([sys.executable,'build_font.py'],check=True)
+        subprocess.run([sys.executable,'font/build_font.py'],check=True)
     else:
         assert Path('reference').is_file() and Path('RISC-Font-v10.ttf').is_file()
     report=[]

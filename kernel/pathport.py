@@ -1,5 +1,5 @@
 """TrueType side of the byte-wide file_find port. No host calls."""
-from ttasm import read
+from font.ttasm import read
 from kernel.disk import pt,DIRTY
 from kernel import dirs
 

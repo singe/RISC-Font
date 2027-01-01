@@ -3,7 +3,7 @@
 Python assembles the compiler into fpgm at build time. The lexer, symbol
 table, branch fixups and instruction selection run on document bytes.
 """
-from ttasm import read,ex
+from font.ttasm import read,ex
 from kernel.firmware import encode
 
 # Free while the executable loader has the register file saved.

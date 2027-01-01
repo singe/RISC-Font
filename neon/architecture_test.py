@@ -5,7 +5,7 @@ from playwright.sync_api import sync_playwright
 os.chdir(Path(__file__).resolve().parent)
 sys.path[:0]=['../carbon','..']
 from checks import ready,verify
-from codec128 import BOOK,packed
+from font.codec128 import BOOK,packed
 assert BOOK[ord('8')]==(1,0,2,3,4)
 assert packed(BOOK[ord('8')])==4252 and len(BOOK)==94
 with sync_playwright() as p:

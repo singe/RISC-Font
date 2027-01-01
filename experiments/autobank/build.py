@@ -8,7 +8,7 @@ from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE.parent.parent))
-from ttasm import Emitter, Expr
+from font.ttasm import Emitter, Expr
 
 TEXT,PAT=24,12
 BANKS=range(7)

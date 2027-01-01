@@ -1,6 +1,6 @@
 """Emit the standalone command guide into fpgm. No editor-side dispatch."""
 from textwrap import wrap
-from ttasm import read, ex
+from font.ttasm import read, ex
 from kernel import disk
 
 VERSION = '1.45'

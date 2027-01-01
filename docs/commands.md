@@ -2,7 +2,7 @@
 
 [Manual](README.md) · [Shell and scripts](shell.md) · [Executable formats](abi.md)
 
-The tables cover the five groups in [the font guide](../copy/guide.py). Each row links to its implementation or dispatch point. Add a semicolon when typing. Brackets mark optional parts. Uppercase placeholders stand for your own operands. File names have at most seven bytes per component.
+The tables cover the five groups in [the font guide](../font/guide.py). Each row links to its implementation or dispatch point. Add a semicolon when typing. Brackets mark optional parts. Uppercase placeholders stand for your own operands. File names have at most seven bytes per component.
 
 For text filters, a final file generally supplies the first stage. Later stages consume their upstream stream. Many utility implementations collect their input first. See [capacity classes](limits.md) before processing a large file. Help describes the supported forms, not the complete option set of a Unix utility.
 
@@ -15,10 +15,10 @@ For text filters, a final file generally supplies the first stage. Later stages 
 | `data` | `data HEX` | Append an even number of lowercase hex digits to the pending upload. | [upload.py](../kernel/upload.py) |
 | `commit` | `commit CHECK` | Verify a four-digit rolling check and request a named load. | [upload.py](../kernel/upload.py) |
 | `abort` | `abort` | Discard the pending upload. | [upload.py](../kernel/upload.py) |
-| `commands` | `commands` | Print the grouped command index. | [guide.py](../copy/guide.py) |
-| `help` | `help [NAME]` | Show the index or an individual synopsis. | [guide.py](../copy/guide.py) |
-| `programs` | `programs` | List ROM and currently loaded named images above the index. Disk files appear in ls. | [guide.py](../copy/guide.py) |
-| `uname` | `uname [-a or -s or -r or -m]` | Print the guest name, release or architecture. Use -a to identify the font. | [guide.py](../copy/guide.py) |
+| `commands` | `commands` | Print the grouped command index. | [guide.py](../font/guide.py) |
+| `help` | `help [NAME]` | Show the index or an individual synopsis. | [guide.py](../font/guide.py) |
+| `programs` | `programs` | List ROM and currently loaded named images above the index. Disk files appear in ls. | [guide.py](../font/guide.py) |
+| `uname` | `uname [-a or -s or -r or -m]` | Print the guest name, release or architecture. Use -a to identify the font. | [guide.py](../font/guide.py) |
 | `echo` | `echo [TEXT]` | Print text and a newline. Exact echo $PWD and echo $PATH use the directory service. | [shell.c](../kernel/shell.c) |
 | `sum` | `sum DIGIT` | Sum the integers from 1 through a single decimal digit. | [shell.c](../kernel/shell.c) |
 | `set` | `set NAME VALUE` | Store a scalar in one of two slots. | [shell.c](../kernel/shell.c) |
@@ -119,7 +119,7 @@ For grep flags, sed, sort and uniq see [the resident filters](../kernel/filters.
 
 ## Loadable applications
 
-Run `load NAME;` first. The table follows the on-screen guide. `run` searches the ROM first, so `run wc` selects the ROM counter even if another wc is loaded. [The attachment builder](../copy/build.py) also embeds `userland/utilities/crtcheck.rfx` as a runtime test.
+Run `load NAME;` first. The table follows the on-screen guide. `run` searches the ROM first, so `run wc` selects the ROM counter even if another wc is loaded. [The attachment builder](../font/build.py) also embeds `userland/utilities/crtcheck.rfx` as a runtime test.
 
 | Name | Usage | Behaviour | Source |
 |---|---|---|---|

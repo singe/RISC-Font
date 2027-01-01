@@ -1,5 +1,5 @@
 """Decode pixels only in the external test harness."""
-from alphabet import rows
+from font.alphabet import rows
 abc={tuple(rows(c)):chr(c) for c in range(126,31,-1)}
 def read(page,n):
  pixels=page.evaluate("""n=>{

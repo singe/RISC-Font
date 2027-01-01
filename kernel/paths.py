@@ -1,7 +1,7 @@
 """Bind paths to the flat guest ABI for the lifetime of one command."""
-from ttasm import read
+from font.ttasm import read
 from kernel.disk import INPUT, STATUS, UART, DIRECTORY, WIDTH, pt, REC, OFF, V
-import guide
+from font import guide
 from kernel import dirs, aout
 
 # Twilight storage survives a yield. Slot zero is never bound. Bytes 1..8

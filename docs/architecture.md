@@ -11,8 +11,8 @@ RISC Font has two instruction sets. FreeType executes TrueType instructions in a
 | Layer | Responsibility | Entry point |
 |---|---|---|
 | Editor | Text, selection, cursor, saving and reopening | [Qt viewer](../copy/editor.py), [Neon editor](../neon/editor.js) |
-| Shaper | Map characters to glyphs, substitute sequences, position output tiles | [GSUB and GPOS generation](../copy/build.py), [web layout](../layout/layout.c) |
-| TrueType machine | Run glyph functions, store checkpoints, implement the CPU and devices, serve selected commands | [VM builder](../build_font.py), [editor font builder](../copy/build.py) |
+| Shaper | Map characters to glyphs, substitute sequences, position output tiles | [GSUB and GPOS generation](../font/build.py), [web layout](../layout/layout.c) |
+| TrueType machine | Run glyph functions, store checkpoints, implement the CPU and devices, serve selected commands | [VM builder](../font/build_font.py), [editor font builder](../font/build.py) |
 | Guest firmware | Boot, parse, dispatch, schedule, call applications and manage descriptors | [startup](../kernel/startup.S), [shell](../kernel/shell.c), [firmware linker](../kernel/firmware.py) |
 | Applications | Consume arguments, bytes and guest services | [ROM programs](../userland/apps/), [resident tasks](../userland/tasks/), [disk stages](../examples/multi-stage/) |
 

@@ -1,5 +1,5 @@
 """Case-preserving 5x7 cells for Paging. Keep earlier fonts reproducible."""
-from bits import rows as classic
+from font.bits import rows as classic
 LOWER = [
  (0,0,14,1,15,17,15), (16,16,22,25,17,17,30), (0,0,14,16,16,17,14),
  (1,1,13,19,17,17,15), (0,0,14,17,31,16,14), (6,9,8,28,8,8,8),

@@ -14,11 +14,11 @@ The C utility catalogue in [banks.json](../copy/banks.json) stores code lengths 
 
 For `table` in slot 1, PC 0xd658 is 600 bytes past 0xd400. The table at storage 65432 holds length 1860 immediately before ID 53. The boundaries are 0, 496, 1188 and 1860. Offset 600 falls in page 1, key 54. Its instruction index within the page is (600 − 496) / 4 = 26. Offset 1188 belongs to page 2. Offset 1860 is outside the image.
 
-1. [step](../build_font.py) checks the image and active interval. An in-range fetch uses the active frame at storage 60264 + 1200 × slot.
-2. [select](../copy/build.py) checks three backing frames per slot. They start at twilight points 39000, 43000 and 47000 plus 1200 × slot. A hit updates recency. On a miss an empty frame wins, otherwise the victim is 3 − MRU − PREV, the remaining way among 0, 1 and 2.
+1. [step](../font/build_font.py) checks the image and active interval. An in-range fetch uses the active frame at storage 60264 + 1200 × slot.
+2. [select](../font/build.py) checks three backing frames per slot. They start at twilight points 39000, 43000 and 47000 plus 1200 × slot. A hit updates recency. On a miss an empty frame wins, otherwise the victim is 3 − MRU − PREV, the remaining way among 0, 1 and 2.
 3. The request travels via mailbox 10, 13 or 16. A continuation supplies the matching component, checks identity and length, relocates records and publishes the tag after the load. The fetch must resume at the original PC. A premature tag would make stale code appear valid.
 
-When investigating refill loops inspect WANT, TAG, FAULTLOG, HITLOG and EVICTLOG in [the builder](../copy/build.py). Check the planner output before increasing the frame budget.
+When investigating refill loops inspect WANT, TAG, FAULTLOG, HITLOG and EVICTLOG in [the builder](../font/build.py). Check the planner output before increasing the frame budget.
 
 ## Uploaded executable switch
 

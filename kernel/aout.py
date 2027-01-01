@@ -1,5 +1,5 @@
 """Font-resident file decoders, execute bits and the transient ./ loader."""
-from ttasm import read,ex
+from font.ttasm import read,ex
 from kernel.disk import pt,div,physical,blocks,size,INPUT,UART,STATUS,DIRECTORY,WIDTH,REC,COUNT,USED
 from kernel import upload,dirs
 from compiler import tinycc

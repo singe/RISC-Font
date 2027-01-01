@@ -35,7 +35,7 @@ RS_SEEK accepts signed offsets from −8192 through +8192 with the final positio
 From the repository root, use the existing Python build environment, Linux PyQt5 and Playwright with Chromium. Set CHROMIUM if using a separate executable.
 
 ```sh
-python3 copy/build.py
+python3 font/build.py
 python3 neon/build.py
 examples/stream-copy/check.sh
 python3 examples/stream-copy/verify.py

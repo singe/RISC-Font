@@ -3,7 +3,7 @@ import tempfile,sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from render import C,Session,load,FaceRec,Slot,check
-from ttasm import Emitter,read
+from font.ttasm import Emitter,read
 from fontTools.ttLib import TTFont
 with tempfile.TemporaryDirectory() as tmp:
     f=TTFont('editor/RISC-Font-v1.4.ttf')

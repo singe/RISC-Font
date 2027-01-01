@@ -43,7 +43,7 @@ The Qt widget and web layout engine do no shell work. The web demo embeds the sa
 ## Verification
 
 ```sh
-python3 copy/build.py
+python3 font/build.py
 python3 neon/build.py
 python3 neon/verify.py
 copy/with-font /usr/bin/python3 examples/directory-pipeline/utilities.py

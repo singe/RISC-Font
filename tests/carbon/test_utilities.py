@@ -1,6 +1,6 @@
 """Test real glyph execution, then check every byte of the guest files on replay."""
 from repo_paths import CARBON, TESTS
-from run_results import output_dir
+from carbon.run_results import output_dir
 from test_redirect import batch,here
 from capacity import cut_file
 import base64,subprocess,json,os

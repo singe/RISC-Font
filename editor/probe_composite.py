@@ -3,7 +3,7 @@ import tempfile,sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from render import C,Session,load,FaceRec,Slot,check
-from ttasm import Emitter,Expr
+from font.ttasm import Emitter,Expr
 from fontTools.ttLib import TTFont
 from fontTools.pens.ttGlyphPen import TTGlyphPen
 with tempfile.TemporaryDirectory() as tmp:

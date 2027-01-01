@@ -1,7 +1,7 @@
 """Directory links and PATH resolution emitted as TrueType instructions."""
-from ttasm import read,ex
+from font.ttasm import read,ex
 from kernel.disk import DIRECTORY,WIDTH,pt,div,INPUT,UART,REC,V,OFF
-import guide
+from font import guide
 
 # Virtual root precedes the first of 32 real records. Parent links and
 # cwd are relative to ROOT, so zero-initialised storage denotes /.

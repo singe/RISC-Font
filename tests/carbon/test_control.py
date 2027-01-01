@@ -1,6 +1,6 @@
 """Run the identical paragraph through both release fonts and compare their outlines."""
 from repo_paths import CARBON, TESTS
-from run_results import output_dir
+from carbon.run_results import output_dir
 import subprocess,json,sys
 from capacity import pressure
 from pathlib import Path

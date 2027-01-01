@@ -6,7 +6,7 @@ from pathlib import Path
 from fontTools.fontBuilder import FontBuilder
 from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 from fontTools.ttLib import newTable
-from ttasm import Emitter, read
+from font.ttasm import Emitter, read
 
 def build_editor(path, vm, reset, execute):
     # A shared, unlit row supplies all the contour geometry. Composite
@@ -153,7 +153,7 @@ def build_editor(path, vm, reset, execute):
     fb.setupGvar({})
     for tag,src in [('fpgm','e'),('prep','prep')]:
         table=newTable(tag);table.program=vm[src].program();fb.font[tag]=table
-    m=fb.font['maxp'];m.maxStorage=vm['SLOT_MAX'];m.maxFunctionDefs=launch+1
+    m=fb.font['maxp'];m.maxStorage=vm['memory'].SLOT_MAX;m.maxFunctionDefs=launch+1
     m.maxStackElements=4608;m.maxZones=2;m.maxTwilightPoints=0;m.maxInstructionDefs=0
     m.maxSizeOfInstructions=max(sizes)
     addOpenTypeFeaturesFromString(fb.font,'languagesystem DFLT dflt; languagesystem latn dflt; feature rlig { lookup fixed { '+' '.join(rules)+' } fixed; '+echo_rules+wc_rules+' } rlig;')

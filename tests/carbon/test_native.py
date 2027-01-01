@@ -1,8 +1,8 @@
 from repo_paths import CARBON, TESTS
-from run_results import output_dir, reports
+from carbon.run_results import output_dir, reports
 from native import *
 from cases import cases
-from layout import N
+from font.layout import N
 def verify(batch,save=False):
     groups,screen=parts([c for c,_ in batch])
     font=here/'Carbon136.ttf'

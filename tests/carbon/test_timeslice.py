@@ -1,12 +1,12 @@
 """Run the release unchanged, then repeat with a read-only test outline for byte checks."""
 from repo_paths import CARBON, TESTS
-from run_results import output_dir
+from carbon.run_results import output_dir
 import hashlib,subprocess,tempfile
 from native import *
 from capacity import processing,wrap
-from layout import BLOCKS
+from font.layout import BLOCKS
 from fontTools.ttLib import TTFont
-from ttasm import Emitter,Expr,ex
+from font.ttasm import Emitter,Expr,ex
 cases=processing()
 groups,screen=parts([cmd for cmd,_ in cases])
 source=b''.join((cmd[5:-5]+'\n').encode() for cmd,_ in cases[:16])
@@ -54,7 +54,7 @@ with tempfile.TemporaryDirectory() as tmp:
         e=Emitter();e.code.append(0)
         e.put(0,'SZP2')
         extra=Emitter();extra.code.extend(f["fpgm"].program.getBytecode())
-        from ttasm import read
+        from font.ttasm import read
         extra.fdef(199,lambda:(extra.call(152),extra.put(read(65513)),extra.ws(65512,read(65512)+1)))
         f["fpgm"].program=extra.program()
         e.ws(65512,0);e.loop(3072,199)

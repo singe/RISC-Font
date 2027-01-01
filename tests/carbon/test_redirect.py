@@ -2,11 +2,11 @@
 Also exercise the identical commands on the untouched TTF and verify replay.
 """
 from repo_paths import CARBON, TESTS
-from run_results import output_dir
+from carbon.run_results import output_dir
 from native import *
 from capacity import common_file,wrap
 from fontTools.ttLib import TTFont
-from ttasm import Emitter,Expr,ex
+from font.ttasm import Emitter,Expr,ex
 import hashlib,tempfile,os
 setup,source=common_file()
 font=here/'Carbon136.ttf'
@@ -87,7 +87,7 @@ def batch(subset,setup=setup,source=source):
             e=Emitter();e.code.append(0)
             e.put(0,'SZP2')
             extra=Emitter();extra.code.extend(f["fpgm"].program.getBytecode())
-            from ttasm import read
+            from font.ttasm import read
             extra.fdef(199,lambda:(extra.call(152),extra.put(read(65513)),extra.ws(65512,read(65512)+1)))
             f["fpgm"].program=extra.program()
             e.ws(65512,0);e.loop(3072,199)

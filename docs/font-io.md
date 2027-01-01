@@ -8,7 +8,7 @@ OpenType glyph substitution (GSUB) can see a sequence of glyphs and their neighb
 
 ## Document grammar
 
-[carbon/layout.py](../carbon/layout.py) defines the framing constants and [copy/build.py](../copy/build.py) writes the blank documents. The ordinary sheet is one UTF-8 paragraph.
+[font/layout.py](../font/layout.py) defines the framing constants and [font/build.py](../font/build.py) writes the blank documents. The ordinary sheet is one UTF-8 paragraph.
 
 | Element | Representation | Use |
 |---|---|---|
@@ -22,7 +22,7 @@ The alternate U+E100 prefix is used by import tooling. Use [Prompts.txt](../copy
 ## From a character to a byte
 
 1. The required-ligature feature in the font splits completed input at 29-character boundaries. Long commands have intermediate readers. Only the last launches a command.
-2. [codec128.py](../carbon/codec128.py) builds a codebook from permutations of five distinct digits. It packs an order in base eight and folds it with `(n + n // 128) % 256`. The first order for each distinct folded value supplies printable ASCII other than semicolon. This fold indexes a decoding table. It is not itself the ASCII byte.
+2. [codec128.py](../font/codec128.py) builds a codebook from permutations of five distinct digits. It packs an order in base eight and folds it with `(n + n // 128) % 256`. The first order for each distinct folded value supplies printable ASCII other than semicolon. This fold indexes a decoding table. It is not itself the ASCII byte.
 3. The substitutions expand each character to five writers, then assign the writer identities for the column and slot. A renderer can cache by glyph ID. Reusing the same writer for repeated letters would therefore lose side effects. Distinct positions and ordinals give the renderer fresh work.
 4. In `writer`, the font shifts a five-digit register and tracks the slot and count. A complete repeated sequence resynchronises the register. In `launch` the reader checks the observations, reconstructs chunks, and gathers the final command into guest input RAM. The final chunk length has its own encoded writers.
 5. The committed ordinal and pending marker gate execution. Repainting a completed command must not append data or launch the guest a second time.

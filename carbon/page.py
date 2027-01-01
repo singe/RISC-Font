@@ -5,7 +5,7 @@ import sys,hashlib,json,base64
 from fontTools.ttLib import TTFont
 here=Path(__file__).resolve().parent
 sys.path.insert(0,str(here.parent))
-from alphabet import rows
+from font.alphabet import rows
 def read_u(f):
     value=shift=0
     while True:
@@ -81,7 +81,7 @@ def build():
         page=page.replace('@@'+key.upper()+'@@',base64.b64encode((here.parent/'tests/carbon/fixtures'/(key+'.png')).read_bytes()).decode())
     sheet=(here/'Prompts.txt').read_text(encoding='utf-8')
     page=page.replace('@@PROMPTS@@',json.dumps(sheet))
-    from layout import WINDOW,BULK,EXTRA,POINTS,BLOCKS,BAND,CELLS
+    from font.layout import WINDOW,BULK,EXTRA,POINTS,BLOCKS,BAND,CELLS
     page=page.replace("@@BAND@@",str(BAND)).replace("@@CELLS@@",str(CELLS))
     page=page.replace('@@EXTRA@@',str(EXTRA)).replace('@@POINTS@@',str(POINTS)).replace('@@QUANTUM@@',f'{128*BLOCKS:,}')
     page=page.replace('@@WINDOW@@',str(WINDOW)).replace('@@BULK@@',json.dumps(BULK))

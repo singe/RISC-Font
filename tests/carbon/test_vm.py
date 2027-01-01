@@ -1,10 +1,10 @@
 """Exercise the real three-page binary, its cache and LRU replacements."""
 from repo_paths import CARBON, TESTS
-from run_results import output_dir
+from carbon.run_results import output_dir
 from native import Session,parts,here,run,outline,display
 from capacity import cut_file,wrap
 from fontTools.ttLib import TTFont
-from ttasm import read
+from font.ttasm import read
 from pathlib import Path
 import json,tempfile
 from kernel.paging_plan import plan,STRIDE,FRAME

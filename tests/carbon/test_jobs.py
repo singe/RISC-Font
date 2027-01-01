@@ -1,6 +1,6 @@
 """Exercise every ordered composition, checking the rendered journal and status."""
 from repo_paths import CARBON, TESTS
-from run_results import output_dir
+from carbon.run_results import output_dir
 from itertools import product
 from native import Session,run,parts,display,outline,here,H,json
 from capacity import volume,wrap

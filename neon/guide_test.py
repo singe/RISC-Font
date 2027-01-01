@@ -5,10 +5,7 @@ from playwright.sync_api import sync_playwright
 os.chdir(Path(__file__).resolve().parent)
 sys.path[:0]=['../carbon','..']
 from checks import ready,verify
-from importlib.util import spec_from_file_location,module_from_spec
-spec=spec_from_file_location('guide','../copy/guide.py')
-guide=module_from_spec(spec)
-spec.loader.exec_module(guide)
+from font import guide
 with sync_playwright() as p:
     browser=p.chromium.launch(executable_path=os.getenv('CHROMIUM'),args=['--disable-gpu'])
     page=browser.new_page()

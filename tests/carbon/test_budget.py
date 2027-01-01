@@ -1,6 +1,6 @@
 """Measure the installed table sizes directly from the sfnt directories."""
 from repo_paths import CARBON, TESTS
-from run_results import output_dir
+from carbon.run_results import output_dir
 from pathlib import Path
 import json
 from fontTools.ttLib import TTFont

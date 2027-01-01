@@ -1,7 +1,7 @@
 """Journal transport for a named RFX4 image. All state lives in the face."""
 from kernel import disk
 from kernel.disk import pt, UART, STATUS
-from ttasm import read, ex
+from font.ttasm import read, ex
 
 # Twilight points after the disk and command guide. Name is NUL padded.
 MODE, ACTIVE, SIZE, CHECK, FIRST, NAME = range(disk.LIMIT+8,disk.LIMIT+14)

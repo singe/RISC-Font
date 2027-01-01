@@ -8,7 +8,7 @@ from PyQt5.QtGui import QFont
 from PyQt5.QtTest import QTest
 from PyQt5.QtCore import Qt
 sys.path.insert(0,str(CARBON.parent))
-from alphabet import rows
+from font.alphabet import rows
 
 app=QApplication([])
 def editor(hint=None):

@@ -56,7 +56,7 @@ web-page:
 
 rebuild:
 	./tools/build_guest.sh
-	$(PYTHON) build_font.py
+	$(PYTHON) font/build_font.py
 	$(PYTHON) web/build_web.py
 
 wasm:

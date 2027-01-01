@@ -1,10 +1,10 @@
 """Audit cache identities, the GSUB encoder and FreeType's in-font decoder."""
 from repo_paths import CARBON, TESTS
-from run_results import output_dir
+from carbon.run_results import output_dir
 from itertools import permutations
 from fontTools.ttLib import TTFont
-from codec128 import BOOK,fold,packed
-from layout import N,W,H,BAND,TILES,EXTRA
+from font.codec128 import BOOK,fold,packed
+from font.layout import N,W,H,BAND,TILES,EXTRA
 from native import Session,parts,here,run,display,shape,PREFIX,STOP,markers,json
 font=here/'Carbon136.ttf'
 def counts(path,writers,readers,tiles):

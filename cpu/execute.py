@@ -1,6 +1,6 @@
 """Emit the RV32I execution loop, RAM decoder and instruction handlers."""
 from dataclasses import dataclass
-from ttasm import Expr, ex, read
+from font.ttasm import Expr, ex, read
 from cpu.isa import *
 
 

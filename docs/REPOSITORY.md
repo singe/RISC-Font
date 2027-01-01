@@ -24,7 +24,7 @@ a sweeping path refactor purely for cosmetic organization.
 
 | Path | Purpose |
 |---|---|
-| `build_font.py`, `ttasm.py`, `bits.py` | TrueType VM generator, instruction emitter and bitmap characters |
+| `font/build_font.py`, `font/ttasm.py`, `font/bits.py` | TrueType VM generator, instruction emitter and bitmap characters |
 | `kernel/shell.c`, `kernel/startup.S`, `kernel/link.ld`, `tools/build_rom.py`, `tools/build_guest.sh` | Freestanding guest firmware and ROM build |
 | `include/api.h`, `minicrt.*`, `libc/crt0.c`, `libc/app.ld`, `tools/rfxpack.py` | Guest ABI, minimal C runtime, application SDK and packer |
 | `userland/apps/`, `userland/programs/` | Independently compiled ROM application sources and built images |

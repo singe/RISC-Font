@@ -1,6 +1,6 @@
 """Exercise every ordered pair with redirection, compact wc and last-stage status."""
 from repo_paths import CARBON, TESTS
-from run_results import output_dir
+from carbon.run_results import output_dir
 from functools import lru_cache
 import subprocess,os
 from native import *

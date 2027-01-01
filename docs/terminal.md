@@ -311,7 +311,7 @@ oracles, migration fixtures and results. With Python dependencies
 installed, LLVM 19 Clang/LLD, and a native C compiler:
 
     ./tools/build_guest.sh
-    python build_font.py
+    python font/build_font.py
     python web/build_web.py
     make reference-build
     python tests/terminal/verify.py --existing-font

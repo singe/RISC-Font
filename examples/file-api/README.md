@@ -57,7 +57,7 @@ With Python 3, Clang targeting RV32I and LLD on PATH, run `examples/file-api/bui
 For a full release rebuild and tests use the repository root. The test environment needs PyQt5 and Playwright with Chromium. Set CHROMIUM to the executable if required.
 
 ```sh
-python3 copy/build.py
+python3 font/build.py
 python3 neon/build.py
 python3 neon/verify.py
 examples/file-api/check.sh

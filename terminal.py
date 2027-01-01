@@ -1,6 +1,6 @@
 """Checkpoint transport terminal: all guest commands execute in the font."""
 from render import Session
-from bits import rows,PAT
+from font.bits import rows,PAT
 from pathlib import Path
 import argparse
 COLS,ROWS=32,4
