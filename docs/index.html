@@ -27,11 +27,11 @@ th{background:var(--soft)}td:first-child{font-weight:550}td code{font-size:.94em
 @media(max-width:850px){nav{position:relative;width:auto;height:auto;columns:2;column-gap:8px;padding:16px 10px}nav a{break-inside:avoid}main{margin:0}body{font-size:16px}table{min-width:550px}section{padding:2rem 0}}
 @media print{nav,details,footer,#sources{display:none}main{margin:0;padding:0}section{break-before:page;padding-top:0}body{font-size:10pt}pre{white-space:pre-wrap}tr,h2,h3{break-inside:avoid}table{min-width:0}h2,h3{break-after:avoid}}
 </style>
-<nav id="contents"><strong>RISC Font</strong><small>v1.46 · Carbon Bridge</small><a href="../">← Neon demo</a><a href="../blog/">Research blog</a><a href="#README"><span>00</span>RISC Font system manual</a><a href="#getting-started"><span>01</span>First session</a><a href="#shell"><span>02</span>Shell and scripts</a><a href="#commands"><span>03</span>Command reference</a><a href="#bridge"><span>04</span>Carbon Bridge · disk checkpoints</a><a href="#userspace"><span>05</span>User space and utility dispatch</a><a href="#architecture"><span>06</span>System architecture</a><a href="#font-io"><span>07</span>Font I/O and the document protocol</a><a href="#cpu"><span>08</span>CPU and address spaces</a><a href="#kernel"><span>09</span>Kernel and command lifetime</a><a href="#scheduler"><span>10</span>Cooperative task scheduling</a><a href="#paging"><span>11</span>Virtual memory, paging and executable banks</a><a href="#filesystem"><span>12</span>Filesystem and block device</a><a href="#programming"><span>13</span>Writing guest programs</a><a href="#abi"><span>14</span>Application binary interface and RFX4</a><a href="#syscalls"><span>15</span>System call reference</a><a href="#compiler"><span>16</span>Kindling compiler internals</a><a href="#limits"><span>17</span>Limits and diagnostics</a><a href="#maintenance"><span>18</span>Maintainer guide</a><a href="#testing"><span>19</span>Testing and performance</a>
+<nav id="contents"><strong>RISC Font</strong><small>v1.47 · Groundhog Day</small><a href="../">← Neon demo</a><a href="../blog/">Research blog</a><a href="#README"><span>00</span>RISC Font system manual</a><a href="#getting-started"><span>01</span>First session</a><a href="#shell"><span>02</span>Shell and scripts</a><a href="#commands"><span>03</span>Command reference</a><a href="#bridge"><span>04</span>Groundhog Day · sheet rollover and Carbon Bridge</a><a href="#userspace"><span>05</span>User space and utility dispatch</a><a href="#architecture"><span>06</span>System architecture</a><a href="#font-io"><span>07</span>Font I/O and the document protocol</a><a href="#cpu"><span>08</span>CPU and address spaces</a><a href="#kernel"><span>09</span>Kernel and command lifetime</a><a href="#scheduler"><span>10</span>Cooperative task scheduling</a><a href="#paging"><span>11</span>Virtual memory, paging and executable banks</a><a href="#filesystem"><span>12</span>Filesystem and block device</a><a href="#programming"><span>13</span>Writing guest programs</a><a href="#abi"><span>14</span>Application binary interface and RFX4</a><a href="#syscalls"><span>15</span>System call reference</a><a href="#compiler"><span>16</span>Kindling compiler internals</a><a href="#limits"><span>17</span>Limits and diagnostics</a><a href="#maintenance"><span>18</span>Maintainer guide</a><a href="#testing"><span>19</span>Testing and performance</a>
 <a href="#sources"><span>+</span>Source appendix</a></nav>
 <main><section id="README"><header>RISC FONT &nbsp; / &nbsp; 00</header><h1 id="README-risc-font-system-manual">RISC Font system manual</h1>
 <p>RISC Font runs a small computer while a text renderer draws a document. The editor stores what you type. The font turns completed commands into input, executes a RISC-V guest, manages a disk and draws the result. Saving the document gives you a way to reproduce that disk in a fresh process.</p>
-<p>This manual covers <strong>v1.46 <em>Carbon Bridge</em></strong> including the <em>Kindling</em> compiler preview. The preview adds <code>cc</code>, <code>csrc</code> and an in-font compiler. See <a href="#userspace">user space and utility dispatch</a> for the differences between builtins, ROM entries and disk programs. Use the matching font when reopening a saved sheet. A command journal can produce different results under a different firmware version.</p>
+<p>This manual covers <strong>v1.47 <em>Groundhog Day</em></strong> including the <em>Kindling</em> compiler preview. The preview adds <code>cc</code>, <code>csrc</code> and an in-font compiler. See <a href="#userspace">user space and utility dispatch</a> for the differences between builtins, ROM entries and disk programs. Use the matching font when reopening a saved sheet. A command journal can produce different results under a different firmware version.</p>
 <h2 id="README-choose-a-starting-point">Choose a starting point</h2>
 <div class="scroll"><table>
 <thead>
@@ -46,6 +46,11 @@ th{background:var(--soft)}td:first-child{font-weight:550}td code{font-size:.94em
 <td>Run the OS and keep my work</td>
 <td><a href="#getting-started">First session</a></td>
 <td><a href="#shell">Shell and scripts</a>, <a href="#commands">command reference</a></td>
+</tr>
+<tr>
+<td>Recycle a full sheet</td>
+<td><a href="#bridge">Groundhog Day</a></td>
+<td><a href="#testing">Restart tests</a></td>
 </tr>
 <tr>
 <td>Transfer a disk without its history</td>
@@ -88,13 +93,13 @@ th{background:var(--soft)}td:first-child{font-weight:550}td code{font-size:.94em
 </ol>
 <h2 id="README-release-material">Release material</h2>
 <p>The manual describes the working tree. The <a href="#file0" title="docs/ROADMAP-v2.md">original v2 roadmap</a> is historical. Sheet recycling remains open. <a href="#file1" title="docs/HISTORY.md">Original history</a>, <a href="#file2" title="docs/EDITOR-HISTORY.md">editor history</a>, <a href="#file3" title="docs/REPOSITORY.md">v1.0 repository guide</a>, <a href="#file4" title="docs/THIRD_PARTY.md">third-party notices</a> and the <a href="../blog/" title="blog">research articles</a> provide background. The <a href="https://github.com/singe/RISC-Font">project repository</a> is the upstream home. Local branches and published Pages can differ.</p>
-<p>Built from <a href="https://github.com/singe/RISC-Font/tree/d6aafb36e2901dc6bd23bc53f3d583a56f6d1eaf/docs">Git revision d6aafb36</a>. Use Find to search the manual. Code links open the source appendix. Use Back to return.</p><footer><a href="#contents">CONTENTS ↑</a></footer></section><section id="getting-started"><header>RISC FONT &nbsp; / &nbsp; 01</header><h1 id="getting-started-first-session">First session</h1>
+<p>Built from <a href="https://github.com/singe/RISC-Font/tree/68dc9d310a04ecc7be5bd84ff0887fad06bc1a45/docs">Git revision 68dc9d31</a>. Use Find to search the manual. Code links open the source appendix. Use Back to return.</p><footer><a href="#contents">CONTENTS ↑</a></footer></section><section id="getting-started"><header>RISC FONT &nbsp; / &nbsp; 01</header><h1 id="getting-started-first-session">First session</h1>
 <p><a href="#README">Manual</a> · <a href="#shell">Shell</a> · <a href="#limits">Troubleshooting</a></p>
 <h2 id="getting-started-open-a-terminal">Open a terminal</h2>
 <p><strong>Neon.</strong> Download <a href="../" title="neon/Carbon-Copy-Neon.html">the self-contained page</a> and open it locally with JavaScript and WebAssembly enabled. Select a fresh sheet for the exercises below. The page embeds the matching font and renderer. The <a href="https://singe.github.io/RISC-Font/">public demo</a> follows deployments from main, so check <code>uname -a;</code> before using preview features.</p>
 <p><strong>Linux Qt.</strong> From the repository root, with PyQt5 available to your Python interpreter, run</p>
 <pre class="sh"><code>./copy/with-font /usr/bin/python3 copy/editor.py copy/Prompts.txt</code></pre>
-<p>The launcher supplies a temporary Fontconfig setup. The viewer loads the font into a plain text widget and offers Save As with Ctrl+S. For an independent editor, use <a href="https://raw.githubusercontent.com/singe/RISC-Font/d6aafb36e2901dc6bd23bc53f3d583a56f6d1eaf/copy/Copy146.ttf" title="copy/Copy146.ttf">Copy146.ttf</a>. Use only one version of the family <strong>RISC Font</strong> at a time. Select 40 <strong>pixels</strong>, full native hinting, wrap anywhere and 1× scale. The reference widget is 884 pixels wide. Native support depends on glyph ordering, caching, shaping and hinting. A font picker alone cannot guarantee compatibility.</p>
+<p>The launcher supplies a temporary Fontconfig setup. The viewer loads the font into a plain text widget and offers Save As with Ctrl+S. For an independent editor, use <a href="https://raw.githubusercontent.com/singe/RISC-Font/68dc9d310a04ecc7be5bd84ff0887fad06bc1a45/copy/Copy147.ttf" title="copy/Copy147.ttf">Copy147.ttf</a>. Use only one version of the family <strong>RISC Font</strong> at a time. Select 40 <strong>pixels</strong>, full native hinting, wrap anywhere and 1× scale. The reference widget is 884 pixels wide. Native support depends on glyph ordering, caching, shaping and hinting. A font picker alone cannot guarantee compatibility.</p>
 <p>Open <a download="Prompts.txt" href="data:text/plain;base64,7oCA7oCB7oCC7oCD7oCE7oCF7oCG7oCH7oCI7oCJ7oCK7oCL7oCM7oCN7oCO7oCP7oCQ7oCR7oCS7oCT7oCU7oCV7oCW7oCX7oCY7oCZ7oCa7oCb7oCc7oCd7oCe7oCf7oCg7oCh7oCi7oCj7oCk7oCl7oCm7oCn7oCo7oCp7oCq7oCr7oCs7oCt7oCu7oCv7oCw7oCx7oCy7oCz7oC07oC17oC27oC37oC47oC57oC67oC77oC87oC97oC+7oC/7oGA7oGB7oGC7oGD7oGE7oGF7oGG7oGH7oGI7oGJ7oGK7oGL7oGM7oGN7oGO7oGP7oGQ7oGR7oGS7oGT7oGU7oGV7oGW7oGX7oGY7oGZ7oGa7oGb7oGc7oGd7oGe7oGf7oGg7oGh7oGi7oGj7oGk7oGl7oGm7oGn7oGo7oGp7oGq7oGr7oGs7oGt7oGu7oGv7oGw7oGx7oGy7oGz7oG07oG17oG27oG37oG47oG57oG67oG77oG87oG97oG+7oG/7oKA7oKB7oKC7oKD7oKE7oKF7oKG7oKH7oKI7oKJ7oKK7oKL7oKM7oKN7oKO7oKP7oKQ7oKR7oKS7oKT7oKU7oKV7oKW7oKX7oKY7oKZ7oKa7oKb7oKc7oKd7oKe7oKf7oKg7oKh7oKi7oKj7oKk7oKl7oKm7oKn7oKo7oKp7oKq7oKr7oKs7oKt7oKu7oKv7oKw7oKx">Prompts.txt</a> as plain UTF-8. Move to the start with Ctrl+Home, then press End and Left once in the tested Qt widget. You should be beside the top prompt. The paragraph contains invisible characters. Clicking on the visible prompt can land before your history.</p>
 <h2 id="getting-started-type-your-first-commands">Type your first commands</h2>
 <p><strong>Type the final semicolon.</strong> Do not type a leading dollar sign. In Qt, Enter splits the paragraph. Neon can translate Enter to a semicolon. The examples below show separate commands for readability. In Qt, type them consecutively on one line.</p>
@@ -145,7 +150,7 @@ fsck;</code></pre>
 </tr>
 </tbody>
 </table></div>
-<p>A sheet has <strong>101 input slots</strong>. A nonempty command costs one slot per 29 characters, rounded up, excluding its terminator. Disk free space and remaining input slots are independent. Deleting a file cannot recover used input slots. See <a href="#limits">capacity and recovery</a>.</p>
+<p>A sheet has <strong>101 ordinary input slots</strong> plus one reserved for <a href="#bridge">rollover</a>. A nonempty command costs one slot per 29 characters, rounded up, excluding its terminator. Disk free space and remaining input slots are independent. Deleting a file cannot recover used input slots. See <a href="#limits">capacity and recovery</a>.</p>
 <footer><a href="#contents">CONTENTS ↑</a></footer></section><section id="shell"><header>RISC FONT &nbsp; / &nbsp; 02</header><h1 id="shell-shell-and-scripts">Shell and scripts</h1>
 <p><a href="#README">Manual</a> · <a href="#commands">Command reference</a> · <a href="#syscalls">System calls</a></p>
 <h2 id="shell-command-lines">Command lines</h2>
@@ -391,6 +396,12 @@ true &amp;&amp; echo ready;</code></pre>
 </thead>
 <tbody>
 <tr>
+<td><code>roll</code></td>
+<td><code>roll</code></td>
+<td>Export a <a href="#bridge">successor sheet</a> at an idle prompt, including in slot 102.</td>
+<td><a href="#file9" title="kernel/bridge.py">bridge.py</a></td>
+</tr>
+<tr>
 <td><code>snap</code></td>
 <td><code>snap</code></td>
 <td>Display a bounded <a href="#bridge">disk image</a>.</td>
@@ -526,6 +537,12 @@ true &amp;&amp; echo ready;</code></pre>
 <td><code>append</code></td>
 <td><code>append FROM TO</code></td>
 <td>Append a source of at most 1,524 bytes to a destination up to 8,192 bytes.</td>
+<td><a href="#file12" title="kernel/disk.py">disk.py</a></td>
+</tr>
+<tr>
+<td><code>appendln</code></td>
+<td><code>appendln FILE TEXT</code></td>
+<td>Append literal text and LF directly to a file up to 8,192 bytes.</td>
 <td><a href="#file12" title="kernel/disk.py">disk.py</a></td>
 </tr>
 <tr>
@@ -937,11 +954,24 @@ true &amp;&amp; echo ready;</code></pre>
 </tr>
 </tbody>
 </table></div>
-<footer><a href="#contents">CONTENTS ↑</a></footer></section><section id="bridge"><header>RISC FONT &nbsp; / &nbsp; 04</header><h1 id="bridge-carbon-bridge--disk-checkpoints">Carbon Bridge · disk checkpoints</h1>
+<footer><a href="#contents">CONTENTS ↑</a></footer></section><section id="bridge"><header>RISC FONT &nbsp; / &nbsp; 04</header><h1 id="bridge-groundhog-day--sheet-rollover-and-carbon-bridge">Groundhog Day · sheet rollover and Carbon Bridge</h1>
 <p><a href="#README">Manual</a> · <a href="#getting-started">First session</a> · <a href="#filesystem">Filesystem</a> · <a href="#testing">Tests</a></p>
+<h2 id="bridge-recycle-a-sheet-in-v147">Recycle a sheet in v1.47</h2>
+<ol type="1">
+<li>Finish or discard any unsubmitted text. Save at a semicolon boundary under a unique name. Leave room to finish a job or upload before the 101 ordinary slots run out. Each 29 characters or part thereof costs a slot.</li>
+<li>Type <code>roll;</code> at an idle prompt. It works early and in the extra slot 102. The <strong>Groundhog Day</strong> example in Neon starts with <code>appendln a AA;appendln a AB;appendln a AC;</code>.</li>
+<li>Transcribe the displayed rows exactly, including semicolons, followed by <code>restore;</code>. Use a blank sheet in a <strong>fresh process</strong> with Copy147.ttf. Omit line breaks. For the three records above, the entire input is</li>
+</ol>
+<pre class="text"><code>~KAwR_KcUSYwCJAQAAAAAhBAAAAAA;~DA4_BFkCAEAAAAAAAAAAAAAAAAAA;restore;</code></pre>
+<ol start="4" type="1">
+<li>Expect <code>RESTORED</code>. Run <code>cat a;fsck;</code> for AA, AB, AC and OK. Save under a <strong>new name</strong>, close the process and verify the saved file again before retiring the predecessor. Try <code>appendln a AD;cat a;</code>. Only the new sheet acquires AD.</li>
+<li>If a save is interrupted or the successor fails verification, discard that copy and retry from the last good file. Undo applies to the editable draft. To undo completed work, reopen an earlier save in another process. History and undo do not cross sheets. An incomplete draft is never a rollover request.</li>
+</ol>
+<p>If a batch is waiting, finish with <code>resume;</code> or use <code>cancel;</code>. Commit or abort an unfinished upload. If the reserved slot receives an ordinary command, it has no guest effect. Reopen the previous save or remove that last command from a <strong>copy</strong> of the UTF-8 source and reopen it in a fresh process. Preserve all markers. If the font reports <code>TOO LARGE - KEEP OLD SHEET</code>, the disk remains in the original journal. Keep that journal. Compact or remove unneeded files only on a separate working copy with enough slots left.</p>
+<h2 id="bridge-carbon-bridge-compatibility">Carbon Bridge compatibility</h2>
 <p><strong>v1.46</strong> lets you rebuild a disk in a new process without the commands that created it. The old sheet can stay closed. A checkpoint holds a logical disk image and subsequent commands form a new journal. The original journal remains the best way to keep a large, poorly compressible disk.</p>
 <h2 id="bridge-try-a-prepared-disk">Try a prepared disk</h2>
-<p>In offline Neon, select <strong>Carbon Bridge</strong>. In Qt, open <a download="Bridge.txt" href="data:text/plain;base64,7oCAfm5CZ1J1OHMxdTdqR2pBUUFBQUFBbzV5WUFBQUE7fnA1R2RnMFdZcDVHS3BzSGMxUjNjb0lDYWx4R2I7fnZKU0s3SVhaMFZuY3VCeU43MEhBQUFrQUFBQUE7fmlsbWJBQUFBREF3QUNBQUFoQkFBQUFBQUlsbUM7fnNDSUJDQUFBaDV5YjFSSEFTWkVXMHdKQUFBQW47fkFFZ19BTVJBQmdfSW1FaEJqUVNnR01CQkZBd0U7fkRBb0JUVXdBQU1vSUVCdzVBS0FBVE1BVUdNUkI7fkRBd2dpUUVBbkRvQUFNeEFBYndFRk1BQURLQ1I7fkFjT2dDQXdFREFzQlRVd0FBTW9JRUJ3NUFLQUE7flRNQThHTVJCREF3Z2lRRUFuRG9BQU1SQmdDd2c7fmlRRUFuRG9BQU1SQkFBd0VEQUhBelVRWkFNSUk7fkJid0FrRW9CVEVRQUljR2dBQXdFRkFBQURDU3c7fkdNQUpCYXdFQkVBQ25CSUFBQWdfRkFRQkFBQUE7fmhCQUFBQUFBUzkyYjBwQUFBQWdCQUFBQWwxR2M7fjBsSEFBQTBCQUFBQTM5bWNyQkFBQUFBQUFBQUE7cmVzdG9yZTvugIHugILugIPugITugIXugIbugIfugIjugInugIrugIvugIzugI3ugI7ugI/ugJDugJHugJLugJPugJTugJXugJbugJfugJjugJnugJrugJvugJzugJ3ugJ7ugJ/ugKDugKHugKLugKPugKTugKXugKbugKfugKjugKnugKrugKvugKzugK3ugK7ugK/ugLDugLHugLLugLPugLTugLXugLbugLfugLjugLnugLrugLvugLzugL3ugL7ugL/ugYDugYHugYLugYPugYTugYXugYbugYfugYjugYnugYrugYvugYzugY3ugY7ugY/ugZDugZHugZLugZPugZTugZXugZbugZfugZjugZnugZrugZvugZzugZ3ugZ7ugZ/ugaDugaHugaLugaPugaTugaXugabugafugajuganugarugavugazuga3uga7uga/ugbDugbHugbLugbPugbTugbXugbbugbfugbjugbnugbrugbvugbzugb3ugb7ugb/ugoDugoHugoLugoPugoTugoXugobugofugojugonugorugovugozugo3ugo7ugo/ugpDugpHugpLugpPugpTugpXugpbugpfugpjugpnugprugpvugpzugp3ugp7ugp/ugqDugqHugqLugqPugqTugqXugqbugqfugqjugqnugqrugqvugqzugq3ugq7ugq/ugrDugrE=">Bridge.txt</a> with <a href="https://raw.githubusercontent.com/singe/RISC-Font/d6aafb36e2901dc6bd23bc53f3d583a56f6d1eaf/copy/Copy146.ttf" title="copy/Copy146.ttf">Copy146.ttf</a>. The first response should be <code>RESTORED</code>. Type the following commands, each including its final semicolon.</p>
+<p>In offline Neon, select <strong>Carbon Bridge</strong>. In Qt, open <a download="Bridge.txt" href="data:text/plain;base64,7oCAfm5CZ1J1OHMxdTdqR2pBUUFBQUFBbzV5WUFBQUE7fnA1R2RnMFdZcDVHS3BzSGMxUjNjb0lDYWx4R2I7fnZKU0s3SVhaMFZuY3VCeU43MEhBQUFrQUFBQUE7fmlsbWJBQUFBREF3QUNBQUFoQkFBQUFBQUlsbUM7fnNDSUJDQUFBaDV5YjFSSEFTWkVXMHdKQUFBQW47fkFFZ19BTVJBQmdfSW1FaEJqUVNnR01CQkZBd0U7fkRBb0JUVXdBQU1vSUVCdzVBS0FBVE1BVUdNUkI7fkRBd2dpUUVBbkRvQUFNeEFBYndFRk1BQURLQ1I7fkFjT2dDQXdFREFzQlRVd0FBTW9JRUJ3NUFLQUE7flRNQThHTVJCREF3Z2lRRUFuRG9BQU1SQmdDd2c7fmlRRUFuRG9BQU1SQkFBd0VEQUhBelVRWkFNSUk7fkJid0FrRW9CVEVRQUljR2dBQXdFRkFBQURDU3c7fkdNQUpCYXdFQkVBQ25CSUFBQWdfRkFRQkFBQUE7fmhCQUFBQUFBUzkyYjBwQUFBQWdCQUFBQWwxR2M7fjBsSEFBQTBCQUFBQTM5bWNyQkFBQUFBQUFBQUE7cmVzdG9yZTvugIHugILugIPugITugIXugIbugIfugIjugInugIrugIvugIzugI3ugI7ugI/ugJDugJHugJLugJPugJTugJXugJbugJfugJjugJnugJrugJvugJzugJ3ugJ7ugJ/ugKDugKHugKLugKPugKTugKXugKbugKfugKjugKnugKrugKvugKzugK3ugK7ugK/ugLDugLHugLLugLPugLTugLXugLbugLfugLjugLnugLrugLvugLzugL3ugL7ugL/ugYDugYHugYLugYPugYTugYXugYbugYfugYjugYnugYrugYvugYzugY3ugY7ugY/ugZDugZHugZLugZPugZTugZXugZbugZfugZjugZnugZrugZvugZzugZ3ugZ7ugZ/ugaDugaHugaLugaPugaTugaXugabugafugajuganugarugavugazuga3uga7uga/ugbDugbHugbLugbPugbTugbXugbbugbfugbjugbnugbrugbvugbzugb3ugb7ugb/ugoDugoHugoLugoPugoTugoXugobugofugojugonugorugovugozugo3ugo7ugo/ugpDugpHugpLugpPugpTugpXugpbugpfugpjugpnugprugpvugpzugp3ugp7ugp/ugqDugqHugqLugqPugqTugqXugqbugqfugqjugqnugqrugqvugqzugq3ugq7ugq/ugrDugrE=">Bridge.txt</a> with <a href="https://raw.githubusercontent.com/singe/RISC-Font/68dc9d310a04ecc7be5bd84ff0887fad06bc1a45/copy/Copy147.ttf" title="copy/Copy147.ttf">Copy147.ttf</a>. The first response should be <code>RESTORED</code>. Type the following commands, each including its final semicolon.</p>
 <pre class="text"><code>cat a;
 cat /bin/a;
 /bin/a.out;
@@ -978,7 +1008,7 @@ fsck;</code></pre>
 </tr>
 </tbody>
 </table></div>
-<p>Run <code>snap;</code> at an idle prompt. Complete or cancel outstanding work first. A transfer row occupies one input slot. The final <code>restore;</code> uses one more. The 101-slot sheet still has at least 53 slots for subsequent work. Automatic rollover is future work.</p>
+<p>Run <code>snap;</code> at an idle prompt. Complete or cancel outstanding work first. A transfer row occupies one input slot. The final <code>restore;</code> uses one more. At least 53 ordinary slots remain, plus the dedicated rollover slot. The editor never rewrites a sheet automatically.</p>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -1010,7 +1040,8 @@ fsck;</code></pre>
 <ul>
 <li>Each row has a tilde and 28 characters from the Base64url alphabet followed by a semicolon. Four characters encode one 24-bit word, least significant six bits first. This differs from a standard Base64 byte stream.</li>
 <li>The 48-row display leaves 47 data rows plus the restore command. <strong>329 words</strong> include the three-word header and four words per occupied record. A single ordinary incompressible file fits at most 966 bytes before escape overhead. A disk full of repeated data can fit. There is no general 67,584-byte transfer guarantee.</li>
-<li>Word zero is 0x460000 plus the unpadded word count. The next two words contain running sums modulo 2²⁴. Start A at word zero and B at one. For each subsequent payload word v, set A to A + v + 1, then B to B + A. Pad only the final row with zero words.</li>
+<li><code>roll;</code> uses 0x470000 plus the word count. It extends the original run format with tokens 0xff8000 + count followed by an initial word and a constant difference. Emit count words, adding the difference modulo 2²⁴ each time. A partial final triple remains literal or an ordinary run. This helps structured data such as consecutive records. The original 47-row ceiling still applies. Both versions share checksum, validation and publication routines. Older fonts cannot load the new version.</li>
+<li>For <code>snap;</code>, word zero is 0x460000 plus the unpadded word count. The next two words contain running sums modulo 2²⁴. Start A at word zero and B at one. For each subsequent payload word v, set A to A + v + 1, then B to B + A. Pad only the final row with zero words.</li>
 <li>A record starts with 14 length bits, directory and execute bits, a seven-bit one-based slot and a high bit for reuse of the previous payload. Word two holds the parent slot and seventh name byte. The following two words hold the first six name bytes in little-endian order.</li>
 <li>Pack file bytes three per word. A word starting with FE encodes a repeated byte in its low byte and a repetition count minus one in the middle byte, measured in triples. FF introduces a 16-bit count and a literal word. Escape reserved literals using a run of one. Mask unused tail bytes. Consecutive equal payloads can share encoded data. On restore each file receives independent blocks.</li>
 <li>The decoder checks framing, sums, padding, names, sibling uniqueness, ordered record IDs, parent chains, run lengths, sizes and allocation limits before loading. A damaged or partial text transfer must never be used as a substitute for the original.</li>
@@ -1105,7 +1136,7 @@ rwc n;</code></pre>
 <tr>
 <td>Applications</td>
 <td>Consume arguments, bytes and guest services</td>
-<td><a href="https://github.com/singe/RISC-Font/tree/d6aafb36e2901dc6bd23bc53f3d583a56f6d1eaf/userland/apps" title="userland/apps">ROM programs</a>, <a href="https://github.com/singe/RISC-Font/tree/d6aafb36e2901dc6bd23bc53f3d583a56f6d1eaf/userland/tasks" title="userland/tasks">resident tasks</a>, <a href="https://github.com/singe/RISC-Font/tree/d6aafb36e2901dc6bd23bc53f3d583a56f6d1eaf/examples/multi-stage" title="examples/multi-stage">disk stages</a></td>
+<td><a href="https://github.com/singe/RISC-Font/tree/68dc9d310a04ecc7be5bd84ff0887fad06bc1a45/userland/apps" title="userland/apps">ROM programs</a>, <a href="https://github.com/singe/RISC-Font/tree/68dc9d310a04ecc7be5bd84ff0887fad06bc1a45/userland/tasks" title="userland/tasks">resident tasks</a>, <a href="https://github.com/singe/RISC-Font/tree/68dc9d310a04ecc7be5bd84ff0887fad06bc1a45/examples/multi-stage" title="examples/multi-stage">disk stages</a></td>
 </tr>
 </tbody>
 </table></div>
@@ -1206,6 +1237,7 @@ rwc n;</code></pre>
 <h2 id="font-io-renderer-contract">Renderer contract</h2>
 <p><a href="#file73" title="layout/layout.c">layout.c</a> creates a HarfBuzz font from the font blob, shapes text and rasterises glyphs with FreeType. <code>glyph</code> uses native hints with auto-hinting and bitmap strikes disabled, then caches the grayscale result by glyph ID. <a href="#file72" title="neon/editor.js">Neon</a> manages editing, markers, examples, a worker, changed rows and the caret. The browser's normal textarea renderer does not execute the demo. A local font in an arbitrary native text field has no equivalent guarantee.</p>
 <p>The <a href="#file71" title="copy/editor.py">Qt viewer</a> instead uses the widget's text stack. Its saved text is the same interchange format. Keep one face, size and sheet together. Test a cold open and a warm repaint whenever changing lookup order, font names, glyph count or tile geometry. <a href="#testing">The pixel tests</a> catch failures invisible to a table validator.</p>
+<p>The <a href="#file77" title="font/layout.py">journal layout</a> defines the command width, ordinary budget, total slots, line limit and checkpoint versions. Both the font and Neon build consume it. The extra slot accepts only <a href="#bridge">roll</a>. A fresh sheet starts with the validated transfer prefix and discards previous command history.</p>
 <footer><a href="#contents">CONTENTS ↑</a></footer></section><section id="cpu"><header>RISC FONT &nbsp; / &nbsp; 08</header><h1 id="cpu-cpu-and-address-spaces">CPU and address spaces</h1>
 <p><a href="#README">Manual</a> · <a href="#kernel">Kernel</a> · <a href="#paging">Paging</a> · <a href="#abi">ABI</a></p>
 <h2 id="cpu-two-levels-of-execution">Two levels of execution</h2>
@@ -1504,6 +1536,8 @@ rwc n;</code></pre>
 <h2 id="filesystem-consistency-and-recovery">Consistency and recovery</h2>
 <p>The free stack follows the directory. USED separates allocations from the free suffix. An untouched zero stack cell denotes its original index plus one. The dirty-record path keeps a shadow and uses it on allocation failure during close. This local recovery does not undo a whole script or restore every overwritten destination.</p>
 <p><code>fsck;</code> audits sizes, counts, ownership, duplicate and out-of-range block IDs, USED and the free suffix. <code>OK</code> says nothing about expected contents. Compare actual bytes with <code>cmp</code> and check the expected length. For <code>BAD FS</code>, preserve a copy of the journal and replay successively shorter prefixes in a new face to isolate the first bad operation.</p>
+<h2 id="filesystem-appending-a-text-record">Appending a text record</h2>
+<p><code>appendln FILE TEXT;</code> appends the literal text and one LF, creating the file if needed. It uses the same path resolver, block allocation check and packed byte writer as <code>append</code>. The line is bounded by the 128-character command budget. Spaces in the text are data. The standalone command accepts a destination up to 8,192 bytes after the append. A failed capacity check leaves the old length and data intact. Ordinary shell redirection retains its 1,524-byte staging limit.</p>
 <footer><a href="#contents">CONTENTS ↑</a></footer></section><section id="programming"><header>RISC FONT &nbsp; / &nbsp; 13</header><h1 id="programming-writing-guest-programs">Writing guest programs</h1>
 <p><a href="#README">Manual</a> · <a href="#abi">ABI</a> · <a href="#syscalls">Syscalls</a> · <a href="#compiler">In-font compiler</a></p>
 <h2 id="programming-choose-an-interface">Choose an interface</h2>
@@ -1799,7 +1833,7 @@ return r_write(api, R_STDOUT, tail, 8) == 8 ? 0 : 3;</code></pre>
 </ol>
 <footer><a href="#contents">CONTENTS ↑</a></footer></section><section id="compiler"><header>RISC FONT &nbsp; / &nbsp; 16</header><h1 id="compiler-kindling-compiler-internals">Kindling compiler internals</h1>
 <p><a href="#README">Manual</a> · <a href="#programming">Writing programs</a> · <a href="#abi">RFX4 format</a></p>
-<p><strong>Compiler preview in v1.46.</strong> Select Compile C in the matching Neon page, or open a blank sheet with Copy146.ttf for this example.</p>
+<p><strong>Compiler preview in v1.47.</strong> Select Compile C in the matching Neon page, or open a blank sheet with Copy147.ttf for this example.</p>
 <pre class="text"><code>csrc l.c int main(void){int x=65@while(x-70){putchar(x)@x=x+1@}return x-28@};
 cat l.c;
 cc l.c -o letters;
@@ -1872,7 +1906,7 @@ status;
 </tr>
 <tr>
 <td><a href="#font-io">Journal</a></td>
-<td>101 slots of 29 characters</td>
+<td>101 ordinary slots of 29 characters plus one for <a href="#bridge">roll</a></td>
 <td>Shaping uses a fixed set of indexed input glyphs. Start a fresh sheet for a large install.</td>
 </tr>
 <tr>
@@ -1999,7 +2033,7 @@ status;
 python3 neon/build.py
 python3 neon/verify.py
 git status --short</code></pre>
-<p><a href="#file47" title="font/build.py">font/build.py</a> asks <a href="#file68" title="kernel/firmware.py">firmware.py</a> to extend rom.bin, runs <a href="#file74" title="font/build_font.py">build_font.py</a> with the editor feature flags, then assembles document handling, device functions, glyphs and layout tables. Inspect <a href="#file87" title="copy/pool.json">pool.json</a> and <a href="#file91" title="copy/banks.json">banks.json</a> alongside the font. <a href="#file103" title="neon/build.py">Neon</a> embeds the approved font, <a href="https://raw.githubusercontent.com/singe/RISC-Font/d6aafb36e2901dc6bd23bc53f3d583a56f6d1eaf/layout/layout.wasm" title="layout/layout.wasm">layout.wasm</a>, example documents and UI. A changed font triggers a hash assertion. Verify the change before updating the pins in the builder, <a href="#file104" title="neon/verify.py">verifier</a> and <a href="#file105" title="copy/SHA256SUMS">checksum list</a>.</p>
+<p><a href="#file47" title="font/build.py">font/build.py</a> asks <a href="#file68" title="kernel/firmware.py">firmware.py</a> to extend rom.bin, runs <a href="#file74" title="font/build_font.py">build_font.py</a> with the editor feature flags, then assembles document handling, device functions, glyphs and layout tables. Inspect <a href="#file87" title="copy/pool.json">pool.json</a> and <a href="#file91" title="copy/banks.json">banks.json</a> alongside the font. <a href="#file103" title="neon/build.py">Neon</a> embeds the approved font, <a href="https://raw.githubusercontent.com/singe/RISC-Font/68dc9d310a04ecc7be5bd84ff0887fad06bc1a45/layout/layout.wasm" title="layout/layout.wasm">layout.wasm</a>, example documents and UI. A changed font triggers a hash assertion. Verify the change before updating the pins in the builder, <a href="#file104" title="neon/verify.py">verifier</a> and <a href="#file105" title="copy/SHA256SUMS">checksum list</a>.</p>
 <h2 id="maintenance-change-the-right-layer">Change the right layer</h2>
 <div class="scroll"><table>
 <thead>
@@ -2059,6 +2093,8 @@ git status --short</code></pre>
 python3 tools/check_pages.py /tmp/manual.html</code></pre>
 <p>For a manual retry use Actions → Publish Neon → Run workflow on main. Review the job summary for the verified URLs. The workflow reads the latest main when it starts.</p>
 <p>Run <code>python3 tools/check_docs.py</code> when changing the manual. With Pandoc installed, <code>python3 tools/build_manual.py /tmp/manual.html</code> builds the reader. Regenerate diagrams from docs/figures with Graphviz using <code>dot -Tsvg machine.dot -o machine.svg</code> and likewise for tasks.</p>
+<h2 id="maintenance-journal-changes">Journal changes</h2>
+<p>Edit <a href="#file77" title="font/layout.py">layout.py</a> first for slot geometry and version numbers. Keep old transfer fixtures readable, check the reserved slot and exercise both renderer paths using <a href="#file116" title="examples/bridge/rollover.py">the shared rollover workload</a>. Record the commit and font digest with fresh results. Compare successive sheets at constant occupancy separately from growing disks.</p>
 <footer><a href="#contents">CONTENTS ↑</a></footer></section><section id="testing"><header>RISC FONT &nbsp; / &nbsp; 19</header><h1 id="testing-testing-and-performance">Testing and performance</h1>
 <p><a href="#README">Manual</a> · <a href="#maintenance">Maintainer guide</a> · <a href="#limits">Diagnostics</a></p>
 <h2 id="testing-pick-the-evidence-you-need">Pick the evidence you need</h2>
@@ -2078,22 +2114,22 @@ python3 tools/check_pages.py /tmp/manual.html</code></pre>
 </tr>
 <tr>
 <td>Do saved artefacts agree?</td>
-<td><a href="#file116" title="examples/multi-stage/verify.py">examples/multi-stage/verify.py</a>, <a href="#file104" title="neon/verify.py">neon/verify.py</a></td>
+<td><a href="#file117" title="examples/multi-stage/verify.py">examples/multi-stage/verify.py</a>, <a href="#file104" title="neon/verify.py">neon/verify.py</a></td>
 <td>Stored payloads, journals, hashes and reports. No fresh browser launch</td>
 </tr>
 <tr>
 <td>What did the renderer actually draw?</td>
-<td><a href="#file117" title="tests/journal/test_restart.py">Qt pixel harness</a></td>
+<td><a href="#file118" title="tests/journal/test_restart.py">Qt pixel harness</a></td>
 <td>The widget's visible dots match expected rows</td>
 </tr>
 <tr>
 <td>Does the disk survive process exit?</td>
-<td><a href="#file118" title="examples/multi-stage/check.sh">Tandem</a>, <a href="#file119" title="examples/compiler/check.sh">Kindling</a></td>
+<td><a href="#file119" title="examples/multi-stage/check.sh">Tandem</a>, <a href="#file120" title="examples/compiler/check.sh">Kindling</a></td>
 <td>New processes open the saved text, exercise the guest and compare documents</td>
 </tr>
 <tr>
 <td>Where did an older regression originate?</td>
-<td><a href="https://github.com/singe/RISC-Font/tree/d6aafb36e2901dc6bd23bc53f3d583a56f6d1eaf/tests/carbon" title="tests/carbon">Carbon tests</a>, <a href="#file120" title="tools/verify_history.py">history verifier</a></td>
+<td><a href="https://github.com/singe/RISC-Font/tree/68dc9d310a04ecc7be5bd84ff0887fad06bc1a45/tests/carbon" title="tests/carbon">Carbon tests</a>, <a href="#file121" title="tools/verify_history.py">history verifier</a></td>
 <td>Earlier component contracts and release fixtures. Check which font each harness selects</td>
 </tr>
 </tbody>
@@ -2123,7 +2159,7 @@ for phase in write read; do
 done
 unset RISC_RESULTS</code></pre>
 <h2 id="testing-transfer-across-process-exits">Transfer across process exits</h2>
-<p>Run <code>sh examples/bridge/check.sh</code> for fresh Qt and Chromium runs, or set <code>NEON_ENGINE=node</code> for the editor worker with a DOM substitute. See the <a href="#file121" title="examples/bridge/RESULTS.md">release measurements</a> and <a href="#file112" title="examples/bridge/README.md">test guide</a> for measurement boundaries, the independent disk probe and the original regression suites. A result under node is not browser timing.</p>
+<p>Run <code>sh examples/bridge/check.sh</code> for fresh Qt and Chromium runs, or set <code>NEON_ENGINE=node</code> for the editor worker with a DOM substitute. See the <a href="#file122" title="examples/bridge/RESULTS.md">release measurements</a> and <a href="#file112" title="examples/bridge/README.md">test guide</a> for measurement boundaries, the independent disk probe and the original regression suites. A result under node is not browser timing.</p>
 <h2 id="testing-manual-acceptance-test">Manual acceptance test</h2>
 <p>Open <a download="Pipeline.txt" href="data:text/plain;base64,7oCAZWNobyBVa1pZTktRQUFBQ2tBQUFBQUFBQUFCTUJBZnNqSmhFRUl5U0JCQ01pa1FRaklDRUZFd1FGQUJNSmtBRURKOFFCRXdVZ0FCTUdBUUNUQmdBRWt3VUFBT2NBQndDVEJBVUEgPiBwa2cuYjY0O2VjaG8gWTFpZ0JCTUZBUUN6QlpVQUEwWUZBSk1HOXZ1VDl2WVBZMmJaQUJObUJnSWpBTVVBRXdVVkFPTVN0ZjRESjhRQkV3VXdBSk1GRUFBVEJnRUFrNFlFQU9jQUJ3RGpBSlg2ID4+IHBrZy5iNjQ7ZWNobyBFd1VnQUc4QWdBQXpOWkFBZ3lEQkJBTWtnUVNESkVFRUF5a0JCQk1CQVFWbmdBQUEgPj4gcGtnLmI2NDtiYXNlNjQgLWQgcGtnLmI2NCA+IGxvd2VyO2NobW9kICt4IGxvd2VyO2VjaG8gVWtaWU5Nd0JBQURNQVFBQUFBQUFBQk1CQWYwakpoRUNJeVNCQWlNaWtRSWpJQ0VESXk0eEFTTXNRUUVqS2xFQkl5aGhBU01tY1FFakpJRUJJeUtSQVNNZ29RRVRCQVVBID4gcGtnLmI2NDtlY2hvIEF5ZkZBWk9FQlFBVEJhQUFrd3FnQUpNRkFBQVRCZ0FBa3dZQUFPY0FCd0JqVnFBU0V3a0ZBSk1NQUFBVGl4UUFFd3dRQUpNYnZBQ1RDU0FBQXlmRUFUTUttUUd6aHB0QiA+PiBwa2cuYjY0O2VjaG8gRXdVZ0FKTUZBQUFUQmdvQTV3QUhBR05NQlE1akdBVUFZNFlNRWlNQVdnRVRCUkFBa3dVQUFETU5sUUV6QlprQkEwWUZBR01hVmdVakFBVUFnOFlFQURNR3VRQmppQVlFID4+IHBrZy5iNjQ7ZWNobyBFd2NHQUpNSEN3QVRDQWNBazRnR0FJTkNDQUNUK1BnUFk1eFlBSVBJQndBVENCZ0FrNGNYQU9PVUNQNXZBQUFDZzBjSEFCTUhGd0RqbGdmOGJ3Q0FBNU9NSEFEandLejcgPj4gcGtnLmI2NDtlY2hvIGJ3Q0FBeU1BVlFFREo4UUJNNHE4UUJNS0dnQVRCVEFBa3dVUUFKTUdDZ0RuQUFjQVl4cEZCUk1NQUFDVGpCd0FrNFVNQU9QRXJQZGppQVVDTXdXOVFHTlNvQUl6QnFrQiA+PiBwa2cuYjY0O2VjaG8gTXdhMlFKTUdDUUF6aDdZQUEwY0hBQ09BNWdDVGhoWUE0NWpHL2hNTkJRQ1REQTBBNHh4OTcyOEFnQUNUQ1NBQUU0VUpBSU1nd1FJREpJRUNneVJCQWdNcEFRS0RLY0VCID4+IHBrZy5iNjQ7ZWNobyBBeXFCQVlNcVFRRURLd0VCZ3l2QkFBTXNnUUNETEVFQUF5MEJBQk1CQVFObmdBQUFrd2tNQUcvd0gvdz0gPj4gcGtnLmI2NDtiYXNlNjQgLWQgcGtnLmI2NCA+IGdyZXA7Y2htb2QgK3ggZ3JlcDtybSBwa2cuYjY0O21rZGlyIGRhdGE7bWtkaXIgdG1wO2VjaG8gQWJDZEFiQ2RBYkNkQWJDZEFiQ2RBYkNkQWJDZEFiQ2RBYkNkQWJDZEFiQ2RBYkNkQWJDZEFiQ2RBYkNkWFlIZUxMb1RUVFRUVFRUVFRUVCA+IHM7ZWNobyBvdGhlcllZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWSA+PiBzO2VjaG8gSGVMTG9aWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWiA+PiBzO2VjaG8gUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRV29STGRSUlJSUlJSUlJSUlJSUlJSUlJSUlJSUlJSUlJSUlJSUlJSUlJSUlJSUlJSUlJSUlJSUlJSUlJSUlJSUlIgPj4gcztjcCBzIHQ7YXBwZW5kIHQgcztjcCBzIHQ7YXBwZW5kIHQgcztjcCBzIC9kYXRhL2JpZzthcHBlbmQgcyAvZGF0YS9iaWc7YXBwZW5kIHMgL2RhdGEvYmlnO2FwcGVuZCBzIC9kYXRhL2JpZzthcHBlbmQgcyAvZGF0YS9iaWc7YXBwZW5kIHMgL2RhdGEvYmlnO2FwcGVuZCBzIC9kYXRhL2JpZzthcHBlbmQgcyAvZGF0YS9iaWc7c3RhdCAvZGF0YS9iaWc7Y2F0IC9kYXRhL2JpZyB8IC4vbG93ZXIgfCAuL2dyZXAgaGVsbG8gPiAvdG1wL3Jlc3VsdDtzdGF0dXM7c3RhdCAvdG1wL3Jlc3VsdDtmc2NrO+6Age6Agu6Ag+6AhO6Ahe6Ahu6Ah+6AiO6Aie6Aiu6Ai+6AjO6Aje6Aju6Aj+6AkO6Ake6Aku6Ak+6AlO6Ale6Alu6Al+6AmO6Ame6Amu6Am+6AnO6Ane6Anu6An+6AoO6Aoe6Aou6Ao+6ApO6Ape6Apu6Ap+6AqO6Aqe6Aqu6Aq+6ArO6Are6Aru6Ar+6AsO6Ase6Asu6As+6AtO6Ate6Atu6At+6AuO6Aue6Auu6Au+6AvO6Ave6Avu6Av+6BgO6Bge6Bgu6Bg+6BhO6Bhe6Bhu6Bh+6BiO6Bie6Biu6Bi+6BjO6Bje6Bju6Bj+6BkO6Bke6Bku6Bk+6BlO6Ble6Blu6Bl+6BmO6Bme6Bmu6Bm+6BnO6Bne6Bnu6Bn+6BoO6Boe6Bou6Bo+6BpO6Bpe6Bpu6Bp+6BqO6Bqe6Bqu6Bq+6BrO6Bre6Bru6Br+6BsO6Bse6Bsu6Bs+6BtO6Bte6Btu6Bt+6BuO6Bue6Buu6Bu+6BvO6Bve6Bvu6Bv+6CgO6Cge6Cgu6Cg+6ChO6Che6Chu6Ch+6CiO6Cie6Ciu6Ci+6CjO6Cje6Cju6Cj+6CkO6Cke6Cku6Ck+6ClO6Cle6Clu6Cl+6CmO6Cme6Cmu6Cm+6CnO6Cne6Cnu6Cn+6CoO6Coe6Cou6Co+6CpO6Cpe6Cpu6Cp+6CqO6Cqe6Cqu6Cq+6CrO6Cre6Cru6Cr+6CsO6CsQ==">Pipeline.txt</a>. It already has the files and executables. Type each line without Enter.</p>
 <pre class="text"><code>stat /data/big;
@@ -2133,8 +2169,8 @@ stat /tmp/result;
 dd /tmp/result p 0 448;
 cat p;
 fsck;</code></pre>
-<p>Expect 8192 bytes and 43 blocks at input, status 0, 3584 bytes and 19 blocks at output, eight matching lines in the sample and OK. Save, quit the process, reopen, truncate the result to seven bytes and rerun the pipeline. This distinguishes recomputation from redisplaying a saved result. For exact bytes use the <a href="#file122" title="examples/multi-stage/workload.py">workload generator</a> and <a href="#file123" title="examples/multi-stage/test_restart.py">restart harness</a>. Size alone would miss wrong case conversion.</p>
-<p>For the compiler, <a href="#file124" title="examples/compiler/test_restart.py">the restart test</a> removes the inputs and old output after reopening and runs the generated programs again. This catches a loader that relies on the source files still existing.</p>
+<p>Expect 8192 bytes and 43 blocks at input, status 0, 3584 bytes and 19 blocks at output, eight matching lines in the sample and OK. Save, quit the process, reopen, truncate the result to seven bytes and rerun the pipeline. This distinguishes recomputation from redisplaying a saved result. For exact bytes use the <a href="#file123" title="examples/multi-stage/workload.py">workload generator</a> and <a href="#file124" title="examples/multi-stage/test_restart.py">restart harness</a>. Size alone would miss wrong case conversion.</p>
+<p>For the compiler, <a href="#file125" title="examples/compiler/test_restart.py">the restart test</a> removes the inputs and old output after reopening and runs the generated programs again. This catches a loader that relies on the source files still existing.</p>
 <h2 id="testing-interpret-timing-reports">Interpret timing reports</h2>
 <p>Separate ordinary typing from paste, the terminating semicolon, repaint and cold replay. Report sample count, median, p95, maximum and number at or above 20 ms. Include engine version, machine, scale and document. Never infer worst-case latency from p95.</p>
 <div class="scroll"><table>
@@ -2178,14 +2214,16 @@ fsck;</code></pre>
 </tr>
 </tbody>
 </table></div>
-<p>These are <a href="https://github.com/singe/RISC-Font/tree/d6aafb36e2901dc6bd23bc53f3d583a56f6d1eaf/examples/multi-stage/evidence" title="examples/multi-stage/evidence">release measurements</a> for one workload. The broader results rule out a hard 20 ms guarantee. Do not transfer a browser result to another renderer or another font version.</p>
+<p>These are <a href="https://github.com/singe/RISC-Font/tree/68dc9d310a04ecc7be5bd84ff0887fad06bc1a45/examples/multi-stage/evidence" title="examples/multi-stage/evidence">release measurements</a> for one workload. The broader results rule out a hard 20 ms guarantee. Do not transfer a browser result to another renderer or another font version.</p>
 <h2 id="testing-continuous-integration">Continuous integration</h2>
-<p><a href="#file125" title=".github/workflows/checks.yml">Repository checks</a> runs on pull requests and pushes to main with read access. Each matrix job gets a separate checkout with full history. The build job regenerates the font and the offline page before comparing tracked outputs. The compiler and multi-stage jobs run fresh Qt and Chromium processes on every pull request. Sunday and manual runs also cover all other examples, the Carbon suite, the RV32I toolchain and three Neon browser engines. Only the separate Pages workflow publishes.</p>
+<p><a href="#file126" title=".github/workflows/checks.yml">Repository checks</a> runs on pull requests and pushes to main with read access. Each matrix job gets a separate checkout with full history. The build job regenerates the font and the offline page before comparing tracked outputs. The compiler and multi-stage jobs run fresh Qt and Chromium processes on every pull request. Sunday and manual runs also cover all other examples, the Carbon suite, the RV32I toolchain and three Neon browser engines. Only the separate Pages workflow publishes.</p>
 <p>Run a single job from a disposable checkout with <code>bash tools/ci.sh build</code>, substituting <code>legacy</code>, <code>qt</code>, <code>baseline</code>, an example directory name, <code>carbon</code>, <code>full</code> or <code>neon</code>. Use the workflow's Linux packages and a Python virtual environment with system site packages. The Qt launchers that use /usr/bin/python3 need access to the same fontTools and Pillow packages. For the original terminal, use FreeType 2.13.3 if the system renderer returns 0x62. Set FT_LIBRARY to the library path for render.py.</p>
 <p>Download the reports artifact for the job. It contains the command log and evidence files written during that run, including partial results on failure. The compiler and multi-stage reports give ordinary key times in milliseconds under <code>keys_ms</code>, with p95, maximum and the count at or above 20 ms under <code>typing</code>. Semicolon timings are grouped by command under <code>submissions</code>. The write phase records clipboard installation as <code>paste_ms</code>. Use <code>open_seconds</code> from the read phase for replay. The Qt value measures document loading and the browser value includes file selection through render completion.</p>
+<h2 id="testing-rollover">Rollover</h2>
+<p>Run <code>sh examples/bridge/groundhog.sh</code> to drive Qt and Chromium through <a href="#file112" title="examples/bridge/README.md">the same 1,000-record workload</a>. Each side of each transfer starts a new process. Saved text, key samples, cold opens and generation plots stay in the selected results directory. The CI Qt and compiler jobs run the respective engines separately.</p>
 <footer><a href="#contents">CONTENTS ↑</a></footer></section><section id="sources"><h1>Source appendix</h1>
 <p>Source files from the documented revision. Expand any file to read it or search within it.</p>
-<details><summary>.github/workflows/checks.yml</summary><div id="file125"><pre>name: Repository checks
+<details><summary>.github/workflows/checks.yml</summary><div id="file126"><pre>name: Repository checks
 on:
   pull_request:
   push:
@@ -2595,7 +2633,7 @@ def emit(g,buf,out):
     g.fdef(240,compile_source)
 </pre></div></details><details><summary>copy/SHA256SUMS</summary><div id="file105"><pre>8bab01ff0604d9a5f5697ce20d3c7278467d0b2c0ac4904350ab0b05bd0362e6  Prompts.txt
 8ec8efb30586fc3b241c9191e929018bedf0eae4bbc42948d53ebb4e6bb9f3e6  Pipeline.txt
-b2afe4cbe01bd492213b989b50fef61d31082b3305686dd06256e16faaad5158  Copy146.ttf
+66e4cee39cb4d31e403611e06bbcdc96053d89120567344fc871c6ef6f5cc0a5  Copy147.ttf
 </pre></div></details><details><summary>copy/banks.json</summary><div id="file91"><pre>{
   &quot;base32&quot;: {
     &quot;id&quot;: 1,
@@ -2817,8 +2855,8 @@ from PyQt5.QtWidgets import QApplication,QFileDialog,QMessageBox,QPlainTextEdit,
 here=Path(__file__).resolve().parent
 app=QApplication(sys.argv)
 path=Path(sys.argv[1]) if len(sys.argv)&gt;1 else here/&#x27;Pipeline.txt&#x27;
-font_id=QFontDatabase.addApplicationFont(str(here/&#x27;Copy146.ttf&#x27;))
-if font_id&lt;0: raise RuntimeError(&#x27;Cannot load Copy146.ttf&#x27;)
+font_id=QFontDatabase.addApplicationFont(str(here/&#x27;Copy147.ttf&#x27;))
+if font_id&lt;0: raise RuntimeError(&#x27;Cannot load Copy147.ttf&#x27;)
 font=QFont(&#x27;RISC Font&#x27;)
 font.setHintingPreference(QFont.PreferFullHinting)
 font.setPixelSize(40)
@@ -2827,7 +2865,7 @@ w.setFont(font)
 w.setWordWrapMode(QTextOption.WrapAnywhere)
 w.setFixedWidth(884)
 w.resize(884,571)
-w.setWindowTitle(&#x27;RISC Font v1.46 · Carbon Bridge · End then Left · Ctrl+S to save a copy&#x27;)
+w.setWindowTitle(&#x27;RISC Font v1.47 · Groundhog Day · End then Left · Ctrl+S to save a copy&#x27;)
 w.show()
 app.processEvents()
 w.setPlainText(path.read_bytes().decode(&#x27;utf-8&#x27;))
@@ -3440,6 +3478,10 @@ Run the Twilight and Wasm experiments in their respective worktrees with system 
 The last probe exits 77 if the optional native Wasm backend is unavailable.
 </pre></div></details><details><summary>docs/HISTORY.md</summary><div id="file1"><pre># Development history
 
+## v1.47 · Groundhog Day
+
+[Sheet rollover](bridge.md) adds an export-only slot and constant-stride encoding for packed words. The original Carbon Bridge decoder remains available. The restart suite exercises 1,000 ordered appends and repeated transfers at fixed occupancy.
+
 ## v1.46 · Carbon Bridge
 
 The [editor checkpoint](bridge.md) adds snap and restore, printable disk transfers, validated directory and executable metadata, and full-disk redirect rollback. The [restart tests](../examples/bridge/README.md) share the current editor and Carbon regression fixtures. The earlier Carbon Paper reader remains available for its original format.
@@ -3795,10 +3837,18 @@ NEON_ENGINE=node sh examples/bridge/check.sh
 sh examples/bridge/regressions.sh
 ```
 
-The default uses Qt plus Playwright Chromium. Set CHROMIUM to override the browser executable. The second command uses Node 22+ with the editor script and worker extracted directly from the release HTML, a DOM substitute and in-memory canvas pixels. It measures input handling and rendering without browser layout, clipboard UI or screen refresh. Each phase launches an independent process. The third command runs the historical contracts against Copy146 with current journal shaping and directory listing expectations.
+The default uses Qt plus Playwright Chromium. Set CHROMIUM to override the browser executable. The second command uses Node 22+ with the editor script and worker extracted directly from the release HTML, a DOM substitute and in-memory canvas pixels. It measures input handling and rendering without browser layout, clipboard UI or screen refresh. Each phase launches an independent process. The third command runs the historical contracts against Copy147 with current journal shaping and directory listing expectations.
 
 Pass scenario names to check.sh for a subset. The tree, empty, full and nonzero scenarios each export, restore, modify or verify, save and reopen. The test compares the resulting documents across engines. Nonzero fills all 352 blocks with 32 equal files from the existing cabinet workload. A diagnostic copy of the font exposes every physical block after restore and the test compares each file with the independent expected bytes. The live, truncated, corrupt and overflow tests verify failure and prompt recovery. Only trusted test documents belong in this harness.
-</pre></div></details><details><summary>examples/bridge/RESULTS.md</summary><div id="file121"><pre># Carbon Bridge · release measurements
+
+## Groundhog Day · v1.47
+
+Run `sh examples/bridge/groundhog.sh` for both Qt and Chromium, or pass individual engines such as `qt`, `chromium` or `node`. Each run uses a fresh results directory. The combined run compares the complete documents after each phase.
+
+The script appends 1,000 zero-based two-digit base-36 numbers using `appendln a XX;`. Each occupies three bytes including LF. To separate throughput from interactive latency, paste up to 69 commands together, type the last append and checks individually, save, exit and reopen before typing `roll;`. Scroll and reread the rendered rows, then transcribe them onto a new blank sheet. The next process checks restore, size and fsck. After 15 transfers repeat three times at unchanged occupancy and require byte-identical successor sheets. The final process reads 25 slices through guest dd and cat and compares all 1,000 displayed records in order. No test code interprets the checkpoint payload.
+
+The median gate applies to ordinary typed keys in each phase. Semicolons, bulk pastes and cold opens are separate. Browser timing runs from keydown through the rendered event and a layout read. Qt uses the widget event loop. Neither measures physical screen refresh.
+</pre></div></details><details><summary>examples/bridge/RESULTS.md</summary><div id="file122"><pre># Carbon Bridge · release measurements
 
 Copy146.ttf SHA-256 `b2afe4cbe01bd492213b989b50fef61d31082b3305686dd06256e16faaad5158`
 
@@ -3820,7 +3870,73 @@ The transfer rows and subsequently saved documents matched across engines. For t
 Both engines rejected damaged, truncated and non-empty destination cases. Overflow returned SNAP TOO LARGE and left a usable disk. The current font passed the original 100 commands (174 rows with directory listings), 44 Unix comparisons with status, 296 mixed pipelines, 137 filesystem commands and 79 utility checks.
 
 Run [the bridge checks](README.md) for fresh results. Per-key samples, cold-open times and submissions are separate fields in the evidence archive. Run metadata identifies the base Git revision at test time. The font digest above identifies the exact tested build.
-</pre></div></details><details><summary>examples/compiler/check.sh</summary><div id="file119"><pre>#!/bin/sh
+</pre></div></details><details><summary>examples/bridge/rollover.py</summary><div id="file116"><pre>&quot;&quot;&quot;One workload for QPlainTextEdit and Neon. Only copy visible transfer rows.&quot;&quot;&quot;
+from font.layout import ORDINARY, STOP, slots
+
+DIGITS = &#x27;0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ&#x27;
+BATCH = 70
+TOTAL = 1000
+GENERATIONS = (TOTAL+BATCH-1)//BATCH
+REPEATS = 3
+
+
+def record(i):
+    high, low = divmod(i, len(DIGITS))
+    return DIGITS[high]+DIGITS[low]
+
+
+def append(i):
+    return &#x27;appendln a &#x27;+record(i)
+
+
+def previous(out, generation, blank):
+    return blank if generation == 1 else out/f&#x27;g{generation-1}-roll.txt&#x27;
+
+
+def exercise(generation, phase, source, target, report, check, issue, paste, save, capture, document, screen):
+    start = min((generation-1)*BATCH, TOTAL)
+    end = min(generation*BATCH, TOTAL)
+    report.update(generation=generation, records=end, source_bytes=source.stat().st_size)
+    if phase == &#x27;fill&#x27;:
+        if start:
+            check(&#x27;$ restore&#x27;, &#x27;RESTORED&#x27;)
+            issue(&#x27;fsck&#x27;, &#x27;OK&#x27;)
+            issue(&#x27;stat a&#x27;, f&#x27;a {3*start} {(3*start+191)//192}&#x27;)
+        if start &lt; end:
+            paste(&#x27;&#x27;.join(append(i)+&#x27;;&#x27; for i in range(start,end-1)))
+            issue(append(end-1))
+        issue(&#x27;stat a&#x27;, f&#x27;a {3*end} {(3*end+191)//192}&#x27;)
+        issue(&#x27;fsck&#x27;, &#x27;OK&#x27;)
+        save(target)
+        body = target.read_text().split(STOP)[0][1:]
+        report[&#x27;slots&#x27;] = slots(body)
+        assert report[&#x27;slots&#x27;] &lt;= ORDINARY, report[&#x27;slots&#x27;]
+    elif phase == &#x27;roll&#x27;:
+        check(&#x27;$ fsck&#x27;, &#x27;OK&#x27;, &#x27;$ stat a&#x27;, f&#x27;a {3*end} {(3*end+191)//192}&#x27;)
+        issue(&#x27;roll&#x27;)
+        body = capture(&#x27;roll&#x27;)
+        assert capture(&#x27;roll&#x27;) == body  # scroll and repaint
+        target.write_text(document(body))
+        report[&#x27;transfer_chars&#x27;] = len(body)
+        if generation &gt; GENERATIONS:
+            assert target.read_bytes() == previous(target.parent,generation,None).read_bytes()
+    else:
+        check(&#x27;$ restore&#x27;,&#x27;RESTORED&#x27;)
+        issue(&#x27;fsck&#x27;,&#x27;OK&#x27;)
+        issue(&#x27;stat a&#x27;,&#x27;a 3000 16&#x27;)
+        # Read every byte through guest commands and decoded screen pixels.
+        # Each 40-line slice fits the 48-row UART.
+        actual = []
+        for i in range(0,TOTAL,40):
+            paste(f&#x27;dd a tmp {3*i} 120;cat tmp;&#x27;)
+            lines = screen(41)
+            assert lines[0] == &#x27;$ cat tmp&#x27;, lines[:3]
+            actual.extend(lines[1:])
+        assert actual == [record(i) for i in range(TOTAL)], actual[:10]
+        issue(&#x27;fsck&#x27;,&#x27;OK&#x27;)
+        save(target)
+    report[&#x27;bytes&#x27;] = target.stat().st_size
+</pre></div></details><details><summary>examples/compiler/check.sh</summary><div id="file120"><pre>#!/bin/sh
 set -eu
 cd &quot;$(dirname &quot;$0&quot;)/../..&quot;
 RISC_RESULTS=$(python3 carbon/run_results.py compiler)
@@ -3871,7 +3987,7 @@ submit(&#x27;cc c.c -o x junk&#x27;,&#x27;Usage error&#x27;)
 submit(&#x27;cc nope.c&#x27;,&#x27;No such file&#x27;)
 submit(&#x27;fsck&#x27;,&#x27;OK&#x27;)
 print(&#x27;PASS arithmetic, loops, conditions, literals, paths, rejected input and preservation&#x27;)
-</pre></div></details><details><summary>examples/compiler/test_restart.py</summary><div id="file124"><pre>&quot;&quot;&quot;Each invocation is a new Qt or browser process, using visible pixels only.&quot;&quot;&quot;
+</pre></div></details><details><summary>examples/compiler/test_restart.py</summary><div id="file125"><pre>&quot;&quot;&quot;Each invocation is a new Qt or browser process, using visible pixels only.&quot;&quot;&quot;
 import os,sys,json,math,statistics,hashlib
 from pathlib import Path
 from time import perf_counter
@@ -3981,7 +4097,7 @@ The shell now runs a program straight from a file. You can copy a binary, remove
 
 ## Try it
 
-Open the [Neon demo](https://singe.github.io/RISC-Font/) and choose **Executable files** to see a program already on disk. For a separate example, choose **New** and paste the entire line from [Words.txt](Words.txt) into the empty prompt. In Qt, open [Prompts.txt](../../copy/Prompts.txt) with [Copy146.ttf](../../copy/Copy146.ttf) using the [Qt settings](../../copy/README.md). Place the caret with End then Left before pasting.
+Open the [Neon demo](https://singe.github.io/RISC-Font/) and choose **Executable files** to see a program already on disk. For a separate example, choose **New** and paste the entire line from [Words.txt](Words.txt) into the empty prompt. In Qt, open [Prompts.txt](../../copy/Prompts.txt) with [Copy147.ttf](../../copy/Copy147.ttf) using the [Qt settings](../../copy/README.md). Place the caret with End then Left before pasting.
 
 The paste writes Base64 to `pkg.b64`, decodes the 160-byte program into `a.out` and sets its execute bit. Success is silent. Only use trusted text and programs. Pasting replaces the named files, and opening a saved sheet replays the commands.
 
@@ -4116,7 +4232,7 @@ APP_ENTRY int app_main(const struct RiscAPI *api,const char *leaf) {
     api-&gt;puts(dst);api-&gt;puts(&quot; bytes &quot;);api-&gt;putu(total);api-&gt;putc(&#x27;\n&#x27;);
     return 0;
 }
-</pre></div></details><details><summary>examples/multi-stage/check.sh</summary><div id="file118"><pre>#!/bin/sh
+</pre></div></details><details><summary>examples/multi-stage/check.sh</summary><div id="file119"><pre>#!/bin/sh
 set -eu
 cd &quot;$(dirname &quot;$0&quot;)/../..&quot;
 RISC_RESULTS=$(python3 carbon/run_results.py multi-stage)
@@ -4180,7 +4296,7 @@ APP_ENTRY int app_main(const struct RiscAPI *api, const char *pattern) {
 
     }
 }
-</pre></div></details><details><summary>examples/multi-stage/test_restart.py</summary><div id="file123"><pre>&quot;&quot;&quot;Each invocation is a new Qt or browser process, using visible pixels only.&quot;&quot;&quot;
+</pre></div></details><details><summary>examples/multi-stage/test_restart.py</summary><div id="file124"><pre>&quot;&quot;&quot;Each invocation is a new Qt or browser process, using visible pixels only.&quot;&quot;&quot;
 import os,sys,json,math,statistics,hashlib
 from pathlib import Path
 from time import perf_counter
@@ -4304,7 +4420,7 @@ if keys:
     report[&#x27;keys_ms&#x27;]=keys
 (out/(stage+&#x27;.json&#x27;)).write_text(json.dumps(report,indent=2)+&#x27;\n&#x27;)
 print(&#x27;PASS&#x27;,engine,stage,report.get(&#x27;typing&#x27;),report[&#x27;submissions&#x27;].get(pipeline),report.get(&#x27;sha256&#x27;),flush=True)
-</pre></div></details><details><summary>examples/multi-stage/verify.py</summary><div id="file116"><pre>&quot;&quot;&quot;Check the uploaded images, both transcripts, byte audits and key samples.&quot;&quot;&quot;
+</pre></div></details><details><summary>examples/multi-stage/verify.py</summary><div id="file117"><pre>&quot;&quot;&quot;Check the uploaded images, both transcripts, byte audits and key samples.&quot;&quot;&quot;
 import hashlib,json,math,statistics,sys
 from workload import root,body,pipeline,data,result,run
 sys.path.insert(0,str(root/&#x27;examples/executables&#x27;))
@@ -4339,11 +4455,12 @@ for engine in [&#x27;qt&#x27;,&#x27;chromium&#x27;]:
         print(engine,label,len(keys),&#x27;keys, median&#x27;,round(statistics.median(keys),3),&#x27;p95&#x27;,p95,
               &#x27;max&#x27;,max(keys),&#x27;ms, at least 20 ms&#x27;,sum(t&gt;=20 for t in keys))
         assert p95&lt;20
-</pre></div></details><details><summary>examples/multi-stage/workload.py</summary><div id="file122"><pre>&quot;&quot;&quot;An 8 KiB mixed-case workload with 3,584 bytes of matches.&quot;&quot;&quot;
+</pre></div></details><details><summary>examples/multi-stage/workload.py</summary><div id="file123"><pre>&quot;&quot;&quot;An 8 KiB mixed-case workload with 3,584 bytes of matches.&quot;&quot;&quot;
 import sys
 from pathlib import Path
 root=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(root))
+from font.layout import ORDINARY, slots
 from tests.carbon.capacity import wrap
 # Keep the editable document short. The first match straddles byte 64.
 lines=[&#x27;AbCd&#x27;*15+&#x27;XYHeLLo&#x27;+&#x27;T&#x27;*12,&#x27;other&#x27;+&#x27;Y&#x27;*42,
@@ -4359,7 +4476,7 @@ pipeline=&#x27;cat /data/big | ./lower | ./grep hello &gt; /tmp/result&#x27;
 run=[pipeline,&#x27;status&#x27;,&#x27;stat /tmp/result&#x27;,&#x27;fsck&#x27;]
 head=[&#x27;$ fsck&#x27;,&#x27;OK&#x27;,&#x27;$ stat /tmp/result&#x27;,&#x27;result 3584 19&#x27;,&#x27;$ status&#x27;,&#x27;0&#x27;,*wrap(&#x27;$ &#x27;+pipeline)]
 body=install+&#x27;stat /data/big;&#x27;+&#x27;;&#x27;.join(run)+&#x27;;&#x27;
-assert sum((len(c)+28)//29 for c in body.split(&#x27;;&#x27;))+16&lt;=101
+assert slots(body)+16&lt;=ORDINARY
 </pre></div></details><details><summary>examples/pipeline-stage/lower.c</summary><div id="file93"><pre>#include &quot;minicrt.h&quot;
 
 /* Freestanding RV32I program. No scheduler or directory knowledge. */
@@ -4388,7 +4505,7 @@ LOWER = [
 ]
 def rows(c):
     return LOWER[c-97] if 97 &lt;= c &lt;= 122 else classic(c)
-</pre></div></details><details><summary>font/build.py</summary><div id="file47"><pre>&quot;&quot;&quot;Carbon Bridge. Input glyphs, shell checkpoint, and output journal all inside one TTF.&quot;&quot;&quot;
+</pre></div></details><details><summary>font/build.py</summary><div id="file47"><pre>&quot;&quot;&quot;Groundhog Day. Input glyphs, shell checkpoint, and output journal all inside one TTF.&quot;&quot;&quot;
 from pathlib import Path
 import sys,copy,json
 from repo_paths import COPY as here
@@ -4400,7 +4517,7 @@ from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 from font.ttasm import Emitter,Expr,read,ex
 from font.alphabet import rows
-from font.layout import EXTRA,POINTS,BLOCKS,N,W,H,PREFIX,STOP,markers,sheet,BULK
+from font.layout import EXTRA,POINTS,BLOCKS,N,W,H,LIMIT,PREFIX,STOP,markers,sheet,BULK
 import tempfile
 from font import guide
 from kernel import firmware,upload,aout,bridge
@@ -4624,7 +4741,7 @@ def publish_response():
             for i in range(2 if not r else 0,32):
                 j=32*r+i-2
                 g.ws(OUT+i,0)
-                if j&lt;128:g.iff(read(TOTAL).gt(j),lambda:g.ws(OUT+i,read(INPUT+j)))
+                if j&lt;LIMIT:g.iff(read(TOTAL).gt(j),lambda:g.ws(OUT+i,read(INPUT+j)))
             publish(pt(1)+read(HI)+read(HEAD)-1-r,OUT)
         g.iff(read(HEAD).gt(r),header)
     write(1,pt(1)+read(HI)+read(HEAD))
@@ -4755,11 +4872,11 @@ def launch():
             for j in range(5):
                 def part():
                     for i in range(W):
-                        if j*W+i&lt;128:g.ws(INPUT+j*W+i,pt(read(BASE)+STRIDE*j+i))
+                        if j*W+i&lt;LIMIT:g.ws(INPUT+j*W+i,pt(read(BASE)+STRIDE*j+i))
                 g.iff(read(TOTAL).gt(j*W),part)
             g.ws(INPUT+read(TOTAL),0)
             run()
-        g.iff(read(TOTAL).lt(129),gather,bad)
+        g.iff(read(TOTAL).lt(LIMIT+1),gather,bad)
     def run():
         g.ws(100,UART);g.loop(24,3)
         g.ws(100,MEM+0x2800);g.loop(160,3)
@@ -4960,7 +5077,7 @@ stop=put(&#x27;stop&#x27;)
 draft=put(&#x27;draftStop&#x27;)
 hidden=put(&#x27;priorChunk&#x27;)
 cmap[ord(STOP)]=stop
-pads=[put(f&#x27;pad{i}&#x27;,metric=((35-(i+2)%35)*600-100,0)) for i in range(129)]
+pads=[put(f&#x27;pad{i}&#x27;,metric=((35-(i+2)%35)*600-100,0)) for i in range(LIMIT+1)]
 signals=[put(f&#x27;signal{i}&#x27;) for i in range(N+1)]
 empty=[put(f&#x27;blank{i}&#x27;,TTGlyphPen(None).glyph(),metric=(20900,0)) for i in range(H)]
 for c,gid in zip(markers,empty):cmap[ord(c)]=gid
@@ -5009,7 +5126,7 @@ for glyph in glyphs.values():
 fb.setupHorizontalMetrics(metrics)
 fb.setupHorizontalHeader(ascent=800,descent=-200)
 fb.setupNameTable(dict(familyName=&#x27;RISC Font&#x27;,styleName=&#x27;Regular&#x27;,fullName=&#x27;RISC Font Regular&#x27;,
-    uniqueFontIdentifier=&#x27;RISCFontCopy-v146&#x27;,psName=&#x27;RISCFont-Regular&#x27;,version=&#x27;Version 1.460 Carbon Bridge&#x27;))
+    uniqueFontIdentifier=&#x27;RISCFontCopy-v147&#x27;,psName=&#x27;RISCFont-Regular&#x27;,version=&#x27;Version 1.470 Groundhog Day&#x27;))
 fb.setupOS2(sTypoAscender=800,sTypoDescender=-200,usWinAscent=800,usWinDescent=200)
 fb.setupPost(keepGlyphNames=False);fb.setupMaxp()
 f=fb.font
@@ -5127,7 +5244,7 @@ chain([rule([],draft,[],single([draft],[stop]))])
 def emit(n):return lookup([otb.buildMultipleSubstSubtable({stop:[pads[0],signals[n]]})])
 chain([rule([prev],stop,[],emit(i)) for i,prev in enumerate([[prefix,bulk],*[group+[archived[i]] for i,group in enumerate(readers)]])])
 lookups[active[-1]].LookupFlag=4
-chain([rule([raw]*n,pads[0],[],single([pads[0]],[pads[n]])) for n in reversed(range(1,129))])
+chain([rule([raw]*n,pads[0],[],single([pads[0]],[pads[n]])) for n in reversed(range(1,LIMIT+1))])
 # Allow up to 48 output rows and five heading rows. Leave all later
 # placeholders unhinted until they can possibly contain output.
 def spread(mapping):
@@ -5142,9 +5259,9 @@ chain([spread({c:[anchors[j%BAND]]+[space]*TILES+[gap] for j,c in enumerate(empt
 # Expand after numbering and screen selection. Input continuation
 # markers (reader length W+1) do not execute a command.
 chain([spread({gid:[gid]+trains[i] for gid in group[:1]}) for i,group in enumerate(readers)])
-f.recalcTimestamp=False;f[&#x27;head&#x27;].fontRevision=1.460
+f.recalcTimestamp=False;f[&#x27;head&#x27;].fontRevision=1.470
 f[&#x27;head&#x27;].created=f[&#x27;head&#x27;].modified=base[&#x27;head&#x27;].created
-path=here/&#x27;Copy146.ttf&#x27;
+path=here/&#x27;Copy147.ttf&#x27;
 f[&#x27;maxp&#x27;].recalc(f)
 f.recalcBBoxes=False
 fb.save(path.with_suffix(&quot;.tmp&quot;))
@@ -5524,9 +5641,9 @@ from textwrap import wrap
 from font.ttasm import read, ex
 from kernel import disk
 
-VERSION = &#x27;1.46&#x27;
+VERSION = &#x27;1.47&#x27;
 SYSTEM = &#x27;RISC Font&#x27;
-RELEASE = &#x27;Carbon Bridge&#x27;
+RELEASE = &#x27;Groundhog Day&#x27;
 # Each synopsis must fit the 32-column guest display after wrapping.
 GROUPS = {
 &#x27;Shell&#x27;: {
@@ -5538,13 +5655,13 @@ GROUPS = {
  &#x27;source&#x27;:&#x27;source FILE&#x27;,&#x27;batch&#x27;:&#x27;batch FILE | batch -&#x27;,&#x27;resume&#x27;:&#x27;resume&#x27;,&#x27;cancel&#x27;:&#x27;cancel&#x27;,
  &#x27;run&#x27;:&#x27;run NAME [ARGS]&#x27;,&#x27;load&#x27;:&#x27;load NAME&#x27;,&#x27;unload&#x27;:&#x27;unload NAME&#x27;,&#x27;exec&#x27;:&#x27;exec [ARGS] (unnamed image only)&#x27;},
 &#x27;Files&#x27;: {
- &#x27;snap&#x27;:&#x27;snap&#x27;,&#x27;restore&#x27;:&#x27;restore&#x27;,
+ &#x27;roll&#x27;:&#x27;roll&#x27;,&#x27;snap&#x27;:&#x27;snap&#x27;,&#x27;restore&#x27;:&#x27;restore&#x27;,
  &#x27;cc&#x27;:&#x27;cc FILE.c [-o OUT]&#x27;, &#x27;csrc&#x27;:&#x27;csrc FILE C-TEXT (@ means ;)&#x27;,
  &#x27;mkdir&#x27;:&#x27;mkdir DIR&#x27;,&#x27;rmdir&#x27;:&#x27;rmdir DIR&#x27;,&#x27;pwd&#x27;:&#x27;pwd&#x27;,&#x27;cd&#x27;:&#x27;cd [DIR]&#x27;,
  &#x27;chmod&#x27;:&#x27;chmod +x|-x FILE&#x27;,&#x27;./&#x27;:&#x27;./FILE [ARGS]&#x27;,
  &#x27;ls&#x27;:&#x27;ls [-l] [DIR]&#x27;,&#x27;df&#x27;:&#x27;df&#x27;,&#x27;fsck&#x27;:&#x27;fsck&#x27;,&#x27;stat&#x27;:&#x27;stat FILE&#x27;,&#x27;du&#x27;:&#x27;du FILE&#x27;,
  &#x27;touch&#x27;:&#x27;touch FILE&#x27;,&#x27;rm&#x27;:&#x27;rm FILE&#x27;,&#x27;mv&#x27;:&#x27;mv FROM TO&#x27;,&#x27;cp&#x27;:&#x27;cp FROM TO&#x27;,&#x27;cmp&#x27;:&#x27;cmp A B&#x27;,
- &#x27;write&#x27;:&#x27;write FILE TEXT&#x27;,&#x27;writeln&#x27;:&#x27;writeln FILE TEXT&#x27;,&#x27;append&#x27;:&#x27;append FROM TO&#x27;,
+ &#x27;write&#x27;:&#x27;write FILE TEXT&#x27;,&#x27;writeln&#x27;:&#x27;writeln FILE TEXT&#x27;,&#x27;append&#x27;:&#x27;append FROM TO&#x27;,&#x27;appendln&#x27;:&#x27;appendln FILE TEXT&#x27;,
  &#x27;dd&#x27;:&#x27;dd FROM TO OFFSET COUNT&#x27;,&#x27;truncate&#x27;:&#x27;truncate FILE SIZE&#x27;},
 &#x27;Text and pipelines&#x27;: {
  &#x27;cat&#x27;:&#x27;cat [FILE]&#x27;,&#x27;wc&#x27;:&#x27;wc [FILE]&#x27;,&#x27;grep&#x27;:&#x27;grep [-ivcno] TEXT [FILE]&#x27;,
@@ -5641,7 +5758,17 @@ def emit(g, input_addr, total, scratch):
         g.iff(disk.pt(mode),publish)
     g.fdef(192,select)
     g.fdef(193,output)
-</pre></div></details><details><summary>font/layout.py</summary><div id="file77"><pre>N,W,H=101,29,176
+</pre></div></details><details><summary>font/layout.py</summary><div id="file77"><pre>ORDINARY, W, H = 101, 29, 176
+N = ORDINARY + 1  # Last slot reserved for roll.
+LIMIT = 128
+BRIDGE_VERSION, JOURNAL_VERSION = 0x46, 0x47
+
+
+def slots(body):
+    &quot;&quot;&quot;Count physical journal entries, including a nonempty draft.&quot;&quot;&quot;
+    return sum((len(c)+W-1)//W for c in body.split(&#x27;;&#x27;))
+
+
 PREFIX,STOP=chr(0xe000),chr(0xe001)
 markers=&#x27;&#x27;.join(chr(0xe002+i) for i in range(H))
 sheet=PREFIX+STOP+markers
@@ -6102,6 +6229,7 @@ def emit(g,total,labels):
 The journal is the input buffer. No editor hooks or host-side disk parser.
 FRAME is borrowed only on a standalone command, never during a CPU yield.
 &quot;&quot;&quot;
+from font.layout import ORDINARY, W, BRIDGE_VERSION, JOURNAL_VERSION
 from font.ttasm import read, ex
 from kernel import dirs, aout, upload
 from kernel.disk import (pt, physical, size, blocks, div, DIRECTORY, WIDTH, USED,
@@ -6110,7 +6238,9 @@ from kernel.disk import (pt, physical, size, blocks, div, DIRECTORY, WIDTH, USED
 # Seven little-endian words per 29-character command, including its &#x27;~&#x27;.
 ROWS, COLS = 47, 7
 CAP = ROWS * COLS
-MAGIC = 0x460000
+MAGIC = BRIDGE_VERSION &lt;&lt; 16
+ROLL = JOURNAL_VERSION &lt;&lt; 16
+SERIES = 0xff8000
 FILL = 0xfe0000
 RUN = 0xff0000
 # FDEF identifiers reserved after the compiler.
@@ -6120,7 +6250,9 @@ RUN = 0xff0000
 def emit(g,frame,journal,stride,slot,total,length,part,pending):
     mode = 26760  # after PATH, before path aliasing
     pos,bad = frame,frame+1
-    assert stride==30
+    assert stride==W+1==COLS*4+2
+    delta,base = 25,26
+    version=frame+2
     buf=frame+8
     index=buf+CAP+8
     payload=index+33
@@ -6148,7 +6280,13 @@ def emit(g,frame,journal,stride,slot,total,length,part,pending):
             word(read(last))
         byte=read(last).mod(256)
         solid=read(last).eq(byte.mul(65793)).and_(read(count).lt(257))
-        g.iff(solid,lambda:word(FILL+(read(count)-1).mul(256)+byte),literal)
+        def series():
+            # Two unescaped literals cost less than a three-word series.
+            def packed():
+                word(SERIES+read(count));word(read(base));word(read(delta))
+            g.iff(read(count).eq(2).and_(read(base).lt(FILL)).and_(read(last).lt(FILL)),
+                  lambda:(word(read(base)),word(read(last))),packed)
+        g.iff(read(delta),series,lambda:g.iff(solid,lambda:word(FILL+(read(count)-1).mul(256)+byte),literal))
     def addr(block):
         return physical(block)+read(j).mod(64)
     def scan():
@@ -6163,11 +6301,19 @@ def emit(g,frame,journal,stride,slot,total,length,part,pending):
             other=pt(addr(pt(pt(prior)+13+read(j).q(64))))
             g.iff(read(x).ne(other),lambda:w(tmp,0))
         g.iff(read(tmp),compare)
-        def changed():
+        # A series is a run of triples with a constant 24-bit difference.
+        # Start a new token before a partial triple so slack stays checkable.
+        w(y,(read(x)+16777216-read(last)).mod(16777216))
+        def change():
             g.iff(read(count),lambda:g.call(FLUSH))
-            w(last,read(x));w(count,0)
-        g.iff(read(last).ne(read(x)),changed)
-        w(count,read(count)+1);w(j,read(j)+1)
+            w(base,read(x));w(count,0);w(delta,0)
+        def extend():
+            g.iff(read(count).eq(1),lambda:w(delta,read(y)))
+        complete=read(j).lt(read(n)-1).or_(read(tail).eq(0))
+        can=pt(version).eq(ROLL).and_(complete).and_(read(count).gt(0))
+        same=read(y).eq(read(delta)).and_(read(count).gt(0))
+        g.iff(same.and_(complete.or_(read(delta).eq(0))).or_(can.and_(read(count).eq(1))),extend,change)
+        w(last,read(x));w(count,read(count)+1);w(j,read(j)+1)
     def lengths():
         w(n,div(read(sz)+2,3));w(tail,read(sz)-div(read(sz),3).mul(3))
     def dump():
@@ -6178,7 +6324,7 @@ def emit(g,frame,journal,stride,slot,total,length,part,pending):
         w(at,pt(pos))
         w(tmp,0)
         g.iff(pt(prior).and_(pt(bad).eq(0)),lambda:w(tmp,size(pt(prior)).eq(read(sz)).and_(read(sz).gt(0))))
-        w(j,0);w(last,0);w(count,0)
+        w(j,0);w(last,0);w(count,0);w(delta,0)
         g.iff(read(n),lambda:(g.loop(read(n),SCAN),g.call(FLUSH)))
         def share():
             put(pos,read(at));put(bad,0)
@@ -6203,9 +6349,9 @@ def emit(g,frame,journal,stride,slot,total,length,part,pending):
                 v=read(y)
                 w(UART+read(i)+1+d*4+h,v+65+v.ge(26).mul(6)-v.ge(52).mul(75)-v.eq(62).mul(13)+v.eq(63).mul(36))
             w(j,read(j)+1)
-        w(UART+read(i)+29,59);w(i,read(i)+32)
+        w(UART+read(i)+W,59);w(i,read(i)+32)
     def export_end():
-        put(buf,MAGIC+pt(pos));digest();put(buf+1,read(a));put(buf+2,read(b))
+        put(buf,pt(version)+pt(pos));digest();put(buf+1,read(a));put(buf+2,read(b))
         w(i,0);w(j,0);g.loop(div(pt(pos)+6,7),PRINT_ROW)
         for t,c in enumerate(&#x27;restore;&#x27;):w(UART+read(i)+t,ord(c))
         finish(&#x27;&#x27;)
@@ -6217,7 +6363,7 @@ def emit(g,frame,journal,stride,slot,total,length,part,pending):
             g.iff(v.ge(lo).and_(v.lt(hi+1)),lambda:w(z,v+delta))
         require(read(z).lt(64));w(x,read(x).q(64)+read(z).mul(262144))
     def read_row():
-        require(pt(read(src)).eq(126).and_(pt(read(src)+29).eq(29)))
+        require(pt(read(src)).eq(126).and_(pt(read(src)+W).eq(W)))
         w(src,read(src)+1)
         for _ in range(COLS):
             w(x,0);g.loop(4,UNPACK);put(buf+read(j),read(x));w(j,read(j)+1)
@@ -6239,8 +6385,14 @@ def emit(g,frame,journal,stride,slot,total,length,part,pending):
     def token(counter):
         # Validation and publication must agree on precisely the same token.
         w(x,first());w(at,read(at)+1);w(counter,1)
+        w(delta,0)
         def run():
             w(counter,read(x)-RUN);w(x,first());w(at,read(at)+1)
+            def series():
+                require(pt(version).eq(ROLL).and_(read(at).lt(pt(pos))))
+                w(counter,read(counter)-32768)
+                w(delta,first());w(at,read(at)+1)
+            g.iff(read(counter).ge(32768),series)
         def fill():
             w(counter,(read(x)-FILL).q(256)+1)
             w(x,read(x).mod(256).mul(65793))
@@ -6250,7 +6402,7 @@ def emit(g,frame,journal,stride,slot,total,length,part,pending):
         require(read(count).gt(0).and_(read(count).lt(read(rem)+1)))
         w(rem,read(rem)-read(count))
         g.iff(read(rem).eq(0),lambda: [
-            g.iff(read(tail).eq(d),lambda:require(read(x).lt(256**d))) for d in (1,2)])
+            g.iff(read(tail).eq(d),lambda:require(read(delta).eq(0).and_(read(x).lt(256**d)))) for d in (1,2)])
     def validate():
         require((read(at)+4).lt(pt(pos)+1))
         header()
@@ -6300,7 +6452,9 @@ def emit(g,frame,journal,stride,slot,total,length,part,pending):
             g.iff(pt(index+d),chain)
     def decode():
         w(src,journal);w(j,0);g.loop(read(slot),READ_ROW)
-        put(pos,pt(buf)-MAGIC)
+        put(version,pt(buf).q(65536).mul(65536))
+        require(pt(version).eq(MAGIC).or_(pt(version).eq(ROLL)))
+        put(pos,pt(buf)-pt(version))
         require(pt(pos).ge(3).and_(pt(pos).lt(read(j)+1)).and_(pt(pos).gt(read(j)-7)))
         def verify():
             digest();require(read(a).eq(pt(buf+1)).and_(read(b).eq(pt(buf+2))))
@@ -6311,6 +6465,7 @@ def emit(g,frame,journal,stride,slot,total,length,part,pending):
     def write_word():
         g.iff(read(rem).eq(0),lambda:token(rem))
         put(addr(pt(USED)+read(j).q(64)+1),read(x))
+        w(x,(read(x)+read(delta)).mod(16777216))
         w(rem,read(rem)-1);w(j,read(j)+1)
     def load():
         w(at,pt(index+read(i)));header()
@@ -6328,14 +6483,19 @@ def emit(g,frame,journal,stride,slot,total,length,part,pending):
         w(i,read(part));w(r,DIRECTORY+(read(i)-1).mul(WIDTH))
         def save():
             g.iff(pt(read(r)),lambda:g.call(DUMP))
-            g.iff(pt(bad),lambda:finish(&#x27;SNAP TOO LARGE&#x27;),lambda:g.iff(read(i).eq(32),export_end))
+            def overflow():
+                g.iff(pt(version).eq(ROLL),lambda:finish(&#x27;TOO LARGE - KEEP OLD SHEET&#x27;),
+                      lambda:finish(&#x27;SNAP TOO LARGE&#x27;))
+            g.iff(pt(bad),overflow,lambda:g.iff(read(i).eq(32),export_end))
         def restore():
             g.iff(pt(index+read(i)),lambda:g.call(LOAD))
             g.iff(read(i).eq(32),lambda:finish(&#x27;RESTORED&#x27;))
         g.iff(pt(mode).eq(1),save,restore)
     def start():
         put(bad,0);put(pos,3);put(prior,0);put(index,0);put(payload,0)
-        require(pt(DIRTY).eq(0).and_(pt(upload.ACTIVE).eq(0)).and_(read(256+0x4188).eq(0)))
+        busy=pt(DIRTY).or_(read(256+0x4188))
+        draft=pt(upload.ACTIVE)
+        require(busy.or_(draft).not_())
         def restore():
             require(read(slot).gt(0).and_(read(slot).lt(ROWS+1)).and_(pt(USED).eq(0)))
             g.iff(pt(bad).eq(0),decode)
@@ -6343,7 +6503,12 @@ def emit(g,frame,journal,stride,slot,total,length,part,pending):
         def wait():
             put(pending,read(slot)+1);put(pending+1,1)
             put(pending+2,read(length));put(pending+3,read(total))
-        g.iff(pt(bad),invalid,wait)
+        def blocked():
+            def explain():
+                g.iff(draft,lambda:finish(&#x27;COMMIT OR ABORT UPLOAD&#x27;),
+                      lambda:finish(&#x27;FINISH OR CANCEL JOB&#x27;))
+            g.iff(pt(version).eq(ROLL).and_(pt(mode).eq(1)),explain,invalid)
+        g.iff(pt(bad),blocked,wait)
     for fid,body in [(STEP,step),(SCAN,scan),(DUMP,dump),(LOAD,load),(CHECK,check),
                      (WALK,walk),(VALIDATE,validate),(READ_ROW,read_row),(PRINT_ROW,print_row),
                      (SUM,checksum),(DUP,duplicate),(PARENT,parent),(WORD,write_word),
@@ -6354,13 +6519,18 @@ def emit(g,frame,journal,stride,slot,total,length,part,pending):
         for d,c in enumerate(s):ok=ok.and_(read(INPUT+d).eq(ord(c)))
         return ok
     def dispatch(ordinary):
-        put(mode,0)
+        put(mode,0);put(version,MAGIC)
+        g.iff(matches(&#x27;roll&#x27;),lambda:(put(mode,1),put(version,ROLL)))
         g.iff(matches(&#x27;snap&#x27;),lambda:put(mode,1))
         g.iff(matches(&#x27;restore&#x27;),lambda:put(mode,2))
         def row():
             put(bad,0);finish(&#x27;DATA&#x27;)
-        g.iff(read(INPUT).eq(126).and_(read(total).eq(29)),row,
+        def reserved():
+            put(bad,1);finish(&#x27;UNDO LAST COMMAND - USE roll&#x27;)
+        def submit():
+            g.iff(read(INPUT).eq(126).and_(read(total).eq(W)),row,
               lambda:g.iff(pt(mode),lambda:g.call(START),ordinary))
+        g.iff(read(slot).ge(ORDINARY).and_(pt(version).ne(ROLL)),reserved,submit)
     def resume(ordinary):
         def advance():
             w(length,pt(pending+2));w(total,pt(pending+3))
@@ -6706,7 +6876,7 @@ def hook(g,dirs=None):
     def put(i,v):g.put(i,v,&#x27;SCFS&#x27;)
     if dirs:put(CREATED,0)
     put(COMMAND,0)
-    for i,op in enumerate(OPS+(dirs.OPS if dirs else []),1):
+    for i,op in enumerate(OPS+(dirs.OPS+[&#x27;appendln&#x27;] if dirs else []),1):
         key=&#x27;ls -l&#x27; if op==&#x27;ls&#x27; and not dirs else op
         cond=read(INPUT+len(key)).eq(0)
         if op==&#x27;export PATH=&#x27;:cond=ex(1)
@@ -6888,6 +7058,13 @@ def commands(g,permission=None,dirs=None):
         g.cases(read(LANE),[(0,lambda:w(V,read(WORD).mod(256))),(1,lambda:w(V,read(WORD).q(256).mod(256)))],lambda:w(V,read(WORD).q(65536)))
         w(REC,read(target));w(OFF,read(at));g.call(155);g.call(161)
         w(at,read(at)+1);w(offset,read(offset)+1)
+    def linebyte():
+        # Reuse the packed byte writer. The line terminator is synthetic.
+        w(V,10)
+        g.iff(read(offset).lt(INPUT+read(65410)),lambda:w(V,read(read(offset))))
+        w(OFF,read(at));g.call(155);g.call(161)
+        w(at,read(at)+1);w(offset,read(offset)+1)
+    if dirs:g.fdef(264,linebyte)
     def transfer(op):
         w(source,read(r1))
         w(target,read(found));g.iff(read(target).eq(0),lambda:w(target,read(empty)))
@@ -6898,11 +7075,15 @@ def commands(g,permission=None,dirs=None):
             parse(43,offset);parse(44,count)
             g.iff((read(offset)+read(count)).gt(read(total)).or_(read(count).gt(1524)),lambda:w(rc,1))
             w(total,read(count));w(at,0)
+        elif op==&#x27;appendln&#x27;:
+            w(offset,read(42));w(count,INPUT+read(65410)-read(offset)+1)
+            w(at,read(sz));w(total,read(sz)+read(count))
+            g.iff(read(count).lt(2).or_(read(total).gt(8192)),lambda:w(rc,1))
         elif op==&#x27;append&#x27;:
             w(count,read(total));w(at,read(sz));w(offset,0)
             w(total,read(total)+read(sz))
             g.iff(read(count).gt(1524).or_(read(total).gt(8192)),lambda:w(rc,1))
-        if op!=&#x27;truncate&#x27;:g.iff(read(target).eq(read(source)),lambda:w(rc,1))
+        if op not in (&#x27;truncate&#x27;,&#x27;appendln&#x27;):g.iff(read(target).eq(read(source)),lambda:w(rc,1))
         def update():
             w(REC,read(target));w(need,blocks(read(total))-pt(read(REC)+12))
             def apply():
@@ -6912,6 +7093,7 @@ def commands(g,permission=None,dirs=None):
                     if permission:put(permission(read(target)),pt(permission(read(source))))
                     w(at,0);g.iff(pt(read(source)+12),lambda:g.loop(pt(read(source)+12),172))
                 elif op==&#x27;truncate&#x27;:g.iff(read(total).gt(read(sz)),clear)
+                elif op==&#x27;appendln&#x27;:g.loop(read(count),264)
                 else:g.iff(read(count),lambda:g.loop(read(count),175))
                 setsize(read(target),read(total));w(REC,read(target));g.call(162)
             g.iff((pt(USED)+read(need)).gt(COUNT),lambda:error(&#x27;DISK FULL&#x27;),apply)
@@ -6928,7 +7110,7 @@ def commands(g,permission=None,dirs=None):
             if dirs:
                 if op==&#x27;mv&#x27;:g.iff(read(found).eq(dirs.ROOT),lambda:w(rc,1))
                 else:g.iff(read(found).and_(dirs.isdir(read(found))),lambda:w(rc,1))
-            if op not in (&#x27;touch&#x27;,&#x27;truncate&#x27;):g.iff(read(found).eq(0),lambda:w(rc,1))
+            if op not in (&#x27;touch&#x27;,&#x27;truncate&#x27;,&#x27;appendln&#x27;):g.iff(read(found).eq(0),lambda:w(rc,1))
             if op in (&#x27;mv&#x27;,&#x27;cmp&#x27;,&#x27;cp&#x27;,&#x27;dd&#x27;,&#x27;append&#x27;):
                 w(begin,read(42));g.call(166)
                 if dirs:
@@ -6940,11 +7122,11 @@ def commands(g,permission=None,dirs=None):
             fn={&#x27;touch&#x27;:touch,&#x27;rm&#x27;:remove,&#x27;mv&#x27;:move,&#x27;cmp&#x27;:compare,&#x27;stat&#x27;:stat,
                 &#x27;du&#x27;:lambda:number(pt(read(r1)+12).mul(192))}.get(op,lambda:transfer(op))
             g.iff(read(rc),error,fn)
-        g.iff(read(arg).eq(arity),valid,error)
+        g.iff(read(arg).ge(2) if op==&#x27;appendln&#x27; else read(arg).eq(arity),valid,error)
     def execute():
         w(INPUT,pt(FIRST));w(scan,0);w(arg,0);w(rc,0);w(out,UART)
         g.loop(read(65410),165)
-        g.cases(pt(COMMAND),[(i,lambda op=op:handle(op)) for i,op in enumerate(OPS+(dirs.OPS if dirs else []),1)],error)
+        g.cases(pt(COMMAND),[(i,lambda op=op:handle(op)) for i,op in enumerate(OPS+(dirs.OPS+[&#x27;appendln&#x27;] if dirs else []),1)],error)
         w(STATUS,read(rc))
     def finish():
         g.iff(pt(COMMAND),execute)
@@ -10880,13 +11062,16 @@ APP_ENTRY int app_main(const struct RiscAPI *api,const char *args){
  argv[argc]=0;
  return risc_main(api,argc,argv);
 }
-</pre></div></details><details><summary>neon/build.py</summary><div id="file103"><pre>from catalog import catalog
+</pre></div></details><details><summary>neon/build.py</summary><div id="file103"><pre>import sys
 from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from font.layout import N,W,LIMIT
+from catalog import catalog
 import base64,hashlib,os,json,html
 from city import skyline
 os.chdir(Path(__file__).resolve().parent)
-font=Path(&#x27;../copy/Copy146.ttf&#x27;).read_bytes()
-assert hashlib.sha256(font).hexdigest()==&#x27;b2afe4cbe01bd492213b989b50fef61d31082b3305686dd06256e16faaad5158&#x27;
+font=Path(&#x27;../copy/Copy147.ttf&#x27;).read_bytes()
+assert hashlib.sha256(font).hexdigest()==&#x27;66e4cee39cb4d31e403611e06bbcdc96053d89120567344fc871c6ef6f5cc0a5&#x27;
 module=Path(&#x27;../layout/layout.wasm&#x27;).read_bytes()
 assert hashlib.sha256(module).hexdigest()==&#x27;2006844946dd612f8d8a58512807a52cd7d97ccfe7deaa0d0a27f6c7d3a39bc5&#x27;
 def enc(b):return base64.b64encode(b).decode()
@@ -10906,13 +11091,14 @@ def build(path,font,blank,example,cursor,width,px):
       [&#x27;C pipeline stage&#x27;,&#x27;Run an uploaded RV32I filter&#x27;,Path(&#x27;../examples/pipeline-stage/fixtures/Pipeline.txt&#x27;).read_text()[1:].split(chr(0xe001))[0],&#x27;stat /tmp/result&#x27;,&#x27;The compiled ./lower read 8,192 bytes. grep kept 3,584. Type dd /tmp/result p 0 448; then cat p; to see the first block.&#x27;],
       [&#x27;8 KiB C copy&#x27;,&#x27;Copy a full file through descriptors&#x27;,Path(&#x27;../examples/stream-copy/fixtures/Relay.txt&#x27;).read_text()[1:].split(chr(0xe001))[0],&#x27;./relay big&#x27;,&#x27;Relay copies /data/big to /tmp/big in 32-byte chunks. Try cmp /data/big /tmp/big; to verify all 8,192 bytes.&#x27;],
       [&#x27;Cross-directory pipeline&#x27;,&#x27;Read /data and write /tmp&#x27;,Path(&#x27;../examples/directory-pipeline/Pipeline.txt&#x27;).read_text()[1:].split(chr(0xe001))[0],&#x27;stat /tmp/result&#x27;,&#x27;Check the 3,584-byte output. Try ls -l /data or run cat /data/big | lower | grep hello &gt; /tmp/result again. End with a semicolon.&#x27;],
+      [&#x27;Groundhog Day&#x27;,&#x27;Carry three records into a new sheet&#x27;,&#x27;appendln a AA;appendln a AB;appendln a AC;&#x27;,&#x27;roll&#x27;,&#x27;Keep this sheet. Transcribe the displayed rows into a new process and check cat a and fsck.&#x27;],
       [&#x27;Carbon Bridge&#x27;,&#x27;Restore a disk without its history&#x27;,Path(&#x27;../examples/bridge/fixtures/Bridge.txt&#x27;).read_text()[1:].split(chr(0xe001))[0],&#x27;/bin/a.out&#x27;,&#x27;The font rebuilt this disk from a checkpoint. Run /bin/a.out for hello, then cat /bin/a and cat a. Type snap to export it again.&#x27;],
       [&#x27;8 KiB pipeline&#x27;,&#x27;Stream, filter and redirect&#x27;,None,&#x27;stat result&#x27;,&#x27;The pipeline filtered 8,192 bytes into 3,584. Run fsck next. Replaying the full sheet can take 25 seconds or more.&#x27;]
     ]
     demos=[dict(name=n,desc=d,text=sheet(s) if s else example,tryit=t,tip=h) for n,d,s,t,h in records] if demo else []
     config=dict(initial=dict(tryit=&#x27;fsck&#x27;,tip=&#x27;Insert a filesystem check, then type a semicolon to run it.&#x27;) if demo else None,catalog=catalog if demo else {},font=enc(font),module=enc(module),blank=blank,example=example,demos=demos,
                 prefix=blank[:cursor],suffix=blank[cursor:],trailing=len(blank)-cursor,width=width,px=px,
-                separator=&#x27;;&#x27; if demo else &#x27;&#x27;,units=101 if demo else 0,chunk=29,limit=128 if demo else 16384)
+                separator=&#x27;;&#x27; if demo else &#x27;&#x27;,units=N if demo else 0,chunk=W,limit=LIMIT if demo else 16384)
     out=Path(&#x27;page.html&#x27;).read_text()
     for key,value in dict(PASTE=html.escape(Path(&#x27;../examples/executables/Paste.txt&#x27;).read_text()),ASSETS=json.dumps(config).replace(&#x27;&lt;&#x27;,r&#x27;\u003c&#x27;),CITY=skyline(),CSS=Path(&#x27;ui.css&#x27;).read_text(),
        JS=Path(&#x27;../layout/runtime.js&#x27;).read_text()+Path(&#x27;editor.js&#x27;).read_text(),
@@ -11115,7 +11301,7 @@ el(&#x27;save&#x27;).onclick=()=&gt;{
  download(fileName===&#x27;Prompts.txt&#x27;?&#x27;Document.txt&#x27;:fileName,edit.value);
  dirty=false;el(&#x27;dot&#x27;).hidden=true;if(el(&#x27;source&#x27;).hidden)focus()
 };
-el(&#x27;getfont&#x27;).onclick=()=&gt;download(&#x27;Copy146.ttf&#x27;,font,&#x27;font/ttf&#x27;);
+el(&#x27;getfont&#x27;).onclick=()=&gt;download(&#x27;Copy147.ttf&#x27;,font,&#x27;font/ttf&#x27;);
 el(&#x27;blank&#x27;).onclick=()=&gt;download(&#x27;Prompts.txt&#x27;,config.blank);
 function toggleSource(){
  const show=el(&#x27;source&#x27;).hidden;
@@ -11200,8 +11386,8 @@ page=Path(&#x27;Carbon-Copy-Neon.html&#x27;).read_text()
 assert &#x27;href=&quot;https://singe.github.io/RISC-Font/docs/&quot;&#x27; in page
 config=json.loads(page.split(&#x27;&lt;script type=&quot;application/json&quot; id=&quot;assets&quot;&gt;&#x27;)[1].split(&#x27;&lt;/script&gt;&#x27;)[0])
 font=base64.b64decode(config[&#x27;font&#x27;])
-assert font==Path(&#x27;../copy/Copy146.ttf&#x27;).read_bytes()
-assert sha(font)==&#x27;b2afe4cbe01bd492213b989b50fef61d31082b3305686dd06256e16faaad5158&#x27;
+assert font==Path(&#x27;../copy/Copy147.ttf&#x27;).read_bytes()
+assert sha(font)==&#x27;66e4cee39cb4d31e403611e06bbcdc96053d89120567344fc871c6ef6f5cc0a5&#x27;
 assert base64.b64decode(config[&#x27;module&#x27;])==Path(&#x27;../layout/layout.wasm&#x27;).read_bytes()
 for name,key in [(&#x27;Prompts&#x27;,&#x27;blank&#x27;),(&#x27;Pipeline&#x27;,&#x27;example&#x27;)]:
     assert Path(&#x27;../copy/&#x27;+name+&#x27;.txt&#x27;).read_bytes()==config[key].encode()
@@ -11211,7 +11397,7 @@ assert next(d[&quot;text&quot;] for d in config[&quot;demos&quot;] if d[&quot;na
 assert next(d[&quot;text&quot;] for d in config[&quot;demos&quot;] if d[&quot;name&quot;]==&quot;8 KiB C copy&quot;)==Path(&quot;../examples/stream-copy/fixtures/Relay.txt&quot;).read_text()
 assert next(d[&quot;text&quot;] for d in config[&quot;demos&quot;] if d[&quot;name&quot;]==&quot;Carbon Bridge&quot;)==Path(&quot;../examples/bridge/fixtures/Bridge.txt&quot;).read_text()
 print(&#x27;Carbon-Copy-Neon.html&#x27;,sha(page.encode()))
-print(&#x27;Copy146.ttf&#x27;,sha(font))
+print(&#x27;Copy147.ttf&#x27;,sha(font))
 print(&#x27;layout.wasm&#x27;,sha(Path(&#x27;../layout/layout.wasm&#x27;).read_bytes()))
 assert json.loads((data/&#x27;control.json&#x27;).read_text())[&#x27;scripts_identical&#x27;]
 print(&#x27;Measurements from&#x27;,data)
@@ -11235,7 +11421,7 @@ bank=json.loads((data/&#x27;catalog.json&#x27;).read_text())
 assert set(bank)=={s for items in config[&#x27;catalog&#x27;].values() for s,_ in items}
 assert not any(&#x27;ERR&#x27; in rows or &#x27;!!&#x27; in rows for rows in bank.values())
 print(&#x27;Reference entries tested in Chromium&#x27;,len(bank))
-</pre></div></details><details><summary>tests/journal/test_restart.py</summary><div id="file117"><pre>&quot;&quot;&quot;Qt black-box test. Each invocation starts an independent process.
+</pre></div></details><details><summary>tests/journal/test_restart.py</summary><div id="file118"><pre>&quot;&quot;&quot;Qt black-box test. Each invocation starts an independent process.
 The editor receives only a UTF-8 sheet and the release TTF. Read output
 from actual pixels, never from internal font data or a second renderer.
 &quot;&quot;&quot;
@@ -11261,7 +11447,7 @@ if __name__==&#x27;__main__&#x27;:
     file=out/&#x27;Pipeline.txt&#x27;
 stem=mode+&#x27;-&#x27;+trial
 app=QApplication([])
-font_id=QFontDatabase.addApplicationFont(str(here/&#x27;Copy146.ttf&#x27;))
+font_id=QFontDatabase.addApplicationFont(str(here/&#x27;Copy147.ttf&#x27;))
 assert font_id&gt;=0
 font=QFont(&#x27;RISC Font&#x27;)
 font.setPixelSize(40)
@@ -11641,7 +11827,7 @@ if __name__==&#x27;__main__&#x27;:
     a.output.write_bytes(b)
     _,size,text,entry=struct.unpack(&#x27;&lt;4sIII&#x27;,b[:16])
     print(f&#x27;{a.output}: {len(b)} bytes (image {size}, text {text}, entry {BASE+entry:#x})&#x27;)
-</pre></div></details><details><summary>tools/verify_history.py</summary><div id="file120"><pre>#!/usr/bin/env python3
+</pre></div></details><details><summary>tools/verify_history.py</summary><div id="file121"><pre>#!/usr/bin/env python3
 &quot;&quot;&quot;Verify recovered release trees using the recorded SHA-256 of every file.&quot;&quot;&quot;
 import hashlib
 import json
