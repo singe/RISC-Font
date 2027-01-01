@@ -29,11 +29,14 @@ case "$1" in
     ;;
   qt)
     python3 examples/input/repaint.py
-    sh examples/input/check.sh
     for test in tests/journal/test_guide.py examples/{compiler,multi-stage,pipeline-stage,stream-copy}/test_edges.py; do
       copy/with-font /usr/bin/python3 "$test"
     done
     sh examples/bridge/groundhog.sh qt
+    ;;
+  multi-stage)
+    sh examples/input/check.sh
+    sh examples/multi-stage/check.sh
     ;;
   compiler)
     # An empty run must never borrow the released sheet.
