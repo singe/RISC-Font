@@ -8,7 +8,7 @@ from fontTools.ttLib import TTFont
 here = Path(__file__).resolve().parent
 root = here.parents[1]
 sys.path[:0] = [str(root/'tests/carbon'), str(root)]
-os.environ.update(COMMON_FONT=str(root/'copy/Copy148.ttf'), TEST_FAMILY='RISC Font')
+os.environ.update(COMMON_FONT=str(root/'copy/RISCFont-v1.48.1.ttf'), TEST_FAMILY='RISC Font')
 from native import Session, parts, run, outline, display, test_font
 from font.ttasm import Emitter
 from kernel.disk import pt
@@ -54,4 +54,4 @@ with tempfile.TemporaryDirectory() as d, TTFont(test_font) as f:
                 display(s,screen)
                 assert sample(group)==(count,waiting)
             print('PASS input phase',i,'CPU blocks',count,'waiting',waiting,'extra blocks on repaint',0)
-        assert display(s,screen)[:10]==['$ beta','beta','done','$ alpha','alpha','second','INPUT','$ ./ask','first','INPUT']
+        assert display(s,screen)[:10]==['> beta','beta','done','> alpha','alpha','second','INPUT','$ ./ask','first','INPUT']

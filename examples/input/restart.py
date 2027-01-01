@@ -20,10 +20,15 @@ source=out/(previous[phase]+'.txt') if phase in previous else blank
 one='one | cat > f $x & "hi" @'
 two=':two@three@@four'
 initial=['$ ./ask','first','INPUT']
-after=['$ '+one,one,'second','INPUT',*initial]
-finished=['$ '+two,'two;three@four','done',*after]
+after=['> '+one,one,'second','INPUT',*initial]
+finished=['> '+two,'two;three@four','done',*after]
 
 def run(screen,paste,save,type_command):
+    prompt='>' if phase in ('first','second','empty','eof','cancel','quoted','long') else '$'
+    def check_prompt():
+        got=screen(1,0)
+        assert got==[prompt],(phase,got,prompt)
+    check_prompt()
     def expect(rows):
         got=screen(len(rows))
         assert got==rows,(got,rows)
@@ -32,8 +37,15 @@ def run(screen,paste,save,type_command):
         assert before[:len(rows)]==rows,(before,rows)
         assert screen(32)==before
     def send(s,*rows):
-        report['submissions'][s]=type_command(s)
-        expect([*wrap('$ '+s),*rows])
+        nonlocal prompt
+        check_prompt()
+        def check_draft():
+            line=screen(1,0)[0]
+            assert line.startswith(prompt+' '),(phase,s,line,prompt)
+        report['submissions'][s]=type_command(s,check_draft)
+        expect([*wrap(prompt+' '+s),*rows])
+        prompt='>' if rows and rows[-1].startswith('INPUT') else '$'
+        check_prompt()
     def next_prompt(code):
         send('status',str(code))
         send('echo ready','ready')
@@ -54,6 +66,7 @@ def run(screen,paste,save,type_command):
         repaint(finished)
         next_prompt(0)
         send('stat f','ERR')
+        send('uname -r','1.48.1')
     elif phase=='empty':
         send(':','','second','INPUT')
         send('last','last','done')

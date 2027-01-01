@@ -2,7 +2,7 @@
 # Exercise the original contracts against the editor font, keeping Carbon intact.
 set -eu
 cd "$(dirname "$0")/../.."
-COMMON_FONT="$PWD/copy/Copy148.ttf"
+COMMON_FONT="$PWD/copy/RISCFont-v1.48.1.ttf"
 TEST_FAMILY="RISC Font"
 RISC_RESULTS=$(python3 carbon/run_results.py carbon)
 export COMMON_FONT TEST_FAMILY RISC_RESULTS

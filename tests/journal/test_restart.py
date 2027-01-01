@@ -24,7 +24,7 @@ if __name__=='__main__':
     file=out/'Pipeline.txt'
 stem=mode+'-'+trial
 app=QApplication([])
-font_id=QFontDatabase.addApplicationFont(str(here/'Copy148.ttf'))
+font_id=QFontDatabase.addApplicationFont(str(here/'RISCFont-v1.48.1.ttf'))
 assert font_id>=0
 font=QFont('RISC Font')
 font.setPixelSize(40)
@@ -77,8 +77,9 @@ def load(path):
     assert w.toPlainText()==text
     return round(time.perf_counter()-t,4)
 keys=[]
-def command(cmd,lines=()):
+def type_line(cmd,check_draft=None):
     for j,key in enumerate(cmd+';',1):
+        if key==';' and check_draft: check_draft()
         t=time.perf_counter_ns()
         QTest.keyClicks(w,key)
         app.processEvents()
@@ -86,6 +87,9 @@ def command(cmd,lines=()):
         x=2 if key==';' else j+2
         r=w.cursorRect()
         assert (r.x(),r.y())==(4+x%35*24,4+x//35*40),(cmd,j,r)
+
+def command(cmd,lines=()):
+    type_line(cmd)
     verify(['$']+wrap('$ '+cmd)+list(lines))
 def stats(data):
     data=sorted(t/1e6 for t in data)

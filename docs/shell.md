@@ -56,7 +56,7 @@ For large data use [streaming stages](scheduler.md) or [descriptors](syscalls.md
 
 ## Reply to a foreground program
 
-Launch an executable from disk, for example `./ask;`. At **INPUT** the next submission goes directly to the waiting program. The dollar sign still marks the submitted text. The shell does no expansion, quoting, redirection or pipeline parsing on that text. The font appends LF. This includes lines that look like commands.
+Launch an executable from disk, for example `./ask;`. At **INPUT** the next submission goes directly to the waiting program. Read the live prompt at the top. `>` means the program is waiting for a reply. `$` means the shell is ready for a command. Type only the text after the prompt. The history keeps the prompt that received each line, even after the program exits. The shell does no expansion, quoting, redirection or pipeline parsing on that text. The font appends LF. This includes lines that look like commands.
 
 | Type at INPUT | Effect |
 |---|---|

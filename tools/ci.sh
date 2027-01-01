@@ -19,7 +19,7 @@ case "$1" in
     python3 neon/verify.py
     python3 tests/journal/report.py
     (cd carbon && python3 page.py && sha256sum -c evidence/SHA256SUMS)
-    git diff --exit-code -- copy/Copy148.ttf copy/Prompts.txt copy/Import.txt copy/Pipeline.txt copy/banks.json copy/pool.json neon/Carbon-Copy-Neon.html
+    git diff --exit-code -- copy/RISCFont-v1.48.1.ttf copy/Prompts.txt copy/Import.txt copy/Pipeline.txt copy/banks.json copy/pool.json neon/Carbon-Copy-Neon.html
     for test in examples/*/verify.py; do python3 "$test"; done
     ;;
   legacy)

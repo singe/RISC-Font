@@ -13,9 +13,9 @@ def drive(engine, case, phase, source, target, run, report):
         from tests.journal import test_restart as q
         report['version']=q.QT_VERSION_STR
         report['open_seconds']=q.load(source)
-        def screen(n):
+        def screen(n,start=1):
             result=[]
-            for j in range(0,n,10): result+=q.screen(j+1,min(10,n-j))
+            for j in range(0,n,10): result+=q.screen(j+start,min(10,n-j))
             q.w.verticalScrollBar().setValue(0)
             q.app.processEvents()
             return result
@@ -24,8 +24,9 @@ def drive(engine, case, phase, source, target, run, report):
             q.w.paste()
             q.app.processEvents()
         def save(path): path.write_text(q.w.toPlainText())
-        def type_command(cmd):
-            q.command(cmd)
+        def type_command(cmd,check_draft=None):
+            if check_draft: q.type_line(cmd,check_draft)
+            else: q.command(cmd)
             samples=q.keys[-len(cmd)-1:]
             report['keys_ms'].extend(round(t/1e6,3) for _,_,c,t in samples if c!=';')
             return round(samples[-1][-1]/1e6,3)
@@ -43,14 +44,15 @@ def drive(engine, case, phase, source, target, run, report):
         started=time.perf_counter()
         rpc(open=source.read_text())
         report['open_seconds']=time.perf_counter()-started
-        def screen(n):
-            pixels=rpc(rows=n)
+        def screen(n,start=1):
+            pixels=rpc(rows=n,start=start)
             return [''.join(checks.abc.get(tuple(pixels[j:j+7]),'?') for j in range(i,i+224,7)).rstrip()
                     for i in range(0,len(pixels),224)]
         def paste(s): rpc(insert=s)
         def save(path): path.write_text(rpc(save=True))
-        def type_command(cmd):
+        def type_command(cmd,check_draft=None):
             for c in cmd: report['keys_ms'].append(round(rpc(insert=c),3))
+            if check_draft: check_draft()
             return round(rpc(insert=';'),3)
         try: run(screen,paste,save,type_command)
         finally:
@@ -79,7 +81,7 @@ def drive(engine, case, phase, source, target, run, report):
                 page.wait_for_function('s=>edit.value===s',arg=source.read_text())
             checks.ready(page)
             report['open_seconds']=time.perf_counter()-started
-            def screen(n): return checks.read(page,n)
+            def screen(n,start=1): return checks.read(page,n,start)
             def paste(s):
                 page.evaluate('s=>navigator.clipboard.writeText(s)',s)
                 page.keyboard.press('Control+v')
@@ -88,8 +90,9 @@ def drive(engine, case, phase, source, target, run, report):
             def save(path):
                 with page.expect_download() as dl: page.click('#save')
                 dl.value.save_as(path)
-            def type_command(cmd):
+            def type_command(cmd,check_draft=None):
                 for c in cmd+';':
+                    if c==';' and check_draft: check_draft()
                     page.keyboard.type(c)
                     ms=page.evaluate("""()=>finished===version?elapsed:new Promise(r=>
                         document.addEventListener('rendered',()=>r(elapsed),{once:true}))""")

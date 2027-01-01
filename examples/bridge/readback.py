@@ -4,7 +4,7 @@ from pathlib import Path
 
 root = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(root/'tests/carbon'),str(root)]
-os.environ.update(COMMON_FONT=str(root/'copy/Copy148.ttf'), TEST_FAMILY='RISC Font')
+os.environ.update(COMMON_FONT=str(root/'copy/RISCFont-v1.48.1.ttf'), TEST_FAMILY='RISC Font')
 from test_filesystem import check, results
 from capacity import cabinet
 from font.layout import PREFIX, STOP, markers, W

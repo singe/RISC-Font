@@ -3,7 +3,7 @@ from textwrap import wrap
 from font.ttasm import read, ex
 from kernel import disk
 
-VERSION = '1.48'
+VERSION = '1.48.1'
 SYSTEM = 'RISC Font'
 RELEASE = 'Awaiting Input'
 # Each synopsis must fit the 32-column guest display after wrapping.

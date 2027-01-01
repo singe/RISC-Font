@@ -4,7 +4,9 @@ RISC Font runs a RISC-V shell inside a TrueType font. Type a command ending in `
 
 [Open Neon](https://singe.github.io/RISC-Font/) · [Offline HTML](neon/Carbon-Copy-Neon.html) · [First session](docs/getting-started.md) · [System manual](https://singe.github.io/RISC-Font/docs/) · [Markdown](docs/README.md) · [Command reference](docs/commands.md) · [Blog](https://singe.github.io/RISC-Font/blog/)
 
-## v1.48 · Awaiting Input
+## v1.48.1 · Awaiting Input
+
+The top prompt shows who receives your line. At `>` reply to the running program. At `$` enter a shell command. The font draws both symbols.
 
 Select **Awaiting Input** in Neon or open [Awaiting.txt](examples/input/Awaiting.txt) in Qt. A [two-line C guest](examples/input/ask.c) is already waiting. Type `one | two;`, save, exit and reopen. Type `hello;status;`. Expect hello, done and 0. The same font handles suspension and input delivery in both editors. See [input controls](docs/shell.md).
 
@@ -28,7 +30,7 @@ Press End and then Left once to position the caret. Use trusted sheets because o
 
 | Area | Start here |
 |---|---|
-| Editor and [current font](copy/Copy148.ttf) | [Font build](font/build.py), [commands](font/guide.py), [compiler](compiler/tinycc.py) |
+| Editor and [current font](copy/RISCFont-v1.48.1.ttf) | [Font build](font/build.py), [commands](font/guide.py), [compiler](compiler/tinycc.py) |
 | CPU and firmware | [CPU](cpu/), [TrueType generator](font/build_font.py), [firmware linker](kernel/firmware.py), [utilities](userland/tasks/) |
 | Browser | [Neon](neon/README.md), [WebAssembly renderer](layout/README.md) |
 | Guest programs | [Examples and saved sessions](examples/README.md), [C programming guide](docs/programming.md) |

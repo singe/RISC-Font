@@ -6,7 +6,7 @@ from kernel import aout, bridge, disk
 from kernel.disk import INPUT, UART, pt
 
 # Gap between the three executable images and packed stage workspaces.
-STATE, WAIT, TURN, NEXT, REM, ESC, REDIRECT = range(28952,28959)
+STATE, WAIT, TURN, NEXT, REM, ESC, REDIRECT, PROMPT = range(28952,28960)
 DATA, HEADER = 28960,29104
 assert aout.IMAGES+3*512 <= STATE and DATA+LIMIT+1 <= HEADER and HEADER+LIMIT+1 <= 29360
 OFF, EMPTY, EOF = 0,1,2

@@ -35,11 +35,11 @@ def parts(commands):
             k=j//W*(5*W+1)
             chunks.append(groups[-1][k:None if j+W>=len(cmd) else k+5*W+1])
         if current_editor:
-            assert ids[1:-SLOTS-2]==full[1:pos],(i,cmd)
+            assert ids[1:-SLOTS-3]==full[1:pos],(i,cmd)
             continue
         start=1+int(len(chunks)>WINDOW)
         assert ids[start:-SLOTS-2]==sum(chunks[-WINDOW:],[]),(i,cmd)
-    assert len(full)==pos+2+SLOTS and full[-SLOTS:]==results[-1][-SLOTS:]
+    assert len(full)==pos+2+int(current_editor)+SLOTS and full[-SLOTS:]==results[-1][-SLOTS:]
     return groups,full[-SLOTS:]
 def outline(session,gids):
     for gid in gids:check(load(session.face,gid,128))

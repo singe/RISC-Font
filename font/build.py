@@ -54,6 +54,9 @@ SIZE=6336
 # Twilight 0 counts commands, 1 counts transcript rows. 2..88 hold
 # slot-tagged input digits. A 256-row ring receives up to 53 rows per
 # command. Its newest H rows are exposed by the display glyphs.
+# Third spare coordinate after the two length fields. Small glyphs can
+# only address low twilight points on FreeType.
+LIVE_WAIT=10
 ROWS=2+3*W
 START=ROWS+16*256
 STRIDE=W+1
@@ -214,7 +217,10 @@ def trace():
 def dispatch(inline):
     for i in range(3):
         g.iff(read(65).eq(1).and_(read(66).eq(4+i)),lambda:pagefault(i,inline))
+def prompt_code(wait):
+    return ord('$')+pt(wait).mul(ord('>')-ord('$'))
 def publish_response():
+    write(LIVE_WAIT,pt(foreground.WAIT))
     # Share the terminal ring and command commit between disk and CPU paths.
     g.iff(pt(foreground.WAIT).eq(0),lambda:write(START+8,read(disk.STATUS)))
     write(PENDING,0)
@@ -228,7 +234,7 @@ def publish_response():
             write(read(X)+k,read(a)+read(a+1).mul(256))
     for r in range(48):
         g.iff(read(HI).gt(r),lambda:publish(pt(1)+read(HI)-1-r,UART+32*r))
-    g.ws(OUT,36);g.ws(OUT+1,32)
+    g.ws(OUT,pt(foreground.PROMPT));g.ws(OUT+1,32)
     for r in range(5):
         def header():
             for i in range(2 if not r else 0,32):
@@ -378,6 +384,8 @@ def launch():
         g.ws(115,44400);g.loop(16,11)
         g.ws(FLAG,pt(START).ne(0))
         g.iff(read(S).gt(0),lambda:checkpoint(False))
+        # Capture the owner before the submission can suspend or exit.
+        write(foreground.PROMPT,prompt_code(foreground.WAIT))
         g.iff(pt(foreground.WAIT),tty_submit,lambda:bridge_dispatch(ordinary))
     def ordinary():
         tty_begin()
@@ -587,6 +595,25 @@ tile.coordinates=GlyphCoordinates(tile.coordinates)
 tile.flags=tile.flags[:140*CELLS]
 tile.numberOfContours=35*CELLS
 tile.endPtsOfContours=tile.endPtsOfContours[:35*CELLS]
+# A fresh glyph ID per completed slot keeps the live prompt cacheable
+# while typing. Render after execution, before the first draft character.
+cell=copy.deepcopy(tile)
+cell.coordinates=cell.coordinates[:140]
+cell.coordinates=GlyphCoordinates(cell.coordinates)
+cell.flags=cell.flags[:140]
+cell.numberOfContours=35
+cell.endPtsOfContours=cell.endPtsOfContours[:35]
+e=Emitter()
+e.code.append(0)
+e.put(0,'SZP2')
+e.ws(98,prompt_code(LIVE_WAIT))
+e.put(1,'SZP2',0,'SCANCTRL',96,'MPPEM',327680,'MUL',64000,'DIV','WS')
+e.ws(97,0)
+e.call(read(98)+21)
+put('promptCell',cell,metric=(1200,20))
+pen=TTGlyphPen(glyphs);pen.addComponent('promptCell',(1,0,0,1,0,0))
+cell=pen.glyph()
+live=[put(f'live{i}',cell,e,(1200,20)) for i in range(N)]
 glyphs['tile']=tile;metrics['tile']=(CELLS*600,20)
 gap=put('gap',TTGlyphPen(None).glyph(),metric=(1700,0))
 space=put('spaceTile',TTGlyphPen(None).glyph(),metric=(CELLS*600,0))
@@ -624,7 +651,7 @@ for glyph in glyphs.values():
 fb.setupHorizontalMetrics(metrics)
 fb.setupHorizontalHeader(ascent=800,descent=-200)
 fb.setupNameTable(dict(familyName='RISC Font',styleName='Regular',fullName='RISC Font Regular',
-    uniqueFontIdentifier='RISCFontCopy-v148',psName='RISCFont-Regular',version='Version 1.480 Awaiting Input'))
+    uniqueFontIdentifier='RISCFont-v1.48.1',psName='RISCFont-Regular',version='Version 1.48.1 Awaiting Input'))
 fb.setupOS2(sTypoAscender=800,sTypoDescender=-200,usWinAscent=800,usWinDescent=200)
 fb.setupPost(keepGlyphNames=False);fb.setupMaxp()
 f=fb.font
@@ -754,12 +781,19 @@ def publish(i,bank):
     return [rule([[signals[i+1]]],empty[:1],[],sub),rule([gap,bank[TILES-1::TILES]],empty[1:n],[],sub)]
 chain([r for i,bank in enumerate(banks) for r in publish(i,bank)])
 chain([spread({c:[anchors[j%BAND]]+[space]*TILES+[gap] for j,c in enumerate(empty)})])
+# Move the two-cell advance from the prefix to the last execution
+# boundary. During drafting the archived marker carries the same prompt.
+chain([rule([],prefix,[writers[0]+archived],single([prefix],[dead]))])
+chain([rule([], [gid], [pads], lookup([otb.buildMultipleSubstSubtable(
+    {gid:[gid,live[i]]})])) for i,group in enumerate(readers)
+    for gid in [group[0],archived[i]]])
+lookups[active[-1]].LookupFlag=4
 # Expand after numbering and screen selection. Input continuation
 # markers (reader length W+1) do not execute a command.
 chain([spread({gid:[gid]+trains[i] for gid in group[:1]}) for i,group in enumerate(readers)])
-f.recalcTimestamp=False;f['head'].fontRevision=1.480
+f.recalcTimestamp=False;f['head'].fontRevision=1.481
 f['head'].created=f['head'].modified=base['head'].created
-path=here/'Copy148.ttf'
+path=here/'RISCFont-v1.48.1.ttf'
 f['maxp'].recalc(f)
 f.recalcBBoxes=False
 fb.save(path.with_suffix(".tmp"))

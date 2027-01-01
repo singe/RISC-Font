@@ -1,5 +1,9 @@
 # Development history
 
+## v1.48.1 · Awaiting Input
+
+The live prompt and transcript distinguish shell commands (`$`) from foreground answers (`>`). The download is now `RISCFont-v1.48.1.ttf`, matching `uname -r`. The older Copy filename came from Carbon Copy. The installed family stays **RISC Font** and the sheet format is unchanged.
+
 ## v1.48 · Awaiting Input
 
 A [disk program](../examples/input/README.md) can read a line from a later submission. Saving at INPUT preserves the conversation through journal replay. Cancellation and EOF are distinct. The terminal, file and pipe paths share a [read contract](syscalls.md).

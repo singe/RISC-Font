@@ -95,4 +95,4 @@ Run `sh examples/bridge/groundhog.sh` to drive Qt and Chromium through [the same
 
 ## Foreground reads
 
-Run `sh examples/input/check.sh` and `python3 examples/input/repaint.py`. The [input suite](../examples/input/README.md) compares saved sheets from separate Qt and Chromium processes. Its shared renderer driver also runs the rollover suite. The diagnostic probe counts CPU block calls in a temporary copy while repeatedly loading old glyphs. The ordinary editor tests use the unmodified release font.
+Run `sh examples/input/check.sh` and `python3 examples/input/repaint.py`. The [input suite](../examples/input/README.md) compares saved sheets from separate Qt and Chromium processes. It reads the top line from pixels on open, while typing and after submission, then checks the prompt on each recorded line. Qt loads the release TTF directly. `python3 neon/verify.py` compares the embedded bytes with that file. Its shared renderer driver also runs the rollover suite. The diagnostic probe counts CPU block calls in a temporary copy while repeatedly loading old glyphs. The ordinary editor tests use the unmodified release font.
