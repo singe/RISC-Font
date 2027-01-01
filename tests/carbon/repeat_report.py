@@ -1,5 +1,5 @@
 """Compare identical file workloads while keeping the primary run intact."""
-from repo_paths import CARBON, TESTS
+from repo_paths import ROOT
 import csv, math
 from statistics import median
 from pathlib import Path

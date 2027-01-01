@@ -1,5 +1,5 @@
 """Exercise compiled task pairs against independent byte and character references."""
-from repo_paths import CARBON, TESTS
+from repo_paths import ROOT
 from carbon.run_results import output_dir
 from native import *
 from capacity import context_pairs,wrap

@@ -3,10 +3,10 @@ from playwright.sync_api import sync_playwright
 import os,json,sys,hashlib,subprocess,statistics,math,time
 
 os.chdir(Path(__file__).resolve().parents[2]/'neon')
-sys.path[:0]=['.','../carbon','..']
+sys.path[:0]=['.','..']
 from tests.carbon.crossroads_fixture import fixture,pipeline
 from tests.carbon.capacity import wrap
-from run_results import output_dir
+from carbon.run_results import output_dir
 engine=os.environ['ENGINE'];out=output_dir('directory-pipeline',engine)/engine;out.mkdir(parents=True,exist_ok=True)
 sha=lambda x:hashlib.sha256(x).hexdigest()
 import checks

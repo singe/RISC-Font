@@ -1,4 +1,4 @@
-from repo_paths import CARBON, TESTS
+from repo_paths import ROOT
 from support import *
 from PyQt5.QtGui import QTextLayout
 w=editor(QFont.PreferNoHinting)

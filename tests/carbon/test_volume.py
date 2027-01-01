@@ -1,5 +1,5 @@
 """Check slot boundaries, file isolation and error paths on the actual font."""
-from repo_paths import CARBON, TESTS
+from repo_paths import ROOT
 from native import *
 from capacity import wrap,volume
 def verify(cases):

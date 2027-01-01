@@ -1,5 +1,5 @@
 """Offscreen acceptance test. Inspect only rendered pixels and document text."""
-from repo_paths import CARBON, TESTS
+from repo_paths import CARBON
 import os, sys
 from pathlib import Path
 os.environ.setdefault('QT_QPA_PLATFORM','offscreen')

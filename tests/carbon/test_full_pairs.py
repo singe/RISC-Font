@@ -1,5 +1,5 @@
 """All 12 x 12 ordered pairs, same full 1,524-byte input, default counts."""
-from repo_paths import CARBON, TESTS
+from repo_paths import ROOT
 from carbon.run_results import output_dir
 import json
 from concurrent.futures import ProcessPoolExecutor

@@ -1,5 +1,5 @@
 """Validate the paired keystrokes and publish native Qt event latencies."""
-from repo_paths import CARBON, TESTS
+from repo_paths import CARBON
 from pathlib import Path
 from statistics import median,mean
 from math import ceil

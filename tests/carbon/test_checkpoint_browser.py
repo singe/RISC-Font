@@ -1,5 +1,5 @@
 """Real browser file download and fresh Chromium import, no network."""
-from repo_paths import CARBON, TESTS
+from repo_paths import CARBON
 from carbon.run_results import reports
 from playwright.sync_api import sync_playwright
 from pathlib import Path

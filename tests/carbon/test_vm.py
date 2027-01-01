@@ -1,5 +1,5 @@
 """Exercise the real three-page binary, its cache and LRU replacements."""
-from repo_paths import CARBON, TESTS
+from repo_paths import ROOT
 from carbon.run_results import output_dir
 from native import Session,parts,here,run,outline,display
 from capacity import cut_file,wrap

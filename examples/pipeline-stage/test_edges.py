@@ -2,9 +2,9 @@
 from pathlib import Path
 import sys
 here=Path(__file__).resolve().parent
-sys.path[:0]=[str(here.parents[1]/'tests/journal'),str(here.parent/'executables')]
+sys.path[:0]=[str(here.parents[1]),str(here.parent/'executables')]
 from encode import encode
-import test_restart as q
+from tests.journal import test_restart as q
 q.load(q.here/'Prompts.txt')
 q.app.clipboard().setText(encode((here/'tag.rfx').read_bytes(),'lower')+'echo HeLLo > f;')
 q.w.paste()

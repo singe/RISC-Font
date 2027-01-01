@@ -3,8 +3,7 @@ from repo_paths import COPY
 import hashlib,json,sys
 from pathlib import Path
 here=COPY
-sys.path.insert(0,str(here.parent/'carbon'))
-from run_results import reports
+from carbon.run_results import reports
 stored=here/'evidence'
 out=reports('copy',stored)
 if out!=stored:out=out/'qt'

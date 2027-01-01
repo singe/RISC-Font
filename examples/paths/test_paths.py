@@ -1,8 +1,8 @@
 """Directory and lookup tests using rendered rows from a fresh stock Qt widget."""
 from pathlib import Path
 import sys
-sys.path.insert(0,str(Path(__file__).resolve().parents[2]/'tests/journal'))
-import test_restart as qt
+sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
+from tests.journal import test_restart as qt
 
 qt.load(qt.here/'Prompts.txt')
 def check(commands,*rows):

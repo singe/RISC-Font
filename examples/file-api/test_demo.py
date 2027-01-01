@@ -3,7 +3,7 @@ import os,sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 root=Path(__file__).resolve().parents[2]
-sys.path[:0]=[str(root/p) for p in ('neon','carbon','')]
+sys.path[:0]=[str(root/p) for p in ('neon','')]
 from checks import ready,verify
 with sync_playwright() as p:
     browser=p.chromium.launch(executable_path=os.getenv('CHROMIUM'),args=['--disable-gpu'])

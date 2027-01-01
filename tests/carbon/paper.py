@@ -1,5 +1,5 @@
 """Opaque Unicode transport. The face supplies and consumes all payload symbols."""
-from repo_paths import CARBON, TESTS
+from repo_paths import ROOT
 from native import Session,outline,parts,run,display,here,C,P,fn
 from kernel.checkpoint import SAVE,NEXT,ACCEPT,VERSION,END,BASE
 from pathlib import Path

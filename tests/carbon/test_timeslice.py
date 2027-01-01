@@ -1,5 +1,5 @@
 """Run the release unchanged, then repeat with a read-only test outline for byte checks."""
-from repo_paths import CARBON, TESTS
+from repo_paths import ROOT
 from carbon.run_results import output_dir
 import hashlib,subprocess,tempfile
 from native import *

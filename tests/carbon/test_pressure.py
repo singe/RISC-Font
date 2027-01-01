@@ -1,5 +1,5 @@
 """Compare the release font's visible output and real pipe drain counts with GNU references."""
-from repo_paths import CARBON, TESTS
+from repo_paths import ROOT
 from carbon.run_results import output_dir
 from capacity import volume,wrap
 from native import Session,here,parts,run,outline,display,H,EXTRA

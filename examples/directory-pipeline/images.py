@@ -1,8 +1,8 @@
 """Exercise loadable programs and both file decoders via rendered Qt rows."""
 from pathlib import Path
 import sys
-sys.path.insert(0,str(Path(__file__).resolve().parents[2]/'tests/journal'))
-import test_restart as q
+sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
+from tests.journal import test_restart as q
 q.load(q.here/'Prompts.txt')
 def check(command,*expected):
     q.app.clipboard().setText(command+';')

@@ -1,5 +1,5 @@
 """Compare actual mixed-job outlines, status and replay with independent byte streams."""
-from repo_paths import CARBON, TESTS
+from repo_paths import ROOT
 from carbon.run_results import output_dir
 from itertools import product
 from functools import lru_cache

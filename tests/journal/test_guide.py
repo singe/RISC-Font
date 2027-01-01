@@ -1,6 +1,7 @@
 """Check the new commands from Qt pixels with no shell-aware editor."""
 # Reuse the restart harness's stock QPlainTextEdit and pixel decoder.
-import test_restart as qt
+from repo_paths import ROOT
+from tests.journal import test_restart as qt
 from font import guide
 qt.load(qt.here/'Prompts.txt')
 qt.command('uname',['RISC Font'])

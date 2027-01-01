@@ -1,7 +1,7 @@
 """Compare the actual file records to GNU streams in a diagnostic font copy.
 Also exercise the identical commands on the untouched TTF and verify replay.
 """
-from repo_paths import CARBON, TESTS
+from repo_paths import ROOT
 from carbon.run_results import output_dir
 from native import *
 from capacity import common_file,wrap

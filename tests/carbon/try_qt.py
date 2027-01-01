@@ -1,5 +1,5 @@
 """Minimal stock text widget. No input handler or answer generation."""
-from repo_paths import CARBON, TESTS
+from repo_paths import CARBON
 from pathlib import Path
 import sys
 from PyQt5.QtWidgets import QApplication, QPlainTextEdit

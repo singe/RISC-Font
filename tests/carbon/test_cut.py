@@ -1,5 +1,5 @@
 """Run the same C source under GCC and in the font against GNU cut."""
-from repo_paths import CARBON, TESTS
+from repo_paths import ROOT
 from carbon.run_results import output_dir
 from capacity import cut_file
 from test_redirect import batch,here

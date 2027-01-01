@@ -4,8 +4,8 @@ from workload import root,body,install,binary,data
 sys.path.insert(0,str(root/'examples/executables'))
 from encode import encode
 assert encode(binary,'relay')==install
-sys.path.insert(0,str(root/'carbon'))
-from run_results import reports, saved_sheet
+sys.path.insert(0,str(root))
+from carbon.run_results import reports, saved_sheet
 ev=reports('stream-copy',root/'examples/stream-copy/evidence')
 for name in ['Relay.txt','Repeated.txt']:
     assert saved_sheet(ev,'qt',name).read_bytes()==(ev/'chromium'/name).read_bytes()

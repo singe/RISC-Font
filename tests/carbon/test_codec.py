@@ -1,5 +1,5 @@
 """Audit cache identities, the GSUB encoder and FreeType's in-font decoder."""
-from repo_paths import CARBON, TESTS
+from repo_paths import TESTS
 from carbon.run_results import output_dir
 from itertools import permutations
 from fontTools.ttLib import TTFont

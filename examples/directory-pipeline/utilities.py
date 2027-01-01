@@ -1,8 +1,8 @@
 """Compare rendered status and virtual file bytes with flat-name controls."""
 from pathlib import Path
 import sys,subprocess
-sys.path.insert(0,str(Path(__file__).resolve().parents[2]/'tests/journal'))
-import test_restart as q
+sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
+from tests.journal import test_restart as q
 
 def paste(line):
     q.app.clipboard().setText(line+';')

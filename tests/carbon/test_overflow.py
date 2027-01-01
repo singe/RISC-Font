@@ -1,5 +1,5 @@
 """Exercise expansion on both interstage links and verify recovery."""
-from repo_paths import CARBON, TESTS
+from repo_paths import ROOT
 from native import parts,here,Session,run,display
 from capacity import cut_file
 writes,_=cut_file()

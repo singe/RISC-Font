@@ -1,5 +1,5 @@
 """Only text keystrokes after the initial placement. Inspect Qt's caret, text and pixels."""
-from repo_paths import CARBON, TESTS
+from repo_paths import CARBON
 from carbon.run_results import component, output_dir, reports
 run_dir=output_dir('carbon','qt')
 from support import *

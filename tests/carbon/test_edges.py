@@ -1,5 +1,5 @@
 """Independent regressions for unterminated lines, rollback and disk pressure."""
-from repo_paths import CARBON, TESTS
+from repo_paths import ROOT
 from carbon.run_results import output_dir
 from test_filesystem import check,results,here
 from fixture import pipeline

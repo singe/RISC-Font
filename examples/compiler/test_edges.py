@@ -2,8 +2,8 @@
 from pathlib import Path
 import sys
 root=Path(__file__).resolve().parents[2]
-sys.path.insert(0,str(root/'tests/journal'))
-import test_restart as q
+sys.path.insert(0,str(root))
+from tests.journal import test_restart as q
 q.load(q.here/'Prompts.txt')
 def submit(cmd,*expected):
     q.app.clipboard().setText(cmd+';')

@@ -4,8 +4,8 @@ from pathlib import Path
 here=Path(__file__).resolve().parent
 root=here.parents[1]
 program,engine,stage=sys.argv[1:]
-sys.path.insert(0,str(root/'carbon'))
-from run_results import output_dir, component
+sys.path.insert(0,str(root))
+from carbon.run_results import output_dir, component
 out=output_dir('file-api',engine)/component(program)/engine
 out.mkdir(exist_ok=True,parents=True)
 paste=(here/(program+'.txt')).read_text()
@@ -68,11 +68,7 @@ def stats():
                 max_ms=round(max(keys),3),at_least_20ms=sum(v>=20 for v in keys))
 result={}
 if engine=='qt':
-    sys.path.insert(0,str(root/'tests/journal'))
-    import importlib.util
-    spec=importlib.util.spec_from_file_location('qt',root/'tests/journal/test_restart.py')
-    q=importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(q)
+    from tests.journal import test_restart as q
     def command(cmd,*reply):q.command(cmd,reply)
     def paste_once():
         q.app.clipboard().setText(paste)
@@ -89,7 +85,7 @@ if engine=='qt':
     keys=[ns/1e6 for _,_,c,ns in q.keys if c!=';']
 else:
     from playwright.sync_api import sync_playwright
-    sys.path[:0]=[str(root/p) for p in ('neon','carbon','')]
+    sys.path[:0]=[str(root/p) for p in ('neon','')]
     from checks import ready,verify
     with sync_playwright() as p:
         browser=p.chromium.launch(executable_path=os.getenv('CHROMIUM'),args=['--disable-gpu'])

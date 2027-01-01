@@ -1,5 +1,5 @@
 """Read the in-font cache counters and independently check rendered output."""
-from repo_paths import CARBON, TESTS
+from repo_paths import ROOT
 from carbon.run_results import output_dir
 import json, tempfile,base64
 from fontTools.ttLib import TTFont

@@ -1,4 +1,4 @@
-from repo_paths import CARBON, TESTS
+from repo_paths import ROOT
 from carbon.run_results import output_dir, reports
 from native import *
 from cases import cases

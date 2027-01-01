@@ -1,5 +1,5 @@
 """Run actual Qt-shaped command glyphs. Compare physical files with Unix."""
-from repo_paths import CARBON, TESTS
+from repo_paths import ROOT
 from carbon.run_results import output_dir
 import subprocess,os,json,hashlib
 from test_filesystem import check,results,here

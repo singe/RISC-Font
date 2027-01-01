@@ -7,7 +7,6 @@ import csv, hashlib, json, math, os, statistics, subprocess, sys, time
 from pathlib import Path
 here=COPY
 os.chdir(here)
-sys.path[:0]=[str(here.parent/'carbon'),str(here.parent)]
 os.environ.setdefault('QT_QPA_PLATFORM','offscreen')
 from PyQt5.QtCore import QT_VERSION_STR, Qt
 from PyQt5.QtWidgets import QApplication,QPlainTextEdit
@@ -18,7 +17,7 @@ from tests.carbon.fixture import fixture,pipeline
 from tests.carbon.capacity import wrap
 
 mode,trial=sys.argv[1:] if __name__=="__main__" else ("guide","1")
-from run_results import output_dir
+from carbon.run_results import output_dir
 if __name__=='__main__':
     out=output_dir('copy','qt')/'qt'
     out.mkdir(exist_ok=True)

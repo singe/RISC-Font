@@ -3,8 +3,8 @@ import json, math, os, statistics, sys
 from pathlib import Path
 
 base=Path(__file__).resolve().parent
-sys.path.insert(0,str(base.parents[1]/'carbon'))
-from run_results import selected
+sys.path.insert(0,str(base.parents[1]))
+from carbon.run_results import selected
 
 runs=[Path(x).resolve() for x in sys.argv[1:]]
 if not runs:

@@ -1,5 +1,5 @@
 """Independent raw-source compile, byte identity, link checks and full-file pipeline."""
-from repo_paths import CARBON, TESTS
+from repo_paths import CARBON
 from pathlib import Path
 import subprocess,tempfile,shutil,sys
 from userland.compile_tasks import extract

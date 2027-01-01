@@ -1,5 +1,5 @@
 """Read dot centres from the Qt test capture."""
-from repo_paths import CARBON, TESTS
+from repo_paths import CARBON
 import json
 from PIL import Image
 from pathlib import Path

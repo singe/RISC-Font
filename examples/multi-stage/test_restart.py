@@ -4,8 +4,8 @@ from pathlib import Path
 from time import perf_counter
 from workload import root,install,result,wrap,run,head,pipeline,body,data
 engine,stage=sys.argv[1:]
-sys.path.insert(0,str(root/'carbon'))
-from run_results import output_dir
+sys.path.insert(0,str(root))
+from carbon.run_results import output_dir
 out=output_dir('multi-stage',engine)/engine
 out.mkdir(parents=True,exist_ok=True)
 doc=out/('Repeated.txt' if stage=='repeat' else 'Pipeline.txt')
@@ -55,8 +55,7 @@ def verify(wanted):
     got=read_rows(len(wanted))
     assert got==wanted,(got,wanted)
 if engine=='qt':
-    sys.path.insert(0,str(root/'tests/journal'))
-    import test_restart as q
+    from tests.journal import test_restart as q
     report['version']=q.QT_VERSION_STR
     report['open_seconds']=q.load(q.here/'Prompts.txt' if stage=='write' else doc)
     def paste():
@@ -76,7 +75,7 @@ if engine=='qt':
     exercise()
 else:
     from playwright.sync_api import sync_playwright
-    sys.path[:0]=[str(root/p) for p in ('neon','carbon','')]
+    sys.path[:0]=[str(root/p) for p in ('neon','')]
     import checks
     with sync_playwright() as pw:
         browser=pw.chromium.launch(executable_path=os.getenv('CHROMIUM'),args=['--disable-gpu'])

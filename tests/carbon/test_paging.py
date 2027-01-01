@@ -1,5 +1,5 @@
 """Check both execution pages, the returned PC and an absent continuation."""
-from repo_paths import CARBON, TESTS
+from repo_paths import ROOT
 from carbon.run_results import output_dir
 from native import Session,parts,here,run,outline,display,shape,PREFIX,STOP,markers
 from capacity import cut_file,wrap

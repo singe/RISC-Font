@@ -1,5 +1,5 @@
 """Cross-process acceptance. Only the UTF-8 document travels to the new face."""
-from repo_paths import CARBON, TESTS
+from repo_paths import ROOT
 from carbon.run_results import output_dir
 import os,sys,subprocess,hashlib,json,time
 from paper import *

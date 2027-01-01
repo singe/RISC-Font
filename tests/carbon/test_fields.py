@@ -1,5 +1,5 @@
 """Compare the paged C program with GNU cut, including redirected bytes."""
-from repo_paths import CARBON, TESTS
+from repo_paths import ROOT
 from carbon.run_results import output_dir
 import subprocess,json
 from test_redirect import batch,here

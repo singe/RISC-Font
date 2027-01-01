@@ -6,8 +6,8 @@ from encode import encode
 for program in ('lower','tag','pick'):
     image=root/'examples/pipeline-stage'/program
     assert encode(image.with_suffix('.rfx').read_bytes(),program)==image.with_suffix('.txt').read_text()
-sys.path.insert(0,str(root/'carbon'))
-from run_results import reports, saved_sheet
+sys.path.insert(0,str(root))
+from carbon.run_results import reports, saved_sheet
 ev=reports('pipeline-stage',root/'examples/pipeline-stage'/suite)
 repeated=body+'truncate /tmp/result 7;stat /tmp/result;'+';'.join(run)+';'
 for name,commands in [('Pipeline.txt',body),('Repeated.txt',repeated)]:

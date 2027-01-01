@@ -1,5 +1,5 @@
 """Independent writer for interoperability, malformed inputs and full binary coverage."""
-from repo_paths import CARBON, TESTS
+from repo_paths import ROOT
 from carbon.run_results import output_dir
 from paper import *
 from kernel.checkpoint import RECORD

@@ -1,5 +1,5 @@
 """Qt offscreen acceptance. Type every key and verify real cursor and pixels."""
-from repo_paths import CARBON, TESTS
+from repo_paths import TESTS
 from capacity import volume,wrap
 from statistics import median
 import math

@@ -1,5 +1,5 @@
 """Rebuild in a disposable sibling so the release never acquires the test app."""
-from repo_paths import CARBON, TESTS
+from repo_paths import ROOT
 import tempfile,shutil,subprocess,sys
 from pathlib import Path
 from native import Session,parts,run,display,here

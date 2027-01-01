@@ -3,8 +3,8 @@ from pathlib import Path
 import sys,struct
 from encode import encode
 here=Path(__file__).resolve().parent
-sys.path.insert(0,str(here.parents[1]/'tests/journal'))
-import test_restart as q
+sys.path.insert(0,str(here.parents[1]))
+from tests.journal import test_restart as q
 q.load(q.here/'Prompts.txt')
 def check(line,*rows):
     q.app.clipboard().setText(line)

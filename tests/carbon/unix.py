@@ -1,5 +1,5 @@
 """Generate offline fixtures with Linux tools in the C locale, outside the font."""
-from repo_paths import CARBON, TESTS
+from repo_paths import ROOT
 import os,subprocess,tempfile,json
 from pathlib import Path
 files={'f':['pear','pear','apple','pear'],'n':['10','2','-3','2'],'m':['AbA','aba','bar','foo']}

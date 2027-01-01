@@ -1,5 +1,5 @@
 """Exercise release outlines first. Decode physical blocks with a separate diagnostic font."""
-from repo_paths import CARBON, TESTS
+from repo_paths import ROOT
 from carbon.run_results import output_dir
 from native import *
 from capacity import cabinet,wrap
