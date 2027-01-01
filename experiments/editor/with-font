@@ -9,7 +9,7 @@ cat >"$tmp/active.conf" <<EOF
 <fontconfig>
 <include>/etc/fonts/fonts.conf</include>
 <dir prefix="relative">.</dir>
-<cachedir prefix="relative">cache</cachedir>
+<cachedir>$tmp/cache</cachedir>
 <match target="font">
  <test name="family"><string>RISC Font Editor 14</string></test>
  <edit name="hinting" mode="assign"><bool>true</bool></edit>

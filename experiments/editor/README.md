@@ -29,12 +29,12 @@ The recording shows simulated typing in the stock QGIS rich-text editor widget, 
 Run from the unpacked root. The build and probe scripts use Python with fontTools and Pillow. Pixel tests use system PyQt5 and a light 1x offscreen theme.
 
     python3 font/build_font.py --editor
-    ./editor/with-font /usr/bin/python3 experiments/editor/test_wc.py
+    ./experiments/editor/with-font /usr/bin/python3 experiments/editor/test_wc.py
     python3 experiments/editor/probe_composite.py experiments/editor/RISC-Font-v1.4.ttf
     python3 experiments/editor/probe_payload.py
-    ./editor/with-font /usr/bin/python3 experiments/editor/check_qt.py
+    ./experiments/editor/with-font /usr/bin/python3 experiments/editor/check_qt.py
     /usr/bin/python3 experiments/editor/check_bridge.py
 
 The shaping audit intentionally disables hinting for glyph-ID enumeration. Pixel tests enable it. The payload probe changes only a temporary font, replacing the guest pipeline's wc with cat to reveal the difference between actual and representative input. The bitmap display folds case. The tests compare visible output and read component coordinates; they do not trace every guest memory write. See verification.txt and diagnostics.txt. The fixed catalog JSON omits the new generated rules; those are in experiments/editor/wc_rules.py.
 
-The original archive offered `v1.4.patch` and `v1.0-to-v1.4.patch` for different starting revisions. Those distribution files are absent from this repository. To reproduce the release from Git, run `git worktree add --detach ../risc-editor-14 v1.4` from the repository root. See [editor provenance](../docs/EDITOR-HISTORY.md).
+The original archive offered `v1.4.patch` and `v1.0-to-v1.4.patch` for different starting revisions. Those distribution files are absent from this repository. To reproduce the release from Git, run `git worktree add --detach ../risc-editor-14 v1.4` from the repository root. See [editor provenance](../../docs/EDITOR-HISTORY.md).

@@ -4,7 +4,7 @@ set -eu
 cd "$(dirname "$0")/../.."
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
-export PYTHONPATH="$PWD:$PWD/experiments/editor"
+export PYTHONPATH="$PWD:$PWD/experiments/editor${PYTHONPATH:+:$PYTHONPATH}"
 cp experiments/editor/with-font "$tmp/"
 sed "s|/tmp/tw/|$tmp/|" experiments/point-cache/build.py >"$tmp/build.py"
 python3 "$tmp/build.py"
