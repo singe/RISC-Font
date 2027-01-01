@@ -36,9 +36,9 @@ The initial PATH is empty. `export PATH=;` clears it. Use `export PATH=.;` to se
 
 ## Implementation and limits
 
-[dirs.py](../../copy/dirs.py) emits TrueType functions for component lookup, parent traversal and PATH search. Directory records share the disk's 32 entries with regular files. A separate parent link and directory bit preserve the existing file header and block layout. The old guest firmware sees files in the selected directory. Other entries remain occupied so the allocator cannot reuse them. Moving a directory changes its link and basename, leaving descendant records and data blocks in place.
+[dirs.py](../../kernel/dirs.py) emits TrueType functions for component lookup, parent traversal and PATH search. Directory records share the disk's 32 entries with regular files. A separate parent link and directory bit preserve the existing file header and block layout. The old guest firmware sees files in the selected directory. Other entries remain occupied so the allocator cannot reuse them. Moving a directory changes its link and basename, leaving descendant records and data blocks in place.
 
-The [file loader](../../copy/aout.py) receives the resolved record and passes the original arguments to the guest. Both Qt and Neon restore the tree, current directory, permissions and PATH by replaying the same UTF-8 text. The browser uses the previous HarfBuzz and FreeType WebAssembly module. Neither editor resolves paths.
+The [file loader](../../kernel/aout.py) receives the resolved record and passes the original arguments to the guest. Both Qt and Neon restore the tree, current directory, permissions and PATH by replaying the same UTF-8 text. The browser uses the previous HarfBuzz and FreeType WebAssembly module. Neither editor resolves paths.
 
 - Seven characters per name, 32 entries total, 64 characters in PATH, 128 characters per command and 101 document slots.
 - `export` handles literal PATH assignments. General environment-variable expansion, quoting of pathnames, globbing and `mkdir -p` are outside this release.

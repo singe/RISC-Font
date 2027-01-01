@@ -3,7 +3,7 @@ from repo_paths import CARBON, TESTS
 from run_results import output_dir
 from native import *
 from capacity import cabinet,wrap
-from disk import COUNT,DIRECTORY,WIDTH,STACK,USED
+from kernel.disk import COUNT,DIRECTORY,WIDTH,STACK,USED
 from ttasm import Emitter,read,ex,Expr
 from fontTools.ttLib import TTFont
 import tempfile,hashlib

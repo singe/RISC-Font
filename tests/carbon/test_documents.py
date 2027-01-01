@@ -2,7 +2,7 @@
 from repo_paths import CARBON, TESTS
 from run_results import output_dir
 from paper import *
-from checkpoint import RECORD
+from kernel.checkpoint import RECORD
 import json
 def encode(records):
     symbols=[VERSION];a=1;b=0

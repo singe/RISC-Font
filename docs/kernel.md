@@ -6,21 +6,21 @@
 
 The useful boundaries are the reader, guest entry, dispatch, a stop and publication. Python builds the instructions for the font. A debugger attached to the builder sees code generation. To observe a running command, trace the generated machine or instrument its storage cells.
 
-1. In [copy/build.py](../copy/build.py), the reader (TrueType function 51) reconstructs input, initialises volatile state and selects a session checkpoint. Some operations end on the font side. Guide lookup (192), upload processing (194), the [disk hook](../carbon/disk.py), pipeline detection (229), standalone loading (199) and path translation (219) can answer or transform a request.
-2. [startup.S](../startup.S) sets sp to 0x5000, calls the guest shell and ends at EBREAK. In [shell.c](../shell.c), follow `shell` through state recovery, `pending_control` and `transcript`. A pending job restricts dispatch. Otherwise the parser builds a stage or pipeline plan.
+1. In [copy/build.py](../copy/build.py), the reader (TrueType function 51) reconstructs input, initialises volatile state and selects a session checkpoint. Some operations end on the font side. Guide lookup (192), upload processing (194), the [disk hook](../kernel/disk.py), pipeline detection (229), standalone loading (199) and path translation (219) can answer or transform a request.
+2. [startup.S](../kernel/startup.S) sets sp to 0x5000, calls the guest shell and ends at EBREAK. In [shell.c](../kernel/shell.c), follow `shell` through state recovery, `pending_control` and `transcript`. A pending job restricts dispatch. Otherwise the parser builds a stage or pipeline plan.
 3. Guest calls use ordinary RV32I calls. Device loads and stores take the interpreter through the [memory handlers](../build_font.py). For example, a character written to 0x5c00 goes to the UART buffer. Output only becomes visible when the display glyphs render.
 4. The guest signals SESSION_COMMIT. Values 2, 1 and 3 distinguish an active job, a retained job snapshot and the no-job case. A nonzero commit and normal stop allow finalisation. Disk, path, upload and loader handlers reconcile their state, then the display and completed command ordinal can advance. An ordinary application error can still complete a command.
 
 ## Which firmware is running?
 
-[carbon/firmware.py](../carbon/firmware.py) checks the base ROM digest and constructs a resident extension at 0x7800–0xbfff. It redirects precise addresses in the old program. A source-only reading of the historic eight-file shell misses the effective implementation.
+[kernel/firmware.py](../kernel/firmware.py) checks the base ROM digest and constructs a resident extension at 0x7800–0xbfff. It redirects precise addresses in the old program. A source-only reading of the historic eight-file shell misses the effective implementation.
 
 | Base location | Look for | Change here |
 |---|---|---|
-| 0x630, 0x634 | Extended file lookup | [file_find.S](../copy/file_find.S) |
-| 0x196c, 0x19cc, 0x1a10 | Seek, read and write extensions | [firmware patches](../carbon/firmware.py) |
-| 0x1fa4, 0x205c | Single job and probing | [jobs.S](../carbon/jobs.S) |
-| 0x20dc, 0x2110 | Pipeline plan and stage dispatch | [resident linker](../carbon/firmware.py) |
+| 0x630, 0x634 | Extended file lookup | [file_find.S](../kernel/file_find.S) |
+| 0x196c, 0x19cc, 0x1a10 | Seek, read and write extensions | [firmware patches](../kernel/firmware.py) |
+| 0x1fa4, 0x205c | Single job and probing | [jobs.S](../kernel/jobs.S) |
+| 0x20dc, 0x2110 | Pipeline plan and stage dispatch | [resident linker](../kernel/firmware.py) |
 
 These are build-specific PCs. Relinking a function can shift every later patch. Preserve the hash check and rederive offsets after any base ROM change.
 

@@ -5,7 +5,7 @@ from native import Session,parts,here,run,outline,display,shape,PREFIX,STOP,mark
 from capacity import cut_file,wrap
 from fontTools.ttLib import TTFont
 from ttasm import read
-from paging_plan import plan,STRIDE
+from kernel.paging_plan import plan,STRIDE
 import json, tempfile, subprocess
 from pathlib import Path
 font=here/'Carbon136.ttf'

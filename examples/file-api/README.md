@@ -26,8 +26,8 @@ In [v1.40](../../examples/directory-pipeline/README.md) the shell could bind a f
 
 ### Inside the font
 
-1. The [ROM builder](../../carbon/firmware.py) redirects the shared file lookup routine to [RV32I code](../../copy/file_find.S). The guest reads the NUL-terminated string through ordinary loads, so stack data, argument strings and read-only literals all work.
-2. Byte stores to the virtual device at `0x24000` carry up to 128 path bytes plus a terminator. Reading offset 0 looks up a record. Reading offset 1 allows creation of a missing leaf. The [TrueType handler](../../copy/pathport.py) preserves guest registers and invokes the same directory walker used by the shell. The temporary bytes live in twilight points so a scheduler yield cannot lose half a path.
+1. The [ROM builder](../../kernel/firmware.py) redirects the shared file lookup routine to [RV32I code](../../kernel/file_find.S). The guest reads the NUL-terminated string through ordinary loads, so stack data, argument strings and read-only literals all work.
+2. Byte stores to the virtual device at `0x24000` carry up to 128 path bytes plus a terminator. Reading offset 0 looks up a record. Reading offset 1 allows creation of a missing leaf. The [TrueType handler](../../kernel/pathport.py) preserves guest registers and invokes the same directory walker used by the shell. The temporary bytes live in twilight points so a scheduler yield cannot lose half a path.
 3. A zero result means failure. A positive result identifies one of the 32 records. Guest firmware converts it back to the existing virtual address. Reads, writes, views and seeks use the record already bound to the descriptor. The shell retains its private short names for the pipeline parser.
 4. Switching dirty records finalizes the previous allocation. Unlink followed by immediate recreation must release the old blocks even if the allocator chooses the very same record. The probe specifically tests this sequence.
 

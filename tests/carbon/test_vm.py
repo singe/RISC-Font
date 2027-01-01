@@ -7,7 +7,7 @@ from fontTools.ttLib import TTFont
 from ttasm import read
 from pathlib import Path
 import json,tempfile
-from paging_plan import plan,STRIDE,FRAME
+from kernel.paging_plan import plan,STRIDE,FRAME
 font=here/'Carbon136.ttf'
 meta=json.loads((here/'banks.json').read_text())
 app=meta['table']

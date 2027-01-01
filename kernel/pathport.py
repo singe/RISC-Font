@@ -1,7 +1,7 @@
 """TrueType side of the byte-wide file_find port. No host calls."""
 from ttasm import read
-from disk import pt,DIRTY
-import dirs
+from kernel.disk import pt,DIRTY
+from kernel import dirs
 
 # The RV core uses low/high register pairs. The byte bus carries BL or VL.
 BL,VL,ADR=78,80,82

@@ -1,7 +1,7 @@
 """Opaque Unicode transport. The face supplies and consumes all payload symbols."""
 from repo_paths import CARBON, TESTS
 from native import Session,outline,parts,run,display,here,C,P,fn
-from checkpoint import SAVE,NEXT,ACCEPT,VERSION,END,BASE
+from kernel.checkpoint import SAVE,NEXT,ACCEPT,VERSION,END,BASE
 from pathlib import Path
 font=here/'Carbon136.ttf'
 lookup=fn('FT_Get_Char_Index',C.c_uint,P,C.c_ulong)

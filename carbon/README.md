@@ -17,7 +17,7 @@ Expect keep, 8,192 bytes in big, 3,584 bytes in result and OK. The sample also c
 
 The font preserves all 32 directory slots, case-sensitive names up to seven characters, lengths and file bytes. Each file can use up to 8,192 bytes within a shared 352-block disk of 67,584 bytes. The font rebuilds block allocations in slot order. Free space, old padding, command history, variables, drafts and jobs are omitted. A successful open gives you a fresh 101-command sheet. No commands run during restore.
 
-[checkpoint.py](checkpoint.py) emits TrueType functions 180–191 for directory traversal, encoding, validation and reconstruction. The host moves opaque symbols between outlines and UTF-8 text. A candidate face loads the document, and the host switches faces only after acceptance. A failed open leaves the active disk intact. A font cannot initiate OS file I/O. Saving ordinary editor keystrokes alone will not create a checkpoint.
+[checkpoint.py](../kernel/checkpoint.py) emits TrueType functions 180–191 for directory traversal, encoding, validation and reconstruction. The host moves opaque symbols between outlines and UTF-8 text. A candidate face loads the document, and the host switches faces only after acceptance. A failed open leaves the active disk intact. A font cannot initiate OS file I/O. Saving ordinary editor keystrokes alone will not create a checkpoint.
 
 Native FreeType example from this directory, using two independent processes.
 

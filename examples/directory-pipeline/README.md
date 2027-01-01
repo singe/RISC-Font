@@ -28,7 +28,7 @@ The result is `hello`, and the working directory stays `/tmp`.
 
 ## How it works
 
-The original RV32I firmware expects seven-byte names. Switching directories for one command breaks down when the source and destination have different parents. The [font's operand scanner](../../copy/paths.py) identifies the file positions in a submitted command, preserving literal arguments like `grep a/b`, `tr / _` and `sed s/a/b/g`. It resolves each path against the same working directory using the existing directory walker.
+The original RV32I firmware expects seven-byte names. Switching directories for one command breaks down when the source and destination have different parents. The [font's operand scanner](../../kernel/paths.py) identifies the file positions in a submitted command, preserving literal arguments like `grep a/b`, `tr / _` and `sed s/a/b/g`. It resolves each path against the same working directory using the existing directory walker.
 
 For a remote file the font substitutes a private, one-byte name. Reads of that record's name field expose this alias to the guest while the block addresses stay unchanged. Repeated references to an existing record use the same alias, preserving the guest's same-file checks. Two files with identical leaf names under different parents remain independent. The binding survives page faults and suspension. When the guest finishes, the font attaches newly created records to their requested parents, restores the typed line and drops the bindings. Directory operations and binary decoders already use the directory walker directly.
 

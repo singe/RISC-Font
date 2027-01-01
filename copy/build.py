@@ -12,17 +12,18 @@ from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 from ttasm import Emitter,Expr,read,ex
 from alphabet import rows
 from layout import EXTRA,POINTS,BLOCKS,N,W,H,PREFIX,STOP,markers,sheet,BULK
-import tempfile,firmware,guide,upload,aout
+import tempfile,guide
+from kernel import firmware,upload,aout
 from layout import BAND,CELLS,TILES
 from codec128 import BOOK,packed,fold
 from io import BytesIO
 with tempfile.TemporaryDirectory() as tmp:
-    firmware.build(Path(tmp),here/'file_find.S')
+    firmware.build(Path(tmp),here.parent/'kernel/file_find.S')
     programs=json.loads((Path(tmp)/'banks.json').read_text())
     assert list(programs)==firmware.ctasks
     (here/'pool.json').write_bytes((Path(tmp)/'pool.json').read_bytes())
     base=TTFont(BytesIO((Path(tmp)/'base.ttf').read_bytes()))
-from paging_plan import STRIDE as VIRTUAL,TABLE
+from kernel.paging_plan import STRIDE as VIRTUAL,TABLE
 apps=firmware.apps
 MAXPAGES=max(v['pages'] for v in apps.values())
 cmap={k:v for k,v in base.getBestCmap().items() if k<128}
@@ -412,7 +413,7 @@ def occupied():
         v=read(UART+read(OFFSET)+i)
         g.iff(v.ne(0).and_(v.ne(32)),lambda:g.ws(HI,read(OFFSET).q(32)+1))
     g.ws(OFFSET,read(OFFSET)+32)
-import disk,dirs,paths,pathport
+from kernel import disk,dirs,paths,pathport
 disk.emit(g,dirs,aout.permission)
 disk.commands(g,aout.permission,dirs)
 dirs.emit(g,aout.permission)
@@ -587,7 +588,7 @@ banks=[[display(s,j) for j in range((H+BAND-1)//BAND*TILES)] for s in range(N)]
 bulk=put('bulk',glyphs[prefix],metric=metrics[prefix])
 cmap[ord(BULK)]=prefix
 archived=[put(f'ordinal{i}',TTGlyphPen(None).glyph()) for i in range(N)]
-import checkpoint
+from kernel import checkpoint
 pen=TTGlyphPen(None);pen.moveTo((0,0))
 for i in range(2799):pen.lineTo((0,20 if i==2798 else 0))
 pen.closePath();put("buffer",pen.glyph())

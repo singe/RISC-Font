@@ -16,7 +16,7 @@ status;cat /tmp/hit;
 
 `>` replaces, `>>` appends and `<` supplies input. Put input redirection on the first stage and output redirection on the last. A pipeline holds at most three commands. Its final stage determines the normal exit status. Use `status;` immediately, before another command changes it. In the script lexer, `$?` expands to the preceding status.
 
-The fast parser in [shell.c](../shell.c) walks the input in `transcript`, splits redirects in `parse_stage` and calls `dispatch`. Quotes, dollar expansion, backslashes, ampersands and a double pipe can select `script_run`. That parser supports scalar expansion, quoting and conditional execution. The editor has already framed the input before this parser runs. A literal semicolon still submits a command inside a quoted draft.
+The fast parser in [shell.c](../kernel/shell.c) walks the input in `transcript`, splits redirects in `parse_stage` and calls `dispatch`. Quotes, dollar expansion, backslashes, ampersands and a double pipe can select `script_run`. That parser supports scalar expansion, quoting and conditional execution. The editor has already framed the input before this parser runs. A literal semicolon still submits a command inside a quoted draft.
 
 ```text
 set who Ada;echo "Hello $who";
@@ -48,7 +48,7 @@ Use `help grep;` or `grep -h;` alone. Help is intercepted before normal dispatch
 - A **streaming task** sleeps when a pipe is empty or full. Another task runs automatically. See [scheduling](scheduler.md).
 - A **glyph continuation** suspends the entire machine so the renderer can run another bounded unit of hinting. This is automatic too. See [kernel execution](kernel.md).
 
-`source FILE;` interprets guest script text directly. A batch snapshots up to 384 non-NUL ASCII bytes. It uses the saved-job interpreter and a small saved pipe, so do not assume the streaming path's large-file limits. While a job is pending, the guest accepts resume or cancel and can report `JOB BUSY`. See `batch_start`, `job_prepare`, `job_stage`, `resume_job` and `pending_control` in [shell.c](../shell.c).
+`source FILE;` interprets guest script text directly. A batch snapshots up to 384 non-NUL ASCII bytes. It uses the saved-job interpreter and a small saved pipe, so do not assume the streaming path's large-file limits. While a job is pending, the guest accepts resume or cancel and can report `JOB BUSY`. See `batch_start`, `job_prepare`, `job_stage`, `resume_job` and `pending_control` in [shell.c](../kernel/shell.c).
 
 ## Pick the right data path
 

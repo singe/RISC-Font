@@ -32,7 +32,7 @@ Paste the contents into a fresh prompt. Try `echo HeLLo > f;cat f | ./lower;`. T
 
 ## Inside the font
 
-The path binder checks the execute bit, RFX4 header, entry and image bounds before it hands a private token to the guest scheduler. The scheduler can place that task first, between filters, or last. The guest [adapter](../../copy/stage.S) passes a RiscAPI table with the current task's input and output callbacks. These callbacks yield on empty or full pipes. If the application returns early the adapter drains upstream data so the producer can retire. The final stage supplies the status.
+The path binder checks the execute bit, RFX4 header, entry and image bounds before it hands a private token to the guest scheduler. The scheduler can place that task first, between filters, or last. The guest [adapter](../../kernel/stage.S) passes a RiscAPI table with the current task's input and output callbacks. These callbacks yield on empty or full pipes. If the application returns early the adapter drains upstream data so the producer can retire. The final stage supplies the status.
 
 The 1,024-byte executable area at 0x2800 holds one uploaded image per pipeline. Use an explicit path such as `./lower` or `/bin/pick`. Bare names select resident stages in a pipeline. The three-stage limit still applies. This runs freestanding guest code within the existing ABI, stack and execution limits. Keep stack usage small. The 256-byte task stack also holds the adapter and suspended scheduler frames. Use the 64-byte buffer in lower.c as a starting point.
 

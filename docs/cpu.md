@@ -29,30 +29,30 @@ Ranges below are half-open. The same value may have a different meaning on instr
 
 | Range or address | Meaning | Owner |
 |---|---|---|
-| 0x0000–0x2780 | Startup, shell, read-only data and guest API | [link.ld](../link.ld), [shell.c](../shell.c) |
+| 0x0000–0x2780 | Startup, shell, read-only data and guest API | [link.ld](../kernel/link.ld), [shell.c](../kernel/shell.c) |
 | 0x2780–0x2800 | ROM application catalogue area | [tools/build_rom.py](../tools/build_rom.py) |
-| 0x2800–0x2c00 | 1 KiB executable overlay, with a separate valid text length | [aout.py](../copy/aout.py) |
-| 0x2c00–0x3100 | Session area including version, previous status and variables | [shell.c](../shell.c) |
+| 0x2800–0x2c00 | 1 KiB executable overlay, with a separate valid text length | [aout.py](../kernel/aout.py) |
+| 0x2c00–0x3100 | Session area including version, previous status and variables | [shell.c](../kernel/shell.c) |
 | 0x3100–0x3500 | Unnamed image storage | [checkpoint code](../copy/build.py) |
-| 0x3500–0x3580 | Installed-image catalogue | [link.ld](../link.ld) |
-| 0x3580–0x4180 | Three named 1 KiB image banks | [shell.c](../shell.c) |
-| 0x4180–0x44c0 | Saved batch state | [link.ld](../link.ld) |
+| 0x3500–0x3580 | Installed-image catalogue | [link.ld](../kernel/link.ld) |
+| 0x3580–0x4180 | Three named 1 KiB image banks | [shell.c](../kernel/shell.c) |
+| 0x4180–0x44c0 | Saved batch state | [link.ld](../kernel/link.ld) |
 | 0x44c0–0x5000 | Working RAM, descriptors, pipe records, task frames, API and stack | [scheduler](scheduler.md) |
 | 0x5400, 0x5500, 0x5600 | Command input, session flag and optional attachment | [editor launch](../copy/build.py) |
 | 0x5c00, 0x5c04, 0x5c08 | UART, executable seal and image transfer | [device stores](../build_font.py) |
 | 0x5c0c, 0x5c10, 0x5c14, 0x5c18 | Session commit, activation and bulk output ports | [device stores](../build_font.py) |
 | 0x6000–0x7800 | Script code and extended ROM applications | [ROM builder](../tools/build_rom.py) |
-| 0x7800–0xc000 | Resident extension window. Only linked code is executable | [firmware.py](../carbon/firmware.py) |
-| 0xc000–0xfc00, fetch | Three 5,120-byte virtual task regions | [paging plan](../carbon/paging_plan.py) |
+| 0x7800–0xc000 | Resident extension window. Only linked code is executable | [firmware.py](../kernel/firmware.py) |
+| 0xc000–0xfc00, fetch | Three 5,120-byte virtual task regions | [paging plan](../kernel/paging_plan.py) |
 | 0xc000–0xd800, data | Three 2,048-byte stage workspaces | [workspace_word](../build_font.py) |
-| 0x10000–0x1c000 | 32 virtual file records, 1,536 bytes apart | [disk.py](../carbon/disk.py) |
-| 0x20000–0x22000, 0x22000–0x24000 | Read and write apertures for large files | [file_find.S](../copy/file_find.S) |
-| 0x24000–0x24081 | Path bytes on store. First two addresses select lookup or create on load | [pathport.py](../copy/pathport.py) |
-| 0x24081 | Incoming task offset on a resident byte store | [firmware.py](../carbon/firmware.py) |
-| 0x30000–0x3c000 | Three 16 KiB virtual line-work regions | [streams.S](../carbon/streams.S), [disk.py](../carbon/disk.py) |
+| 0x10000–0x1c000 | 32 virtual file records, 1,536 bytes apart | [disk.py](../kernel/disk.py) |
+| 0x20000–0x22000, 0x22000–0x24000 | Read and write apertures for large files | [file_find.S](../kernel/file_find.S) |
+| 0x24000–0x24081 | Path bytes on store. First two addresses select lookup or create on load | [pathport.py](../kernel/pathport.py) |
+| 0x24081 | Incoming task offset on a resident byte store | [firmware.py](../kernel/firmware.py) |
+| 0x30000–0x3c000 | Three 16 KiB virtual line-work regions | [streams.S](../kernel/streams.S), [disk.py](../kernel/disk.py) |
 
 ## Resource accounting
 
 The [current pool report](../copy/pool.json) counts 6,634 linked instructions and 3,516 distinct records. With six cells per record and 6,911 index cells, the pool uses 28,013 of 29,664 available cells. Adding many unique instructions can exhaust storage before the address window fills. Reusing an existing instruction still costs an index. Inspect both numbers after a firmware change.
 
-The base guest and the editor version share a CPU generator. Check the options passed by [firmware.build](../carbon/firmware.py) before applying a constant from a different build. In particular, the path-port build enables the packed workspace and expanded dynamic budget.
+The base guest and the editor version share a CPU generator. Check the options passed by [firmware.build](../kernel/firmware.py) before applying a constant from a different build. In particular, the path-port build enables the packed workspace and expanded dynamic budget.

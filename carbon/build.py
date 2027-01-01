@@ -12,7 +12,8 @@ from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 from ttasm import Emitter,Expr,read,ex
 from alphabet import rows
 from layout import EXTRA,POINTS,BLOCKS,N,W,H,PREFIX,STOP,markers,sheet,WINDOW,BULK
-import tempfile,firmware
+import tempfile
+from kernel import firmware
 from layout import BAND,CELLS,TILES
 from codec128 import BOOK,packed,fold
 from io import BytesIO
@@ -22,7 +23,7 @@ with tempfile.TemporaryDirectory() as tmp:
     assert list(programs)==firmware.ctasks
     (here/'pool.json').write_bytes((Path(tmp)/'pool.json').read_bytes())
     base=TTFont(BytesIO((Path(tmp)/'base.ttf').read_bytes()))
-from paging_plan import STRIDE as VIRTUAL,TABLE
+from kernel.paging_plan import STRIDE as VIRTUAL,TABLE
 apps=firmware.apps
 MAXPAGES=max(v['pages'] for v in apps.values())
 cmap={k:v for k,v in base.getBestCmap().items() if k<128}
@@ -402,7 +403,7 @@ def occupied():
         v=read(UART+read(OFFSET)+i)
         g.iff(v.ne(0).and_(v.ne(32)),lambda:g.ws(HI,read(OFFSET).q(32)+1))
     g.ws(OFFSET,read(OFFSET)+32)
-import disk
+from kernel import disk
 disk.emit(g)
 disk.commands(g)
 g.fdef(148,occupied)
@@ -570,7 +571,7 @@ banks=[[display(s,j) for j in range((H+BAND-1)//BAND*TILES)] for s in range(N)]
 bulk=put('bulk',glyphs[prefix],metric=metrics[prefix])
 cmap[ord(BULK)]=bulk
 archived=[put(f'ordinal{i}',TTGlyphPen(None).glyph()) for i in range(N)]
-import checkpoint
+from kernel import checkpoint
 pen=TTGlyphPen(None);pen.moveTo((0,0))
 for i in range(2799):pen.lineTo((0,20 if i==2798 else 0))
 pen.closePath();put("buffer",pen.glyph())

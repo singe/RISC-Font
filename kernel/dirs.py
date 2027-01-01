@@ -1,6 +1,6 @@
 """Directory links and PATH resolution emitted as TrueType instructions."""
 from ttasm import read,ex
-from disk import DIRECTORY,WIDTH,pt,div,INPUT,UART,REC,V,OFF
+from kernel.disk import DIRECTORY,WIDTH,pt,div,INPUT,UART,REC,V,OFF
 import guide
 
 # Virtual root precedes the first of 32 real records. Parent links and
@@ -23,7 +23,7 @@ def link(g,r,base,kind=0):
     put(g,PARENT+slot(r),base-ROOT)
     put(g,KIND+slot(r),kind)
 def visible(g):
-    import paths
+    from kernel import paths
     # A hidden record must still look occupied to the flat firmware's
     # allocator. Its first byte cannot match a printable shell name.
     r=read(REC)

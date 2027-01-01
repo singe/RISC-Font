@@ -83,7 +83,7 @@ if __name__=='__main__':
     d=Path(tempfile.mkdtemp(prefix='risc-isa-'))
     asm=d/'probe.S';asm.write_text(t.finish())
     subprocess.run([cc,'--target=riscv32-unknown-elf','-march=rv32i','-mabi=ilp32','-c',str(asm),'-o',str(d/'probe.o')],check=True)
-    subprocess.run([ld,'--no-relax','-T','link.ld','--oformat=binary','-o',str(d/'probe.bin'),str(d/'probe.o')],check=True)
+    subprocess.run([ld,'--no-relax','-T','kernel/link.ld','--oformat=binary','-o',str(d/'probe.bin'),str(d/'probe.o')],check=True)
     b=d/'probe.bin';f=d/'probe.ttf';build(b,b.stat().st_size,3072,f)
     try:
         r=trial('',font=f,guest=b,expected=b'PASS')

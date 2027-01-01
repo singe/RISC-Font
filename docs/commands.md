@@ -10,76 +10,76 @@ For text filters, a final file generally supplies the first stage. Later stages 
 
 | Name | Usage | Behaviour | Source |
 |---|---|---|---|
-| `export` | `export PATH=/bin:/tools` | Set the colon-separated executable search list. Use echo $PATH to inspect it. | [dirs.py](../copy/dirs.py) |
-| `install` | `install NAME` | Begin a named executable upload. See the legacy protocol in the ABI chapter. | [upload.py](../copy/upload.py) |
-| `data` | `data HEX` | Append an even number of lowercase hex digits to the pending upload. | [upload.py](../copy/upload.py) |
-| `commit` | `commit CHECK` | Verify a four-digit rolling check and request a named load. | [upload.py](../copy/upload.py) |
-| `abort` | `abort` | Discard the pending upload. | [upload.py](../copy/upload.py) |
+| `export` | `export PATH=/bin:/tools` | Set the colon-separated executable search list. Use echo $PATH to inspect it. | [dirs.py](../kernel/dirs.py) |
+| `install` | `install NAME` | Begin a named executable upload. See the legacy protocol in the ABI chapter. | [upload.py](../kernel/upload.py) |
+| `data` | `data HEX` | Append an even number of lowercase hex digits to the pending upload. | [upload.py](../kernel/upload.py) |
+| `commit` | `commit CHECK` | Verify a four-digit rolling check and request a named load. | [upload.py](../kernel/upload.py) |
+| `abort` | `abort` | Discard the pending upload. | [upload.py](../kernel/upload.py) |
 | `commands` | `commands` | Print the grouped command index. | [guide.py](../copy/guide.py) |
 | `help` | `help [NAME]` | Show the index or an individual synopsis. | [guide.py](../copy/guide.py) |
 | `programs` | `programs` | List ROM and currently loaded named images above the index. Disk files appear in ls. | [guide.py](../copy/guide.py) |
 | `uname` | `uname [-a or -s or -r or -m]` | Print the guest name, release or architecture. Use -a to identify the font. | [guide.py](../copy/guide.py) |
-| `echo` | `echo [TEXT]` | Print text and a newline. Exact echo $PWD and echo $PATH use the directory service. | [shell.c](../shell.c) |
-| `sum` | `sum DIGIT` | Sum the integers from 1 through a single decimal digit. | [shell.c](../shell.c) |
-| `set` | `set NAME VALUE` | Store a scalar in one of two slots. | [shell.c](../shell.c) |
-| `get` | `get NAME` | Print a previously stored scalar. | [shell.c](../shell.c) |
-| `status` | `status` | Print the previous status and preserve it. | [shell.c](../shell.c) |
-| `true` | `true` | Succeed with status 0. | [shell.c](../shell.c) |
-| `false` | `false` | Set status 1. | [shell.c](../shell.c) |
-| `source` | `source FILE` | Interpret a small ASCII file directly. Nested sourcing is disabled. | [shell.c](../shell.c) |
-| `batch` | `batch FILE or batch -` | Snapshot a script for later execution or reuse the saved snapshot. | [shell.c](../shell.c) |
-| `resume` | `resume` | Advance an active job by one parser or stage boundary. | [shell.c](../shell.c) |
-| `cancel` | `cancel` | Abandon remaining batch work. Already completed effects remain. | [shell.c](../shell.c) |
-| `run` | `run NAME [ARGS]` | Search the four ROM records first, then the three named banks. | [shell.c](../shell.c) |
-| `load` | `load NAME` | Attach a bundled program by exact name and install it in a named bank. | [shell.c](../shell.c) |
-| `unload` | `unload NAME` | Remove a named image from the catalogue. | [shell.c](../shell.c) |
-| `exec` | `exec [ARGS] (unnamed image only)` | Invoke the unnamed image. Ordinary disk programs use a path instead. | [shell.c](../shell.c) |
+| `echo` | `echo [TEXT]` | Print text and a newline. Exact echo $PWD and echo $PATH use the directory service. | [shell.c](../kernel/shell.c) |
+| `sum` | `sum DIGIT` | Sum the integers from 1 through a single decimal digit. | [shell.c](../kernel/shell.c) |
+| `set` | `set NAME VALUE` | Store a scalar in one of two slots. | [shell.c](../kernel/shell.c) |
+| `get` | `get NAME` | Print a previously stored scalar. | [shell.c](../kernel/shell.c) |
+| `status` | `status` | Print the previous status and preserve it. | [shell.c](../kernel/shell.c) |
+| `true` | `true` | Succeed with status 0. | [shell.c](../kernel/shell.c) |
+| `false` | `false` | Set status 1. | [shell.c](../kernel/shell.c) |
+| `source` | `source FILE` | Interpret a small ASCII file directly. Nested sourcing is disabled. | [shell.c](../kernel/shell.c) |
+| `batch` | `batch FILE or batch -` | Snapshot a script for later execution or reuse the saved snapshot. | [shell.c](../kernel/shell.c) |
+| `resume` | `resume` | Advance an active job by one parser or stage boundary. | [shell.c](../kernel/shell.c) |
+| `cancel` | `cancel` | Abandon remaining batch work. Already completed effects remain. | [shell.c](../kernel/shell.c) |
+| `run` | `run NAME [ARGS]` | Search the four ROM records first, then the three named banks. | [shell.c](../kernel/shell.c) |
+| `load` | `load NAME` | Attach a bundled program by exact name and install it in a named bank. | [shell.c](../kernel/shell.c) |
+| `unload` | `unload NAME` | Remove a named image from the catalogue. | [shell.c](../kernel/shell.c) |
+| `exec` | `exec [ARGS] (unnamed image only)` | Invoke the unnamed image. Ordinary disk programs use a path instead. | [shell.c](../kernel/shell.c) |
 
 ## Files and directories
 
 | Name | Usage | Behaviour | Source |
 |---|---|---|---|
 | `cc` | `cc FILE.c [-o OUT]` | Compile a C subset into an executable file. Default output is a.out. Preview only. | [tinycc.py](../compiler/tinycc.py) |
-| `csrc` | `csrc FILE C-TEXT (@ means ;)` | Write one source fragment with @ standing for semicolon. Preview only. | [aout.py](../copy/aout.py) |
-| `mkdir` | `mkdir DIR` | Create a directory entry. | [dirs.py](../copy/dirs.py) |
-| `rmdir` | `rmdir DIR` | Remove an eligible empty directory. | [dirs.py](../copy/dirs.py) |
-| `pwd` | `pwd` | Print the current directory. Echo $PWD also reads this value. | [dirs.py](../copy/dirs.py) |
-| `cd` | `cd [DIR]` | Change the current directory for subsequent commands. | [dirs.py](../copy/dirs.py) |
-| `chmod` | `chmod +x or -x FILE` | Set or clear the guest execute bit. There is no user or group model. | [aout.py](../copy/aout.py) |
-| `./` | `./FILE [ARGS]` | Execute a disk file by path. Use an explicit path in a pipeline. | [aout.py](../copy/aout.py) |
-| `ls` | `ls [-l] [DIR]` | List children. Long form includes mode, name, byte length and block count. | [dirs.py](../copy/dirs.py) |
-| `df` | `df` | Print total, allocated and free bytes in the block volume. | [disk.py](../carbon/disk.py) |
-| `fsck` | `fsck` | Audit free and allocated block ownership. Does not repair the disk. | [disk.py](../carbon/disk.py) |
-| `stat` | `stat FILE` | Print the file name, byte length and number of allocated blocks. | [disk.py](../carbon/disk.py) |
-| `du` | `du FILE` | Print allocated bytes, rounded to 192-byte blocks. | [disk.py](../carbon/disk.py) |
-| `touch` | `touch FILE` | Create an empty file if absent. There is no timestamp update. | [disk.py](../carbon/disk.py) |
-| `rm` | `rm FILE` | Remove a file and release its blocks. | [disk.py](../carbon/disk.py) |
-| `mv` | `mv FROM TO` | Rename or change parent without copying file data. Existing target names are rejected. | [disk.py](../carbon/disk.py) |
-| `cp` | `cp FROM TO` | Copy data and the execute bit. An existing directory selects a child destination. | [disk.py](../carbon/disk.py) |
-| `cmp` | `cmp A B` | Compare file lengths and contents. Identical files report SAME. | [disk.py](../carbon/disk.py) |
-| `write` | `write FILE TEXT` | Replace a file with text without a final newline. | [shell.c](../shell.c) |
-| `writeln` | `writeln FILE TEXT` | Append text and a final newline, creating the file if needed. | [shell.c](../shell.c) |
-| `append` | `append FROM TO` | Append a source of at most 1,524 bytes to a destination up to 8,192 bytes. | [disk.py](../carbon/disk.py) |
-| `dd` | `dd FROM TO OFFSET COUNT` | Copy an exact byte range. Offset starts at zero. Count cannot exceed 1,524 or run past EOF. | [disk.py](../carbon/disk.py) |
-| `truncate` | `truncate FILE SIZE` | Set length, releasing excess blocks or zero-filling growth. | [disk.py](../carbon/disk.py) |
+| `csrc` | `csrc FILE C-TEXT (@ means ;)` | Write one source fragment with @ standing for semicolon. Preview only. | [aout.py](../kernel/aout.py) |
+| `mkdir` | `mkdir DIR` | Create a directory entry. | [dirs.py](../kernel/dirs.py) |
+| `rmdir` | `rmdir DIR` | Remove an eligible empty directory. | [dirs.py](../kernel/dirs.py) |
+| `pwd` | `pwd` | Print the current directory. Echo $PWD also reads this value. | [dirs.py](../kernel/dirs.py) |
+| `cd` | `cd [DIR]` | Change the current directory for subsequent commands. | [dirs.py](../kernel/dirs.py) |
+| `chmod` | `chmod +x or -x FILE` | Set or clear the guest execute bit. There is no user or group model. | [aout.py](../kernel/aout.py) |
+| `./` | `./FILE [ARGS]` | Execute a disk file by path. Use an explicit path in a pipeline. | [aout.py](../kernel/aout.py) |
+| `ls` | `ls [-l] [DIR]` | List children. Long form includes mode, name, byte length and block count. | [dirs.py](../kernel/dirs.py) |
+| `df` | `df` | Print total, allocated and free bytes in the block volume. | [disk.py](../kernel/disk.py) |
+| `fsck` | `fsck` | Audit free and allocated block ownership. Does not repair the disk. | [disk.py](../kernel/disk.py) |
+| `stat` | `stat FILE` | Print the file name, byte length and number of allocated blocks. | [disk.py](../kernel/disk.py) |
+| `du` | `du FILE` | Print allocated bytes, rounded to 192-byte blocks. | [disk.py](../kernel/disk.py) |
+| `touch` | `touch FILE` | Create an empty file if absent. There is no timestamp update. | [disk.py](../kernel/disk.py) |
+| `rm` | `rm FILE` | Remove a file and release its blocks. | [disk.py](../kernel/disk.py) |
+| `mv` | `mv FROM TO` | Rename or change parent without copying file data. Existing target names are rejected. | [disk.py](../kernel/disk.py) |
+| `cp` | `cp FROM TO` | Copy data and the execute bit. An existing directory selects a child destination. | [disk.py](../kernel/disk.py) |
+| `cmp` | `cmp A B` | Compare file lengths and contents. Identical files report SAME. | [disk.py](../kernel/disk.py) |
+| `write` | `write FILE TEXT` | Replace a file with text without a final newline. | [shell.c](../kernel/shell.c) |
+| `writeln` | `writeln FILE TEXT` | Append text and a final newline, creating the file if needed. | [shell.c](../kernel/shell.c) |
+| `append` | `append FROM TO` | Append a source of at most 1,524 bytes to a destination up to 8,192 bytes. | [disk.py](../kernel/disk.py) |
+| `dd` | `dd FROM TO OFFSET COUNT` | Copy an exact byte range. Offset starts at zero. Count cannot exceed 1,524 or run past EOF. | [disk.py](../kernel/disk.py) |
+| `truncate` | `truncate FILE SIZE` | Set length, releasing excess blocks or zero-filling growth. | [disk.py](../kernel/disk.py) |
 
 ## Text and pipelines
 
-For grep flags, sed, sort and uniq see [the resident filters](../carbon/filters.S). Decoding base64 and hex is handled by [the disk loader](../copy/aout.py).
+For grep flags, sed, sort and uniq see [the resident filters](../kernel/filters.S). Decoding base64 and hex is handled by [the disk loader](../kernel/aout.py).
 
 | Name | Usage | Behaviour | Source |
 |---|---|---|---|
 | `cat` | `cat [FILE]` | Stream a file or pass through input. | [pump.ll](../userland/tasks/pump.ll) |
-| `wc` | `wc [FILE]` | Count lines, words and bytes. See run wc for the distinct ROM operation. | [streams.S](../carbon/streams.S) |
-| `grep` | `grep [-ivcno] TEXT [FILE]` | Select lines by literal substring. Plain streaming and option-bearing forms have different limits. | [streams.S](../carbon/streams.S) |
-| `head` | `head [-n N] [FILE]` | Keep the first lines and drain remaining input. | [tools.S](../carbon/tools.S) |
-| `tail` | `tail [-n N] [FILE]` | Keep the last lines. | [tools.S](../carbon/tools.S) |
-| `rev` | `rev [FILE]` | Reverse bytes within each line. | [tools.S](../carbon/tools.S) |
-| `tac` | `tac [FILE]` | Reverse line order. | [tools.S](../carbon/tools.S) |
-| `tr` | `tr FROM TO [FILE]` | Translate a single byte to another byte. | [tools.S](../carbon/tools.S) |
-| `sed` | `sed s/OLD/NEW/g [FILE]` | Replace a fixed substring with s/old/new/ or s/old/new/g, or delete matching lines with /text/d. | [filters.S](../carbon/filters.S) |
-| `sort` | `sort [-nru] [FILE]` | Order lines with optional numeric, reverse and unique modes. | [filters.S](../carbon/filters.S) |
-| `uniq` | `uniq [-cd] [FILE]` | Process adjacent equal lines. Sort first to group nonadjacent duplicates. | [filters.S](../carbon/filters.S) |
+| `wc` | `wc [FILE]` | Count lines, words and bytes. See run wc for the distinct ROM operation. | [streams.S](../kernel/streams.S) |
+| `grep` | `grep [-ivcno] TEXT [FILE]` | Select lines by literal substring. Plain streaming and option-bearing forms have different limits. | [streams.S](../kernel/streams.S) |
+| `head` | `head [-n N] [FILE]` | Keep the first lines and drain remaining input. | [tools.S](../kernel/tools.S) |
+| `tail` | `tail [-n N] [FILE]` | Keep the last lines. | [tools.S](../kernel/tools.S) |
+| `rev` | `rev [FILE]` | Reverse bytes within each line. | [tools.S](../kernel/tools.S) |
+| `tac` | `tac [FILE]` | Reverse line order. | [tools.S](../kernel/tools.S) |
+| `tr` | `tr FROM TO [FILE]` | Translate a single byte to another byte. | [tools.S](../kernel/tools.S) |
+| `sed` | `sed s/OLD/NEW/g [FILE]` | Replace a fixed substring with s/old/new/ or s/old/new/g, or delete matching lines with /text/d. | [filters.S](../kernel/filters.S) |
+| `sort` | `sort [-nru] [FILE]` | Order lines with optional numeric, reverse and unique modes. | [filters.S](../kernel/filters.S) |
+| `uniq` | `uniq [-cd] [FILE]` | Process adjacent equal lines. Sort first to group nonadjacent duplicates. | [filters.S](../kernel/filters.S) |
 | `pump` | `pump FILE` | Pass bytes between scheduler callbacks. | [pump.ll](../userland/tasks/pump.ll) |
 | `lower` | `lower [FILE]` | Convert ASCII uppercase letters to lowercase. | [lower.ll](../userland/tasks/lower.ll) |
 | `upper` | `upper [FILE]` | Convert ASCII lowercase letters to uppercase. | [upper.ll](../userland/tasks/upper.ll) |

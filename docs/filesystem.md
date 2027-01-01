@@ -6,18 +6,18 @@ The active volume lives in TrueType points. Each fresh renderer can rebuild it f
 
 ## Namespace
 
-[dirs.py](../copy/dirs.py) gives each entry a parent link and kind in parallel arrays. A virtual root one record before DIRECTORY uses offset zero. Zero-filled storage therefore starts at /. A directory consumes one of 32 records. Parent links allow the same name under different directories. A separate executable flag is managed by [aout.py](../copy/aout.py).
+[dirs.py](../kernel/dirs.py) gives each entry a parent link and kind in parallel arrays. A virtual root one record before DIRECTORY uses offset zero. Zero-filled storage therefore starts at /. A directory consumes one of 32 records. Parent links allow the same name under different directories. A separate executable flag is managed by [aout.py](../kernel/aout.py).
 
 An absolute path starts at root, a relative path at CWD. A component fits seven bytes plus NUL. Use `.` and `..` to refer to the current directory and its parent. A standalone bare program can be found by walking the colon-separated PATH. A slash selects an explicit location. Keep PATH within 64 bytes. The 128-byte path ABI does not extend the 128-character command line.
 
 Two routes converge on these records.
 
-- [paths.py](../copy/paths.py) classifies shell operands before execution. Short private aliases 1–8 allow the old guest name scanner to address resolved records. The side mapping survives a yield. Header substitution leaves block numbers intact. When adding a utility, specify which arguments are files. A grep pattern containing a slash is still a pattern.
-- [file_find.S](../copy/file_find.S) sends a C path including its NUL through the [path port](../copy/pathport.py) starting at 0x24000. Lookup or create returns a one-based record number, with zero for failure. Record index i, starting at zero, gives guest address 0x10000 + 1536 × i.
+- [paths.py](../kernel/paths.py) classifies shell operands before execution. Short private aliases 1–8 allow the old guest name scanner to address resolved records. The side mapping survives a yield. Header substitution leaves block numbers intact. When adding a utility, specify which arguments are files. A grep pattern containing a slash is still a pattern.
+- [file_find.S](../kernel/file_find.S) sends a C path including its NUL through the [path port](../kernel/pathport.py) starting at 0x24000. Lookup or create returns a one-based record number, with zero for failure. Record index i, starting at zero, gives guest address 0x10000 + 1536 × i.
 
 ## On-volume layout
 
-[carbon/disk.py](../carbon/disk.py) uses 56 points per record at 60900 + 56 × i.
+[kernel/disk.py](../kernel/disk.py) uses 56 points per record at 60900 + 56 × i.
 
 | Offset | Field |
 |---|---|

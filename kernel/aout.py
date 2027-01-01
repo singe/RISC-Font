@@ -1,7 +1,7 @@
 """Font-resident file decoders, execute bits and the transient ./ loader."""
 from ttasm import read,ex
-from disk import pt,div,physical,blocks,size,INPUT,UART,STATUS,DIRECTORY,WIDTH,REC,COUNT,USED
-import upload,dirs
+from kernel.disk import pt,div,physical,blocks,size,INPUT,UART,STATUS,DIRECTORY,WIDTH,REC,COUNT,USED
+from kernel import upload,dirs
 from compiler import tinycc
 
 # Gap between the first 192 disk blocks and the saved CPU frame.
@@ -222,7 +222,7 @@ def emit(g,total,labels):
         g.iff(slot.lt(3).and_(pt(CURRENT).ne(slot)).and_(pt(TEXTS+slot).gt(0)),activate)
     g.fdef(232,switch)
     def stage_image():
-        import paths
+        from kernel import paths
         def fail(code):put(paths.ERROR,code)
         def half(i):return read(BUF+i)+read(BUF+i+1).mul(256)
         n,t,e=half(4),half(8),half(12)

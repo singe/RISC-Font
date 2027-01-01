@@ -25,7 +25,7 @@ The checked-in example used Clang and LLD from Zig 0.13.0 via the RV_CLANG and R
 
 ## What the font does
 
-[upload.py](../../copy/upload.py) emits TrueType functions into the TTF. The ordinary document input path supplies each semicolon-terminated line. No editor interprets the transfer protocol.
+[upload.py](../../kernel/upload.py) emits TrueType functions into the TTF. The ordinary document input path supplies each semicolon-terminated line. No editor interprets the transfer protocol.
 
 - `install NAME;` starts a fresh transfer and discards unfinished staging data. The existing installed program stays usable.
 - `data HEX;` appends lowercase hex pairs to a bounded area in TrueType twilight points. The encoder uses 55 bytes per full line so each fits in four 29-character journal slots.

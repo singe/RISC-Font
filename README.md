@@ -21,7 +21,7 @@ Press End and then Left once to position the caret. Use trusted sheets because o
 | Area | Start here |
 |---|---|
 | Editor and [current font](copy/Copy145.ttf) | [Font build](copy/build.py), [commands](copy/guide.py), [compiler](compiler/tinycc.py) |
-| CPU and firmware | [TrueType generator](build_font.py), [firmware linker](carbon/firmware.py), [utilities](carbon/tasks/) |
+| CPU and firmware | [TrueType generator](build_font.py), [firmware linker](kernel/firmware.py), [utilities](carbon/tasks/) |
 | Browser | [Neon](neon/README.md), [WebAssembly renderer](layout/README.md) |
 | Guest programs | [Examples and saved sessions](examples/README.md), [C programming guide](docs/programming.md) |
 | Build and regression tests | [Maintainer guide](docs/maintenance.md), [test commands](docs/testing.md) |

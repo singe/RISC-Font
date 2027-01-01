@@ -70,7 +70,7 @@ def registry(stages=False):
                      *(['li a6 2'] if name in operands else [] if name in ctasks else ['li a6 0']),
                      f'hi t2 {address}',f'lo t2 {address}','j checkend',miss+':'])
     return '\n'.join(code+['missend:','li t2 0','ret','checkend:','beq t0 zero resolved','li t1 32','bne t0 t1 missend','resolved:','ret'])
-from paging_plan import catalogue
+from kernel.paging_plan import catalogue
 table,apps=catalogue(root/'userland/tasks',ctasks)
 def build(out,path_code=None):
     data=bytearray((root/'rom.bin').read_bytes())

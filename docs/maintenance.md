@@ -14,17 +14,17 @@ python3 neon/verify.py
 git status --short
 ```
 
-[copy/build.py](../copy/build.py) asks [firmware.py](../carbon/firmware.py) to extend rom.bin, runs [build_font.py](../build_font.py) with the editor feature flags, then assembles document handling, device functions, glyphs and layout tables. Inspect [pool.json](../copy/pool.json) and [banks.json](../copy/banks.json) alongside the font. [Neon](../neon/build.py) embeds the approved font, [layout.wasm](../layout/layout.wasm), example documents and UI. A changed font triggers a hash assertion. Verify the change before updating the pins in the builder, [verifier](../neon/verify.py) and [checksum list](../copy/SHA256SUMS).
+[copy/build.py](../copy/build.py) asks [firmware.py](../kernel/firmware.py) to extend rom.bin, runs [build_font.py](../build_font.py) with the editor feature flags, then assembles document handling, device functions, glyphs and layout tables. Inspect [pool.json](../copy/pool.json) and [banks.json](../copy/banks.json) alongside the font. [Neon](../neon/build.py) embeds the approved font, [layout.wasm](../layout/layout.wasm), example documents and UI. A changed font triggers a hash assertion. Verify the change before updating the pins in the builder, [verifier](../neon/verify.py) and [checksum list](../copy/SHA256SUMS).
 
 ## Change the right layer
 
 | Change | Files and obligations |
 |---|---|
 | Command spelling or usage | [guide.py](../copy/guide.py), [command tables](commands.md), parser and dispatch. A guide entry alone implements no behaviour. |
-| Streaming options | [jobs.S](../carbon/jobs.S), [filters.S](../carbon/filters.S), [tools.S](../carbon/tools.S), [streams.S](../carbon/streams.S). Check fallback forms, file operands and exit codes. |
-| Path-aware command | [paths.py](../copy/paths.py), [dirs.py](../copy/dirs.py), [disk.py](../carbon/disk.py). Test duplicate leaf names and relative paths. |
-| Guest service | [api.h](../include/api.h), [minicrt.h](../include/minicrt.h), [shell.c](../shell.c), [stage.S](../copy/stage.S). Preserve existing numbers and audit ROM patch locations. |
-| CPU operation | Static and dynamic decode, record packing and execution in [build_font.py](../build_font.py), plus the [assembler](../carbon/firmware.py). Compare both decode paths. |
+| Streaming options | [jobs.S](../kernel/jobs.S), [filters.S](../kernel/filters.S), [tools.S](../kernel/tools.S), [streams.S](../kernel/streams.S). Check fallback forms, file operands and exit codes. |
+| Path-aware command | [paths.py](../kernel/paths.py), [dirs.py](../kernel/dirs.py), [disk.py](../kernel/disk.py). Test duplicate leaf names and relative paths. |
+| Guest service | [api.h](../include/api.h), [minicrt.h](../include/minicrt.h), [shell.c](../kernel/shell.c), [stage.S](../kernel/stage.S). Preserve existing numbers and audit ROM patch locations. |
+| CPU operation | Static and dynamic decode, record packing and execution in [build_font.py](../build_font.py), plus the [assembler](../kernel/firmware.py). Compare both decode paths. |
 | Font input or display | [layout.py](../carbon/layout.py), [alphabet.py](../carbon/alphabet.py), [editor build](../copy/build.py). Retest cold replay, drafts, wrap boundaries and repaint. |
 | Browser renderer | [layout.c](../layout/layout.c), [compile.sh](../layout/compile.sh), [runtime.js](../layout/runtime.js). Keep command semantics in the font. |
 
@@ -37,7 +37,7 @@ git status --short
 
 ## Change the base or ship a build
 
-[tools/build_rom.py](../tools/build_rom.py) and [link.ld](../link.ld) define the historical base. Before replacing it, disassemble both versions and reconcile every address in the [patch map](kernel.md), including caller return tests and hard-coded guest data. Regenerate the manifest. A matching hash alone cannot validate a relocated patch.
+[tools/build_rom.py](../tools/build_rom.py) and [link.ld](../kernel/link.ld) define the historical base. Before replacing it, disassemble both versions and reconcile every address in the [patch map](kernel.md), including caller return tests and hard-coded guest data. Regenerate the manifest. A matching hash alone cannot validate a relocated patch.
 
 Tag each release so older journals can be opened with the corresponding font. Retrieve earlier fonts from their tags, for example `git show 10a6c477c06bb23a8313a7e7fdcbd3418435225a:copy/Copy144.ttf > /tmp/Copy144.ttf`. Update version strings, launcher, examples, hashes and measured evidence together.
 

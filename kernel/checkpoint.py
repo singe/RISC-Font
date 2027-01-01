@@ -1,6 +1,6 @@
 """Carbon Paper v1. All stream parsing, validation and serialization are FDEFs."""
 from ttasm import Emitter,read,ex
-from disk import DIRECTORY,WIDTH,COUNT,USED,DIRTY,LIMIT,pt,physical,size,div,blocks
+from kernel.disk import DIRECTORY,WIDTH,COUNT,USED,DIRTY,LIMIT,pt,physical,size,div,blocks
 # Opcodes in the renderer interface, followed by the document alphabet.
 SAVE,NEXT,ACCEPT=0xe110,0xe111,0xe112
 VERSION,RECORD,END=0xe120,0xe121,0xe122

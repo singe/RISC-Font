@@ -3,7 +3,7 @@ from repo_paths import CARBON, TESTS
 from run_results import output_dir
 import json,os,shutil,subprocess,sys,tempfile
 from native import here,parts,Session,run,display,outline
-from paging_plan import plan
+from kernel.paging_plan import plan
 with tempfile.TemporaryDirectory(dir=here.parent) as d:
     from pathlib import Path
     from sdk_tree import workspace

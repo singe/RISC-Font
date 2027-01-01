@@ -8,7 +8,7 @@ The interpreter dispatches on access type and address. Instruction fetch can use
 
 The C utility catalogue in [banks.json](../copy/banks.json) stores code lengths and exclusive page ends. Slot bases are 0xc000, 0xd400 and 0xe800, a stride of 5,120 bytes. This lets a utility branch within a continuous address range even when its decoded representation cannot fit in one frame.
 
-[The planner](../carbon/paging_plan.py) reads linked four-byte instructions. Each decoded record takes six cells. A 1,200-cell frame therefore holds 200 instructions, or **800 bytes of text**. A fixed cut every 800 bytes might put a loop branch and its target in different pages. Dynamic programming considers all aligned cuts that fit. Each interior cut costs 20 plus ten times the weight of crossing direct edges, plus three unless it follows a return. A backward edge weighs four, a forward edge one. A squared fill term discourages uneven splits. This approximates locality without a workload profile.
+[The planner](../kernel/paging_plan.py) reads linked four-byte instructions. Each decoded record takes six cells. A 1,200-cell frame therefore holds 200 instructions, or **800 bytes of text**. A fixed cut every 800 bytes might put a loop branch and its target in different pages. Dynamic programming considers all aligned cuts that fit. Each interior cut costs 20 plus ten times the weight of crossing direct edges, plus three unless it follows a return. A backward edge weighs four, a forward edge one. A squared fill term discourages uneven splits. This approximates locality without a workload profile.
 
 ### Worked fetch
 
@@ -22,10 +22,10 @@ When investigating refill loops inspect WANT, TAG, FAULTLOG, HITLOG and EVICTLOG
 
 ## Uploaded executable switch
 
-Disk applications share one link address, 0x2800. They use a different mechanism. [aout.py](../copy/aout.py) packs three immutable 1 KiB images into points 27416–28951, two bytes per point. The private 2 KiB workspaces occupy 29360–32431. These ranges do not overlap the continuation frame.
+Disk applications share one link address, 0x2800. They use a different mechanism. [aout.py](../kernel/aout.py) packs three immutable 1 KiB images into points 27416–28951, two bytes per point. The private 2 KiB workspaces occupy 29360–32431. These ranges do not overlap the continuation frame.
 
 On a switch the resident code stores the incoming queue offset to 0x24081. For a changed executable the handler restores the image, sets the text length and invalidates the lazy decode cache. Only then is a return to the saved application PC meaningful. A pointer into read-only data has the same dependency. Do not pass such a pointer to another program.
 
 ## Data windows
 
-Three virtual line regions of 16 KiB each use packed storage. Some backing points also serve as code cache. [disk.py](../carbon/disk.py) invalidates affected tags when reusing that space. The two 8 KiB file windows instead translate through directory records and block numbers. Neither a line region nor a file mapping gives an application more stack.
+Three virtual line regions of 16 KiB each use packed storage. Some backing points also serve as code cache. [disk.py](../kernel/disk.py) invalidates affected tags when reusing that space. The two 8 KiB file windows instead translate through directory records and block numbers. Neither a line region nor a file mapping gives an application more stack.

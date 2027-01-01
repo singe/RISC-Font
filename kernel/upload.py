@@ -1,6 +1,6 @@
 """Journal transport for a named RFX4 image. All state lives in the face."""
-import disk
-from disk import pt, UART, STATUS
+from kernel import disk
+from kernel.disk import pt, UART, STATUS
 from ttasm import read, ex
 
 # Twilight points after the disk and command guide. Name is NUL padded.

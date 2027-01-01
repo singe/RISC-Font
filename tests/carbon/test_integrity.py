@@ -1,7 +1,7 @@
 """Negative control for fsck. Give two files the same physical block."""
 from repo_paths import CARBON, TESTS
 from native import *
-from disk import DIRECTORY,WIDTH,pt
+from kernel.disk import DIRECTORY,WIDTH,pt
 from ttasm import Emitter
 from fontTools.ttLib import TTFont
 import tempfile

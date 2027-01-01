@@ -26,9 +26,9 @@ def pack(out,apps,firmware=None):
     if firmware:
         if firmware.resolve()!=(out/'shell.elf').resolve():shutil.copyfile(firmware,out/'shell.elf')
     else:
-        call(CC,*FLAGS,'-c',ROOT/'shell.c','-o',out/'shell.o')
-        call(CC,*FLAGS,'-c',ROOT/'startup.S','-o',out/'startup.o')
-        call(LD,'--no-relax','-T',ROOT/'link.ld','-o',out/'shell.elf',out/'startup.o',out/'shell.o')
+        call(CC,*FLAGS,'-c',ROOT/'kernel/shell.c','-o',out/'shell.o')
+        call(CC,*FLAGS,'-c',ROOT/'kernel/startup.S','-o',out/'startup.o')
+        call(LD,'--no-relax','-T',ROOT/'kernel/link.ld','-o',out/'shell.elf',out/'startup.o',out/'shell.o')
     rom=bytearray(END);regions=[];entries=[]
     occupied=set()
     def add(path,name,base,fw=False):
