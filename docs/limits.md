@@ -6,6 +6,7 @@
 
 | Resource | Bound | Reason and next step |
 |---|---|---|
+| [Checkpoint](bridge.md) | 47 rows of 7 words | Includes metadata and compression tokens. Keep the journal if the image overflows. |
 | [Journal](font-io.md) | 101 slots of 29 characters | Shaping uses a fixed set of indexed input glyphs. Start a fresh sheet for a large install. |
 | [Command](shell.md) | 128 characters | Guest input buffer. Split encoded payloads across commands. |
 | [Display](font-io.md) | 32 columns, 48 UART rows per response, 176 document rows | Fixed output slots and tile geometry. Redirect and inspect ranges. |

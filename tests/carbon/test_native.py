@@ -5,13 +5,14 @@ from cases import cases
 from font.layout import N
 def verify(batch,save=False):
     groups,screen=parts([c for c,_ in batch])
-    font=here/'Carbon136.ttf'
+    font=test_font
     with Session(font) as s:
         print('FreeType',s.version,flush=True)
         assert not run(s,groups[1])
         transcript=[]
         for (cmd,want),group in zip(batch,groups):
             assert run(s,group),cmd
+            if current_editor and cmd=='ls':want=want.replace(' ','\n')
             transcript[:0]=[('$ '+cmd).rstrip(),*want.splitlines()]
         expected=(transcript+['']*H)[:H]
         for i,actual in enumerate(display(s,screen)):
@@ -29,7 +30,7 @@ verify(cases,True)
 verify([('echo x > f','')]+[('echo y >> f','')]*3+[('cat f','x\ny\ny\ny')]*(100-4))
 g,_=parts(['echo hi'])
 other,_=parts(['echo no'])
-with Session(here/'Carbon136.ttf') as s:
+with Session(test_font) as s:
     assert not run(s,g[0][1:])
     assert run(s,g[0])
     assert not run(s,other[0])

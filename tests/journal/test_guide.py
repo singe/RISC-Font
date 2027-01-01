@@ -5,7 +5,7 @@ from tests.journal import test_restart as qt
 from font import guide
 qt.load(qt.here/'Prompts.txt')
 qt.command('uname',['RISC Font'])
-qt.command('uname -a',['RISC Font 1.45 rv32i','Kindling'])
+qt.command('uname -a',['RISC Font 1.46 rv32i','Carbon Bridge'])
 qt.command('commands',guide.INDEX)
 qt.command('grep -h',['Usage: grep [-ivcno] TEXT [FILE]'])
 qt.command('run fib -h',['Usage: run fib N'])

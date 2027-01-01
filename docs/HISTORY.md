@@ -1,5 +1,11 @@
 # Development history
 
+## v1.46 · Carbon Bridge
+
+The [editor checkpoint](bridge.md) adds snap and restore, printable disk transfers, validated directory and executable metadata, and full-disk redirect rollback. The [restart tests](../examples/bridge/README.md) share the current editor and Carbon regression fixtures. The earlier Carbon Paper reader remains available for its original format.
+
+## Recovered versions
+
 The first ten numbered releases are reconstructed **from the original shipped
 ZIP archives**. Relative file paths and all file bytes (including prebuilt
 artifacts, evidence and tests) are unchanged at their tags; the archive's

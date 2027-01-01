@@ -1,8 +1,11 @@
 """Inspect actual glyph IDs from Qt and hinted outlines from system FreeType."""
 from repo_paths import CARBON, TESTS
 from pathlib import Path
-import json,subprocess,sys
+import json,subprocess,sys,os
 here=CARBON
+# Carbon clips old input on submission. Copy clips only while drafting.
+current_editor = os.environ.get('TEST_FAMILY') == 'RISC Font'
+test_font = Path(os.environ['COMMON_FONT']) if current_editor else here/'Carbon136.ttf'
 sys.path.insert(0,str(here.parent))
 from terminal.render import C,P,Session,fn,check,FaceRec,Slot
 from font.alphabet import rows
@@ -31,6 +34,9 @@ def parts(commands):
         for j in range(0,len(cmd),W):
             k=j//W*(5*W+1)
             chunks.append(groups[-1][k:None if j+W>=len(cmd) else k+5*W+1])
+        if current_editor:
+            assert ids[1:-SLOTS-2]==full[1:pos],(i,cmd)
+            continue
         start=1+int(len(chunks)>WINDOW)
         assert ids[start:-SLOTS-2]==sum(chunks[-WINDOW:],[]),(i,cmd)
     assert len(full)==pos+2+SLOTS and full[-SLOTS:]==results[-1][-SLOTS:]

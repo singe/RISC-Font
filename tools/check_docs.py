@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / 'docs'
-CHAPTERS = ('README getting-started shell commands userspace architecture font-io cpu kernel '
+CHAPTERS = ('README getting-started shell commands bridge userspace architecture font-io cpu kernel '
             'scheduler paging filesystem programming abi syscalls compiler limits '
             'maintenance testing').split()
 

@@ -4,7 +4,7 @@ from carbon.run_results import output_dir
 from itertools import product
 from functools import lru_cache
 import subprocess,os,json
-from native import Session,here,parts,display,run,outline,H,EXTRA
+from native import test_font,Session,here,parts,display,run,outline,H,EXTRA
 from capacity import common_file,wrap
 
 classic=('cat','grep h','wc')
@@ -36,7 +36,7 @@ def check(setup,data,sequences):
         cases.extend([(cmd,rows,dict(command=cmd,input=len(data),output=n,status=status)),('status',[str(status)],None)])
     groups,screen=parts([cmd for cmd,_,_ in cases])
     history=[]
-    with Session(here/'Carbon136.ttf') as s:
+    with Session(test_font) as s:
         for (cmd,rows,info),ids in zip(cases,groups,strict=True):
             assert run(s,ids),cmd
             history[:0]=wrap('$ '+cmd)+rows

@@ -2,13 +2,14 @@
 
 RISC Font runs a small computer while a text renderer draws a document. The editor stores what you type. The font turns completed commands into input, executes a RISC-V guest, manages a disk and draws the result. Saving the document gives you a way to reproduce that disk in a fresh process.
 
-This manual covers **v1.44 *Tandem*** and the **v1.45 *Kindling* compiler preview** on `main`. The preview adds `cc`, `csrc` and an in-font compiler. See [user space and utility dispatch](userspace.md) for the differences between builtins, ROM entries and disk programs. Use the matching font when reopening a saved sheet. A command journal can produce different results under a different firmware version.
+This manual covers **v1.46 *Carbon Bridge*** including the *Kindling* compiler preview. The preview adds `cc`, `csrc` and an in-font compiler. See [user space and utility dispatch](userspace.md) for the differences between builtins, ROM entries and disk programs. Use the matching font when reopening a saved sheet. A command journal can produce different results under a different firmware version.
 
 ## Choose a starting point
 
 | I want to… | Start here | Then read |
 |---|---|---|
 | Run the OS and keep my work | [First session](getting-started.md) | [Shell and scripts](shell.md), [command reference](commands.md) |
+| Transfer a disk without its history | [Carbon Bridge](bridge.md) | [Disk layout](filesystem.md) |
 | Build a C program | [Programming guide](programming.md) | [Application ABI and RFX4](abi.md), [system calls](syscalls.md) |
 | Compile at the prompt | [Kindling compiler](compiler.md) | [Pipes and scheduling](scheduler.md) |
 | Follow one command through the machine | [System architecture](architecture.md) | [Font I/O](font-io.md), [kernel](kernel.md) |
@@ -25,4 +26,4 @@ For a register-by-register file read, see [the syscall walkthrough](syscalls.md)
 
 ## Release material
 
-The manual describes the working tree. The [v2 roadmap](ROADMAP-v2.md) describes plans. [Original history](HISTORY.md), [editor history](EDITOR-HISTORY.md), [v1.0 repository guide](REPOSITORY.md), [third-party notices](THIRD_PARTY.md) and the [research articles](../blog/) provide background. The [project repository](https://github.com/singe/RISC-Font) is the upstream home. Local branches and published Pages can differ.
+The manual describes the working tree. The [original v2 roadmap](ROADMAP-v2.md) is historical. Sheet recycling remains open. [Original history](HISTORY.md), [editor history](EDITOR-HISTORY.md), [v1.0 repository guide](REPOSITORY.md), [third-party notices](THIRD_PARTY.md) and the [research articles](../blog/) provide background. The [project repository](https://github.com/singe/RISC-Font) is the upstream home. Local branches and published Pages can differ.

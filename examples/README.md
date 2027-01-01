@@ -1,5 +1,7 @@
 # RISC Font examples
 
+[Carbon Bridge](bridge/README.md) includes a [restored disk](bridge/fixtures/Bridge.txt) and restart tests.
+
 Each example includes its guide, inputs, regression scripts and recorded results. Run the commands in the guides from the repository root. The restart launchers keep each new Qt and Chromium run under `results/` and print its location. See the [testing guide](../docs/testing.md) for dependencies.
 
 | Task | Guide | Sample |

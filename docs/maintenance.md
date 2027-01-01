@@ -41,6 +41,10 @@ git status --short
 
 Tag each release so older journals can be opened with the corresponding font. Retrieve earlier fonts from their tags, for example `git show 10a6c477c06bb23a8313a7e7fdcbd3418435225a:copy/Copy144.ttf > /tmp/Copy144.ttf`. Update version strings, launcher, examples, hashes and measured evidence together.
 
+## Maintaining disk transfers
+
+Keep the [format](bridge.md), [emitter](../kernel/bridge.py) and [checkpoint tests](../examples/bridge/README.md) together. The first three words identify the format and check its contents. Bump the version on an incompatible change and retain a reader or document the migration. Recreate Bridge.txt from the tree write test only after reviewing its diff. The compiler CI job also exercises the bridge in Qt and Chromium. Run `sh examples/bridge/regressions.sh` to check current-font compatibility.
+
 ## Publish the manual
 
 Edit the Markdown on main. When adding a chapter, include its filename stem in CHAPTERS in [the checker](../tools/check_docs.py) and add a link from the [manual index](README.md). No generated manual needs to be committed.

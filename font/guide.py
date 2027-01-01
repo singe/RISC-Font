@@ -3,9 +3,9 @@ from textwrap import wrap
 from font.ttasm import read, ex
 from kernel import disk
 
-VERSION = '1.45'
+VERSION = '1.46'
 SYSTEM = 'RISC Font'
-RELEASE = 'Kindling'
+RELEASE = 'Carbon Bridge'
 # Each synopsis must fit the 32-column guest display after wrapping.
 GROUPS = {
 'Shell': {
@@ -17,6 +17,7 @@ GROUPS = {
  'source':'source FILE','batch':'batch FILE | batch -','resume':'resume','cancel':'cancel',
  'run':'run NAME [ARGS]','load':'load NAME','unload':'unload NAME','exec':'exec [ARGS] (unnamed image only)'},
 'Files': {
+ 'snap':'snap','restore':'restore',
  'cc':'cc FILE.c [-o OUT]', 'csrc':'csrc FILE C-TEXT (@ means ;)',
  'mkdir':'mkdir DIR','rmdir':'rmdir DIR','pwd':'pwd','cd':'cd [DIR]',
  'chmod':'chmod +x|-x FILE','./':'./FILE [ARGS]',

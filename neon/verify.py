@@ -10,8 +10,8 @@ page=Path('Carbon-Copy-Neon.html').read_text()
 assert 'href="https://singe.github.io/RISC-Font/docs/"' in page
 config=json.loads(page.split('<script type="application/json" id="assets">')[1].split('</script>')[0])
 font=base64.b64decode(config['font'])
-assert font==Path('../copy/Copy145.ttf').read_bytes()
-assert sha(font)=='d9a958764dbe191f05f15daafc7ae9fa9439fd6025481615069be57d5fd39c12'
+assert font==Path('../copy/Copy146.ttf').read_bytes()
+assert sha(font)=='b2afe4cbe01bd492213b989b50fef61d31082b3305686dd06256e16faaad5158'
 assert base64.b64decode(config['module'])==Path('../layout/layout.wasm').read_bytes()
 for name,key in [('Prompts','blank'),('Pipeline','example')]:
     assert Path('../copy/'+name+'.txt').read_bytes()==config[key].encode()
@@ -19,8 +19,9 @@ assert next(d["text"] for d in config["demos"] if d["name"]=="Compile C")==Path(
 assert next(d["text"] for d in config["demos"] if d["name"]=="Two C stages")==Path("../examples/multi-stage/fixtures/Pipeline.txt").read_text()
 assert next(d["text"] for d in config["demos"] if d["name"]=="C pipeline stage")==Path("../examples/pipeline-stage/fixtures/Pipeline.txt").read_text()
 assert next(d["text"] for d in config["demos"] if d["name"]=="8 KiB C copy")==Path("../examples/stream-copy/fixtures/Relay.txt").read_text()
+assert next(d["text"] for d in config["demos"] if d["name"]=="Carbon Bridge")==Path("../examples/bridge/fixtures/Bridge.txt").read_text()
 print('Carbon-Copy-Neon.html',sha(page.encode()))
-print('Copy145.ttf',sha(font))
+print('Copy146.ttf',sha(font))
 print('layout.wasm',sha(Path('../layout/layout.wasm').read_bytes()))
 assert json.loads((data/'control.json').read_text())['scripts_identical']
 print('Measurements from',data)
