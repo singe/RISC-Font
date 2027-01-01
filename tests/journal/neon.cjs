@@ -44,7 +44,7 @@ const env={document,window:{addEventListener(){}},Blob,atob,Worker:WebWorker,per
   URL:{createObjectURL(b){urls.set(++serial,b);return serial},revokeObjectURL(i){urls.delete(i)}},
   setTimeout,clearTimeout,CustomEvent,TextDecoder,ImageData:class{constructor(data){this.data=data}}};
 function ready(){return new Promise(r=>done=r)}
-async function command({open,insert,rows,save}){
+async function command({open,insert,rows,save,start=1}){
   if(open){
     const loaded=ready();
     await get('file').onchange({target:{files:[new Blob([open])]}});
@@ -57,7 +57,7 @@ async function command({open,insert,rows,save}){
     e.oninput();await painted;return performance.now()-began;
   }
   if(rows){
-    const a=get('lines').children.slice(1,rows+1);
+    const a=get('lines').children.slice(start,rows+start);
     return Array.from({length:rows*224},(_,j)=>{
       let mask=0;
       const pixels=a[Math.floor(j/224)].pixels;

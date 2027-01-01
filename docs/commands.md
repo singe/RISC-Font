@@ -29,7 +29,8 @@ For text filters, a final file generally supplies the first stage. Later stages 
 | `source` | `source FILE` | Interpret a small ASCII file directly. Nested sourcing is disabled. | [shell.c](../kernel/shell.c) |
 | `batch` | `batch FILE or batch -` | Snapshot a script for later execution or reuse the saved snapshot. | [shell.c](../kernel/shell.c) |
 | `resume` | `resume` | Advance an active job by one parser or stage boundary. | [shell.c](../kernel/shell.c) |
-| `cancel` | `cancel` | Abandon remaining batch work. Already completed effects remain. | [shell.c](../kernel/shell.c) |
+| `cancel` | `cancel` | Cancel a waiting foreground reader or batch job with status 130. Completed effects remain. | [shell.c](../kernel/shell.c) |
+| `eof` | `eof (at INPUT)` | Supply end of input to a waiting foreground program. | [foreground.py](../kernel/foreground.py) |
 | `run` | `run NAME [ARGS]` | Search the four ROM records first, then the three named banks. | [shell.c](../kernel/shell.c) |
 | `load` | `load NAME` | Attach a bundled program by exact name and install it in a named bank. | [shell.c](../kernel/shell.c) |
 | `unload` | `unload NAME` | Remove a named image from the catalogue. | [shell.c](../kernel/shell.c) |

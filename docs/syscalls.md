@@ -56,3 +56,15 @@ Suppose descriptor 3 points to /data/big at offset 184. An uploaded stage reques
 3. [fs_call](../kernel/shell.c) checks the descriptor, read mode and remaining length. The [patched address calculation](../kernel/file_find.S) binds the file's header to the read window. The source address becomes 0x20000 + 184.
 4. [The block device](../kernel/disk.py) translates the first eight bytes through direct entry zero and the remaining 24 through entry one. The physical block numbers need not be adjacent. The destination is guest memory owned by the caller.
 5. The cursor is now 216. The delegate restores both bindings and returns 32 in a0. A subsequent pipe read uses the original callbacks. If this test fails only within a pipeline, inspect the mapping restore before changing the file copying loop.
+
+## One read contract, three sources
+
+`RS_READ` (operation 2) returns a positive byte count, zero at EOF for a positive request, or a negative error. A zero-byte request on a valid readable descriptor returns zero without consuming or waiting. No terminator is added. A pending read has no return value yet.
+
+| Source | No bytes ready | What resumes the call |
+|---|---|---|
+| Descriptor 3–6 or redirected file | EOF at current end | A new read after seeking or changing the file |
+| Pipe on fd 0 | Suspend while a producer is open | Upstream data or close. Drain buffered bytes before EOF. |
+| Foreground fd 0 | Preserve the reader and publish INPUT | A submitted line or explicit EOF. Cancellation terminates the call with its process. |
+
+The [resident entry](../kernel/foreground.S) at API offset 28 delegates ordinary operations to 0x16c4. The [stage entry](../kernel/stage.S) still owns scheduled stdin. Both bypass waiting for a zero-length stdin read. A standalone disk launch containing a less-than sign selects ordinary input even inside a quoted argument. Pipelines retain their existing input binding. The terminal does not supply a borrowed RS_VIEW.

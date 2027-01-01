@@ -30,3 +30,9 @@ A at 0x4640 holds 64 bytes for a pair and 128 for a triple. B at 0x4a00 holds 64
 ## Progress rules
 
 A compute loop with no I/O can monopolise the guest until its execution allowance expires. Glyph suspension preserves that same runnable task. There is no timer-driven fair scheduling. For a hang, inspect the closed bits, both cursors and the waiting direction of each neighbour. For wrong output after a switch, inspect the bank selector before inspecting the C filter.
+
+## Foreground suspension
+
+The yellow state in the diagram belongs to the standalone application. It occupies no pipeline queue slot. [terminal_call](../kernel/foreground.S) reads a device status byte. Zero delegates to the original firmware, one means wait, two means EOF, and higher values encode available bytes plus two. A second port consumes one queued byte. When the queue is empty the guest executes a single EBREAK. The PC now points to terminal_resume.
+
+[The font](../kernel/foreground.py) saves the CPU continuation and advances the journal ordinal after publishing INPUT. A repaint never schedules the reader. A later answer restores the frame, clears the previous display output and resumes at the instruction following EBREAK. Surplus bytes stay queued for a short read. EOF remains latched until exit. Cancellation finalises pending file bookkeeping, releases the transient executable and returns to the shell. Standard glyph yields still continue within a submission.

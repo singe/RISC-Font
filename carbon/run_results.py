@@ -55,7 +55,7 @@ def output_dir(suite, engine, *, font=None):
     path = selected(suite) if 'RISC_RESULTS' in os.environ else standalone(suite)
     if font is None:
         font = (Path(os.environ.get('COMMON_FONT', ROOT / 'carbon/Carbon136.ttf'))
-                if suite == 'carbon' else ROOT / 'copy/Copy147.ttf')
+                if suite == 'carbon' else ROOT / 'copy/RISCFont-v1.48.1.ttf')
     renderer = {'qt': 'Qt', 'native': 'FreeType', 'unix': 'Unix tools', 'node': 'FreeType WASM'}.get(engine, 'Playwright')
     metadata = dict(engine=component(engine), renderer=renderer, font=font.name,
                     font_sha256=hashlib.sha256(font.read_bytes()).hexdigest())

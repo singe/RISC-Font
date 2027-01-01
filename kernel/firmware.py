@@ -85,7 +85,8 @@ def build(out,path_code=None):
     scheduler=(here/'scheduler.S').read_text()
     extensions=[]
     if path_code:
-        extensions=[path_code.read_text(),path_code.with_name('stage.S').read_text()]
+        extensions=[path_code.read_text(),path_code.with_name('stage.S').read_text(),
+                    path_code.with_name('foreground.S').read_text()]
         # Keep the historical carbon ROM unchanged without the overlay.
         def inject(source,old,new):
             assert source.count(old)==1,old
@@ -143,6 +144,9 @@ sb t1 t0 129""")
         0x1a84:'li a2 1524',0x1abc:'j transmit',0x6d14:'j scriptcap'
     }.items():patch(pc,line)
     if path_code:
+        # Ordinary RiscAPI.syscall. Scheduled stages retain their own dispatcher.
+        assert struct.unpack_from('<I',data,0x249c)[0]==0x16c4
+        struct.pack_into('<I',data,0x249c,labels['terminal_call'])
         # The new routine is outside the signed 16-bit JAL range of
         # this VM. Replace the old validname call with LUI and JALR.
         patch(0x630,'hi t0 path_find')

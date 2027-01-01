@@ -5,6 +5,9 @@ cd "$(dirname "$0")/.."
 unset RISC_RESULTS
 case "$1" in
   build)
+    sh examples/input/build.sh
+    cmp results/input-build/ask.rfx examples/input/ask.rfx
+    cmp results/input-build/ask.txt examples/input/ask.txt
     python3 tools/check_docs.py
     manual=$(mktemp --suffix=.html)
     trap 'rm -f "$manual"' EXIT
@@ -16,7 +19,7 @@ case "$1" in
     python3 neon/verify.py
     python3 tests/journal/report.py
     (cd carbon && python3 page.py && sha256sum -c evidence/SHA256SUMS)
-    git diff --exit-code -- copy/Copy147.ttf copy/Prompts.txt copy/Import.txt copy/Pipeline.txt copy/banks.json copy/pool.json neon/Carbon-Copy-Neon.html
+    git diff --exit-code -- copy/RISCFont-v1.48.1.ttf copy/Prompts.txt copy/Import.txt copy/Pipeline.txt copy/banks.json copy/pool.json neon/Carbon-Copy-Neon.html
     for test in examples/*/verify.py; do python3 "$test"; done
     ;;
   legacy)
@@ -25,10 +28,15 @@ case "$1" in
     make history
     ;;
   qt)
+    python3 examples/input/repaint.py
     for test in tests/journal/test_guide.py examples/{compiler,multi-stage,pipeline-stage,stream-copy}/test_edges.py; do
       copy/with-font /usr/bin/python3 "$test"
     done
     sh examples/bridge/groundhog.sh qt
+    ;;
+  multi-stage)
+    sh examples/input/check.sh
+    sh examples/multi-stage/check.sh
     ;;
   compiler)
     # An empty run must never borrow the released sheet.

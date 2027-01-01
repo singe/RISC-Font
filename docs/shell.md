@@ -53,3 +53,22 @@ Use `help grep;` or `grep -h;` alone. Help is intercepted before normal dispatch
 ## Pick the right data path
 
 For large data use [streaming stages](scheduler.md) or [descriptors](syscalls.md). A tool that collects its entire input can reach the 1,524-byte boundary while the file itself is valid. `stat` reports logical length. `df` reports volume use. `fsck` checks allocation consistency. To inspect the start of a large text file use `dd /data/big p 0 128;cat p;` when at least 128 bytes exist. A display clipped to 48 output rows does not establish that a file was truncated.
+
+## Reply to a foreground program
+
+Launch an executable from disk, for example `./ask;`. At **INPUT** the next submission goes directly to the waiting program. Read the live prompt at the top. `>` means the program is waiting for a reply. `$` means the shell is ready for a command. Type only the text after the prompt. The history keeps the prompt that received each line, even after the program exits. The shell does no expansion, quoting, redirection or pipeline parsing on that text. The font appends LF. This includes lines that look like commands.
+
+| Type at INPUT | Effect |
+|---|---|
+| `one \| two;` | One line containing the literal pipe and spaces |
+| `:;` | One LF, an empty line |
+| `eof;` | End of input through program exit, even on repeated reads |
+| `cancel;` | Abandon the program immediately and return to the shell with status 130 |
+| `:cancel;` | Send the word cancel as data |
+| `::start;` | Send a line beginning with a colon |
+| `:a@b@@c;` | Send a;b@c followed by LF |
+| `roll;` or `snap;` | Refuse the transfer and stay blocked. Prefix with a colon to send either word. |
+
+In quoted input (a leading colon), a single @ represents the submission delimiter and @@ represents one @. In plain input @ stays literal. Each submission is limited to 128 printable ASCII characters including the optional colon. A bare semicolon is an empty command in the editor grammar, so use `:;` for an empty answer.
+
+Save just after a semicolon, close the entire process and open that same UTF-8 sheet in a fresh process. The font replays the launch and completed replies up to the outstanding read. Answer only the current prompt. Replaying a document rebuilds the disk, so retain only trusted sheets. The disk-only snapshot format cannot represent a suspended reader. Leave enough ordinary slots for answers and cancellation. If they run out, return to a saved pre-launch sheet and roll over there.

@@ -2,13 +2,14 @@
 
 RISC Font runs a small computer while a text renderer draws a document. The editor stores what you type. The font turns completed commands into input, executes a RISC-V guest, manages a disk and draws the result. Saving the document gives you a way to reproduce that disk in a fresh process.
 
-This manual covers **v1.47 *Groundhog Day*** including the *Kindling* compiler preview. The preview adds `cc`, `csrc` and an in-font compiler. See [user space and utility dispatch](userspace.md) for the differences between builtins, ROM entries and disk programs. Use the matching font when reopening a saved sheet. A command journal can produce different results under a different firmware version.
+This manual covers **v1.48.1 *Awaiting Input*** including the *Kindling* compiler preview. The preview adds `cc`, `csrc` and an in-font compiler. See [user space and utility dispatch](userspace.md) for the differences between builtins, ROM entries and disk programs. Use the matching font when reopening a saved sheet. A command journal can produce different results under a different firmware version.
 
 ## Choose a starting point
 
 | I want to… | Start here | Then read |
 |---|---|---|
 | Run the OS and keep my work | [First session](getting-started.md) | [Shell and scripts](shell.md), [command reference](commands.md) |
+| Answer a running C program | [Foreground input](shell.md) | [Read semantics](syscalls.md) |
 | Recycle a full sheet | [Groundhog Day](bridge.md) | [Restart tests](testing.md) |
 | Transfer a disk without its history | [Carbon Bridge](bridge.md) | [Disk layout](filesystem.md) |
 | Build a C program | [Programming guide](programming.md) | [Application ABI and RFX4](abi.md), [system calls](syscalls.md) |

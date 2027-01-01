@@ -48,6 +48,8 @@ mv a0 a2
 mv a1 a3
 j stage_write
 stage_read:
+# A zero-size read never joins the pipe wait queue.
+beq a3 zero terminal_zero
 mv a0 a2
 mv a1 a3
 lui t0 5

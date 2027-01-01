@@ -26,12 +26,16 @@ Open the [Tandem example](../examples/multi-stage/fixtures/Pipeline.txt). Its jo
 cat /data/big | ./lower | ./grep hello > /tmp/result;
 ```
 
-1. **Commit input.** The terminator makes the shaper emit writer glyphs. The reader reconstructs 52 command bytes from two input slots. The visible dollar sign is decoration.
+1. **Commit input.** The terminator makes the shaper emit writer glyphs. The reader reconstructs 52 command bytes from two input slots. The font marks a shell command with `$` and a foreground reply with `>`. Neither prompt is stored in the document.
 2. **Bind names.** The path layer resolves /data/big and the target directory. The loader checks execute permission and image headers for both paths containing a slash in command position. Each gets a slot-specific code bank. The line photographed in the transcript retains the original spelling.
 3. **Build tasks.** The resident dispatcher gives cat a file reader and pipe A writer. The lowercase program receives pipe A and pipe B. The literal filter gets pipe B and a file writer.
 4. **Move data.** The first mixed-case match starts at byte 62 of the demo fixture. It crosses a 64-byte boundary. A filter that restarted its search on every read could lose it. The [actual grep](../examples/multi-stage/grep.c) preserves unfinished lines in its workspace.
 5. **Resume computation.** A full pipe switches tasks. A spent glyph budget suspends the whole processor. These are independent events. On a task switch the return PC is only meaningful with the correct program mapped.
 6. **Finish.** The last stage supplies status zero. The result is 3,584 bytes, requiring 19 disk blocks. `stat /tmp/result;` displays `result 3584 19`. Saving preserves the commands that reproduce the result.
+
+## How the live prompt works
+
+The font records the owner of a submission before dispatch. When execution pauses or ends, it publishes the next owner alongside the transcript. A small hinted glyph reads that flag after the final execution glyph and before any draft text. Each journal slot has its own prompt glyph so a renderer can cache it during typing. A fresh process reconstructs the prompt by replaying the same sheet. Neither editor decides which symbol to draw.
 
 ## Three kinds of state
 
