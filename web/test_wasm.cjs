@@ -1,11 +1,11 @@
 /* Test only: exercise the exact embedded WASM renderer in Node, compare with
  * native render.py using the printed hashes. No production emulator code. */
 const fs=require('fs'),assert=require('assert'),crypto=require('crypto'),path=require('path');
-const root=path.resolve(__dirname,'..'),page=fs.readFileSync(path.join(root,'demo.html'),'utf8');
+const root=path.resolve(__dirname,'..'),page=fs.readFileSync(path.join(root,'terminal/demo.html'),'utf8');
 const data=id=>page.match(new RegExp('id="'+id+'"[^>]*>([\\s\\S]*?)</script>'))[1];
 const font=Buffer.from(data('embeddedFont'),'base64'),wasm=Buffer.from(data('embeddedWasm'),'base64'),payloads=JSON.parse(data('embeddedPayloads'));
 const hash=b=>crypto.createHash('sha256').update(b).digest('hex');
-assert.equal(hash(font),hash(fs.readFileSync(path.join(root,'RISC-Font-v10.ttf'))));
+assert.equal(hash(font),hash(fs.readFileSync(path.join(root,'terminal/RISC-Font-v10.ttf'))));
 const script=page.match(/<script>\s*"use strict";([\s\S]+?)const \$=id=>/)[1];
 eval(script+'\nglobalThis.makeEngine=makeEngine');
 (async()=>{

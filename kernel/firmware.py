@@ -73,8 +73,8 @@ def registry(stages=False):
 from kernel.paging_plan import catalogue
 table,apps=catalogue(root/'userland/tasks',ctasks)
 def build(out,path_code=None):
-    data=bytearray((root/'rom.bin').read_bytes())
-    manifest=json.loads((root/'rom-manifest.json').read_text())
+    data=bytearray((root/'terminal/rom.bin').read_bytes())
+    manifest=json.loads((root/'terminal/rom-manifest.json').read_text())
     assert hashlib.sha256(data).hexdigest()=='624abb1e578c0c8537a1bdb4157646dd03dba4712d1d9633874cf600701fc0e5'
     # At command() dispatch s0 holds the command name and [sp] the argument tail.
     assert struct.unpack_from('<I',data,0x708)[0]==0x00044503

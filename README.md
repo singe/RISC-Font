@@ -24,7 +24,7 @@ Press End and then Left once to position the caret. Use trusted sheets because o
 | CPU and firmware | [CPU](cpu/), [TrueType generator](font/build_font.py), [firmware linker](kernel/firmware.py), [utilities](userland/tasks/) |
 | Browser | [Neon](neon/README.md), [WebAssembly renderer](layout/README.md) |
 | Guest programs | [Examples and saved sessions](examples/README.md), [C programming guide](docs/programming.md) |
-| Build and regression tests | [Maintainer guide](docs/maintenance.md), [test commands](docs/testing.md) |
+| Build and regression tests | [Source map](docs/REPOSITORY.md), [maintainer guide](docs/maintenance.md), [test commands](docs/testing.md) |
 | Original CLI and browser terminal | [Terminal guide](docs/terminal.md), [Make targets](Makefile) |
 
 ## Earlier releases

@@ -4,7 +4,7 @@ from pathlib import Path
 import json,subprocess,sys
 here=CARBON
 sys.path.insert(0,str(here.parent))
-from render import C,P,Session,fn,check,FaceRec,Slot
+from terminal.render import C,P,Session,fn,check,FaceRec,Slot
 from font.alphabet import rows
 from font.layout import BAND,CELLS,TILES,PREFIX,STOP,markers,H,BULK,WINDOW,EXTRA,POINTS,W
 load=fn('FT_Load_Glyph',C.c_int,P,C.c_uint,C.c_int32)

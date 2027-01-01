@@ -5,7 +5,7 @@ if __name__ == '__main__':
     os.chdir(ROOT)
 from pathlib import Path
 from PIL import Image,ImageDraw,ImageFont
-from render import Session
+from terminal.render import Session
 from verify import expected_pixels
 from session_tests import oracle
 def main():
@@ -21,7 +21,7 @@ def main():
     def tx(cmd,payload=b'',label=None):
         nonlocal state,version
         out,steps,want=oracle(cmd,payload,state)
-        with Session(ROOT/'RISC-Font-v10.ttf') as f:im,lit,ms,ver,n=f.exchange(cmd,payload,state)
+        with Session(ROOT/'terminal/RISC-Font-v10.ttf') as f:im,lit,ms,ver,n=f.exchange(cmd,payload,state)
         assert n==want and lit==expected_pixels(out)
         state=n;version=ver
         if label:frames.append((cmd,label,im,ms))

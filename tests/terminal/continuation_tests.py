@@ -5,7 +5,7 @@ if __name__ == '__main__':
     os.chdir(ROOT)
 import json,struct,hashlib
 from pathlib import Path
-from render import Session
+from terminal.render import Session
 from session_tests import oracle
 from verify import expected_pixels,visible
 cases=[]

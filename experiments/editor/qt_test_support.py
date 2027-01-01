@@ -6,7 +6,7 @@ from PyQt5.QtWidgets import QApplication, QPlainTextEdit
 from PyQt5.QtGui import QFont
 from PyQt5.QtTest import QTest
 from PyQt5.QtCore import Qt
-sys.path.insert(0,str(Path(__file__).resolve().parent.parent))
+sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
 from font.bits import rows
 
 app=QApplication([])

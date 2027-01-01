@@ -22,7 +22,7 @@ def elf(path):
             result.append((names[name:].split(b'\0',1)[0].decode(),typ,flags,addr,size,b[ofs:ofs+size] if typ!=8 else b''))
     return entry,result
 def pack(out,apps,firmware=None):
-    out.mkdir(parents=True,exist_ok=True); ap=ROOT/'userland/programs' if out==ROOT else out/'programs';ap.mkdir(exist_ok=True)
+    out.mkdir(parents=True,exist_ok=True); ap=ROOT/'userland/programs' if out==ROOT/'terminal' else out/'programs';ap.mkdir(exist_ok=True)
     if firmware:
         if firmware.resolve()!=(out/'shell.elf').resolve():shutil.copyfile(firmware,out/'shell.elf')
     else:
@@ -72,7 +72,7 @@ def pack(out,apps,firmware=None):
     return manifest
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--output-dir',type=Path,default=ROOT)
+    p.add_argument('--output-dir',type=Path,default=ROOT/'terminal')
     p.add_argument('--firmware',type=Path,help='reuse existing firmware ELF unchanged')
     p.add_argument('--app',action='append',metavar='NAME=SOURCE',help='replace default application list')
     a=p.parse_args()

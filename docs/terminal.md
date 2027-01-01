@@ -48,13 +48,13 @@ tree and instructions byte-for-byte.
 
 ## Quick start: browser
 
-The standalone `demo.html` embeds the font, stock FreeType WASM bridge,
+The standalone `terminal/demo.html` embeds the font, stock FreeType WASM bridge,
 and bundled original RFX4 examples. Serve it instead of relying on an
 attachment preview:
 
     python3 -m http.server 8000 --bind 127.0.0.1
 
-Open http://localhost:8000/demo.html in a browser. Click **Run
+Open http://localhost:8000/terminal/demo.html in a browser. Click **Run
 continuation demo** and accept the fresh-session confirmation. This
 installs independently compiled rcat/rgrep/rwc, clears the payload,
 writes a two-line file, sets x=FIRST, and saves this script in guest
@@ -94,7 +94,7 @@ On Debian/Ubuntu:
     python3 -m venv .venv
     source .venv/bin/activate
     pip install -r requirements.txt
-    python terminal.py
+    python terminal/terminal.py
 
 On macOS, install FreeType using Homebrew and set FT_LIBRARY if it is not
 automatically located. The shipped font and applications are prebuilt;
@@ -122,7 +122,7 @@ Try:
     3:XYZ
     risc> :save state.bin
 
-Resume with `python terminal.py --state state.bin`. v0.8/v0.9 (5,504-byte)
+Resume with `python terminal/terminal.py --state state.bin`. v0.8/v0.9 (5,504-byte)
 checkpoints and v0.6/v0.7 (2,304-byte) checkpoints
 are upgraded by the guest. The host never parses the checkpoint.
 
@@ -132,7 +132,7 @@ Host commands: `:payload PATH`, `:payload -`, `:save PATH`,
 ## Resumable CLI jobs
 
     printf 'echo FIRST;false || echo DONE' > script.txt
-    python terminal.py --step
+    python terminal/terminal.py --step
     risc> :script script.txt
     risc> :step
     risc> :save paused.bin
@@ -234,7 +234,7 @@ Install Clang/LLD for RV32I (tested 19.1.7). Use RV_CLANG and RV_LLD
 environment overrides if necessary:
 
     python tools/rfxpack.py --crt --source userland/named/args.c --output myargs.rfx --keep-elf myargs.elf
-    python terminal.py --payload myargs.rfx
+    python terminal/terminal.py --payload myargs.rfx
     risc> load myargs
     risc> :payload -
     risc> myargs "two words" ""

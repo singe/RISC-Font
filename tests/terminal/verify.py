@@ -6,7 +6,7 @@ if __name__ == '__main__':
 import json, subprocess, sys, tempfile, struct, statistics, os, shutil
 from pathlib import Path
 from font.bits import rows,PAT
-from render import run,Session
+from terminal.render import run,Session
 COLS,ROWS=32,4
 def screen_bytes(out):
     cursor=0; screen=bytearray(COLS*ROWS)
@@ -19,12 +19,12 @@ def expected_pixels(out):
 def visible(lit):
     inv={tuple(bool(r&(1<<(4-k))) for r in rows(i) for k in range(5)):chr(i).upper() for i in map(ord,PAT)}
     return [''.join(inv.get(tuple(lit[(row*COLS+x)*35:(row*COLS+x+1)*35]),'?') for x in range(COLS)).rstrip() for row in range(ROWS)]
-def native(c,guest='rom.bin',payload=b''):
+def native(c,guest=ROOT/'terminal/rom.bin',payload=b''):
     with tempfile.NamedTemporaryFile() as f:
         f.write(payload);f.flush()
         p=subprocess.run([str(ROOT/'reference'),c,str(guest),f.name],capture_output=True,check=True)
     return p.stdout,int(p.stderr.decode().strip().split('=')[-1])
-def trial(command,font='RISC-Font-v10.ttf',guest='rom.bin',expected=None,payload=b''):
+def trial(command,font=ROOT/'terminal/RISC-Font-v10.ttf',guest=ROOT/'terminal/rom.bin',expected=None,payload=b''):
     out,steps=native(command,guest,payload)
     if expected is not None:assert out==expected,(command,out,expected)
     im,lit,ms,ft=run(command,font=font,payload=payload)
@@ -103,7 +103,7 @@ if __name__=='__main__':
         subprocess.run([os.getenv('HOST_CC','gcc'),'-O2','-Wall','tests/terminal/reference.c','-o','reference'],check=True)
         subprocess.run([sys.executable,'font/build_font.py'],check=True)
     else:
-        assert Path('reference').is_file() and Path('RISC-Font-v10.ttf').is_file()
+        assert Path('reference').is_file() and (ROOT/'terminal/RISC-Font-v10.ttf').is_file()
     report=[]
     for c,expected in cases:
         try:

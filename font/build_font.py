@@ -36,7 +36,7 @@ parser.add_argument('--pool-report',type=Path,help='v1.25 share decoded ROM reco
 parser.add_argument('--contexts',action='store_true',help='v1.22 execute-only guest text above 0x7800')
 parser.add_argument('--room',action='store_true',help='extended file RAM and 48-row UART for v1.18')
 parser.add_argument('--compact',action='store_true',help='six-slot records and larger executable ROM for BusyType')
-parser.add_argument('--guest',type=Path,default=ROOT/'rom.bin');parser.add_argument('--elf',type=Path,default=ROOT/'shell.elf')
+parser.add_argument('--guest',type=Path,default=ROOT/'terminal/rom.bin');parser.add_argument('--elf',type=Path,default=ROOT/'terminal/shell.elf')
 parser.add_argument('--manifest',type=Path,help='ROM manifest with executable ranges (default rom-manifest.json for shipped ROM)')
 parser.add_argument('--text-size',type=int)
 parser.add_argument('--budget',type=int)
@@ -77,7 +77,7 @@ if args.compact:
     if not args.pool_report:assert memory.EXT_DECODE+(memory.EXT_END-EXT_BASE)//4*memory.STRIDE<=memory.SLOT_MAX
 if args.budget is None:args.budget=8192 if args.editor else 4096
 if not args.output:
-    args.output = ROOT/('editor/RISC-Font-v1.4.ttf' if args.editor else 'RISC-Font-v10.ttf')
+    args.output = ROOT/('experiments/editor/RISC-Font-v1.4.ttf' if args.editor else 'terminal/RISC-Font-v10.ttf')
 GUEST=Path(args.guest).read_bytes(); BUDGET=args.budget
 assert 0<len(GUEST)<=memory.EXT_END and (len(GUEST)<ROM_END or len(GUEST)>EXT_BASE) and 1<=BUDGET<=8192
 if args.pool_report:
@@ -87,7 +87,7 @@ if args.pool_report:
     ceiling=memory.EXT_END
     memory.EXT_END=len(GUEST)
 manifest=args.manifest
-if manifest is None and args.guest.resolve()==ROOT/'rom.bin' and args.text_size is None:manifest=ROOT/'rom-manifest.json'
+if manifest is None and args.guest.resolve()==ROOT/'terminal/rom.bin' and args.text_size is None:manifest=ROOT/'terminal/rom-manifest.json'
 if manifest:
     m=json.loads(manifest.read_text())
     assert m['rom_size']==len(GUEST) and m['sha256']==hashlib.sha256(GUEST).hexdigest()
@@ -332,7 +332,7 @@ for c in range(32,127):
             if mask&(1<<(4-col)):rect(pen,20+col*100,30+(6-r)*100)
     n=f'uni{c:04X}';glyphs[n]=pen.glyph();metrics[n]=(600,20);cmap[c]=n
 if args.editor:
-    from editor_font import build_editor
+    from experiments.editor.editor_font import build_editor
     build_editor(args.output, globals(), editor_reset, editor_execute)
     raise SystemExit
 fb=FontBuilder(1000,isTTF=True)

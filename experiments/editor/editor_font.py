@@ -1,5 +1,5 @@
 """Standalone Track A build. Fixed commands, streamed echo, and an optional whole-line receiver."""
-from editor.catalog import commands
+from experiments.editor.catalog import commands
 from fontTools.pens.ttGlyphPen import TTGlyphPen
 import json
 from pathlib import Path
@@ -119,7 +119,7 @@ def build_editor(path, vm, reset, execute):
     }} streamEcho;
     lookup finishEcho {{ sub @result {end}' by endEcho; }} finishEcho;
     """
-    from editor.wc_rules import install
+    from experiments.editor.wc_rules import install
     wc_rules=install(glyphs,metrics,cmap,alphabet,launch,sizes)
     # Optional receiver: a host can pack one full command into 64 axes.
     # The glyph unpacks 7-bit pairs in reverse order before calling launch.

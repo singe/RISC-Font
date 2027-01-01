@@ -13,7 +13,7 @@ from font.ttasm import Emitter, Expr
 TEXT,PAT=24,12
 BANKS=range(7)
 ALPHABET=''.join(chr(i) for i in range(32,127) if chr(i) not in ';|')
-base=TTFont(HERE.parent.parent/'editor/RISC-Font-v1.4.ttf')
+base=TTFont(HERE.parent/'editor/RISC-Font-v1.4.ttf')
 launch=base['maxp'].maxFunctionDefs-1
 assert launch==48
 cmap={k:v for k,v in base.getBestCmap().items() if k<128}

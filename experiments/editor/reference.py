@@ -1,8 +1,8 @@
 """Generate comparison data using the v1.0 axis path, outside the editor."""
 from pathlib import Path
 import sys,json
-sys.path.insert(0,str(Path(__file__).resolve().parent.parent))
-from terminal import Session,PATTERNS
+sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
+from terminal.terminal import Session,PATTERNS
 from catalog import commands
 
 out={}

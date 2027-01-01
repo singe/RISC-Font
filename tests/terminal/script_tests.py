@@ -8,12 +8,12 @@ if __name__ == '__main__':
     os.chdir(ROOT)
 import hashlib,json,struct,tempfile
 from pathlib import Path
-from render import Session
+from terminal.render import Session
 from verify import expected_pixels,visible
 from session_tests import oracle
 from tools.rfxpack import compile_payload
 from runtime_tests import wrap
-FONT=ROOT/'RISC-Font-v10.ttf'
+FONT=ROOT/'terminal/RISC-Font-v10.ttf'
 sha=lambda b:hashlib.sha256(b).hexdigest()
 def main():
  tests=[];faults=[];cp=None

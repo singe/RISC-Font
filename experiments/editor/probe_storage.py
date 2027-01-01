@@ -1,12 +1,12 @@
 """Can two independent hinted glyphs exchange a byte via WS/RS here?"""
 import tempfile,sys
 from pathlib import Path
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from render import C,Session,load,FaceRec,Slot,check
+sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
+from terminal.render import C,Session,load,FaceRec,Slot,check
 from font.ttasm import Emitter,read
 from fontTools.ttLib import TTFont
 with tempfile.TemporaryDirectory() as tmp:
-    f=TTFont('editor/RISC-Font-v1.4.ttf')
+    f=TTFont(Path(__file__).with_name('RISC-Font-v1.4.ttf'))
     for ch in 'AB':
         g=Emitter()
         if ch=='A':g.ws(0,777)

@@ -3,8 +3,8 @@ from pathlib import Path
 import sys
 from PyQt5.QtGui import QFontDatabase,QFont,QTextLayout,QImage,QPixmap
 from PyQt5.QtWidgets import QApplication,QWidget,QLabel,QLineEdit,QVBoxLayout,QCheckBox
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from render import C,P,fn,Session,check,var,load,FaceRec,Slot,render
+sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
+from terminal.render import C,P,fn,Session,check,var,load,FaceRec,Slot,render
 
 FONT=Path(__file__).with_name('RISC-Font-v1.4.ttf')
 name_of=fn('FT_Get_Glyph_Name',C.c_int,P,C.c_uint,P,C.c_uint)

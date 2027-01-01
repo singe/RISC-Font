@@ -32,7 +32,7 @@ static unsigned char out[4096]; static unsigned used,steps,trapcode,committed;
 int main(int argc,char**argv){
  if(argc<2||strlen(argv[1])>128)return 2;
  static uint8_t image[MINI_RV32_RAM_SIZE];
- FILE*f=fopen(argc>2?argv[2]:"rom.bin","rb");if(!f)return 3;
+ FILE*f=fopen(argc>2?argv[2]:"terminal/rom.bin","rb");if(!f)return 3;
  size_t n=fread(image,1,0x8001,f);fclose(f);if(!n||n>0x8000)return 4;
  memcpy(image+0x5400,argv[1],strlen(argv[1]));
  if(argc>3){

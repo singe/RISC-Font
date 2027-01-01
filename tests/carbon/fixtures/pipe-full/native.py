@@ -3,7 +3,7 @@ from pathlib import Path
 import json,subprocess,sys
 here=Path(__file__).resolve().parent
 sys.path.insert(0,str(here.parents[3]))
-from render import C,P,Session,fn,check,FaceRec,Slot
+from terminal.render import C,P,Session,fn,check,FaceRec,Slot
 from alphabet import rows
 from layout import PREFIX,STOP,markers,H,BULK,WINDOW,EXTRA,POINTS
 load=fn('FT_Load_Glyph',C.c_int,P,C.c_uint,C.c_int32)

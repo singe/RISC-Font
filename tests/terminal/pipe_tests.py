@@ -5,11 +5,11 @@ if __name__ == '__main__':
     os.chdir(ROOT)
 import hashlib,json,subprocess,tempfile,struct
 from pathlib import Path
-from render import Session
+from terminal.render import Session
 from verify import expected_pixels,visible
 from session_tests import oracle,sha
 from tools.rfxpack import compile_payload
-FONT=ROOT/'RISC-Font-v10.ttf'
+FONT=ROOT/'terminal/RISC-Font-v10.ttf'
 def main():
     before=sha(FONT.read_bytes());tests=[];faults=[]
     def tx(c,old=None,payload=b'',expected=None,face=None):

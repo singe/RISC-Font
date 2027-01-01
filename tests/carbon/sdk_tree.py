@@ -20,8 +20,9 @@ def workspace(directory):
                     dest.symlink_to(path.readlink())
                 else:
                     shutil.copy(path, dest)
-    for pattern in ('*.py', 'rom.bin', 'rom-manifest.json'):
-        for path in ROOT.glob(pattern):
-            shutil.copy(path, root)
+    shutil.copy(ROOT / 'repo_paths.py', root)
+    (root / 'terminal').mkdir()
+    for name in ('rom.bin', 'rom-manifest.json'):
+        shutil.copy(ROOT / 'terminal' / name, root / 'terminal')
     shutil.copytree(ROOT / 'userland/tasks', root / 'userland/tasks')
     return root / 'userland'

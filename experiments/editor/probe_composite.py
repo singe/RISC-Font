@@ -1,8 +1,8 @@
 """Compare GSUB-selected static composite components and child-to-parent points."""
 import tempfile,sys
 from pathlib import Path
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from render import C,Session,load,FaceRec,Slot,check
+sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
+from terminal.render import C,Session,load,FaceRec,Slot,check
 from font.ttasm import Emitter,Expr
 from fontTools.ttLib import TTFont
 from fontTools.pens.ttGlyphPen import TTGlyphPen

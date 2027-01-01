@@ -17,6 +17,9 @@ node_modules/
 /results.json
 /*-log.txt
 /compiler.txt
+/terminal/compiler.txt
+/experiments/editor/cache/
+/tests/carbon/cache/
 /render-output.png
 /execution-evidence.png
 /test-state.png

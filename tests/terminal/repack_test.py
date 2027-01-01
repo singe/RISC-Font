@@ -9,7 +9,7 @@ import json,sys,subprocess,tempfile,hashlib
 from pathlib import Path
 from verify import trial
 def main():
-    orig=json.loads((ROOT/'rom-manifest.json').read_text())
+    orig=json.loads((ROOT/'terminal/rom-manifest.json').read_text())
     with tempfile.TemporaryDirectory() as d:
         p=Path(d)
         src=p/'probe.c'
@@ -17,13 +17,13 @@ def main():
             'APP_ENTRY int app_main(const struct RiscAPI *api,const char *args){'
             'if(api->version!=1)return 99;api->puts("NEW ");api->puts(args);'
             "api->putc('\\n');return 23;}\n")
-        subprocess.run([sys.executable,'tools/build_rom.py','--output-dir',str(p),'--firmware','shell.elf',
+        subprocess.run([sys.executable,'tools/build_rom.py','--output-dir',str(p),'--firmware',ROOT/'terminal/shell.elf',
                         '--app',f'probe={src}','--app','calc=userland/apps/calc.c'],check=True)
         m=json.loads((p/'rom-manifest.json').read_text())
         sha=lambda x:hashlib.sha256(x.read_bytes()).hexdigest()
         assert m['firmware']==orig['firmware']
-        assert sha(p/'shell.elf')==sha(ROOT/'shell.elf')
-        assert sha(p/'shell.bin')==sha(ROOT/'shell.bin')
+        assert sha(p/'shell.elf')==sha(ROOT/'terminal/shell.elf')
+        assert sha(p/'shell.bin')==sha(ROOT/'terminal/shell.bin')
         assert m['applications'][1]['base']!=orig['applications'][2]['base']
         font=p/'repack.ttf';rom=p/'rom.bin'
         subprocess.run([sys.executable,'font/build_font.py','--guest',str(rom),'--manifest',str(p/'rom-manifest.json'),'--output',str(font)],check=True)

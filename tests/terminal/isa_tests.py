@@ -9,7 +9,7 @@ if __name__ == '__main__':
 import os,random,subprocess,sys,tempfile,json
 from pathlib import Path
 from verify import trial,build,visible
-from render import run
+from terminal.render import run
 rng=random.Random(20261226)
 def u(n):return n&0xffffffff
 def s(n):return n-2**32 if n&0x80000000 else n

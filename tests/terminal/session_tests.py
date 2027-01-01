@@ -5,16 +5,16 @@ if __name__ == '__main__':
     os.chdir(ROOT)
 import hashlib,json,subprocess,tempfile,struct
 from pathlib import Path
-from render import Session
+from terminal.render import Session
 from verify import expected_pixels,visible
 from tools.rfxpack import compile_payload
 from runtime_tests import wrap,asm_payload
-FONT=ROOT/'RISC-Font-v10.ttf'
+FONT=ROOT/'terminal/RISC-Font-v10.ttf'
 def sha(b):return hashlib.sha256(b).hexdigest()
 def oracle(command,payload,checkpoint):
     with tempfile.TemporaryDirectory() as d:
         p=Path(d);(p/'payload').write_bytes(payload);(p/'in').write_bytes(checkpoint or b'')
-        r=subprocess.run([str(ROOT/'reference'),command,str(ROOT/'rom.bin'),str(p/'payload'),str(p/'in'),str(p/'out')],capture_output=True,check=True)
+        r=subprocess.run([str(ROOT/'reference'),command,str(ROOT/'terminal/rom.bin'),str(p/'payload'),str(p/'in'),str(p/'out')],capture_output=True,check=True)
         return r.stdout,int(r.stderr.decode().strip().split('=')[-1]),(p/'out').read_bytes() if (p/'out').exists() else None
 def main():
     before=sha(FONT.read_bytes());report=[];faults=[]

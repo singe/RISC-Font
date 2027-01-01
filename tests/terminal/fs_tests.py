@@ -7,9 +7,9 @@ import hashlib,json,tempfile
 from pathlib import Path
 from tools.rfxpack import compile_payload
 from verify import trial,native,visible,expected_pixels
-from render import run,Session
+from terminal.render import run,Session
 from session_tests import oracle
-FONT=ROOT/'RISC-Font-v10.ttf'
+FONT=ROOT/'terminal/RISC-Font-v10.ttf'
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def verify(name,command,expected,payload):
     try:r=trial(command,expected=expected,payload=payload)

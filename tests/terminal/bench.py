@@ -7,10 +7,10 @@ if __name__ == '__main__':
     os.chdir(ROOT)
 import hashlib,json,statistics,subprocess,sys,tempfile
 from pathlib import Path
-from render import Session
+from terminal.render import Session
 from verify import native,expected_pixels
 from runtime_tests import asm_payload
-FONT=ROOT/'RISC-Font-v10.ttf'
+FONT=ROOT/'terminal/RISC-Font-v10.ttf'
 def main():
     before=hashlib.sha256(FONT.read_bytes()).hexdigest();report=[]
     with tempfile.TemporaryDirectory() as d:

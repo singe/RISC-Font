@@ -9,9 +9,9 @@ from tools.build_rom import CC,LD,call,ROOT
 from tools.rfxpack import compile_payload,encode,BASE,MAX_IMAGE
 from isa_tests import alu_cases,bit_cases,shifts,mem_cases,control
 from verify import trial,visible,expected_pixels
-from render import run,Session
+from terminal.render import run,Session
 
-FONT=ROOT/'RISC-Font-v10.ttf'
+FONT=ROOT/'terminal/RISC-Font-v10.ttf'
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def wrap(raw,text=None,entry=0):
     assert len(raw)<=1024 and len(raw)%4==0

@@ -1,6 +1,6 @@
 # Repository guide
 
-This guide describes the **historical v1.0 source layout**. For the editor OS, start with the [system manual](README.md) and [current source map](maintenance.md). The [history](HISTORY.md) and [provenance](release-provenance.json) record earlier releases.
+This guide maps the original v1.0 terminal to its current source locations. For the editor OS, start with the [system manual](README.md) and [current source map](maintenance.md). The [history](HISTORY.md) and [provenance](release-provenance.json) record earlier releases.
 
 ## Current contributor setup
 
@@ -16,26 +16,29 @@ python3 -m venv --system-site-packages .venv
 
 See the [build guide](maintenance.md) and [test dependencies](testing.md) for the editor, native and browser suites. The following sections describe the original terminal.
 
-## Historical terminal layout
+## Source layout
 
-The original source tree uses predictable relative paths from its Python
-builders and test scripts. We retain those locations rather than introduce
-a sweeping path refactor purely for cosmetic organization.
+Run commands from the repository root. The original terminal launchers and the current editor distribution remain available at their previous paths. Historical tags keep their original layouts.
 
 | Path | Purpose |
 |---|---|
+| `cpu/` | RV32I decode, execution and ROM instruction records |
+| `kernel/` | Guest firmware, scheduler, paging, filesystem and journal devices |
+| `compiler/`, `userland/tasks/` | Preview compiler and bundled pipeline tasks |
+| `font/build.py`, `font/guide.py`, `copy/` | Current font generator, command help and Qt distribution |
+| `experiments/editor/` | Standalone editor probes and generator |
 | `font/build_font.py`, `font/ttasm.py`, `font/bits.py` | TrueType VM generator, instruction emitter and bitmap characters |
 | `kernel/shell.c`, `kernel/startup.S`, `kernel/link.ld`, `tools/build_rom.py`, `tools/build_guest.sh` | Freestanding guest firmware and ROM build |
-| `include/api.h`, `minicrt.*`, `libc/crt0.c`, `libc/app.ld`, `tools/rfxpack.py` | Guest ABI, minimal C runtime, application SDK and packer |
+| `include/api.h`, `include/minicrt.h`, `libc/minicrt.c`, `libc/crt0.c`, `libc/app.ld`, `tools/rfxpack.py` | Guest ABI, minimal C runtime, application SDK and packer |
 | `userland/apps/`, `userland/programs/` | Independently compiled ROM application sources and built images |
 | `userland/named/`, `userland/payloads/`, `userland/utilities/` | Separately compiled C applications and shipped RFX4 images |
-| `RISC-Font-v10.ttf`, `rom.bin`, `shell.elf`, `shell.bin`, `rom-manifest.json` | Checked-in release artifacts needed to reproduce/use the font |
-| `render.py`, `terminal.py` | Native FreeType transport and CLI |
+| `terminal/RISC-Font-v10.ttf`, `terminal/rom.bin`, `terminal/shell.elf`, `terminal/shell.bin`, `terminal/rom-manifest.json` | Checked-in release artifacts needed to reproduce/use the font |
+| `terminal/render.py`, `terminal/terminal.py` | Native FreeType transport and CLI |
 | `web/` | Thin renderer bridge, embedded WASM, HTML template/builder and browser tests |
-| `demo.html` | Self-contained browser terminal; generated from `web/page.template.html` |
-| `reference.c`, `mini-rv32ima.h`, `LICENSE-mini-rv32ima` | Native **test-only** oracle, never part of font execution |
-| `*_tests.py`, `verify.py`, `bench.py`, `repack_test.py` | Differential suites and boundedness/reproducibility probes |
-| `fixtures/` | Genuine saved-state migration samples |
+| `terminal/demo.html` | Self-contained browser terminal; generated from `web/page.template.html` |
+| `tests/terminal/reference.c`, `tests/terminal/mini-rv32ima.h`, `LICENSE-mini-rv32ima` | Native **test-only** oracle, never part of font execution |
+| `tests/terminal/`, `tests/carbon/`, `tests/journal/` | Differential suites and boundedness/reproducibility probes |
+| `tests/fixtures/` | Genuine saved-state migration samples |
 | `evidence/v1.0/` | Original archived test output, logs and benchmarks |
 | `docs/`, `tools/`, `Makefile` | Release history, provenance verifier and development commands |
 
@@ -52,7 +55,7 @@ For a quick browser demo:
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Open <http://localhost:8000/demo.html> and run the continuation demo.
+Open <http://localhost:8000/terminal/demo.html> and run the continuation demo.
 
 For the native CLI/verification (Debian/Ubuntu example):
 
@@ -61,7 +64,7 @@ sudo apt install python3 python3-venv libfreetype6 build-essential nodejs
 python3 -m venv .venv
 . .venv/bin/activate
 pip install -r requirements.txt
-python terminal.py
+python terminal/terminal.py
 make smoke
 make verify
 make history
