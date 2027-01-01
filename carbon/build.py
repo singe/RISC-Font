@@ -11,7 +11,7 @@ from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 from font.ttasm import Emitter,Expr,read,ex
 from font.alphabet import rows
-from font.layout import EXTRA,POINTS,BLOCKS,N,W,H,PREFIX,STOP,markers,sheet,WINDOW,BULK
+from font.layout import EXTRA,POINTS,BLOCKS,ORDINARY as N,W,H,PREFIX,STOP,markers,sheet,WINDOW,BULK
 import tempfile
 from kernel import firmware
 from font.layout import BAND,CELLS,TILES

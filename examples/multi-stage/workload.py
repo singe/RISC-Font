@@ -3,6 +3,7 @@ import sys
 from pathlib import Path
 root=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(root))
+from font.layout import ORDINARY, slots
 from tests.carbon.capacity import wrap
 # Keep the editable document short. The first match straddles byte 64.
 lines=['AbCd'*15+'XYHeLLo'+'T'*12,'other'+'Y'*42,
@@ -18,4 +19,4 @@ pipeline='cat /data/big | ./lower | ./grep hello > /tmp/result'
 run=[pipeline,'status','stat /tmp/result','fsck']
 head=['$ fsck','OK','$ stat /tmp/result','result 3584 19','$ status','0',*wrap('$ '+pipeline)]
 body=install+'stat /data/big;'+';'.join(run)+';'
-assert sum((len(c)+28)//29 for c in body.split(';'))+16<=101
+assert slots(body)+16<=ORDINARY

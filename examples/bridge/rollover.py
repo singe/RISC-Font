@@ -1,5 +1,5 @@
 """One workload for QPlainTextEdit and Neon. Only copy visible transfer rows."""
-from font.layout import ORDINARY, STOP, W
+from font.layout import ORDINARY, STOP, slots
 
 DIGITS = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ'
 BATCH = 70
@@ -37,9 +37,8 @@ def exercise(generation, phase, source, target, report, check, issue, paste, sav
         issue('fsck', 'OK')
         save(target)
         body = target.read_text().split(STOP)[0][1:]
-        slots = sum((len(c)+W-1)//W for c in body.split(';'))
-        assert slots <= ORDINARY, slots
-        report['slots'] = slots
+        report['slots'] = slots(body)
+        assert report['slots'] <= ORDINARY, report['slots']
     elif phase == 'roll':
         check('$ fsck', 'OK', '$ stat a', f'a {3*end} {(3*end+191)//192}')
         issue('roll')

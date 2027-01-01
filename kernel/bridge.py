@@ -55,6 +55,7 @@ def emit(g,frame,journal,stride,slot,total,length,part,pending):
         byte=read(last).mod(256)
         solid=read(last).eq(byte.mul(65793)).and_(read(count).lt(257))
         def series():
+            # Two unescaped literals cost less than a three-word series.
             def packed():
                 word(SERIES+read(count));word(read(base));word(read(delta))
             g.iff(read(count).eq(2).and_(read(base).lt(FILL)).and_(read(last).lt(FILL)),
@@ -81,7 +82,6 @@ def emit(g,frame,journal,stride,slot,total,length,part,pending):
             g.iff(read(count),lambda:g.call(FLUSH))
             w(base,read(x));w(count,0);w(delta,0)
         def extend():
-            # Two literals cost less than a three-word series.
             g.iff(read(count).eq(1),lambda:w(delta,read(y)))
         complete=read(j).lt(read(n)-1).or_(read(tail).eq(0))
         can=pt(version).eq(ROLL).and_(complete).and_(read(count).gt(0))
@@ -123,7 +123,7 @@ def emit(g,frame,journal,stride,slot,total,length,part,pending):
                 v=read(y)
                 w(UART+read(i)+1+d*4+h,v+65+v.ge(26).mul(6)-v.ge(52).mul(75)-v.eq(62).mul(13)+v.eq(63).mul(36))
             w(j,read(j)+1)
-        w(UART+read(i)+29,59);w(i,read(i)+32)
+        w(UART+read(i)+W,59);w(i,read(i)+32)
     def export_end():
         put(buf,pt(version)+pt(pos));digest();put(buf+1,read(a));put(buf+2,read(b))
         w(i,0);w(j,0);g.loop(div(pt(pos)+6,7),PRINT_ROW)
@@ -137,7 +137,7 @@ def emit(g,frame,journal,stride,slot,total,length,part,pending):
             g.iff(v.ge(lo).and_(v.lt(hi+1)),lambda:w(z,v+delta))
         require(read(z).lt(64));w(x,read(x).q(64)+read(z).mul(262144))
     def read_row():
-        require(pt(read(src)).eq(126).and_(pt(read(src)+29).eq(29)))
+        require(pt(read(src)).eq(126).and_(pt(read(src)+W).eq(W)))
         w(src,read(src)+1)
         for _ in range(COLS):
             w(x,0);g.loop(4,UNPACK);put(buf+read(j),read(x));w(j,read(j)+1)
@@ -257,7 +257,10 @@ def emit(g,frame,journal,stride,slot,total,length,part,pending):
         w(i,read(part));w(r,DIRECTORY+(read(i)-1).mul(WIDTH))
         def save():
             g.iff(pt(read(r)),lambda:g.call(DUMP))
-            g.iff(pt(bad),lambda:g.iff(pt(version).eq(ROLL),lambda:finish('TOO LARGE - KEEP OLD SHEET'),lambda:finish('SNAP TOO LARGE')),lambda:g.iff(read(i).eq(32),export_end))
+            def overflow():
+                g.iff(pt(version).eq(ROLL),lambda:finish('TOO LARGE - KEEP OLD SHEET'),
+                      lambda:finish('SNAP TOO LARGE'))
+            g.iff(pt(bad),overflow,lambda:g.iff(read(i).eq(32),export_end))
         def restore():
             g.iff(pt(index+read(i)),lambda:g.call(LOAD))
             g.iff(read(i).eq(32),lambda:finish('RESTORED'))
@@ -299,7 +302,7 @@ def emit(g,frame,journal,stride,slot,total,length,part,pending):
         def reserved():
             put(bad,1);finish('UNDO LAST COMMAND - USE roll')
         def submit():
-            g.iff(read(INPUT).eq(126).and_(read(total).eq(29)),row,
+            g.iff(read(INPUT).eq(126).and_(read(total).eq(W)),row,
               lambda:g.iff(pt(mode),lambda:g.call(START),ordinary))
         g.iff(read(slot).ge(ORDINARY).and_(pt(version).ne(ROLL)),reserved,submit)
     def resume(ordinary):

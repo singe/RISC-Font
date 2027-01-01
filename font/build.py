@@ -234,7 +234,7 @@ def publish_response():
             for i in range(2 if not r else 0,32):
                 j=32*r+i-2
                 g.ws(OUT+i,0)
-                if j<128:g.iff(read(TOTAL).gt(j),lambda:g.ws(OUT+i,read(INPUT+j)))
+                if j<LIMIT:g.iff(read(TOTAL).gt(j),lambda:g.ws(OUT+i,read(INPUT+j)))
             publish(pt(1)+read(HI)+read(HEAD)-1-r,OUT)
         g.iff(read(HEAD).gt(r),header)
     write(1,pt(1)+read(HI)+read(HEAD))
@@ -365,7 +365,7 @@ def launch():
             for j in range(5):
                 def part():
                     for i in range(W):
-                        if j*W+i<128:g.ws(INPUT+j*W+i,pt(read(BASE)+STRIDE*j+i))
+                        if j*W+i<LIMIT:g.ws(INPUT+j*W+i,pt(read(BASE)+STRIDE*j+i))
                 g.iff(read(TOTAL).gt(j*W),part)
             g.ws(INPUT+read(TOTAL),0)
             run()
@@ -570,7 +570,7 @@ stop=put('stop')
 draft=put('draftStop')
 hidden=put('priorChunk')
 cmap[ord(STOP)]=stop
-pads=[put(f'pad{i}',metric=((35-(i+2)%35)*600-100,0)) for i in range(129)]
+pads=[put(f'pad{i}',metric=((35-(i+2)%35)*600-100,0)) for i in range(LIMIT+1)]
 signals=[put(f'signal{i}') for i in range(N+1)]
 empty=[put(f'blank{i}',TTGlyphPen(None).glyph(),metric=(20900,0)) for i in range(H)]
 for c,gid in zip(markers,empty):cmap[ord(c)]=gid
@@ -737,7 +737,7 @@ chain([rule([],draft,[],single([draft],[stop]))])
 def emit(n):return lookup([otb.buildMultipleSubstSubtable({stop:[pads[0],signals[n]]})])
 chain([rule([prev],stop,[],emit(i)) for i,prev in enumerate([[prefix,bulk],*[group+[archived[i]] for i,group in enumerate(readers)]])])
 lookups[active[-1]].LookupFlag=4
-chain([rule([raw]*n,pads[0],[],single([pads[0]],[pads[n]])) for n in reversed(range(1,129))])
+chain([rule([raw]*n,pads[0],[],single([pads[0]],[pads[n]])) for n in reversed(range(1,LIMIT+1))])
 # Allow up to 48 output rows and five heading rows. Leave all later
 # placeholders unhinted until they can possibly contain output.
 def spread(mapping):

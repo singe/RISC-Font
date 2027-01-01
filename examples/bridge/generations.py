@@ -4,6 +4,7 @@ from pathlib import Path
 root=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(root))
 from rollover import GENERATIONS, REPEATS
+from chart import plot
 from carbon.run_results import selected
 out=selected('bridge')
 engines=sys.argv[1:] or ['qt','chromium']
@@ -17,7 +18,8 @@ def run(i,phase):
         path=out/engine/f'g{i}-{phase}.txt'
         paths.append(path)
         report=json.loads(path.with_suffix('.json').read_text())
-        print('SIZE',engine,i,phase,report['bytes'],report['open_seconds'],flush=True)
+        print('SIZE',engine,i,phase,report['bytes'],report['open_seconds'],
+              report['sha256'],report['maximum'],report['at_least_20'],len(report['keys_ms']),flush=True)
         assert report['median']<20,report
     assert len({p.read_bytes() for p in paths})==1,paths
 
@@ -26,6 +28,5 @@ for i in range(1,last+1):
     run(i,'roll')
 run(last+1,'verify')
 
-from chart import plot
 for engine in engines:
     plot(out/engine, last)

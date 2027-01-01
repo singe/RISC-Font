@@ -24,7 +24,7 @@ full = ''.join(f'touch f{i};truncate f{i} {8192 if i<8 else 1536};' for i in ran
 overflow = ''.join('echo '+'abcde'*19+' >> big;' for _ in range(12))
 nonzero=''.join(c+';' for c,_ in cabinet()[0][:44])
 setup = dict(empty='', full=full, nonzero=nonzero, overflow=overflow).get(case,tree)
-from font.layout import STOP as stop
+from font.layout import STOP as stop, W
 
 def document(body):
     return blank.read_text().replace(stop,body+stop)
@@ -37,7 +37,7 @@ def capture(cmd='snap'):
     rows = screen(49)
     assert rows[0] == '$ '+cmd and 'restore;' in rows, rows[:6]
     codes = rows[1:rows.index('restore;')]
-    assert codes and all(len(c)==30 and c.startswith('~') and c.endswith(';') for c in codes)
+    assert codes and all(len(c)==W+1 and c.startswith('~') and c.endswith(';') for c in codes)
     return ''.join(codes)+'restore;'
 
 def issue(cmd,*expected):
@@ -78,8 +78,9 @@ def run():
             issue('fsck','OK')
             save(target)
             return
-        issue('snap')
-        body=capture()
+        export = 'roll' if case=='mixed' else 'snap'
+        issue(export)
+        body=capture(export)
         # Transfer visible text only. The original document is never saved.
         if case=='corrupt': body=body[:6]+('A' if body[6]!='A' else 'B')+body[7:]
         if case=='truncated': body=body[30:]
@@ -97,9 +98,10 @@ def run():
             return
         check('$ restore','RESTORED')
         issue('fsck','OK')
-        issue('snap')
-        assert document(capture())==image.read_text()
-        if case=='tree':
+        export = 'roll' if case=='mixed' else 'snap'
+        issue(export)
+        assert document(capture(export))==image.read_text()
+        if case in ('tree','mixed'):
             issue('pwd','/')
             issue('cat /bin/a','Hi')
             issue('cat a','Root')
@@ -124,7 +126,7 @@ def run():
         elif case=='nonzero':
             issue('stat x29','x29 1 1')
             issue('stat f','f 2112 11')
-        elif case=='tree':
+        elif case in ('tree','mixed'):
             issue('cat a','Root','More')
             issue('/bin/a.out','hello')
         else: issue('cat a','More')

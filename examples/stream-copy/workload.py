@@ -1,7 +1,9 @@
 """Independent expected bytes and ordinary commands for a full disk transfer."""
 from pathlib import Path
-import hashlib
+import hashlib,sys
 root=Path(__file__).resolve().parents[2]
+sys.path.insert(0,str(root))
+from font.layout import ORDINARY, slots
 install=(root/'examples/file-api/relay.txt').read_text()
 binary=(root/'examples/file-api/relay.rfx').read_bytes()
 assert hashlib.sha256(binary).hexdigest()=='baae476882c5aea298145e3330c35c4aec8b69c7bb566c79680744a240bd1e21'
@@ -17,4 +19,4 @@ compare='cmp /data/big /tmp/big'
 run=[relay,'status','stat /tmp/big',compare,'fsck']
 head=['$ fsck','OK','$ '+compare,'SAME','$ stat /tmp/big','big 8192 43','$ status','0','$ '+relay,'/tmp/big bytes 8192']
 body=install+';'.join(setup+run)+';'
-assert sum((len(c)+28)//29 for c in body.split(';'))+17<=101
+assert slots(body)+17<=ORDINARY
