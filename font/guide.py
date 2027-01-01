@@ -3,9 +3,9 @@ from textwrap import wrap
 from font.ttasm import read, ex
 from kernel import disk
 
-VERSION = '1.46'
+VERSION = '1.47'
 SYSTEM = 'RISC Font'
-RELEASE = 'Carbon Bridge'
+RELEASE = 'Groundhog Day'
 # Each synopsis must fit the 32-column guest display after wrapping.
 GROUPS = {
 'Shell': {
@@ -17,13 +17,13 @@ GROUPS = {
  'source':'source FILE','batch':'batch FILE | batch -','resume':'resume','cancel':'cancel',
  'run':'run NAME [ARGS]','load':'load NAME','unload':'unload NAME','exec':'exec [ARGS] (unnamed image only)'},
 'Files': {
- 'snap':'snap','restore':'restore',
+ 'roll':'roll','snap':'snap','restore':'restore',
  'cc':'cc FILE.c [-o OUT]', 'csrc':'csrc FILE C-TEXT (@ means ;)',
  'mkdir':'mkdir DIR','rmdir':'rmdir DIR','pwd':'pwd','cd':'cd [DIR]',
  'chmod':'chmod +x|-x FILE','./':'./FILE [ARGS]',
  'ls':'ls [-l] [DIR]','df':'df','fsck':'fsck','stat':'stat FILE','du':'du FILE',
  'touch':'touch FILE','rm':'rm FILE','mv':'mv FROM TO','cp':'cp FROM TO','cmp':'cmp A B',
- 'write':'write FILE TEXT','writeln':'writeln FILE TEXT','append':'append FROM TO',
+ 'write':'write FILE TEXT','writeln':'writeln FILE TEXT','append':'append FROM TO','appendln':'appendln FILE TEXT',
  'dd':'dd FROM TO OFFSET COUNT','truncate':'truncate FILE SIZE'},
 'Text and pipelines': {
  'cat':'cat [FILE]','wc':'wc [FILE]','grep':'grep [-ivcno] TEXT [FILE]',

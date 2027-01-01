@@ -2,7 +2,7 @@
 
 [Manual](README.md) · [Writing programs](programming.md) · [RFX4 format](abi.md)
 
-**Compiler preview in v1.46.** Select Compile C in the matching Neon page, or open a blank sheet with Copy146.ttf for this example.
+**Compiler preview in v1.47.** Select Compile C in the matching Neon page, or open a blank sheet with Copy147.ttf for this example.
 
 ```text
 csrc l.c int main(void){int x=65@while(x-70){putchar(x)@x=x+1@}return x-28@};

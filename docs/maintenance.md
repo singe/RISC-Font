@@ -61,3 +61,7 @@ python3 tools/check_pages.py /tmp/manual.html
 For a manual retry use Actions → Publish Neon → Run workflow on main. Review the job summary for the verified URLs. The workflow reads the latest main when it starts.
 
 Run `python3 tools/check_docs.py` when changing the manual. With Pandoc installed, `python3 tools/build_manual.py /tmp/manual.html` builds the reader. Regenerate diagrams from docs/figures with Graphviz using `dot -Tsvg machine.dot -o machine.svg` and likewise for tasks.
+
+## Journal changes
+
+Edit [layout.py](../font/layout.py) first for slot geometry and version numbers. Keep old transfer fixtures readable, check the reserved slot and exercise both renderer paths using [the shared rollover workload](../examples/bridge/rollover.py). Record the commit and font digest with fresh results. Compare successive sheets at constant occupancy separately from growing disks.

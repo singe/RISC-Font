@@ -1,4 +1,6 @@
-# RISC Font v1.46 · *Carbon Bridge*
+# RISC Font v1.47 · *Groundhog Day*
+
+[Groundhog Day](../docs/bridge.md) · Save a completed sheet, type `roll;` and transfer the displayed rows to a fresh process. Keep the old file until its replacement reopens and verifies. Slot 102 is reserved for this command.
 
 [Carbon Bridge](../docs/bridge.md) · Open [Bridge.txt](../examples/bridge/fixtures/Bridge.txt) and run `/bin/a.out;status;` for hello and 7. Use `snap;` to display a small disk as transfer rows.
 
@@ -28,7 +30,7 @@ Type `uname -a;` for the guest name, version and architecture. End each command 
 
 ## Try the saved disk
 
-1. Use Linux Qt 5 with FreeType. Install Copy146.ttf and select **RISC Font**, 40 pixels, full native hinting. Use a plain text editor with wrap anywhere and an 884-pixel widget width. The tested widget is QPlainTextEdit on Qt 5.15.15, at 1× scaling. Other engines and settings are unverified.
+1. Use Linux Qt 5 with FreeType. Install Copy147.ttf and select **RISC Font**, 40 pixels, full native hinting. Use a plain text editor with wrap anywhere and an 884-pixel widget width. The tested widget is QPlainTextEdit on Qt 5.15.15, at 1× scaling. Other engines and settings are unverified.
 2. In a fresh process open **Pipeline.txt** as UTF-8. Allow time for the first render. You should see the previous filesystem check, the 3,584-byte result and the successful pipeline status.
 3. At the beginning of the document, press **End**, then **Left** once. The insertion point should sit beside the top prompt. Clicking on the prompt can put you before the hidden history. When necessary use Ctrl+Home first.
 4. Type the commands below. The semicolon submits each command. Keep typing at the same caret. Avoid Enter, which inserts a paragraph break.
@@ -45,7 +47,7 @@ The document contains commands, including the original data entry, and invisible
 
 At a semicolon boundary the OpenType substitution rules emit the entire sequence of input glyphs. In a cold face the TrueType interpreter executes them in order. During later submissions its existing slot checks prevent completed commands from running twice. During a draft, a reverse contextual substitution walks back through prior chunk boundaries. Only the ordinal needed for the display remains, keeping historical execution glyphs out of ordinary typing.
 
-The sheet is append-only and limited to 101 slots. A command takes at least one slot and another for each additional 29-character chunk. Pipeline.txt uses 70 slots. Save at a completed command boundary. A document reopened mid-draft defers replay until submission. Use one fresh process per sheet to avoid sharing a renderer cache. This release does not implement history-free RFCP import, compaction, corruption detection or unlimited rollover. The v1.36 RFCP transport remains available separately.
+The sheet is append-only and limited to 101 ordinary slots plus one for roll. A command takes at least one slot and another for each additional 29-character chunk. Pipeline.txt uses 70 slots. Save at a completed command boundary. A document reopened mid-draft defers replay until submission. Use one fresh process per sheet to avoid sharing a renderer cache. The rollover transfer has a 47-row limit. The v1.36 RFCP transport remains available separately.
 
 ## Verification
 

@@ -1,5 +1,9 @@
 # Development history
 
+## v1.47 · Groundhog Day
+
+[Sheet rollover](bridge.md) adds an export-only slot and constant-stride encoding for packed words. The original Carbon Bridge decoder remains available. The restart suite exercises 1,000 ordered appends and repeated transfers at fixed occupancy.
+
 ## v1.46 · Carbon Bridge
 
 The [editor checkpoint](bridge.md) adds snap and restore, printable disk transfers, validated directory and executable metadata, and full-disk redirect rollback. The [restart tests](../examples/bridge/README.md) share the current editor and Carbon regression fixtures. The earlier Carbon Paper reader remains available for its original format.

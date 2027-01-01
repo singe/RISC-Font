@@ -3,6 +3,7 @@
 The journal is the input buffer. No editor hooks or host-side disk parser.
 FRAME is borrowed only on a standalone command, never during a CPU yield.
 """
+from font.layout import ORDINARY, W, BRIDGE_VERSION, JOURNAL_VERSION
 from font.ttasm import read, ex
 from kernel import dirs, aout, upload
 from kernel.disk import (pt, physical, size, blocks, div, DIRECTORY, WIDTH, USED,
@@ -11,7 +12,9 @@ from kernel.disk import (pt, physical, size, blocks, div, DIRECTORY, WIDTH, USED
 # Seven little-endian words per 29-character command, including its '~'.
 ROWS, COLS = 47, 7
 CAP = ROWS * COLS
-MAGIC = 0x460000
+MAGIC = BRIDGE_VERSION << 16
+ROLL = JOURNAL_VERSION << 16
+SERIES = 0xff8000
 FILL = 0xfe0000
 RUN = 0xff0000
 # FDEF identifiers reserved after the compiler.
@@ -21,7 +24,9 @@ RUN = 0xff0000
 def emit(g,frame,journal,stride,slot,total,length,part,pending):
     mode = 26760  # after PATH, before path aliasing
     pos,bad = frame,frame+1
-    assert stride==30
+    assert stride==W+1==COLS*4+2
+    delta,base = 25,26
+    version=frame+2
     buf=frame+8
     index=buf+CAP+8
     payload=index+33
@@ -49,7 +54,12 @@ def emit(g,frame,journal,stride,slot,total,length,part,pending):
             word(read(last))
         byte=read(last).mod(256)
         solid=read(last).eq(byte.mul(65793)).and_(read(count).lt(257))
-        g.iff(solid,lambda:word(FILL+(read(count)-1).mul(256)+byte),literal)
+        def series():
+            def packed():
+                word(SERIES+read(count));word(read(base));word(read(delta))
+            g.iff(read(count).eq(2).and_(read(base).lt(FILL)).and_(read(last).lt(FILL)),
+                  lambda:(word(read(base)),word(read(last))),packed)
+        g.iff(read(delta),series,lambda:g.iff(solid,lambda:word(FILL+(read(count)-1).mul(256)+byte),literal))
     def addr(block):
         return physical(block)+read(j).mod(64)
     def scan():
@@ -64,11 +74,20 @@ def emit(g,frame,journal,stride,slot,total,length,part,pending):
             other=pt(addr(pt(pt(prior)+13+read(j).q(64))))
             g.iff(read(x).ne(other),lambda:w(tmp,0))
         g.iff(read(tmp),compare)
-        def changed():
+        # A series is a run of triples with a constant 24-bit difference.
+        # Start a new token before a partial triple so slack stays checkable.
+        w(y,(read(x)+16777216-read(last)).mod(16777216))
+        def change():
             g.iff(read(count),lambda:g.call(FLUSH))
-            w(last,read(x));w(count,0)
-        g.iff(read(last).ne(read(x)),changed)
-        w(count,read(count)+1);w(j,read(j)+1)
+            w(base,read(x));w(count,0);w(delta,0)
+        def extend():
+            # Two literals cost less than a three-word series.
+            g.iff(read(count).eq(1),lambda:w(delta,read(y)))
+        complete=read(j).lt(read(n)-1).or_(read(tail).eq(0))
+        can=pt(version).eq(ROLL).and_(complete).and_(read(count).gt(0))
+        same=read(y).eq(read(delta)).and_(read(count).gt(0))
+        g.iff(same.and_(complete.or_(read(delta).eq(0))).or_(can.and_(read(count).eq(1))),extend,change)
+        w(last,read(x));w(count,read(count)+1);w(j,read(j)+1)
     def lengths():
         w(n,div(read(sz)+2,3));w(tail,read(sz)-div(read(sz),3).mul(3))
     def dump():
@@ -79,7 +98,7 @@ def emit(g,frame,journal,stride,slot,total,length,part,pending):
         w(at,pt(pos))
         w(tmp,0)
         g.iff(pt(prior).and_(pt(bad).eq(0)),lambda:w(tmp,size(pt(prior)).eq(read(sz)).and_(read(sz).gt(0))))
-        w(j,0);w(last,0);w(count,0)
+        w(j,0);w(last,0);w(count,0);w(delta,0)
         g.iff(read(n),lambda:(g.loop(read(n),SCAN),g.call(FLUSH)))
         def share():
             put(pos,read(at));put(bad,0)
@@ -106,7 +125,7 @@ def emit(g,frame,journal,stride,slot,total,length,part,pending):
             w(j,read(j)+1)
         w(UART+read(i)+29,59);w(i,read(i)+32)
     def export_end():
-        put(buf,MAGIC+pt(pos));digest();put(buf+1,read(a));put(buf+2,read(b))
+        put(buf,pt(version)+pt(pos));digest();put(buf+1,read(a));put(buf+2,read(b))
         w(i,0);w(j,0);g.loop(div(pt(pos)+6,7),PRINT_ROW)
         for t,c in enumerate('restore;'):w(UART+read(i)+t,ord(c))
         finish('')
@@ -140,8 +159,14 @@ def emit(g,frame,journal,stride,slot,total,length,part,pending):
     def token(counter):
         # Validation and publication must agree on precisely the same token.
         w(x,first());w(at,read(at)+1);w(counter,1)
+        w(delta,0)
         def run():
             w(counter,read(x)-RUN);w(x,first());w(at,read(at)+1)
+            def series():
+                require(pt(version).eq(ROLL).and_(read(at).lt(pt(pos))))
+                w(counter,read(counter)-32768)
+                w(delta,first());w(at,read(at)+1)
+            g.iff(read(counter).ge(32768),series)
         def fill():
             w(counter,(read(x)-FILL).q(256)+1)
             w(x,read(x).mod(256).mul(65793))
@@ -151,7 +176,7 @@ def emit(g,frame,journal,stride,slot,total,length,part,pending):
         require(read(count).gt(0).and_(read(count).lt(read(rem)+1)))
         w(rem,read(rem)-read(count))
         g.iff(read(rem).eq(0),lambda: [
-            g.iff(read(tail).eq(d),lambda:require(read(x).lt(256**d))) for d in (1,2)])
+            g.iff(read(tail).eq(d),lambda:require(read(delta).eq(0).and_(read(x).lt(256**d)))) for d in (1,2)])
     def validate():
         require((read(at)+4).lt(pt(pos)+1))
         header()
@@ -201,7 +226,9 @@ def emit(g,frame,journal,stride,slot,total,length,part,pending):
             g.iff(pt(index+d),chain)
     def decode():
         w(src,journal);w(j,0);g.loop(read(slot),READ_ROW)
-        put(pos,pt(buf)-MAGIC)
+        put(version,pt(buf).q(65536).mul(65536))
+        require(pt(version).eq(MAGIC).or_(pt(version).eq(ROLL)))
+        put(pos,pt(buf)-pt(version))
         require(pt(pos).ge(3).and_(pt(pos).lt(read(j)+1)).and_(pt(pos).gt(read(j)-7)))
         def verify():
             digest();require(read(a).eq(pt(buf+1)).and_(read(b).eq(pt(buf+2))))
@@ -212,6 +239,7 @@ def emit(g,frame,journal,stride,slot,total,length,part,pending):
     def write_word():
         g.iff(read(rem).eq(0),lambda:token(rem))
         put(addr(pt(USED)+read(j).q(64)+1),read(x))
+        w(x,(read(x)+read(delta)).mod(16777216))
         w(rem,read(rem)-1);w(j,read(j)+1)
     def load():
         w(at,pt(index+read(i)));header()
@@ -229,14 +257,16 @@ def emit(g,frame,journal,stride,slot,total,length,part,pending):
         w(i,read(part));w(r,DIRECTORY+(read(i)-1).mul(WIDTH))
         def save():
             g.iff(pt(read(r)),lambda:g.call(DUMP))
-            g.iff(pt(bad),lambda:finish('SNAP TOO LARGE'),lambda:g.iff(read(i).eq(32),export_end))
+            g.iff(pt(bad),lambda:g.iff(pt(version).eq(ROLL),lambda:finish('TOO LARGE - KEEP OLD SHEET'),lambda:finish('SNAP TOO LARGE')),lambda:g.iff(read(i).eq(32),export_end))
         def restore():
             g.iff(pt(index+read(i)),lambda:g.call(LOAD))
             g.iff(read(i).eq(32),lambda:finish('RESTORED'))
         g.iff(pt(mode).eq(1),save,restore)
     def start():
         put(bad,0);put(pos,3);put(prior,0);put(index,0);put(payload,0)
-        require(pt(DIRTY).eq(0).and_(pt(upload.ACTIVE).eq(0)).and_(read(256+0x4188).eq(0)))
+        busy=pt(DIRTY).or_(read(256+0x4188))
+        draft=pt(upload.ACTIVE)
+        require(busy.or_(draft).not_())
         def restore():
             require(read(slot).gt(0).and_(read(slot).lt(ROWS+1)).and_(pt(USED).eq(0)))
             g.iff(pt(bad).eq(0),decode)
@@ -244,7 +274,12 @@ def emit(g,frame,journal,stride,slot,total,length,part,pending):
         def wait():
             put(pending,read(slot)+1);put(pending+1,1)
             put(pending+2,read(length));put(pending+3,read(total))
-        g.iff(pt(bad),invalid,wait)
+        def blocked():
+            def explain():
+                g.iff(draft,lambda:finish('COMMIT OR ABORT UPLOAD'),
+                      lambda:finish('FINISH OR CANCEL JOB'))
+            g.iff(pt(version).eq(ROLL).and_(pt(mode).eq(1)),explain,invalid)
+        g.iff(pt(bad),blocked,wait)
     for fid,body in [(STEP,step),(SCAN,scan),(DUMP,dump),(LOAD,load),(CHECK,check),
                      (WALK,walk),(VALIDATE,validate),(READ_ROW,read_row),(PRINT_ROW,print_row),
                      (SUM,checksum),(DUP,duplicate),(PARENT,parent),(WORD,write_word),
@@ -255,13 +290,18 @@ def emit(g,frame,journal,stride,slot,total,length,part,pending):
         for d,c in enumerate(s):ok=ok.and_(read(INPUT+d).eq(ord(c)))
         return ok
     def dispatch(ordinary):
-        put(mode,0)
+        put(mode,0);put(version,MAGIC)
+        g.iff(matches('roll'),lambda:(put(mode,1),put(version,ROLL)))
         g.iff(matches('snap'),lambda:put(mode,1))
         g.iff(matches('restore'),lambda:put(mode,2))
         def row():
             put(bad,0);finish('DATA')
-        g.iff(read(INPUT).eq(126).and_(read(total).eq(29)),row,
+        def reserved():
+            put(bad,1);finish('UNDO LAST COMMAND - USE roll')
+        def submit():
+            g.iff(read(INPUT).eq(126).and_(read(total).eq(29)),row,
               lambda:g.iff(pt(mode),lambda:g.call(START),ordinary))
+        g.iff(read(slot).ge(ORDINARY).and_(pt(version).ne(ROLL)),reserved,submit)
     def resume(ordinary):
         def advance():
             w(length,pt(pending+2));w(total,pt(pending+3))

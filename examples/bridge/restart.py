@@ -4,6 +4,7 @@ from pathlib import Path
 
 root = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(root), str(root/'neon')]
+import rollover
 from carbon.run_results import output_dir
 from tests.carbon.capacity import cabinet
 
@@ -23,7 +24,7 @@ full = ''.join(f'touch f{i};truncate f{i} {8192 if i<8 else 1536};' for i in ran
 overflow = ''.join('echo '+'abcde'*19+' >> big;' for _ in range(12))
 nonzero=''.join(c+';' for c,_ in cabinet()[0][:44])
 setup = dict(empty='', full=full, nonzero=nonzero, overflow=overflow).get(case,tree)
-stop = chr(0xe001)
+from font.layout import STOP as stop
 
 def document(body):
     return blank.read_text().replace(stop,body+stop)
@@ -32,9 +33,9 @@ def check(*rows):
     got = screen(len(rows))
     assert got == list(rows), (got,rows)
 
-def capture():
+def capture(cmd='snap'):
     rows = screen(49)
-    assert rows[0] == '$ snap' and 'restore;' in rows, rows[:6]
+    assert rows[0] == '$ '+cmd and 'restore;' in rows, rows[:6]
     codes = rows[1:rows.index('restore;')]
     assert codes and all(len(c)==30 and c.startswith('~') and c.endswith(';') for c in codes)
     return ''.join(codes)+'restore;'
@@ -44,6 +45,32 @@ def issue(cmd,*expected):
     check('$ '+cmd,*expected)
 
 def run():
+    if case=='guards':
+        paste('write go echo ready;batch go;')
+        issue('roll','FINISH OR CANCEL JOB')
+        paste('cancel;install x;')
+        issue('roll','COMMIT OR ABORT UPLOAD')
+        paste('abort;')
+        issue('roll')
+        capture('roll')
+        issue('fsck','OK')
+        save(target)
+        return
+    if case=='boundary':
+        paste('true;'*rollover.ORDINARY)
+        issue('roll')
+        capture('roll')
+        save(target)
+        return
+    if case=='large':
+        paste(overflow)
+        issue('roll','TOO LARGE - KEEP OLD SHEET')
+        issue('fsck','OK')
+        save(target)
+        return
+    if generation is not None:
+        return rollover.exercise(generation,phase,source,target,report,check,issue,paste,
+                                 save,capture,document,screen)
     if phase=='write':
         if setup: paste(setup)
         if case=='overflow':
@@ -104,7 +131,11 @@ def run():
         issue('fsck','OK')
         save(target)
 
-source={'write':blank,'read':image,'reopen':saved}[phase]
+generation=int(case[1:]) if case.startswith('g') and case[1:].isdigit() else None
+if generation is not None:
+    source=out/f'{case}-fill.txt' if phase=='roll' else rollover.previous(out,generation,blank)
+else:
+    source={'write':blank,'read':image,'reopen':saved}[phase]
 if engine=='qt':
     from tests.journal import test_restart as q
     report['version']=q.QT_VERSION_STR
@@ -151,7 +182,7 @@ elif engine=='node':
     try: run()
     finally:
         process.stdin.close()
-        assert process.wait(timeout=10)==0
+        assert process.wait(timeout=60)==0
 else:
     import checks
     from playwright.sync_api import sync_playwright
@@ -169,7 +200,7 @@ else:
         page.goto((root/'neon/Carbon-Copy-Neon.html').as_uri())
         checks.ready(page)
         started=time.perf_counter()
-        if phase=='write': page.click('#fresh')
+        if source==blank: page.click('#fresh')
         else:
             page.set_input_files('#file',source)
             page.wait_for_function('s=>edit.value===s',arg=source.read_text())

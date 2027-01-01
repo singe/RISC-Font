@@ -1,4 +1,4 @@
-"""Carbon Bridge. Input glyphs, shell checkpoint, and output journal all inside one TTF."""
+"""Groundhog Day. Input glyphs, shell checkpoint, and output journal all inside one TTF."""
 from pathlib import Path
 import sys,copy,json
 from repo_paths import COPY as here
@@ -10,7 +10,7 @@ from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 from font.ttasm import Emitter,Expr,read,ex
 from font.alphabet import rows
-from font.layout import EXTRA,POINTS,BLOCKS,N,W,H,PREFIX,STOP,markers,sheet,BULK
+from font.layout import EXTRA,POINTS,BLOCKS,N,W,H,LIMIT,PREFIX,STOP,markers,sheet,BULK
 import tempfile
 from font import guide
 from kernel import firmware,upload,aout,bridge
@@ -369,7 +369,7 @@ def launch():
                 g.iff(read(TOTAL).gt(j*W),part)
             g.ws(INPUT+read(TOTAL),0)
             run()
-        g.iff(read(TOTAL).lt(129),gather,bad)
+        g.iff(read(TOTAL).lt(LIMIT+1),gather,bad)
     def run():
         g.ws(100,UART);g.loop(24,3)
         g.ws(100,MEM+0x2800);g.loop(160,3)
@@ -619,7 +619,7 @@ for glyph in glyphs.values():
 fb.setupHorizontalMetrics(metrics)
 fb.setupHorizontalHeader(ascent=800,descent=-200)
 fb.setupNameTable(dict(familyName='RISC Font',styleName='Regular',fullName='RISC Font Regular',
-    uniqueFontIdentifier='RISCFontCopy-v146',psName='RISCFont-Regular',version='Version 1.460 Carbon Bridge'))
+    uniqueFontIdentifier='RISCFontCopy-v147',psName='RISCFont-Regular',version='Version 1.470 Groundhog Day'))
 fb.setupOS2(sTypoAscender=800,sTypoDescender=-200,usWinAscent=800,usWinDescent=200)
 fb.setupPost(keepGlyphNames=False);fb.setupMaxp()
 f=fb.font
@@ -752,9 +752,9 @@ chain([spread({c:[anchors[j%BAND]]+[space]*TILES+[gap] for j,c in enumerate(empt
 # Expand after numbering and screen selection. Input continuation
 # markers (reader length W+1) do not execute a command.
 chain([spread({gid:[gid]+trains[i] for gid in group[:1]}) for i,group in enumerate(readers)])
-f.recalcTimestamp=False;f['head'].fontRevision=1.460
+f.recalcTimestamp=False;f['head'].fontRevision=1.470
 f['head'].created=f['head'].modified=base['head'].created
-path=here/'Copy146.ttf'
+path=here/'Copy147.ttf'
 f['maxp'].recalc(f)
 f.recalcBBoxes=False
 fb.save(path.with_suffix(".tmp"))
