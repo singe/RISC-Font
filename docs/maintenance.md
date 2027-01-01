@@ -65,3 +65,7 @@ Run `python3 tools/check_docs.py` when changing the manual. With Pandoc installe
 ## Journal changes
 
 Edit [layout.py](../font/layout.py) first for slot geometry and version numbers. Keep old transfer fixtures readable, check the reserved slot and exercise both renderer paths using [the shared rollover workload](../examples/bridge/rollover.py). Record the commit and font digest with fresh results. Compare successive sheets at constant occupancy separately from growing disks.
+
+## Fine Editor ownership
+
+[Fine Editor](../kernel/fine.py) runs as a standalone font builtin. Its state occupies 401 twilight coordinates in the idle CPU frame (eight control slots, 129 for the path and 256 for text) plus one active flag outside that frame. It reuses the foreground line decoder and the 1,040-byte loader window to validate a proposed edit before replacing the buffer. No CPU continuation can run concurrently. The existing directory resolver, csrc publication path and disk unlink routine handle filesystem changes. Keep csrc for older journals and test its different @ conversion separately. The Qt and Neon drivers share prompt checks and the punctuation fixture.

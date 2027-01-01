@@ -25,6 +25,7 @@ ENTRY,TEXT,BANK,IMAGE=[256+x for x in (0x2c0c,0x2c10,0x3500,0x3100)]
 EXEC,SCRIPT,OK,MISSING,DENIED,BAD,SYNTAX,FULL,INVALID=range(1,10)
 
 # Immutable executable banks live between the path port and CPU frame.
+PUBLISH_BUFFER=270
 COMPILE_ERROR=10
 PIPE,LOADED,SLOT,CURRENT=range(27400,27404)
 TEXTS,SIZES,IMAGES=27404,27408,27416
@@ -119,6 +120,7 @@ def emit(g,total,labels):
             g.iff((pt(USED)+read(NEED)).gt(COUNT),lambda:mode(FULL),apply)
         g.iff(read(RC).or_(read(FOUND).and_(dirs.isdir(read(FOUND)))).or_(exactly().not_().and_(whole)).or_(read(DST).eq(read(SRC))),lambda:mode(SYNTAX),
             lambda:g.iff(read(DST),update,lambda:mode(FULL)))
+    g.fdef(PUBLISH_BUFFER,lambda:store(False))
     def decode(ishex):
         source(INPUT+10)
         w(END,read(BEGIN)+read(LENGTH))
@@ -260,7 +262,7 @@ def emit(g,total,labels):
         w(I,read(BEGIN)+read(LENGTH)-INPUT)
         def save():
             w(I,read(I)+1);w(COUNT_OUT,0);g.loop(read(total)-read(I),241)
-            store(False)
+            g.call(PUBLISH_BUFFER)
         g.iff(read(I).lt(read(total)-1).and_(read(INPUT+read(I)).eq(32)),save,lambda:mode(SYNTAX))
     def read_source():
         g.call(204);w(tinycc.TEXT+read(I)-1,read(C))

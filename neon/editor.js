@@ -192,7 +192,7 @@ el('save').onclick=()=>{
  download(fileName==='Prompts.txt'?'Document.txt':fileName,edit.value);
  dirty=false;el('dot').hidden=true;if(el('source').hidden)focus()
 };
-el('getfont').onclick=()=>download('RISCFont-v1.48.1.ttf',font,'font/ttf');
+el('getfont').onclick=()=>download('RISCFont-v1.49.ttf',font,'font/ttf');
 el('blank').onclick=()=>download('Prompts.txt',config.blank);
 function toggleSource(){
  const show=el('source').hidden;

@@ -10,6 +10,7 @@ STATE, WAIT, TURN, NEXT, REM, ESC, REDIRECT, PROMPT = range(28952,28960)
 DATA, HEADER = 28960,29104
 assert aout.IMAGES+3*512 <= STATE and DATA+LIMIT+1 <= HEADER and HEADER+LIMIT+1 <= 29360
 OFF, EMPTY, EOF = 0,1,2
+DECODE_LINE=272
 PORT, SCAN, SAVE, FEED, SHOW = range(265,270)
 
 
@@ -89,6 +90,7 @@ def emit(g, total, slot, part, context, checkpoint, transfer, resume_pc):
         g.iff(read(total).gt(pt(NEXT)),lambda:g.loop(read(total)-pt(NEXT),FEED))
         g.iff(pt(ESC).eq(2),lambda:queue(59))
         queue(10);put(NEXT,0)
+    g.fdef(DECODE_LINE,line)
     def cancel():
         g.iff(pt(disk.DIRTY),lambda:g.call(163))
         g.call(200)
@@ -103,7 +105,7 @@ def emit(g, total, slot, part, context, checkpoint, transfer, resume_pc):
             put(TURN,1);put(NEXT,0);g.loop(read(total)+1,SAVE)
             put(WAIT,0);put(REM,0)
             def wake():
-                g.iff(match('eof'),lambda:put(STATE,EOF),line)
+                g.iff(match('eof'),lambda:put(STATE,EOF),lambda:g.call(DECODE_LINE))
                 context(False)
                 w(100,UART);g.loop(24,3);w(CURSOR,0)
                 w(STOP,0);w(STATUS,0);w(DYN_COUNT,0)

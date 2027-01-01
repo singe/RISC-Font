@@ -1,8 +1,10 @@
-# RISC Font v1.48.1 · *Awaiting Input*
+# RISC Font v1.49 · *Fine Editor*
 
 The top prompt shows who receives your line. At `>` reply to the running program. At `$` enter a shell command. The font draws both symbols.
 
-[Awaiting Input](../examples/input/README.md) · Open [Awaiting.txt](../examples/input/Awaiting.txt) with RISCFont-v1.48.1.ttf. Answer the first prompt with `one | two;`, save and reopen in a fresh process. Type `hello;status;` for hello, done and 0.
+[Fine Editor](../examples/fine/README.md) · Open [Fine.txt](../examples/fine/Fine.txt). Type `p;` to print hi.c, `c 2;` to change line 2, then `:puts("Hello@@Neon")@;`. Save with `w;q;` and run `cc hi.c;./a.out;`.
+
+[Awaiting Input](../examples/input/README.md) · Open [Awaiting.txt](../examples/input/Awaiting.txt) with RISCFont-v1.49.ttf. Answer the first prompt with `one | two;`, save and reopen in a fresh process. Type `hello;status;` for hello, done and 0.
 
 [Groundhog Day](../docs/bridge.md) · Save a completed sheet, type `roll;` and transfer the displayed rows to a fresh process. Keep the old file until its replacement reopens and verifies. Slot 102 is reserved for this command.
 
@@ -34,7 +36,7 @@ Type `uname -a;` for the guest name, version and architecture. End each command 
 
 ## Try the saved disk
 
-1. Use Linux Qt 5 with FreeType. Install RISCFont-v1.48.1.ttf and select **RISC Font**, 40 pixels, full native hinting. Use a plain text editor with wrap anywhere and an 884-pixel widget width. The tested widget is QPlainTextEdit on Qt 5.15.15, at 1× scaling. Other engines and settings are unverified.
+1. Use Linux Qt 5 with FreeType. Install RISCFont-v1.49.ttf and select **RISC Font**, 40 pixels, full native hinting. Use a plain text editor with wrap anywhere and an 884-pixel widget width. The tested widget is QPlainTextEdit on Qt 5.15.15, at 1× scaling. Other engines and settings are unverified.
 2. In a fresh process open **Pipeline.txt** as UTF-8. Allow time for the first render. You should see the previous filesystem check, the 3,584-byte result and the successful pipeline status.
 3. At the beginning of the document, press **End**, then **Left** once. The insertion point should sit beside the top prompt. Clicking on the prompt can put you before the hidden history. When necessary use Ctrl+Home first.
 4. Type the commands below. The semicolon submits each command. Keep typing at the same caret. Avoid Enter, which inserts a paragraph break.

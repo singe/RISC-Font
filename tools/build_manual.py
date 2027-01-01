@@ -101,7 +101,7 @@ def build(target, pages_ref=None):
     target.write_text(f"""<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RISC Font • System manual</title><style>{STYLE}</style>
-<nav id="contents"><strong>RISC Font</strong><small>v1.48.1 · Awaiting Input</small>{home}{''.join(nav)}
+<nav id="contents"><strong>RISC Font</strong><small>v1.49 · Fine Editor</small>{home}{''.join(nav)}
 <a href="#sources"><span>+</span>Source appendix</a></nav>
 <main>{''.join(content)}<section id="sources"><h1>Source appendix</h1>
 <p>Source files from the documented revision. Expand any file to read it or search within it.</p>

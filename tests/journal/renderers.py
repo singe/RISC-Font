@@ -107,3 +107,29 @@ def drive(engine, case, phase, source, target, run, report):
                   p95=keys[math.ceil(.95*len(keys))-1],maximum=max(keys),at_least_20=sum(k>=20 for k in keys))
     target.with_suffix('.json').write_text(json.dumps(report,indent=2)+'\n')
     print('PASS',engine,case,phase,report['median'],report['p95'],flush=True)
+
+
+def dialogue(screen,type_command,report,prompt):
+    """Check ownership before, during and after each submission from pixels."""
+    from tests.carbon.capacity import wrap
+    def check_prompt():
+        got=screen(1,0)
+        assert got==[prompt],(report['phase'],got,prompt)
+    check_prompt()
+    def send(s,*rows,next_prompt=None):
+        nonlocal prompt
+        check_prompt()
+        def check_draft():
+            line=screen(1,0)[0]
+            assert line.startswith(prompt+' '),(s,line,prompt)
+        report['submissions'][s]=type_command(s,check_draft)
+        expected=[*wrap(prompt+' '+s),*rows]
+        got=screen(len(expected))
+        assert got==expected,(got,expected)
+        if next_prompt is not None: prompt=next_prompt
+        check_prompt()
+    return send
+
+
+# Both the guest and Fine Editor use the same quoted line decoder.
+LITERAL=':two@three@@four','two;three@four'
