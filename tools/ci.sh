@@ -5,6 +5,7 @@ cd "$(dirname "$0")/.."
 unset RISC_RESULTS
 case "$1" in
   build)
+    sh examples/input/build.sh
     python3 tools/check_docs.py
     manual=$(mktemp --suffix=.html)
     trap 'rm -f "$manual"' EXIT
