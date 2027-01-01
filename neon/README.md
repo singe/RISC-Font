@@ -1,4 +1,6 @@
-# RISC Font v1.46 · *Carbon Bridge* · Neon
+# RISC Font v1.47 · *Groundhog Day* · Neon
+
+[Groundhog Day](../docs/bridge.md) · Save a completed sheet, type `roll;` and transfer the displayed rows to a fresh process. Keep the old file until its replacement reopens and verifies. Slot 102 is reserved for this command.
 
 [Carbon Bridge](../docs/bridge.md) · Open [Bridge.txt](../examples/bridge/fixtures/Bridge.txt) and run `/bin/a.out;status;` for hello and 7. Use `snap;` to display a small disk as transfer rows.
 
@@ -42,7 +44,7 @@ The expand icon hides the guide, and Escape closes focus mode. The plus and minu
 
 ## Boundary between editor and font
 
-The demo embeds RISC Font v1.46 and the unchanged Proof layout.wasm. The worker shapes the document, hints glyphs and rasterises them with HarfBuzz and FreeType. The browser receives complete line bitmaps. CSS colours the image. The page does not decode terminal dots, read guest state, emulate the processor, parse commands or calculate answers.
+The demo embeds RISC Font v1.47 and the unchanged Proof layout.wasm. The worker shapes the document, hints glyphs and rasterises them with HarfBuzz and FreeType. The browser receives complete line bitmaps. CSS colours the image. The page does not decode terminal dots, read guest state, emulate the processor, parse commands or calculate answers.
 
 This is a guided, append-oriented single-paragraph editor. The host protects the prompt and display markers, tracks the editable range and history using a configurable separator, estimates slots from the text, and guards input limits. It offers static examples, documents, zoom, download and open controls. These are interface conveniences beyond a stock editor. Text in completed entries is locked, as changing history can invalidate state. Dynamic command completion and direct manipulation of guest files are deliberately absent.
 

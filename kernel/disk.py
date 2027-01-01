@@ -157,7 +157,7 @@ def hook(g,dirs=None):
     def put(i,v):g.put(i,v,'SCFS')
     if dirs:put(CREATED,0)
     put(COMMAND,0)
-    for i,op in enumerate(OPS+(dirs.OPS if dirs else []),1):
+    for i,op in enumerate(OPS+(dirs.OPS+['appendln'] if dirs else []),1):
         key='ls -l' if op=='ls' and not dirs else op
         cond=read(INPUT+len(key)).eq(0)
         if op=='export PATH=':cond=ex(1)
@@ -339,6 +339,13 @@ def commands(g,permission=None,dirs=None):
         g.cases(read(LANE),[(0,lambda:w(V,read(WORD).mod(256))),(1,lambda:w(V,read(WORD).q(256).mod(256)))],lambda:w(V,read(WORD).q(65536)))
         w(REC,read(target));w(OFF,read(at));g.call(155);g.call(161)
         w(at,read(at)+1);w(offset,read(offset)+1)
+    def linebyte():
+        # Reuse the packed byte writer. The line terminator is synthetic.
+        w(V,10)
+        g.iff(read(offset).lt(INPUT+read(65410)),lambda:w(V,read(read(offset))))
+        w(OFF,read(at));g.call(155);g.call(161)
+        w(at,read(at)+1);w(offset,read(offset)+1)
+    if dirs:g.fdef(264,linebyte)
     def transfer(op):
         w(source,read(r1))
         w(target,read(found));g.iff(read(target).eq(0),lambda:w(target,read(empty)))
@@ -349,11 +356,15 @@ def commands(g,permission=None,dirs=None):
             parse(43,offset);parse(44,count)
             g.iff((read(offset)+read(count)).gt(read(total)).or_(read(count).gt(1524)),lambda:w(rc,1))
             w(total,read(count));w(at,0)
+        elif op=='appendln':
+            w(offset,read(42));w(count,INPUT+read(65410)-read(offset)+1)
+            w(at,read(sz));w(total,read(sz)+read(count))
+            g.iff(read(count).lt(2).or_(read(total).gt(8192)),lambda:w(rc,1))
         elif op=='append':
             w(count,read(total));w(at,read(sz));w(offset,0)
             w(total,read(total)+read(sz))
             g.iff(read(count).gt(1524).or_(read(total).gt(8192)),lambda:w(rc,1))
-        if op!='truncate':g.iff(read(target).eq(read(source)),lambda:w(rc,1))
+        if op not in ('truncate','appendln'):g.iff(read(target).eq(read(source)),lambda:w(rc,1))
         def update():
             w(REC,read(target));w(need,blocks(read(total))-pt(read(REC)+12))
             def apply():
@@ -363,6 +374,7 @@ def commands(g,permission=None,dirs=None):
                     if permission:put(permission(read(target)),pt(permission(read(source))))
                     w(at,0);g.iff(pt(read(source)+12),lambda:g.loop(pt(read(source)+12),172))
                 elif op=='truncate':g.iff(read(total).gt(read(sz)),clear)
+                elif op=='appendln':g.loop(read(count),264)
                 else:g.iff(read(count),lambda:g.loop(read(count),175))
                 setsize(read(target),read(total));w(REC,read(target));g.call(162)
             g.iff((pt(USED)+read(need)).gt(COUNT),lambda:error('DISK FULL'),apply)
@@ -379,7 +391,7 @@ def commands(g,permission=None,dirs=None):
             if dirs:
                 if op=='mv':g.iff(read(found).eq(dirs.ROOT),lambda:w(rc,1))
                 else:g.iff(read(found).and_(dirs.isdir(read(found))),lambda:w(rc,1))
-            if op not in ('touch','truncate'):g.iff(read(found).eq(0),lambda:w(rc,1))
+            if op not in ('touch','truncate','appendln'):g.iff(read(found).eq(0),lambda:w(rc,1))
             if op in ('mv','cmp','cp','dd','append'):
                 w(begin,read(42));g.call(166)
                 if dirs:
@@ -391,11 +403,11 @@ def commands(g,permission=None,dirs=None):
             fn={'touch':touch,'rm':remove,'mv':move,'cmp':compare,'stat':stat,
                 'du':lambda:number(pt(read(r1)+12).mul(192))}.get(op,lambda:transfer(op))
             g.iff(read(rc),error,fn)
-        g.iff(read(arg).eq(arity),valid,error)
+        g.iff(read(arg).ge(2) if op=='appendln' else read(arg).eq(arity),valid,error)
     def execute():
         w(INPUT,pt(FIRST));w(scan,0);w(arg,0);w(rc,0);w(out,UART)
         g.loop(read(65410),165)
-        g.cases(pt(COMMAND),[(i,lambda op=op:handle(op)) for i,op in enumerate(OPS+(dirs.OPS if dirs else []),1)],error)
+        g.cases(pt(COMMAND),[(i,lambda op=op:handle(op)) for i,op in enumerate(OPS+(dirs.OPS+['appendln'] if dirs else []),1)],error)
         w(STATUS,read(rc))
     def finish():
         g.iff(pt(COMMAND),execute)

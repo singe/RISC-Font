@@ -41,3 +41,7 @@ Use `cp` for a full file. `dd` copies a bounded exact range of up to 1,524 bytes
 The free stack follows the directory. USED separates allocations from the free suffix. An untouched zero stack cell denotes its original index plus one. The dirty-record path keeps a shadow and uses it on allocation failure during close. This local recovery does not undo a whole script or restore every overwritten destination.
 
 `fsck;` audits sizes, counts, ownership, duplicate and out-of-range block IDs, USED and the free suffix. `OK` says nothing about expected contents. Compare actual bytes with `cmp` and check the expected length. For `BAD FS`, preserve a copy of the journal and replay successively shorter prefixes in a new face to isolate the first bad operation.
+
+## Appending a text record
+
+`appendln FILE TEXT;` appends the literal text and one LF, creating the file if needed. It uses the same path resolver, block allocation check and packed byte writer as `append`. The line is bounded by the 128-character command budget. Spaces in the text are data. The standalone command accepts a destination up to 8,192 bytes after the append. A failed capacity check leaves the old length and data intact. Ordinary shell redirection retains its 1,524-byte staging limit.

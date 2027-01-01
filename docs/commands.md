@@ -39,6 +39,7 @@ For text filters, a final file generally supplies the first stage. Later stages 
 
 | Name | Usage | Behaviour | Source |
 |---|---|---|---|
+| `roll` | `roll` | Export a [successor sheet](bridge.md) at an idle prompt, including in slot 102. | [bridge.py](../kernel/bridge.py) |
 | `snap` | `snap` | Display a bounded [disk image](bridge.md). | [bridge.py](../kernel/bridge.py) |
 | `restore` | `restore` | Validate preceding transfer rows on a fresh sheet and load the disk. | [bridge.py](../kernel/bridge.py) |
 | `cc` | `cc FILE.c [-o OUT]` | Compile a C subset into an executable file. Default output is a.out. Preview only. | [tinycc.py](../compiler/tinycc.py) |
@@ -62,6 +63,7 @@ For text filters, a final file generally supplies the first stage. Later stages 
 | `write` | `write FILE TEXT` | Replace a file with text without a final newline. | [shell.c](../kernel/shell.c) |
 | `writeln` | `writeln FILE TEXT` | Append text and a final newline, creating the file if needed. | [shell.c](../kernel/shell.c) |
 | `append` | `append FROM TO` | Append a source of at most 1,524 bytes to a destination up to 8,192 bytes. | [disk.py](../kernel/disk.py) |
+| `appendln` | `appendln FILE TEXT` | Append literal text and LF directly to a file up to 8,192 bytes. | [disk.py](../kernel/disk.py) |
 | `dd` | `dd FROM TO OFFSET COUNT` | Copy an exact byte range. Offset starts at zero. Count cannot exceed 1,524 or run past EOF. | [disk.py](../kernel/disk.py) |
 | `truncate` | `truncate FILE SIZE` | Set length, releasing excess blocks or zero-filling growth. | [disk.py](../kernel/disk.py) |
 

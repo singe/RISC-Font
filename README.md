@@ -4,6 +4,10 @@ RISC Font runs a RISC-V shell inside a TrueType font. Type a command ending in `
 
 [Open Neon](https://singe.github.io/RISC-Font/) · [Offline HTML](neon/Carbon-Copy-Neon.html) · [First session](docs/getting-started.md) · [System manual](https://singe.github.io/RISC-Font/docs/) · [Markdown](docs/README.md) · [Command reference](docs/commands.md) · [Blog](https://singe.github.io/RISC-Font/blog/)
 
+## v1.47 · Groundhog Day
+
+Choose **Groundhog Day** in Neon. Run `roll;` to carry the disk to a fresh sheet. The font draws a checkpoint that you transcribe. Keep the previous file until its successor verifies. See [rollover and recovery](docs/bridge.md) and the [1,000-append test](examples/bridge/README.md).
+
 ## Try it
 
 Open Neon and choose **New**. Type `echo Hello > msg;cat msg | lower;` to see `hello`. Choose **Carbon Bridge** to open a [disk checkpoint](docs/bridge.md) without its original commands. Type `/bin/a.out;status;` to run the restored executable. Choose **Compile C** to try the compiler preview.
@@ -20,7 +24,7 @@ Press End and then Left once to position the caret. Use trusted sheets because o
 
 | Area | Start here |
 |---|---|
-| Editor and [current font](copy/Copy146.ttf) | [Font build](font/build.py), [commands](font/guide.py), [compiler](compiler/tinycc.py) |
+| Editor and [current font](copy/Copy147.ttf) | [Font build](font/build.py), [commands](font/guide.py), [compiler](compiler/tinycc.py) |
 | CPU and firmware | [CPU](cpu/), [TrueType generator](font/build_font.py), [firmware linker](kernel/firmware.py), [utilities](userland/tasks/) |
 | Browser | [Neon](neon/README.md), [WebAssembly renderer](layout/README.md) |
 | Guest programs | [Examples and saved sessions](examples/README.md), [C programming guide](docs/programming.md) |

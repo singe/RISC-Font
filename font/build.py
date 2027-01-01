@@ -1,4 +1,4 @@
-"""Carbon Bridge. Input glyphs, shell checkpoint, and output journal all inside one TTF."""
+"""Groundhog Day. Input glyphs, shell checkpoint, and output journal all inside one TTF."""
 from pathlib import Path
 import sys,copy,json
 from repo_paths import COPY as here
@@ -10,7 +10,7 @@ from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 from font.ttasm import Emitter,Expr,read,ex
 from font.alphabet import rows
-from font.layout import EXTRA,POINTS,BLOCKS,N,W,H,PREFIX,STOP,markers,sheet,BULK
+from font.layout import EXTRA,POINTS,BLOCKS,N,W,H,LIMIT,PREFIX,STOP,markers,sheet,BULK
 import tempfile
 from font import guide
 from kernel import firmware,upload,aout,bridge
@@ -234,7 +234,7 @@ def publish_response():
             for i in range(2 if not r else 0,32):
                 j=32*r+i-2
                 g.ws(OUT+i,0)
-                if j<128:g.iff(read(TOTAL).gt(j),lambda:g.ws(OUT+i,read(INPUT+j)))
+                if j<LIMIT:g.iff(read(TOTAL).gt(j),lambda:g.ws(OUT+i,read(INPUT+j)))
             publish(pt(1)+read(HI)+read(HEAD)-1-r,OUT)
         g.iff(read(HEAD).gt(r),header)
     write(1,pt(1)+read(HI)+read(HEAD))
@@ -365,11 +365,11 @@ def launch():
             for j in range(5):
                 def part():
                     for i in range(W):
-                        if j*W+i<128:g.ws(INPUT+j*W+i,pt(read(BASE)+STRIDE*j+i))
+                        if j*W+i<LIMIT:g.ws(INPUT+j*W+i,pt(read(BASE)+STRIDE*j+i))
                 g.iff(read(TOTAL).gt(j*W),part)
             g.ws(INPUT+read(TOTAL),0)
             run()
-        g.iff(read(TOTAL).lt(129),gather,bad)
+        g.iff(read(TOTAL).lt(LIMIT+1),gather,bad)
     def run():
         g.ws(100,UART);g.loop(24,3)
         g.ws(100,MEM+0x2800);g.loop(160,3)
@@ -570,7 +570,7 @@ stop=put('stop')
 draft=put('draftStop')
 hidden=put('priorChunk')
 cmap[ord(STOP)]=stop
-pads=[put(f'pad{i}',metric=((35-(i+2)%35)*600-100,0)) for i in range(129)]
+pads=[put(f'pad{i}',metric=((35-(i+2)%35)*600-100,0)) for i in range(LIMIT+1)]
 signals=[put(f'signal{i}') for i in range(N+1)]
 empty=[put(f'blank{i}',TTGlyphPen(None).glyph(),metric=(20900,0)) for i in range(H)]
 for c,gid in zip(markers,empty):cmap[ord(c)]=gid
@@ -619,7 +619,7 @@ for glyph in glyphs.values():
 fb.setupHorizontalMetrics(metrics)
 fb.setupHorizontalHeader(ascent=800,descent=-200)
 fb.setupNameTable(dict(familyName='RISC Font',styleName='Regular',fullName='RISC Font Regular',
-    uniqueFontIdentifier='RISCFontCopy-v146',psName='RISCFont-Regular',version='Version 1.460 Carbon Bridge'))
+    uniqueFontIdentifier='RISCFontCopy-v147',psName='RISCFont-Regular',version='Version 1.470 Groundhog Day'))
 fb.setupOS2(sTypoAscender=800,sTypoDescender=-200,usWinAscent=800,usWinDescent=200)
 fb.setupPost(keepGlyphNames=False);fb.setupMaxp()
 f=fb.font
@@ -737,7 +737,7 @@ chain([rule([],draft,[],single([draft],[stop]))])
 def emit(n):return lookup([otb.buildMultipleSubstSubtable({stop:[pads[0],signals[n]]})])
 chain([rule([prev],stop,[],emit(i)) for i,prev in enumerate([[prefix,bulk],*[group+[archived[i]] for i,group in enumerate(readers)]])])
 lookups[active[-1]].LookupFlag=4
-chain([rule([raw]*n,pads[0],[],single([pads[0]],[pads[n]])) for n in reversed(range(1,129))])
+chain([rule([raw]*n,pads[0],[],single([pads[0]],[pads[n]])) for n in reversed(range(1,LIMIT+1))])
 # Allow up to 48 output rows and five heading rows. Leave all later
 # placeholders unhinted until they can possibly contain output.
 def spread(mapping):
@@ -752,9 +752,9 @@ chain([spread({c:[anchors[j%BAND]]+[space]*TILES+[gap] for j,c in enumerate(empt
 # Expand after numbering and screen selection. Input continuation
 # markers (reader length W+1) do not execute a command.
 chain([spread({gid:[gid]+trains[i] for gid in group[:1]}) for i,group in enumerate(readers)])
-f.recalcTimestamp=False;f['head'].fontRevision=1.460
+f.recalcTimestamp=False;f['head'].fontRevision=1.470
 f['head'].created=f['head'].modified=base['head'].created
-path=here/'Copy146.ttf'
+path=here/'Copy147.ttf'
 f['maxp'].recalc(f)
 f.recalcBBoxes=False
 fb.save(path.with_suffix(".tmp"))

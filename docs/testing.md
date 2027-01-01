@@ -88,3 +88,7 @@ These are [release measurements](../examples/multi-stage/evidence/) for one work
 Run a single job from a disposable checkout with `bash tools/ci.sh build`, substituting `legacy`, `qt`, `baseline`, an example directory name, `carbon`, `full` or `neon`. Use the workflow's Linux packages and a Python virtual environment with system site packages. The Qt launchers that use /usr/bin/python3 need access to the same fontTools and Pillow packages. For the original terminal, use FreeType 2.13.3 if the system renderer returns 0x62. Set FT_LIBRARY to the library path for render.py.
 
 Download the reports artifact for the job. It contains the command log and evidence files written during that run, including partial results on failure. The compiler and multi-stage reports give ordinary key times in milliseconds under `keys_ms`, with p95, maximum and the count at or above 20 ms under `typing`. Semicolon timings are grouped by command under `submissions`. The write phase records clipboard installation as `paste_ms`. Use `open_seconds` from the read phase for replay. The Qt value measures document loading and the browser value includes file selection through render completion.
+
+## Rollover
+
+Run `sh examples/bridge/groundhog.sh` to drive Qt and Chromium through [the same 1,000-record workload](../examples/bridge/README.md). Each side of each transfer starts a new process. Saved text, key samples, cold opens and generation plots stay in the selected results directory. The CI Qt and compiler jobs run the respective engines separately.

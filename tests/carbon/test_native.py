@@ -2,7 +2,6 @@ from repo_paths import ROOT
 from carbon.run_results import output_dir, reports
 from native import *
 from cases import cases
-from font.layout import N
 def verify(batch,save=False):
     groups,screen=parts([c for c,_ in batch])
     font=test_font

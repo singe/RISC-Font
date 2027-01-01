@@ -24,7 +24,7 @@ if __name__=='__main__':
     file=out/'Pipeline.txt'
 stem=mode+'-'+trial
 app=QApplication([])
-font_id=QFontDatabase.addApplicationFont(str(here/'Copy146.ttf'))
+font_id=QFontDatabase.addApplicationFont(str(here/'Copy147.ttf'))
 assert font_id>=0
 font=QFont('RISC Font')
 font.setPixelSize(40)
