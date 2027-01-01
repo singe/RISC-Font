@@ -98,7 +98,7 @@ def build():
     page=page.replace('@@LONGJOBS@@',json.dumps(';'.join(jobs)+';')).replace('@@LONGCMD@@',json.dumps(pipeline))
     from html import escape
     page=page.replace('@@FIELDS@@',json.dumps([cmd[5:-5] for cmd in cut_file()[0]]))
-    page=page.replace('@@SOURCE@@',escape('\n'.join('/* '+src.name+' */\n'+src.read_text() for src in sorted((here/'tasks').iterdir()) if src.suffix in ('.c','.h'))))
+    page=page.replace('@@SOURCE@@',escape('\n'.join('/* '+src.name+' */\n'+src.read_text() for src in sorted((here.parent/'userland/tasks').iterdir()) if src.suffix in ('.c','.h'))))
     page=page.replace('@@MIXED@@',json.dumps([cmd[5:-5] for cmd in common_file()[0]]))
     page=page.replace('@@POOL@@',(here/'pool.json').read_text())
     page=page.replace('@@STACKS@@',json.dumps(probe['checkpoints']))
