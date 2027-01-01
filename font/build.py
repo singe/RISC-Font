@@ -1,4 +1,4 @@
-"""Kindling. Input glyphs, shell checkpoint, and output journal all inside one TTF."""
+"""Carbon Bridge. Input glyphs, shell checkpoint, and output journal all inside one TTF."""
 from pathlib import Path
 import sys,copy,json
 from repo_paths import COPY as here
@@ -13,7 +13,7 @@ from font.alphabet import rows
 from font.layout import EXTRA,POINTS,BLOCKS,N,W,H,PREFIX,STOP,markers,sheet,BULK
 import tempfile
 from font import guide
-from kernel import firmware,upload,aout
+from kernel import firmware,upload,aout,bridge
 from font.layout import BAND,CELLS,TILES
 from font.codec128 import BOOK,packed,fold
 from io import BytesIO
@@ -214,6 +214,32 @@ def trace():
 def dispatch(inline):
     for i in range(3):
         g.iff(read(65).eq(1).and_(read(66).eq(4+i)),lambda:pagefault(i,inline))
+def publish_response():
+    # Share the terminal ring and command commit between disk and CPU paths.
+    write(START+8,read(disk.STATUS))
+    write(PENDING,0)
+    g.ws(HI,0);g.ws(OFFSET,0);g.loop(48,148)
+    write(START+SIZE+read(S).mul(STRIDE)+W,read(L))
+    g.ws(HEAD,(read(TOTAL)+33).q(32))
+    def publish(index,offset):
+        g.ws(X,ROWS+index.mod(256).mul(16))
+        for k in range(16):
+            a=offset+2*k
+            write(read(X)+k,read(a)+read(a+1).mul(256))
+    for r in range(48):
+        g.iff(read(HI).gt(r),lambda:publish(pt(1)+read(HI)-1-r,UART+32*r))
+    g.ws(OUT,36);g.ws(OUT+1,32)
+    for r in range(5):
+        def header():
+            for i in range(2 if not r else 0,32):
+                j=32*r+i-2
+                g.ws(OUT+i,0)
+                if j<128:g.iff(read(TOTAL).gt(j),lambda:g.ws(OUT+i,read(INPUT+j)))
+            publish(pt(1)+read(HI)+read(HEAD)-1-r,OUT)
+        g.iff(read(HEAD).gt(r),header)
+    write(1,pt(1)+read(HI)+read(HEAD))
+    write(0,read(S)+1)
+
 def schedule():
     g.ws(65423,0)
     # Slow down only when a slice performs packed disk I/O.
@@ -242,29 +268,8 @@ def schedule():
             g.call(196)
             g.call(220)
             g.call(200)
-            # Find the last occupied row, preserving internal blank lines.
-            g.ws(HI,0);g.ws(OFFSET,0);g.loop(48,148)
             checkpoint(True)
-            write(START+SIZE+read(S).mul(STRIDE)+W,read(L))
-            g.ws(HEAD,(read(TOTAL)+33).q(32))
-            def publish(index,offset):
-                g.ws(X,ROWS+index.mod(256).mul(16))
-                for k in range(16):
-                    a=offset+2*k
-                    write(read(X)+k,read(a)+read(a+1).mul(256))
-            for r in range(48):
-                g.iff(read(HI).gt(r),lambda:publish(pt(1)+read(HI)-1-r,UART+32*r))
-            g.ws(OUT,36);g.ws(OUT+1,32)
-            for r in range(5):
-                def header():
-                    for i in range(2 if not r else 0,32):
-                        j=32*r+i-2
-                        g.ws(OUT+i,0)
-                        if j<128:g.iff(read(TOTAL).gt(j),lambda:g.ws(OUT+i,read(INPUT+j)))
-                    publish(pt(1)+read(HI)+read(HEAD)-1-r,OUT)
-                g.iff(read(HEAD).gt(r),header)
-            write(1,pt(1)+read(HI)+read(HEAD))
-            write(0,read(S)+1)
+            g.call(bridge.PUBLISH)
             trace()
             write(PENDING,0)
             write(PENDING+4+read(S),read(PART)+1)
@@ -291,7 +296,7 @@ def resume():
         g.ws(100,PAYLOAD);g.loop(17,3)
         g.ws(115,44400);g.loop(16,11)
         context(False);checkpoint(False);restore()
-        g.ws(FLAG,pt(1).gt(0))
+        g.ws(FLAG,pt(START).ne(0))
         install()
         g.call(195)
         def waitbank():
@@ -300,7 +305,7 @@ def resume():
         g.iff(read(65423),waitbank,lambda:g.call(149))
     def pending():
         ok=pt(PENDING).eq(read(S)+1).and_(pt(PENDING+1).eq(read(PART)))
-        g.iff(ok,execute,lambda:g.iff(pt(PENDING+1).lt(read(PART)),bad))
+        g.iff(ok,lambda:bridge_resume(execute),lambda:g.iff(pt(PENDING+1).lt(read(PART)),bad))
     g.iff(pt(0).eq(read(S)),pending,lambda:g.iff(pt(0).lt(read(S)),bad))
     # Expose the actual number of slices on the invisible second point.
     g.ws(X,pt(PENDING+4+read(S)))
@@ -370,8 +375,10 @@ def launch():
         g.ws(100,MEM+0x2800);g.loop(160,3)
         g.ws(100,PAYLOAD);g.loop(17,3)
         g.ws(115,44400);g.loop(16,11)
-        g.ws(FLAG,pt(1).gt(0))
+        g.ws(FLAG,pt(START).ne(0))
         g.iff(read(S).gt(0),lambda:checkpoint(False))
+        bridge_dispatch(ordinary)
+    def ordinary():
         install()
         for index in [HITS,VICTIMS,HEADKEY,HEADKEY+1,HEADKEY+2,FAULTS,ACTIVE,CHANGES,MISS,WANT,WANT+1,WANT+2]:write(index,0)
         for i in range(3):g.ws(65414+i,0);g.ws(65427+i,0)
@@ -423,6 +430,8 @@ aout.emit(g,TOTAL,firmware.labels)
 guide.emit(g,INPUT,TOTAL,X)
 upload.emit(g,INPUT,TOTAL,PAYLOAD,X,Y,J)
 g.fdef(148,occupied)
+g.fdef(bridge.PUBLISH,publish_response)
+bridge_dispatch,bridge_resume=bridge.emit(g,FRAME,START+SIZE,STRIDE,S,TOTAL,L,PART,PENDING)
 g.fdef(149,schedule)
 g.fdef(150,resume)
 g.fdef(151,relocate)
@@ -610,7 +619,7 @@ for glyph in glyphs.values():
 fb.setupHorizontalMetrics(metrics)
 fb.setupHorizontalHeader(ascent=800,descent=-200)
 fb.setupNameTable(dict(familyName='RISC Font',styleName='Regular',fullName='RISC Font Regular',
-    uniqueFontIdentifier='RISCFontCopy-v145',psName='RISCFont-Regular',version='Version 1.450 Kindling'))
+    uniqueFontIdentifier='RISCFontCopy-v146',psName='RISCFont-Regular',version='Version 1.460 Carbon Bridge'))
 fb.setupOS2(sTypoAscender=800,sTypoDescender=-200,usWinAscent=800,usWinDescent=200)
 fb.setupPost(keepGlyphNames=False);fb.setupMaxp()
 f=fb.font
@@ -624,7 +633,7 @@ f['prep']=newTable('prep')
 f['prep'].program=prep.program()
 f['fpgm']=newTable('fpgm');f['fpgm'].program=g.program()
 m=f['maxp'];m.maxStorage=65534;m.maxStackElements=4608;m.maxZones=2
-m.maxFunctionDefs=260;m.maxTwilightPoints=aout.LIMIT
+m.maxFunctionDefs=270;m.maxTwilightPoints=aout.LIMIT
 m.maxSizeOfInstructions=max(len(x.program.getBytecode()) for x in glyphs.values() if hasattr(x,'program'))
 
 # Repeat the same cached tiles on each intersecting physical line.
@@ -743,9 +752,9 @@ chain([spread({c:[anchors[j%BAND]]+[space]*TILES+[gap] for j,c in enumerate(empt
 # Expand after numbering and screen selection. Input continuation
 # markers (reader length W+1) do not execute a command.
 chain([spread({gid:[gid]+trains[i] for gid in group[:1]}) for i,group in enumerate(readers)])
-f.recalcTimestamp=False;f['head'].fontRevision=1.450
+f.recalcTimestamp=False;f['head'].fontRevision=1.460
 f['head'].created=f['head'].modified=base['head'].created
-path=here/'Copy145.ttf'
+path=here/'Copy146.ttf'
 f['maxp'].recalc(f)
 f.recalcBBoxes=False
 fb.save(path.with_suffix(".tmp"))

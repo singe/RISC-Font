@@ -39,6 +39,10 @@ Character output goes to the guest UART at 0x5c00. Its 1,536 cells correspond to
 
 The display uses four eight-character tiles per row, grouped in six-row bands. Glyph positioning (GPOS) aligns repeated tile references across wrapped lines so clipping a line need not erase the band. `draw_row` reads the ring and projects bitmap dots onto outline points. It never reruns the shell. Output is pixels. Copying the underlying document copies its journal.
 
+## Disk transfer
+
+[Carbon Bridge](bridge.md) uses printable rows already supported by this grammar. The image can initialise the disk before the first CPU launch. The session magic in the saved CPU header now determines whether to resume the guest. A visible transcript can exist before that header does.
+
 ## Renderer contract
 
 [layout.c](../layout/layout.c) creates a HarfBuzz font from the font blob, shapes text and rasterises glyphs with FreeType. `glyph` uses native hints with auto-hinting and bitmap strikes disabled, then caches the grayscale result by glyph ID. [Neon](../neon/editor.js) manages editing, markers, examples, a worker, changed rows and the caret. The browser's normal textarea renderer does not execute the demo. A local font in an arbitrary native text field has no equivalent guarantee.

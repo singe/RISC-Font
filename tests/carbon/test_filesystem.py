@@ -7,7 +7,8 @@ from kernel.disk import COUNT,DIRECTORY,WIDTH,STACK,USED
 from font.ttasm import Emitter,read,ex,Expr
 from fontTools.ttLib import TTFont
 import tempfile,hashlib
-font=here/'Carbon136.ttf'
+font=test_font
+probe_read,probe_write=(263,262) if current_editor else (199,198)
 results=[]
 def check(label,jobs,probes=False,document=None):
     groups,screen=parts([c for c,_ in jobs])
@@ -37,15 +38,15 @@ def check(label,jobs,probes=False,document=None):
         gids=[i for i,n in enumerate(f.getGlyphOrder()) if f['glyf'][n].isComposite() and getattr(f['glyf'][n],'program',None) and f['glyf'][n].components[0].glyphName==f['glyf'][f.getGlyphName(groups[-1][-1])].components[0].glyphName][-20:]
         assert not set(gids).intersection(sum(groups,[]))
         extra=Emitter();extra.code.extend(f['fpgm'].program.getBytecode())
-        extra.fdef(199,lambda:(extra.put(Expr(read(0).code+[0x46])),extra.ws(0,read(0)+1)))
-        extra.fdef(198,lambda:(extra.put(read(0),'SWAP','SCFS'),extra.ws(0,read(0)-1)))
+        extra.fdef(probe_read,lambda:(extra.put(Expr(read(0).code+[0x46])),extra.ws(0,read(0)+1)))
+        extra.fdef(probe_write,lambda:(extra.put(read(0),'SWAP','SCFS'),extra.ws(0,read(0)-1)))
         f['fpgm'].program=extra.program()
         runs=[]
         for pos,n in [(DIRECTORY,USED+1-DIRECTORY),(14000,12288),(50600,10240)]:
             for j in range(0,n,2048):
                 gid=gids.pop();length=min(2048,n-j)
-                e=Emitter();e.code.append(0);e.put(0,'SZP2');e.ws(0,pos+j);e.loop(length,199)
-                e.put(1,'SZP2');e.ws(0,length-1);e.loop(length,198)
+                e=Emitter();e.code.append(0);e.put(0,'SZP2');e.ws(0,pos+j);e.loop(length,probe_read)
+                e.put(1,'SZP2');e.ws(0,length-1);e.loop(length,probe_write)
                 f['glyf'][f.getGlyphName(gid)].program=e.program()
                 runs.append((gid,length))
         tmpfont=Path(tmp)/'read.ttf';f.recalcBBoxes=False;f.save(tmpfont)
@@ -80,7 +81,7 @@ if __name__=='__main__':
         check(label,[(a,b.splitlines()) for a,b in items])
     tests('metadata and file operations',[
         ('df','TOTAL USED FREE\n67584 0 67584'),('touch a',''),('du a','0'),('echo Alpha > a',''),
-        ('stat a','a 6 1'),('cp a A',''),('cmp a A','SAME'),('mv A b',''),('ls -l','a 6 1\nb 6 1'),
+        ('stat a','a 6 1'),('cp a A',''),('cmp a A','SAME'),('mv A b',''),('ls -l','-rw- a 6 1\n-rw- b 6 1' if current_editor else 'a 6 1\nb 6 1'),
         ('mv a b','EXISTS'),('status','1'),('cat b | lower > c',''),('cmp b c','DIFFER'),('status','1'),
         ('truncate c 3',''),('cat c','alp'),('append b c',''),('cat c','alpAlpha'),('cp c c','ERR'),
         ('rm b',''),('stat b','ERR'),('touch toolong8','ERR'),('touch abcdefg',''),('fsck','OK')])

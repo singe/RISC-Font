@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; worker-src blob:; style-src 'unsafe-inline'">
-<title>RISC Font · v1.45 Kindling</title><style>@@CSS@@</style></head>
+<title>RISC Font · v1.46 Carbon Bridge</title><style>@@CSS@@</style></head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
 <symbol id="new" viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H5V3zm8 0v6h5M9 14h6m-3-3v6"/></symbol>
@@ -20,7 +20,7 @@
 <header><div class="wrap flex"><div class="brand"><svg width="38" height="34" viewBox="0 0 38 34" aria-hidden="true"><path fill="#30fcdc" d="M0 5h7v4h4v4h4v8h-4v4H7v4H0v-5h4v-4h4v-6H4v-4H0Z"/><path d="M15 24h21v5H15Z" fill="#ff56c9"/></svg>RISC<span>FONT</span></div>
 <nav><a href="https://singe.github.io/RISC-Font/docs/" target="_blank" rel="noopener">Docs ↗</a><a href="https://singe.github.io/RISC-Font/blog/" target="_blank" rel="noopener">Blog ↗</a><button id="about"><svg><use href="#chip"/></svg>How it works</button><button id="help"><svg><use href="#helpicon"/></svg>Help</button></nav></div></header>
 <main class="wrap">
-<section id="hero">@@CITY@@<div><div class="kicker">VERSION 1.45 <b>//</b> <i>Kindling</i></div><h1>RISC <em>Font</em></h1><p>End each command with <kbd>;</kbd> to run it. <span id="enterHint">Enter is off.</span></p></div></section>
+<section id="hero">@@CITY@@<div><div class="kicker">VERSION 1.46 <b>//</b> <i>Carbon Bridge</i></div><h1>RISC <em>Font</em></h1><p>End each command with <kbd>;</kbd> to run it. <span id="enterHint">Enter is off.</span></p></div></section>
 <div id="workspace">
 <section id="studio" class="panel">
 <div class="toolbar flex"><div class="filename"><svg><use href="#term"/></svg><span id="name">Welcome.txt</span><i id="dot" hidden title="Unsaved changes"></i></div>
@@ -60,6 +60,9 @@
 <p>Only paste trusted programs. The paste replaces <code>pkg.b64</code> and <code>vowels</code>. Try <code>rm pkg.b64;</code>, save and reopen, then type <code>./vowels AEIOU;</code>. <a href="https://github.com/singe/RISC-Font/tree/main/examples/executables" target="_blank" rel="noopener">C source and encoder ↗</a></p>
 <h3>Run a shell script</h3>
 <p>Try <code>echo #!/bin/sh &gt; go;echo echo hello &gt;&gt; go;chmod +x go;./go;</code> on a new sheet. A script has up to 128 ASCII bytes after its first line and takes no arguments. Use <code>chmod -x go;</code> to turn execution off.</p>
+<h3>Carbon Bridge · carry the disk to a fresh sheet</h3>
+<p>Choose <b>Carbon Bridge</b>. Run <code>/bin/a.out;</code> for hello. Inspect Source to see the transfer rows and <code>restore;</code>. The original compile commands are absent.</p>
+<p>For your own small disk, type <code>snap;</code>. Keep the original sheet. Transcribe every displayed <code>~</code> row with its semicolon, then <code>restore;</code>, on a blank sheet without line breaks. The output is pixels, so copying the editor text copies the journal. Check for <b>RESTORED</b> and run <code>fsck;</code> before saving. The limit is 47 encoded rows. If you see <b>SNAP TOO LARGE</b>, save the original journal instead.</p>
 <h3>Keep a file across restarts</h3>
 <p>Type <code>echo neon &gt; note;</code> and save after it finishes. Reopen the downloaded .txt with <b>Open</b> and type <code>cat note;</code>. Save again after editing. There is no autosave. Open only trusted documents because replay runs their commands in the font.</p>
 <h3>Limits and troubleshooting</h3>

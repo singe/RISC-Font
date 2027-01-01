@@ -2,7 +2,7 @@
 
 [Manual](README.md) · [Shell](shell.md) · [System calls](syscalls.md) · [Persistence](font-io.md)
 
-The active volume lives in TrueType points. Each fresh renderer can rebuild it from the document journal. A host file called `result` will never appear merely because a guest command redirected output there.
+The active volume lives in TrueType points. A fresh renderer can use a [Carbon Bridge image](bridge.md) followed by new commands or replay the original journal. A host file called `result` will never appear merely because a guest command redirected output there.
 
 ## Namespace
 

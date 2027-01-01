@@ -46,6 +46,10 @@ done
 unset RISC_RESULTS
 ```
 
+## Transfer across process exits
+
+Run `sh examples/bridge/check.sh` for fresh Qt and Chromium runs, or set `NEON_ENGINE=node` for the editor worker with a DOM substitute. See the [release measurements](../examples/bridge/RESULTS.md) and [test guide](../examples/bridge/README.md) for measurement boundaries, the independent disk probe and the original regression suites. A result under node is not browser timing.
+
 ## Manual acceptance test
 
 Open [Pipeline.txt](../examples/multi-stage/fixtures/Pipeline.txt). It already has the files and executables. Type each line without Enter.

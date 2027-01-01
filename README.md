@@ -6,7 +6,7 @@ RISC Font runs a RISC-V shell inside a TrueType font. Type a command ending in `
 
 ## Try it
 
-Open Neon and choose **New**. Type `echo Hello > msg;cat msg | lower;` to see `hello`. Choose **Compile C** to try the v1.45 compiler preview.
+Open Neon and choose **New**. Type `echo Hello > msg;cat msg | lower;` to see `hello`. Choose **Carbon Bridge** to open a [disk checkpoint](docs/bridge.md) without its original commands. Type `/bin/a.out;status;` to run the restored executable. Choose **Compile C** to try the compiler preview.
 
 On Linux with PyQt5 and FreeType, open a blank sheet using the [Qt launcher](copy/README.md).
 
@@ -20,7 +20,7 @@ Press End and then Left once to position the caret. Use trusted sheets because o
 
 | Area | Start here |
 |---|---|
-| Editor and [current font](copy/Copy145.ttf) | [Font build](font/build.py), [commands](font/guide.py), [compiler](compiler/tinycc.py) |
+| Editor and [current font](copy/Copy146.ttf) | [Font build](font/build.py), [commands](font/guide.py), [compiler](compiler/tinycc.py) |
 | CPU and firmware | [CPU](cpu/), [TrueType generator](font/build_font.py), [firmware linker](kernel/firmware.py), [utilities](userland/tasks/) |
 | Browser | [Neon](neon/README.md), [WebAssembly renderer](layout/README.md) |
 | Guest programs | [Examples and saved sessions](examples/README.md), [C programming guide](docs/programming.md) |

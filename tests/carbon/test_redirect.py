@@ -9,7 +9,8 @@ from fontTools.ttLib import TTFont
 from font.ttasm import Emitter,Expr,ex
 import hashlib,tempfile,os
 setup,source=common_file()
-font=here/'Carbon136.ttf'
+font=test_font
+probe_read,probe_write=(263,262) if current_editor else (199,198)
 matched=b''.join(x for x in source.lower().splitlines(True) if b'hello' in x)
 assert len(matched)==276
 def ref(data,*ops):
@@ -88,9 +89,9 @@ def batch(subset,setup=setup,source=source):
             e.put(0,'SZP2')
             extra=Emitter();extra.code.extend(f["fpgm"].program.getBytecode())
             from font.ttasm import read
-            extra.fdef(199,lambda:(extra.call(152),extra.put(read(65513)),extra.ws(65512,read(65512)+1)))
+            extra.fdef(probe_read,lambda:(extra.call(152),extra.put(read(65513)),extra.ws(65512,read(65512)+1)))
             f["fpgm"].program=extra.program()
-            e.ws(65512,0);e.loop(3072,199)
+            e.ws(65512,0);e.loop(3072,probe_read)
             e.put(1,'SZP2')
             for j in reversed(range(3072)):e.put(j,'SWAP','SCFS')
             f['glyf'][f.getGlyphName(gid)].program=e.program()

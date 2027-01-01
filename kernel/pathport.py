@@ -1,6 +1,6 @@
 """TrueType side of the byte-wide file_find port. No host calls."""
 from font.ttasm import read
-from kernel.disk import pt,DIRTY
+from kernel.disk import pt,DIRTY,CREATED
 from kernel import dirs
 
 # The RV core uses low/high register pairs. The byte bus carries BL or VL.
@@ -34,6 +34,7 @@ def emit(g,permission):
             # An unlink followed immediately by create may reuse this
             # same slot before another write has closed its old blocks.
             g.iff(pt(DIRTY).eq(r),lambda:g.call(163))
+            put(CREATED,r)
             dirs.create_name(g,r)
             for i in range(8,13):put(r+i,0)
             put(permission(r),0)

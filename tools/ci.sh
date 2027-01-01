@@ -16,7 +16,7 @@ case "$1" in
     python3 neon/verify.py
     python3 tests/journal/report.py
     (cd carbon && python3 page.py && sha256sum -c evidence/SHA256SUMS)
-    git diff --exit-code -- copy/Copy145.ttf copy/Prompts.txt copy/Import.txt copy/Pipeline.txt copy/banks.json copy/pool.json neon/Carbon-Copy-Neon.html
+    git diff --exit-code -- copy/Copy146.ttf copy/Prompts.txt copy/Import.txt copy/Pipeline.txt copy/banks.json copy/pool.json neon/Carbon-Copy-Neon.html
     for test in examples/*/verify.py; do python3 "$test"; done
     ;;
   legacy)
@@ -42,6 +42,7 @@ case "$1" in
     fi
     echo "PASS read requires a write in the same run"
     sh examples/compiler/check.sh
+    sh examples/bridge/check.sh
     ;;
   baseline) tests/carbon/benchmark baseline ;;
   carbon) tests/carbon/verify.sh ;;

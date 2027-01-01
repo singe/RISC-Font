@@ -15,6 +15,9 @@ def blocks(size):return div(size+191,192)
 def size(r):return pt(r+8)+pt(r+9).mul(256)
 def physical(b):
     return (b-1).mul(64)+14000+b.gt(192).mul(50600-26288)
+# The path port can publish a new name before the first data write.
+# On allocation failure that name must roll back with its contents.
+CREATED=26761
 def emit(g,dirs=None,permission=None):
     w=g.ws
     def put(i,v):g.put(i,v,'SCFS')
@@ -72,6 +75,8 @@ def emit(g,dirs=None,permission=None):
         put(DIRTY,read(REC))
         def snapshot():
             w(SRC,read(REC));w(DST,SHADOW);g.loop(2,158)
+            if dirs:
+                g.iff(pt(CREATED).eq(read(REC)),lambda:[put(SHADOW+d,0) for d in range(12)])
             w(K,0)
             g.iff(pt(read(REC)+12).gt(0),lambda:g.loop(pt(read(REC)+12),159))
         g.iff(pt(USED).gt(COUNT-43),snapshot)
@@ -139,6 +144,7 @@ def emit(g,dirs=None,permission=None):
             w(SRC,SHADOW+16);w(K,0)
             g.iff(pt(SHADOW+12).gt(0),lambda:g.loop(pt(SHADOW+12),160))
         g.iff(pt(OOM),rollback);g.call(162);put(DIRTY,0)
+        if dirs:g.iff(pt(CREATED).eq(read(REC)),lambda:put(CREATED,0))
     for fid,body in enumerate([fetch,store,locate,point,grow,shrink,copy64,saveblock,restoreblock,saveword,release,close],152):
         g.fdef(fid,body)
 
@@ -149,6 +155,7 @@ OPS='df fsck ls touch stat du mv cp cmp truncate dd append rm'.split()
 UART,INPUT,STATUS=63872,256+0x5400,256+0x2c08
 def hook(g,dirs=None):
     def put(i,v):g.put(i,v,'SCFS')
+    if dirs:put(CREATED,0)
     put(COMMAND,0)
     for i,op in enumerate(OPS+(dirs.OPS if dirs else []),1):
         key='ls -l' if op=='ls' and not dirs else op
