@@ -4,7 +4,7 @@ The shell now runs a program straight from a file. You can copy a binary, remove
 
 ## Try it
 
-Open the [Neon demo](https://singe.github.io/RISC-Font/) and choose **Executable files** to see a program already on disk. For a separate example, choose **New** and paste the entire line from [Words.txt](Words.txt) into the empty prompt. In Qt, open [Prompts.txt](../../copy/Prompts.txt) with [Copy147.ttf](../../copy/Copy147.ttf) using the [Qt settings](../../copy/README.md). Place the caret with End then Left before pasting.
+Open the [Neon demo](https://singe.github.io/RISC-Font/) and choose **Executable files** to see a program already on disk. For a separate example, choose **New** and paste the entire line from [Words.txt](Words.txt) into the empty prompt. In Qt, open [Prompts.txt](../../copy/Prompts.txt) with [Copy148.ttf](../../copy/Copy148.ttf) using the [Qt settings](../../copy/README.md). Place the caret with End then Left before pasting.
 
 The paste writes Base64 to `pkg.b64`, decodes the 160-byte program into `a.out` and sets its execute bit. Success is silent. Only use trusted text and programs. Pasting replaces the named files, and opening a saved sheet replays the commands.
 

@@ -1,5 +1,9 @@
 # Development history
 
+## v1.48 · Awaiting Input
+
+A [disk program](../examples/input/README.md) can read a line from a later submission. Saving at INPUT preserves the conversation through journal replay. Cancellation and EOF are distinct. The terminal, file and pipe paths share a [read contract](syscalls.md).
+
 ## v1.47 · Groundhog Day
 
 [Sheet rollover](bridge.md) adds an export-only slot and constant-stride encoding for packed words. The original Carbon Bridge decoder remains available. The restart suite exercises 1,000 ordered appends and repeated transfers at fixed occupancy.

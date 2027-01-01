@@ -40,3 +40,7 @@ After seven blocks the dispatcher checks for page work. Active utility pages and
 A slice can also end without a guest stop. The builder's `context` saves storage 0–127, the working RAM starting at 0x44c0, UART, input and the active overlay in twilight points beginning at 32432. `checkpoint` handles persistent session data separately. PENDING at 38144 records the slot and continuation number with input metadata. `resume` (150) checks sequence, restores state, handles outstanding pages and re-enters the loop. A stale continuation must never run against a different command. Look at `bad` for the visible failure marker.
 
 This snapshot serves the renderer. It is independent of shell `resume;`, and closing the editor discards it. [Saving a document](getting-started.md) preserves the inputs for replay.
+
+## Input wait
+
+[The firmware overlay](../kernel/firmware.py) changes the ordinary API syscall pointer at 0x249c. A stop whose next PC is terminal_resume is an input wait when the terminal is armed. It bypasses normal exit and reuses the existing CPU frame. The terminal state, queue and submission heading occupy the gap between the executable banks and the stage workspaces. The pending glyph field is cleared so a subsequent journal entry can supply input. The saved launch arguments remain separate from the typed reply. See [foreground scheduling](scheduler.md).

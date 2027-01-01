@@ -11,4 +11,8 @@ digraph tasks {
  run -> done [label=" producer exits"]
  run -> empty [label=" read blocks"]
  empty -> run [label=" writer fills or closes"]
+tty [label="Foreground read\nWaiting for a line" fillcolor="#fff1cb" color="#906200"]
+ run -> tty [label=" unbound stdin"]
+ tty -> run [label=" line or EOF"]
+ tty -> done [label=" cancel (130)"]
 }

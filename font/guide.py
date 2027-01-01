@@ -3,9 +3,9 @@ from textwrap import wrap
 from font.ttasm import read, ex
 from kernel import disk
 
-VERSION = '1.47'
+VERSION = '1.48'
 SYSTEM = 'RISC Font'
-RELEASE = 'Groundhog Day'
+RELEASE = 'Awaiting Input'
 # Each synopsis must fit the 32-column guest display after wrapping.
 GROUPS = {
 'Shell': {
@@ -14,7 +14,7 @@ GROUPS = {
  'commands':'commands', 'help':'help [NAME]', 'programs':'programs',
  'uname':'uname [-a|-s|-r|-m]', 'echo':'echo [TEXT]', 'sum':'sum DIGIT',
  'set':'set NAME VALUE','get':'get NAME','status':'status','true':'true','false':'false',
- 'source':'source FILE','batch':'batch FILE | batch -','resume':'resume','cancel':'cancel',
+ 'source':'source FILE','batch':'batch FILE | batch -','resume':'resume','cancel':'cancel','eof':'eof (at INPUT)',
  'run':'run NAME [ARGS]','load':'load NAME','unload':'unload NAME','exec':'exec [ARGS] (unnamed image only)'},
 'Files': {
  'roll':'roll','snap':'snap','restore':'restore',

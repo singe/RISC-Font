@@ -92,3 +92,7 @@ Download the reports artifact for the job. It contains the command log and evide
 ## Rollover
 
 Run `sh examples/bridge/groundhog.sh` to drive Qt and Chromium through [the same 1,000-record workload](../examples/bridge/README.md). Each side of each transfer starts a new process. Saved text, key samples, cold opens and generation plots stay in the selected results directory. The CI Qt and compiler jobs run the respective engines separately.
+
+## Foreground reads
+
+Run `sh examples/input/check.sh` and `python3 examples/input/repaint.py`. The [input suite](../examples/input/README.md) compares saved sheets from separate Qt and Chromium processes. Its shared renderer driver also runs the rollover suite. The diagnostic probe counts CPU block calls in a temporary copy while repeatedly loading old glyphs. The ordinary editor tests use the unmodified release font.

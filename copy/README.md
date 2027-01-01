@@ -1,4 +1,6 @@
-# RISC Font v1.47 · *Groundhog Day*
+# RISC Font v1.48 · *Awaiting Input*
+
+[Awaiting Input](../examples/input/README.md) · Open [Awaiting.txt](../examples/input/Awaiting.txt) with Copy148.ttf. Answer the first prompt with `one | two;`, save and reopen in a fresh process. Type `hello;status;` for hello, done and 0.
 
 [Groundhog Day](../docs/bridge.md) · Save a completed sheet, type `roll;` and transfer the displayed rows to a fresh process. Keep the old file until its replacement reopens and verifies. Slot 102 is reserved for this command.
 
@@ -30,7 +32,7 @@ Type `uname -a;` for the guest name, version and architecture. End each command 
 
 ## Try the saved disk
 
-1. Use Linux Qt 5 with FreeType. Install Copy147.ttf and select **RISC Font**, 40 pixels, full native hinting. Use a plain text editor with wrap anywhere and an 884-pixel widget width. The tested widget is QPlainTextEdit on Qt 5.15.15, at 1× scaling. Other engines and settings are unverified.
+1. Use Linux Qt 5 with FreeType. Install Copy148.ttf and select **RISC Font**, 40 pixels, full native hinting. Use a plain text editor with wrap anywhere and an 884-pixel widget width. The tested widget is QPlainTextEdit on Qt 5.15.15, at 1× scaling. Other engines and settings are unverified.
 2. In a fresh process open **Pipeline.txt** as UTF-8. Allow time for the first render. You should see the previous filesystem check, the 3,584-byte result and the successful pipeline status.
 3. At the beginning of the document, press **End**, then **Left** once. The insertion point should sit beside the top prompt. Clicking on the prompt can put you before the hidden history. When necessary use Ctrl+Home first.
 4. Type the commands below. The semicolon submits each command. Keep typing at the same caret. Avoid Enter, which inserts a paragraph break.

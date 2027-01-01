@@ -25,7 +25,9 @@ struct RiscAPI {
 /* RS_WORKSPACE is available to scheduled stages in v1.44. */
 #define R_STAGE_CAPACITY 2048u
 enum {RS_OPEN=1,RS_READ,RS_WRITE,RS_CLOSE,RS_SEEK,RS_UNLINK,RS_SIZE,RS_VIEW,RS_ARGS,RS_WORKSPACE};
-/* v0.7: fd 0 reads the active input stream (EOF if none). fd 1/2 are stdout/stderr. */
+/* RS_READ returns a byte count, zero at EOF or for a zero request, or -1
+   on error. A waiting foreground or pipe read has no result until resumed.
+   v1.48 disk programs can read interactive stdin. File and pipe bindings win. */
 enum {R_STDIN=0,R_STDOUT=1,R_STDERR=2};
 enum {R_O_RDONLY=0,R_O_WRONLY=1,R_O_RDWR=2,R_O_CREAT=0x100,R_O_TRUNC=0x200};
 enum {R_SEEK_SET=0,R_SEEK_CUR=1,R_SEEK_END=2};

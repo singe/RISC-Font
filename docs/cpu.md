@@ -49,10 +49,11 @@ Ranges below are half-open. The same value may have a different meaning on instr
 | 0x20000–0x22000, 0x22000–0x24000 | Read and write apertures for large files | [file_find.S](../kernel/file_find.S) |
 | 0x24000–0x24081 | Path bytes on store. First two addresses select lookup or create on load | [pathport.py](../kernel/pathport.py) |
 | 0x24081 | Incoming task offset on a resident byte store | [firmware.py](../kernel/firmware.py) |
+| 0x24082–0x24083 | Foreground status and byte input, resident loads only | [foreground.py](../kernel/foreground.py) |
 | 0x30000–0x3c000 | Three 16 KiB virtual line-work regions | [streams.S](../kernel/streams.S), [disk.py](../kernel/disk.py) |
 
 ## Resource accounting
 
-The [current pool report](../copy/pool.json) counts 6,634 linked instructions and 3,516 distinct records. With six cells per record and 6,911 index cells, the pool uses 28,013 of 29,664 available cells. Adding many unique instructions can exhaust storage before the address window fills. Reusing an existing instruction still costs an index. Inspect both numbers after a firmware change.
+The [current pool report](../copy/pool.json) counts 6,663 linked instructions and 3,528 distinct records. With six cells per record and 6,940 index cells, the pool uses 28,114 of 29,664 available cells. Adding many unique instructions can exhaust storage before the address window fills. Reusing an existing instruction still costs an index. Inspect both numbers after a firmware change.
 
 The base guest and the editor version share a CPU generator. Check the options passed by [firmware.build](../kernel/firmware.py) before applying a constant from a different build. In particular, the path-port build enables the packed workspace and expanded dynamic budget.

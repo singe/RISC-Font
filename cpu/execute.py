@@ -185,7 +185,11 @@ def emit_cpu(e, args, slots, clear64, pixel, paintcell, unpack, copy4, clear_cac
                         e.call(225)
                         e.ws(VH,0);extend()
                     port=read(ADH).eq(2).and_(read(ADR).ge(0x4000)).and_(read(ADR).lt(0x4000+2))
-                    e.iff(port,path_access,lambda:e.iff(ok,volume,stop))
+                    def terminal():
+                        e.call(265)
+                        e.ws(VH,0);extend()
+                    console=read(ADH).eq(2).and_(read(ADR).q(2).eq(0x2041)).and_(read(PC).ge(EXT_BASE))
+                    e.iff(port,path_access,lambda:e.iff(console,terminal,lambda:e.iff(ok,volume,stop)))
                 else:e.iff(ok,volume,stop)
             e.iff(valid,mapped,other_bank)
         else:e.iff(valid,mapped if args.room else memory,stop)

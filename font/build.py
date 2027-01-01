@@ -1,4 +1,4 @@
-"""Groundhog Day. Input glyphs, shell checkpoint, and output journal all inside one TTF."""
+"""Awaiting Input. Input glyphs, shell checkpoint, and output journal all inside one TTF."""
 from pathlib import Path
 import sys,copy,json
 from repo_paths import COPY as here
@@ -13,7 +13,7 @@ from font.alphabet import rows
 from font.layout import EXTRA,POINTS,BLOCKS,N,W,H,LIMIT,PREFIX,STOP,markers,sheet,BULK
 import tempfile
 from font import guide
-from kernel import firmware,upload,aout,bridge
+from kernel import firmware,upload,aout,bridge,foreground
 from font.layout import BAND,CELLS,TILES
 from font.codec128 import BOOK,packed,fold
 from io import BytesIO
@@ -216,7 +216,7 @@ def dispatch(inline):
         g.iff(read(65).eq(1).and_(read(66).eq(4+i)),lambda:pagefault(i,inline))
 def publish_response():
     # Share the terminal ring and command commit between disk and CPU paths.
-    write(START+8,read(disk.STATUS))
+    g.iff(pt(foreground.WAIT).eq(0),lambda:write(START+8,read(disk.STATUS)))
     write(PENDING,0)
     g.ws(HI,0);g.ws(OFFSET,0);g.loop(48,148)
     write(START+SIZE+read(S).mul(STRIDE)+W,read(L))
@@ -268,6 +268,7 @@ def schedule():
             g.call(196)
             g.call(220)
             g.call(200)
+            tty_done()
             checkpoint(True)
             g.call(bridge.PUBLISH)
             trace()
@@ -286,7 +287,7 @@ def schedule():
         write(PENDING+2,read(L))
         write(PENDING+3,read(TOTAL))
         g.iff(read(PART).eq(EXTRA),bad)
-    g.iff(read(65).eq(0),suspend,finish)
+    g.iff(read(65).eq(0),suspend,lambda:tty_halted(finish))
 def resume():
     g.code.append(0);g.put(0,'SZP2')
     g.ws(LO,1)
@@ -377,8 +378,9 @@ def launch():
         g.ws(115,44400);g.loop(16,11)
         g.ws(FLAG,pt(START).ne(0))
         g.iff(read(S).gt(0),lambda:checkpoint(False))
-        bridge_dispatch(ordinary)
+        g.iff(pt(foreground.WAIT),tty_submit,lambda:bridge_dispatch(ordinary))
     def ordinary():
+        tty_begin()
         install()
         for index in [HITS,VICTIMS,HEADKEY,HEADKEY+1,HEADKEY+2,FAULTS,ACTIVE,CHANGES,MISS,WANT,WANT+1,WANT+2]:write(index,0)
         for i in range(3):g.ws(65414+i,0);g.ws(65427+i,0)
@@ -387,6 +389,7 @@ def launch():
         disk.hook(g,dirs)
         g.call(229)
         g.call(219)
+        tty_bind()
         g.ws(PART,0);g.call(149)
     # Repainting a committed command never appends or runs the guest again.
     g.ws(LO,1)
@@ -432,6 +435,8 @@ upload.emit(g,INPUT,TOTAL,PAYLOAD,X,Y,J)
 g.fdef(148,occupied)
 g.fdef(bridge.PUBLISH,publish_response)
 bridge_dispatch,bridge_resume=bridge.emit(g,FRAME,START+SIZE,STRIDE,S,TOTAL,L,PART,PENDING)
+tty_begin,tty_bind,tty_halted,tty_done,tty_submit=foreground.emit(
+    g,TOTAL,S,PART,context,checkpoint,transfer,firmware.labels['terminal_resume'])
 g.fdef(149,schedule)
 g.fdef(150,resume)
 g.fdef(151,relocate)
@@ -619,7 +624,7 @@ for glyph in glyphs.values():
 fb.setupHorizontalMetrics(metrics)
 fb.setupHorizontalHeader(ascent=800,descent=-200)
 fb.setupNameTable(dict(familyName='RISC Font',styleName='Regular',fullName='RISC Font Regular',
-    uniqueFontIdentifier='RISCFontCopy-v147',psName='RISCFont-Regular',version='Version 1.470 Groundhog Day'))
+    uniqueFontIdentifier='RISCFontCopy-v148',psName='RISCFont-Regular',version='Version 1.480 Awaiting Input'))
 fb.setupOS2(sTypoAscender=800,sTypoDescender=-200,usWinAscent=800,usWinDescent=200)
 fb.setupPost(keepGlyphNames=False);fb.setupMaxp()
 f=fb.font
@@ -752,9 +757,9 @@ chain([spread({c:[anchors[j%BAND]]+[space]*TILES+[gap] for j,c in enumerate(empt
 # Expand after numbering and screen selection. Input continuation
 # markers (reader length W+1) do not execute a command.
 chain([spread({gid:[gid]+trains[i] for gid in group[:1]}) for i,group in enumerate(readers)])
-f.recalcTimestamp=False;f['head'].fontRevision=1.470
+f.recalcTimestamp=False;f['head'].fontRevision=1.480
 f['head'].created=f['head'].modified=base['head'].created
-path=here/'Copy147.ttf'
+path=here/'Copy148.ttf'
 f['maxp'].recalc(f)
 f.recalcBBoxes=False
 fb.save(path.with_suffix(".tmp"))

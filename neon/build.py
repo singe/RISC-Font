@@ -6,8 +6,8 @@ from catalog import catalog
 import base64,hashlib,os,json,html
 from city import skyline
 os.chdir(Path(__file__).resolve().parent)
-font=Path('../copy/Copy147.ttf').read_bytes()
-assert hashlib.sha256(font).hexdigest()=='66e4cee39cb4d31e403611e06bbcdc96053d89120567344fc871c6ef6f5cc0a5'
+font=Path('../copy/Copy148.ttf').read_bytes()
+assert hashlib.sha256(font).hexdigest()=='463781f527278d8f6baa382623ea7a8f76e65ef2d62c9f3d5b10ced4e6d4c6ae'
 module=Path('../layout/layout.wasm').read_bytes()
 assert hashlib.sha256(module).hexdigest()=='2006844946dd612f8d8a58512807a52cd7d97ccfe7deaa0d0a27f6c7d3a39bc5'
 def enc(b):return base64.b64encode(b).decode()
@@ -27,6 +27,7 @@ def build(path,font,blank,example,cursor,width,px):
       ['C pipeline stage','Run an uploaded RV32I filter',Path('../examples/pipeline-stage/fixtures/Pipeline.txt').read_text()[1:].split(chr(0xe001))[0],'stat /tmp/result','The compiled ./lower read 8,192 bytes. grep kept 3,584. Type dd /tmp/result p 0 448; then cat p; to see the first block.'],
       ['8 KiB C copy','Copy a full file through descriptors',Path('../examples/stream-copy/fixtures/Relay.txt').read_text()[1:].split(chr(0xe001))[0],'./relay big','Relay copies /data/big to /tmp/big in 32-byte chunks. Try cmp /data/big /tmp/big; to verify all 8,192 bytes.'],
       ['Cross-directory pipeline','Read /data and write /tmp',Path('../examples/directory-pipeline/Pipeline.txt').read_text()[1:].split(chr(0xe001))[0],'stat /tmp/result','Check the 3,584-byte output. Try ls -l /data or run cat /data/big | lower | grep hello > /tmp/result again. End with a semicolon.'],
+      ["Awaiting Input","Reply to a waiting C program",Path("../examples/input/Awaiting.txt").read_text()[1:].split(chr(0xe001))[0],"one | two","Send the first line. Save and reopen before replying to the second prompt. Type status after done."],
       ['Groundhog Day','Carry three records into a new sheet','appendln a AA;appendln a AB;appendln a AC;','roll','Keep this sheet. Transcribe the displayed rows into a new process and check cat a and fsck.'],
       ['Carbon Bridge','Restore a disk without its history',Path('../examples/bridge/fixtures/Bridge.txt').read_text()[1:].split(chr(0xe001))[0],'/bin/a.out','The font rebuilt this disk from a checkpoint. Run /bin/a.out for hello, then cat /bin/a and cat a. Type snap to export it again.'],
       ['8 KiB pipeline','Stream, filter and redirect',None,'stat result','The pipeline filtered 8,192 bytes into 3,584. Run fsck next. Replaying the full sheet can take 25 seconds or more.']

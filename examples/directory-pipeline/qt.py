@@ -24,7 +24,7 @@ out.mkdir(parents=True,exist_ok=True)
 stem=mode+'-'+trial
 file=out/'Pipeline.txt'
 app=QApplication([])
-font_id=QFontDatabase.addApplicationFont(str(here/'Copy147.ttf'))
+font_id=QFontDatabase.addApplicationFont(str(here/'Copy148.ttf'))
 assert font_id>=0
 font=QFont('RISC Font')
 font.setPixelSize(40)
