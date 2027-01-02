@@ -1,4 +1,4 @@
-"""Fine Editor. Input glyphs, shell checkpoint, and output journal all inside one TTF."""
+"""Kindling. Input glyphs, shell checkpoint, and output journal all inside one TTF."""
 from pathlib import Path
 import sys,copy,json
 from repo_paths import COPY as here
@@ -10,7 +10,7 @@ from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 from font.ttasm import Emitter,Expr,read,ex
 from font.alphabet import rows
-from font.layout import EXTRA,POINTS,BLOCKS,N,W,H,LIMIT,PREFIX,STOP,markers,sheet,BULK
+from font.layout import EDITOR_EXTRA as EXTRA,POINTS,BLOCKS,N,W,H,LIMIT,PREFIX,STOP,markers,sheet,BULK
 import tempfile
 from font import guide
 from kernel import firmware,upload,aout,bridge,foreground
@@ -654,7 +654,7 @@ for glyph in glyphs.values():
 fb.setupHorizontalMetrics(metrics)
 fb.setupHorizontalHeader(ascent=800,descent=-200)
 fb.setupNameTable(dict(familyName='RISC Font',styleName='Regular',fullName='RISC Font Regular',
-    uniqueFontIdentifier='RISCFont-v1.49',psName='RISCFont-Regular',version='Version 1.49 Fine Editor'))
+    uniqueFontIdentifier='RISCFont-v1.50',psName='RISCFont-Regular',version='Version 1.50 Kindling'))
 fb.setupOS2(sTypoAscender=800,sTypoDescender=-200,usWinAscent=800,usWinDescent=200)
 fb.setupPost(keepGlyphNames=False);fb.setupMaxp()
 f=fb.font
@@ -668,7 +668,7 @@ f['prep']=newTable('prep')
 f['prep'].program=prep.program()
 f['fpgm']=newTable('fpgm');f['fpgm'].program=g.program()
 m=f['maxp'];m.maxStorage=65534;m.maxStackElements=4608;m.maxZones=2
-m.maxFunctionDefs=fine.LAST+1;m.maxTwilightPoints=aout.LIMIT
+m.maxFunctionDefs=max(fine.LAST,aout.tinycc.SCAN)+1;m.maxTwilightPoints=aout.LIMIT
 m.maxSizeOfInstructions=max(len(x.program.getBytecode()) for x in glyphs.values() if hasattr(x,'program'))
 
 # Repeat the same cached tiles on each intersecting physical line.
@@ -794,9 +794,9 @@ lookups[active[-1]].LookupFlag=4
 # Expand after numbering and screen selection. Input continuation
 # markers (reader length W+1) do not execute a command.
 chain([spread({gid:[gid]+trains[i] for gid in group[:1]}) for i,group in enumerate(readers)])
-f.recalcTimestamp=False;f['head'].fontRevision=1.490
+f.recalcTimestamp=False;f['head'].fontRevision=1.500
 f['head'].created=f['head'].modified=base['head'].created
-path=here/'RISCFont-v1.49.ttf'
+path=here/'RISCFont-v1.50.ttf'
 f['maxp'].recalc(f)
 f.recalcBBoxes=False
 fb.save(path.with_suffix(".tmp"))

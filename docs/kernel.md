@@ -26,7 +26,7 @@ These are build-specific PCs. Relinking a function can shift every later patch. 
 
 ## When a glyph runs out of time
 
-The outer loop in `schedule` (149) executes blocks of 128 guest steps, with early checks and tighter limits for device-heavy and paged work. This is a work counter. Wall time varies by renderer. The command has one launch and 175 continuation opportunities. Dynamic code shares a separate 262,144-instruction budget.
+The outer loop in `schedule` (149) executes blocks of 128 guest steps, with early checks and tighter limits for device-heavy and paged work. This is a work counter. Wall time varies by renderer. The command has one launch and 247 continuation opportunities. Dynamic code shares a separate 262,144-instruction budget.
 
 | Stop reason in storage 66 | Action |
 |---|---|

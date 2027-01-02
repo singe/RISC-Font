@@ -52,7 +52,7 @@ def run(screen,paste,save,type_command):
         repaint(finished)
         next_prompt(0)
         send('stat f','ERR')
-        send('uname -r','1.49')
+        send('uname -r','1.50')
     elif phase=='empty':
         send(':','','second','INPUT')
         send('last','last','done')

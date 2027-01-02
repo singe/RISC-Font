@@ -25,7 +25,7 @@ submit('cc c.c -o c')
 submit('./c','Z')
 for body in ('return u@','int a=3@int a=5@','return 2048@','return 3','puts("'+'a'*64+'")@'):
     submit('csrc b.c int main(){'+body+'}')
-    submit('cc b.c -o c','cc: invalid or oversized source')
+    submit('cc b.c -o c','cc: image >1024, unchanged' if body.startswith('puts') else 'cc: invalid source, unchanged')
     submit('status','2')
 submit('./c','Z')
 submit('cc c.c -o c.c','Usage error')

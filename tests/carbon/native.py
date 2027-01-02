@@ -10,6 +10,7 @@ sys.path.insert(0,str(here.parent))
 from terminal.render import C,P,Session,fn,check,FaceRec,Slot
 from font.alphabet import rows
 from font.layout import BAND,CELLS,TILES,PREFIX,STOP,markers,H,BULK,WINDOW,EXTRA,POINTS,W
+if current_editor:from font.layout import EDITOR_EXTRA as EXTRA
 load=fn('FT_Load_Glyph',C.c_int,P,C.c_uint,C.c_int32)
 abc={tuple(rows(c)):chr(c) for c in range(126,31,-1)}
 def shape(*texts):

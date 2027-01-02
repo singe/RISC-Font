@@ -1,0 +1,36 @@
+"""Compile and execute in a stock Qt widget. Read the visible glyphs."""
+from pathlib import Path
+import sys
+root=Path(__file__).resolve().parents[2]
+sys.path.insert(0,str(root))
+from tests.journal import test_restart as q
+q.load(q.here/'Prompts.txt')
+def submit(cmd,*expected,prompt="$",after="$"):
+    q.app.clipboard().setText(cmd+';')
+    q.w.paste()
+    q.app.processEvents()
+    q.verify([after]+q.wrap(prompt+' '+cmd)+list(expected))
+submit('csrc x int main(){puts("old")@}')
+submit('cc x -o demo')
+submit('truncate a 8064')
+for letter in 'bcdefgh':submit('cp a '+letter)
+submit('truncate i 2688')
+submit('df','TOTAL USED FREE','67584 67584 0')
+submit('csrc x int main(){int c=getchar()@putchar(c)@}')
+submit('cc x -o demo','cc: disk full, unchanged')
+submit('status','1')
+submit('./demo','old')
+submit('rm i')
+submit('cc x -o demo')
+submit('./demo','INPUT',after='>')
+submit('Z','Z',prompt='>')
+submit('csrc x int main(){int x=0-1@if(x<0&&x<=-1){putchar(65)@}return x>1@}')
+submit('cc x -o ok')
+submit('./ok','A')
+submit('status','0')
+submit('csrc x int main(){if(0&&getchar()){return 1@}return +12@}')
+submit('cc x -o ok')
+submit('./ok')
+submit('status','12')
+submit('fsck','OK')
+print('PASS full-disk recompile, terminal input, signed comparisons and short circuit')

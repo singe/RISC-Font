@@ -16,6 +16,7 @@ WINDOW=5
 BULK=chr(0xe100)
 # Each complete command gets a bounded train of fresh continuation glyphs.
 EXTRA=175
+EDITOR_EXTRA=247
 POINTS=32128
 BLOCKS=20
 BAND,CELLS=6,8

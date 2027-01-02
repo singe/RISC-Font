@@ -14,7 +14,8 @@ out.mkdir(exist_ok=True)
 from tests.journal.renderers import drive, blank
 report = {}
 target = out/f'{case}-{phase}.txt'
-image = out/f'{case}-write.txt'
+fixtures = Path(__file__).parent/'fixtures'
+image = fixtures/'Bridge.txt' if case=='legacy' else out/f'{case}-write.txt'
 saved = out/f'{case}-read.txt'
 # Force a hole in both name and block allocation, then reuse freed blocks.
 tree = ('echo discard > tmp;mkdir bin;echo Hi > /bin/a;rm tmp;'
@@ -87,7 +88,7 @@ def run(screen,paste,save,type_command):
         if case=='truncated': body=body[30:]
         if case=='live': body='echo keep > old;'+body
         target.write_text(document(body))
-        if case=="tree": assert target.read_bytes()==(Path(__file__).parent/"fixtures/Bridge.txt").read_bytes()
+        if case=="tree": assert target.read_bytes()==(fixtures/'Tree.txt').read_bytes()
         report['transfer_chars']=len(body)
     elif phase=='read':
         if case in ('corrupt','truncated','live'):
@@ -102,7 +103,7 @@ def run(screen,paste,save,type_command):
         export = 'roll' if case=='mixed' else 'snap'
         issue(export)
         assert document(capture(export))==image.read_text()
-        if case in ('tree','mixed'):
+        if case in ('tree','legacy','mixed'):
             issue('pwd','/')
             issue('cat /bin/a','Hi')
             issue('cat a','Root')
@@ -127,7 +128,7 @@ def run(screen,paste,save,type_command):
         elif case=='nonzero':
             issue('stat x29','x29 1 1')
             issue('stat f','f 2112 11')
-        elif case in ('tree','mixed'):
+        elif case in ('tree','legacy','mixed'):
             issue('cat a','Root','More')
             issue('/bin/a.out','hello')
         else: issue('cat a','More')

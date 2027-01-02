@@ -3,6 +3,7 @@ from font.ttasm import read,ex
 from kernel.disk import pt,div,physical,blocks,size,INPUT,UART,STATUS,DIRECTORY,WIDTH,REC,COUNT,USED
 from kernel import upload,dirs
 from compiler import tinycc
+from cpu.isa import PAYLOAD_MAX, EXEC_MAX
 
 # Gap between the first 192 disk blocks and the saved CPU frame.
 # One execute bit per directory entry survives rename and document replay.
@@ -26,7 +27,7 @@ EXEC,SCRIPT,OK,MISSING,DENIED,BAD,SYNTAX,FULL,INVALID=range(1,10)
 
 # Immutable executable banks live between the path port and CPU frame.
 PUBLISH_BUFFER=270
-COMPILE_ERROR=10
+COMPILE_ERROR,SOURCE_FULL,IMAGE_FULL,CC_FULL=range(10,14)
 PIPE,LOADED,SLOT,CURRENT=range(27400,27404)
 TEXTS,SIZES,IMAGES=27404,27408,27416
 assert IMAGES+3*512<=29360  # packed workspaces start here
@@ -61,7 +62,7 @@ def emit(g,total,labels):
                 lambda:w(C,read(WORD).q(65536)))
         w(I,read(I)+1)
     def stage():
-        g.iff(read(COUNT_OUT).lt(1040),lambda:w(BUF+read(COUNT_OUT),read(VALUE)),lambda:mode(INVALID))
+        g.iff(read(COUNT_OUT).lt(PAYLOAD_MAX),lambda:w(BUF+read(COUNT_OUT),read(VALUE)),lambda:mode(INVALID))
         w(COUNT_OUT,read(COUNT_OUT)+1)
     def between(a,b):
         return read(C).ge(ord(a)).and_(read(C).lt(ord(b)+1))
@@ -102,7 +103,7 @@ def emit(g,total,labels):
         for k in (1,2):
             g.iff((read(AT)+k).lt(read(COUNT_OUT)),lambda:w(WORD,read(WORD)+read(BUF+read(AT)+k).mul(256**k)))
         put(addr(read(DST),read(I)),read(WORD));w(I,read(I)+1)
-    def store(whole=1):
+    def store(whole=1,executable=0):
         # Lookup and allocation only after validating every input character.
         lookup(read(END))
         w(DST,read(FOUND))
@@ -116,7 +117,7 @@ def emit(g,total,labels):
                 for i in range(4):put(read(DST)+8+i,read(COUNT_OUT).q(256**i).mod(256))
                 w(I,0)
                 g.iff(read(COUNT_OUT),lambda:g.loop(div(read(COUNT_OUT)+2,3),203))
-                g.call(162);put(permission(read(DST)),0)
+                g.call(162);put(permission(read(DST)),executable)
             g.iff((pt(USED)+read(NEED)).gt(COUNT),lambda:mode(FULL),apply)
         g.iff(read(RC).or_(read(FOUND).and_(dirs.isdir(read(FOUND)))).or_(exactly().not_().and_(whole)).or_(read(DST).eq(read(SRC))),lambda:mode(SYNTAX),
             lambda:g.iff(read(DST),update,lambda:mode(FULL)))
@@ -143,11 +144,15 @@ def emit(g,total,labels):
         w(INPUT+5+read(I),pt(SAVED+read(ARG)+read(I)));w(I,read(I)+1)
     # Borrow the unnamed bank only for this guest call. The normal exec
     # path activates the overlay and propagates the guest return value.
+    def half(i):return read(BUF+i)+read(BUF+i+1).mul(256)
+    n,t,e=half(4),half(8),half(12)
+    def valid_image(length):
+        valid=n.eq(length-16).and_(n.lt(EXEC_MAX+1)).and_(t.lt(n+1)).and_(e.lt(t))
+        for i,b in enumerate(b'RFX4'):valid=valid.and_(read(BUF+i).eq(b))
+        for i in (4,8,12):valid=valid.and_(half(i+2).eq(0)).and_(half(i).mod(4).eq(0))
+        return valid
     def binary():
-        def half(i):return read(BUF+i)+read(BUF+i+1).mul(256)
-        n,t,e=half(4),half(8),half(12)
-        valid=n.eq(read(N)-16).and_(t.lt(n+1)).and_(e.lt(t))
-        for i in [4,8,12]:valid=valid.and_(half(i+2).eq(0)).and_(half(i).mod(4).eq(0))
+        valid=valid_image(read(N))
         # ARG is the original command word length, including any path.
         g.iff(read(ARG).lt(read(total)),lambda:w(ARG,read(ARG)+1))
         def run():
@@ -186,7 +191,7 @@ def emit(g,total,labels):
         g.iff(read(dirs.EXPLICIT),explicit,search)
         def check():
             w(N,size(read(SRC)))
-            g.iff(pt(permission(read(SRC))),lambda:g.iff(read(N).ge(10).and_(read(N).lt(1041)),inspect,lambda:mode(BAD)),lambda:mode(DENIED))
+            g.iff(pt(permission(read(SRC))),lambda:g.iff(read(N).ge(10).and_(read(N).lt(PAYLOAD_MAX+1)),inspect,lambda:mode(BAD)),lambda:mode(DENIED))
         g.iff(read(SRC),check)
     # Keep the typed command for the transcript. A script substitutes its
     # body for the input line, a binary substitutes exec plus the arguments.
@@ -226,8 +231,6 @@ def emit(g,total,labels):
     def stage_image():
         from kernel import paths
         def fail(code):put(paths.ERROR,code)
-        def half(i):return read(BUF+i)+read(BUF+i+1).mul(256)
-        n,t,e=half(4),half(8),half(12)
         def activate():
             # The scheduler receives its own RiscAPI with pipe-backed stdio.
             api=256+0x4ab0
@@ -239,13 +242,10 @@ def emit(g,total,labels):
             put(LOADED,1)
         def inspect_stage():
             w(I,0);g.loop(read(N),205)
-            valid=n.eq(read(N)-16).and_(t.lt(n+1)).and_(e.lt(t))
-            for i,b in enumerate(b'RFX4'):valid=valid.and_(read(BUF+i).eq(b))
-            for i in (4,8,12):valid=valid.and_(half(i+2).eq(0)).and_(half(i).mod(4).eq(0))
-            g.iff(valid,activate,lambda:fail(3))
+            g.iff(valid_image(read(N)),activate,lambda:fail(3))
         def check():
             w(N,size(read(SRC)))
-            g.iff(pt(permission(read(SRC))),lambda:g.iff(read(N).ge(20).and_(read(N).lt(1041)),inspect_stage,lambda:fail(3)),lambda:fail(2))
+            g.iff(pt(permission(read(SRC))),lambda:g.iff(read(N).ge(20).and_(read(N).lt(PAYLOAD_MAX+1)),inspect_stage,lambda:fail(3)),lambda:fail(2))
         w(RC,0);g.call(166);w(SRC,read(FOUND))
         g.iff(pt(SLOT).ge(3),lambda:fail(4),lambda:g.iff(read(SRC).and_(dirs.isdir(read(SRC)).not_()),check,lambda:fail(1)))
     g.fdef(228,stage_image);g.fdef(229,detect);g.fdef(230,separator);g.fdef(231,save_pair)
@@ -285,13 +285,15 @@ def emit(g,total,labels):
             def compile_file():
                 w(I,0);g.loop(read(N),242);w(tinycc.TEXT+read(N),0)
                 g.call(240)
-                g.iff(read(tinycc.FAIL),lambda:mode(COMPILE_ERROR))
+                g.iff(read(tinycc.FAIL).eq(2),lambda:mode(IMAGE_FULL),
+                      lambda:g.iff(read(tinycc.FAIL).or_(valid_image(read(COUNT_OUT)).not_()),lambda:mode(COMPILE_ERROR)))
                 def publish():
                     g.iff(read(ARG),default)
-                    store(read(ARG).eq(0))
-                    g.iff(pt(MODE).eq(OK),lambda:put(permission(read(DST)),1))
+                    store(read(ARG).eq(0),executable=1)
+                    g.iff(pt(MODE).eq(FULL),lambda:mode(CC_FULL))
                 g.iff(pt(MODE).eq(OK),publish)
-            g.iff(read(N).gt(0).and_(read(N).lt(tinycc.MAX_SOURCE+1)),compile_file,lambda:mode(COMPILE_ERROR))
+            g.iff(read(N).gt(0).and_(read(N).lt(tinycc.MAX_SOURCE+1)),compile_file,
+                  lambda:g.iff(read(N),lambda:mode(SOURCE_FULL),lambda:mode(COMPILE_ERROR)))
         g.iff(read(SRC),parse)
     def select():
         mode(0)
@@ -321,7 +323,11 @@ def emit(g,total,labels):
             g.iff(pt(MODE).eq(EXEC),release)
             g.iff(pt(MODE).ge(OK),lambda:w(STATUS,0))
             for m,code,msg in [(MISSING,127,'No such file'),(DENIED,126,'Permission denied'),(BAD,126,'Exec format error'),
-                               (SYNTAX,2,'Usage error'),(FULL,1,'Disk full'),(INVALID,1,'Invalid input'),(COMPILE_ERROR,2,'cc: invalid or oversized source')]:
+                               (SYNTAX,2,'Usage error'),(FULL,1,'Disk full'),(INVALID,1,'Invalid input'),
+                               (COMPILE_ERROR,2,'cc: invalid source, unchanged'),
+                               (SOURCE_FULL,2,f'cc: source >{tinycc.MAX_SOURCE}, unchanged'),
+                               (IMAGE_FULL,2,f'cc: image >{EXEC_MAX}, unchanged'),
+                               (CC_FULL,1,'cc: disk full, unchanged')]:
                 def error():
                     w(STATUS,code)
                     for j,c in enumerate(msg.encode()):w(UART+j,c)

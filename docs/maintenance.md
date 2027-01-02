@@ -43,7 +43,7 @@ Tag each release so older journals can be opened with the corresponding font. Re
 
 ## Maintaining disk transfers
 
-Keep the [format](bridge.md), [emitter](../kernel/bridge.py) and [checkpoint tests](../examples/bridge/README.md) together. The first three words identify the format and check its contents. Bump the version on an incompatible change and retain a reader or document the migration. Recreate Bridge.txt from the tree write test only after reviewing its diff. The compiler CI job also exercises the bridge in Qt and Chromium. Run `sh examples/bridge/regressions.sh` to check current-font compatibility.
+Keep the [format](bridge.md), [emitter](../kernel/bridge.py) and [checkpoint tests](../examples/bridge/README.md) together. The first three words identify the format and check its contents. Bump the version on an incompatible change and retain a reader or document the migration. Preserve Bridge.txt for compatibility. Refresh Tree.txt from the tree write test only after reviewing its diff. The compiler CI job also exercises the bridge in Qt and Chromium. Run `sh examples/bridge/regressions.sh` to check current-font compatibility.
 
 ## Publish the manual
 
@@ -69,3 +69,9 @@ Edit [layout.py](../font/layout.py) first for slot geometry and version numbers.
 ## Fine Editor ownership
 
 [Fine Editor](../kernel/fine.py) runs as a standalone font builtin. Its state occupies 401 twilight coordinates in the idle CPU frame (eight control slots, 129 for the path and 256 for text) plus one active flag outside that frame. It reuses the foreground line decoder and the 1,040-byte loader window to validate a proposed edit before replacing the buffer. No CPU continuation can run concurrently. The existing directory resolver, csrc publication path and disk unlink routine handle filesystem changes. Keep csrc for older journals and test its different @ conversion separately. The Qt and Neon drivers share prompt checks and the punctuation fixture.
+
+## Kindling
+
+Keep the source bound in [tinycc.py](../compiler/tinycc.py) aligned with Fine Editor and use [isa.py](../cpu/isa.py) for payload limits. The compiler, standalone loader and pipeline loader share the RFX4 header check. Decoded files and compiled files share the allocation and write path. Only successful compilation grants execute permission automatically.
+
+The current editor has its own continuation count in layout.py. Preserve the historical Carbon glyph geometry when changing it. Rebuild both the font and Neon, then run the [compiler restart suite](../examples/kindling/README.md). The mixed-case fixture is shared with the single-stage and multi-stage upload suites.

@@ -11,13 +11,7 @@ assert suite in ('evidence','crossroads')
 if suite=='crossroads':
     setup,data=fixture()
 else:
-    # Keep the editable document short. The first match straddles byte 64.
-    lines=['AbCd'*15+'XYHeLLo'+'T'*12,'other'+'Y'*42,
-           'HeLLo'+'Z'*26,'Q'*30+'WoRLd'+'R'*60]
-    data=(('\n'.join(lines)+'\n')*32).encode()
-    setup=['rm pkg.b64','mkdir data','mkdir tmp']
-    setup+=['echo '+s+(' >> s' if i else ' > s') for i,s in enumerate(lines)]
-    setup+=['cp s t','append t s']*2+['cp s /data/big']+['append s /data/big']*7
+    from tests.carbon.mixed import data,setup
 result=b''.join(line for line in data.lower().splitlines(True) if b'hello' in line)
 assert (len(data),len(result))==(8192,3584)
 install=(root/'examples/pipeline-stage/lower.txt').read_text()+';'.join(setup)+';'

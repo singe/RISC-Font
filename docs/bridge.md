@@ -6,7 +6,7 @@
 
 1. Finish or discard any unsubmitted text. Save at a semicolon boundary under a unique name. Leave room to finish a job or upload before the 101 ordinary slots run out. Each 29 characters or part thereof costs a slot.
 2. Type `roll;` at an idle prompt. It works early and in the extra slot 102. The **Groundhog Day** example in Neon starts with `appendln a AA;appendln a AB;appendln a AC;`.
-3. Transcribe the displayed rows exactly, including semicolons, followed by `restore;`. Use a blank sheet in a **fresh process** with RISCFont-v1.49.ttf. Omit line breaks. For the three records above, the entire input is
+3. Transcribe the displayed rows exactly, including semicolons, followed by `restore;`. Use a blank sheet in a **fresh process** with RISCFont-v1.50.ttf. Omit line breaks. For the three records above, the entire input is
 
 ```text
 ~KAwR_KcUSYwCJAQAAAAAhBAAAAAA;~DA4_BFkCAEAAAAAAAAAAAAAAAAAA;restore;
@@ -23,7 +23,7 @@ If a batch is waiting, finish with `resume;` or use `cancel;`. Commit or abort a
 
 ## Try a prepared disk
 
-In offline Neon, select **Carbon Bridge**. In Qt, open [Bridge.txt](../examples/bridge/fixtures/Bridge.txt) with [RISCFont-v1.49.ttf](../copy/RISCFont-v1.49.ttf). The first response should be `RESTORED`. Type the following commands, each including its final semicolon.
+In offline Neon, select **Carbon Bridge**. In Qt, open [Bridge.txt](../examples/bridge/fixtures/Bridge.txt) with [RISCFont-v1.50.ttf](../copy/RISCFont-v1.50.ttf). The first response should be `RESTORED`. Type the following commands, each including its final semicolon.
 
 ```text
 cat a;

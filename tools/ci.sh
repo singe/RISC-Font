@@ -19,7 +19,7 @@ case "$1" in
     python3 neon/verify.py
     python3 tests/journal/report.py
     (cd carbon && python3 page.py && sha256sum -c evidence/SHA256SUMS)
-    git diff --exit-code -- copy/RISCFont-v1.49.ttf copy/Prompts.txt copy/Import.txt copy/Pipeline.txt copy/banks.json copy/pool.json neon/Carbon-Copy-Neon.html
+    git diff --exit-code -- copy/RISCFont-v1.50.ttf copy/Prompts.txt copy/Import.txt copy/Pipeline.txt copy/banks.json copy/pool.json neon/Carbon-Copy-Neon.html
     for test in examples/*/verify.py; do python3 "$test"; done
     ;;
   legacy)
@@ -29,7 +29,7 @@ case "$1" in
     ;;
   qt)
     python3 examples/input/repaint.py
-    for test in tests/journal/test_guide.py examples/{compiler,multi-stage,pipeline-stage,stream-copy}/test_edges.py; do
+    for test in tests/journal/test_guide.py examples/{compiler,kindling,multi-stage,pipeline-stage,stream-copy}/test_edges.py; do
       copy/with-font /usr/bin/python3 "$test"
     done
     sh examples/bridge/groundhog.sh qt
@@ -37,6 +37,7 @@ case "$1" in
   multi-stage)
     sh examples/input/check.sh
     sh examples/fine/check.sh
+    sh examples/kindling/check.sh
     sh examples/multi-stage/check.sh
     ;;
   compiler)

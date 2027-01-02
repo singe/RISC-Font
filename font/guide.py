@@ -3,9 +3,9 @@ from textwrap import wrap
 from font.ttasm import read, ex
 from kernel import disk
 
-VERSION = '1.49'
+VERSION = '1.50'
 SYSTEM = 'RISC Font'
-RELEASE = 'Fine Editor'
+RELEASE = 'Kindling'
 # Each synopsis must fit the 32-column guest display after wrapping.
 GROUPS = {
 'Shell': {

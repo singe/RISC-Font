@@ -4,6 +4,19 @@ RISC Font runs a RISC-V shell inside a TrueType font. Type a command ending in `
 
 [Open Neon](https://singe.github.io/RISC-Font/) · [Offline HTML](neon/Carbon-Copy-Neon.html) · [First session](docs/getting-started.md) · [System manual](https://singe.github.io/RISC-Font/docs/) · [Markdown](docs/README.md) · [Command reference](docs/commands.md) · [Blog](https://singe.github.io/RISC-Font/blog/)
 
+## v1.50 · Kindling
+
+Choose **Kindling** in Neon or open [Kindling.txt](examples/kindling/Kindling.txt) in Qt. The sheet contains an edited C file and 8,192 bytes of mixed-case text. Type these commands at `$`.
+
+```text
+cat l.c;
+cc l.c -o lower;
+cat /data/big | ./lower | grep hello > /tmp/result;
+stat /tmp/result;
+```
+
+Expect `result 3584 19`. The font compiles l.c to RV32I. The shell runs the new file via `./lower`. See [the complete editor session](docs/compiler.md) and [restart tests](examples/kindling/README.md).
+
 ## v1.49 · Fine Editor
 
 Choose **Fine Editor** in Neon or open [Fine.txt](examples/fine/Fine.txt) in Qt. At `>` type `p;` to see hi.c. Type `c 2;` then `:puts("Hello@@Neon")@;`. Compare `p;` with `v;` before saving with `w;q;`. At `$` type `cc hi.c;./a.out;` to run the edited program. See [the editor guide](docs/shell.md) and [restart tests](examples/fine/README.md).
@@ -20,7 +33,7 @@ Choose **Groundhog Day** in Neon. Run `roll;` to carry the disk to a fresh sheet
 
 ## Try it
 
-Open Neon and choose **New**. Type `echo Hello > msg;cat msg | lower;` to see `hello`. Choose **Carbon Bridge** to open a [disk checkpoint](docs/bridge.md) without its original commands. Type `/bin/a.out;status;` to run the restored executable. Choose **Compile C** to try the compiler preview.
+Open Neon and choose **New**. Type `echo Hello > msg;cat msg | lower;` to see `hello`. Choose **Carbon Bridge** to open a [disk checkpoint](docs/bridge.md) without its original commands. Type `/bin/a.out;status;` to run the restored executable. Choose **Compile C** for two smaller compiler examples.
 
 On Linux with PyQt5 and FreeType, open a blank sheet using the [Qt launcher](copy/README.md).
 
@@ -34,7 +47,7 @@ Press End and then Left once to position the caret. Use trusted sheets because o
 
 | Area | Start here |
 |---|---|
-| Editor and [current font](copy/RISCFont-v1.49.ttf) | [Font build](font/build.py), [commands](font/guide.py), [compiler](compiler/tinycc.py) |
+| Editor and [current font](copy/RISCFont-v1.50.ttf) | [Font build](font/build.py), [commands](font/guide.py), [compiler](compiler/tinycc.py) |
 | CPU and firmware | [CPU](cpu/), [TrueType generator](font/build_font.py), [firmware linker](kernel/firmware.py), [utilities](userland/tasks/) |
 | Browser | [Neon](neon/README.md), [WebAssembly renderer](layout/README.md) |
 | Guest programs | [Examples and saved sessions](examples/README.md), [C programming guide](docs/programming.md) |
