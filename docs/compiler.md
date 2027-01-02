@@ -46,7 +46,7 @@ Expect 0, `result 3584 19` and OK. The prefix `./` selects the 584-byte file you
 
 ## One-line source
 
-Select Compile C in the matching Neon page, or open a blank sheet with RISCFont-v1.50.ttf for this example.
+Select Compile C in the matching Neon page, or open a blank sheet with RISCFont-v1.50.1.ttf for this example.
 
 ```text
 csrc l.c int main(void){int x=65@while(x-70){putchar(x)@x=x+1@}return x-28@};

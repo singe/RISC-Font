@@ -33,6 +33,12 @@ The command budget counts **chunks**, not bytes on disk. A 29-character command 
 
 On a draft, a reverse contextual lookup follows prior terminators, marks archived bodies for deletion from the shaped glyph buffer and retains an ordinal for screen selection. The document itself remains intact. The draft retains visible advances. On submission the shaper again exposes completed command sequences, allowing an empty face to replay everything. Reopening mid-draft can defer replay until the next submission.
 
+### Hair Trigger lookup order
+
+The [font builder](../font/build.py) removes archived text from the glyph buffer before numbering the remaining separators. A reverse lookup marks completed bytes by working back from their terminators. This leaves the draft alone. Successive lookups test one bit of the draft length at a time to choose the padding glyph.
+
+For submitted text, temporary tags mark chunk boundaries. The font assigns each byte a column before expanding it into five ordered writers. A group lookup narrows the slot search to at most twelve candidates. Temporary tags disappear before rendering. The same grouping principle selects screen rows while preserving individual marker clusters. The 29-character chunks, 101 ordinary slots, reserved rollover slot and 248 execution slices remain unchanged.
+
 ## From guest output to pixels
 
 Character output goes to the guest UART at 0x5c00. Its 1,536 cells correspond to 48 rows of 32 characters. A newline advances to the next row. On commit, `occupied` finds the last used row, preserving internal blank lines. `publish` packs two bytes into each point in a 256-row ring. The heading and output are placed so the newest command appears at the top.

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; worker-src blob:; style-src 'unsafe-inline'">
-<title>RISC Font · v1.50 Kindling</title><style>@@CSS@@</style></head>
+<title>RISC Font · v1.50.1 Hair Trigger</title><style>@@CSS@@</style></head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
 <symbol id="new" viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H5V3zm8 0v6h5M9 14h6m-3-3v6"/></symbol>
@@ -20,7 +20,7 @@
 <header><div class="wrap flex"><div class="brand"><svg width="38" height="34" viewBox="0 0 38 34" aria-hidden="true"><path fill="#30fcdc" d="M0 5h7v4h4v4h4v8h-4v4H7v4H0v-5h4v-4h4v-6H4v-4H0Z"/><path d="M15 24h21v5H15Z" fill="#ff56c9"/></svg>RISC<span>FONT</span></div>
 <nav><a href="https://singe.github.io/RISC-Font/docs/" target="_blank" rel="noopener">Docs ↗</a><a href="https://singe.github.io/RISC-Font/blog/" target="_blank" rel="noopener">Blog ↗</a><button id="about"><svg><use href="#chip"/></svg>How it works</button><button id="help"><svg><use href="#helpicon"/></svg>Help</button></nav></div></header>
 <main class="wrap">
-<section id="hero">@@CITY@@<div><div class="kicker">VERSION 1.50 <b>//</b> <i>Kindling</i></div><h1>RISC <em>Font</em></h1><p>End each command with <kbd>;</kbd> to run it. <span id="enterHint">Enter is off.</span></p></div></section>
+<section id="hero">@@CITY@@<div><div class="kicker">VERSION 1.50.1 <b>//</b> <i>Hair Trigger</i></div><h1>RISC <em>Font</em></h1><p>End each command with <kbd>;</kbd> to run it. <span id="enterHint">Enter is off.</span></p></div></section>
 <div id="workspace">
 <section id="studio" class="panel">
 <div class="toolbar flex"><div class="filename"><svg><use href="#term"/></svg><span id="name">Welcome.txt</span><i id="dot" hidden title="Unsaved changes"></i></div>
@@ -60,6 +60,8 @@
 <p>Only paste trusted programs. The paste replaces <code>pkg.b64</code> and <code>vowels</code>. Try <code>rm pkg.b64;</code>, save and reopen, then type <code>./vowels AEIOU;</code>. <a href="https://github.com/singe/RISC-Font/tree/main/examples/executables" target="_blank" rel="noopener">C source and encoder ↗</a></p>
 <h3>Run a shell script</h3>
 <p>Try <code>echo #!/bin/sh &gt; go;echo echo hello &gt;&gt; go;chmod +x go;./go;</code> on a new sheet. A script has up to 128 ASCII bytes after its first line and takes no arguments. Use <code>chmod -x go;</code> to turn execution off.</p>
+<h3>Hair Trigger · typing and replay</h3>
+<p>Choose <b>Hair Trigger</b>. Type <code>cat f | lower;</code> to see <b>hair trigger</b>. Save, close the browser and open the saved text again. Type <code>uname -a;</code> to check the release. The font keeps the draft editable and reconstructs completed commands when you reopen the sheet.</p>
 <h3>Kindling · compile a filter</h3>
 <p>Choose <b>Kindling</b>. Read the edited C source with <code>cat l.c;</code> and build it with <code>cc l.c -o lower;</code>. Run <code>cat /data/big | ./lower | grep hello &gt; /tmp/result;</code> then <code>stat /tmp/result;</code>. Expect <b>result 3584 19</b>. The dot and slash select your executable. Save and reopen the sheet to run it again.</p>
 <h3>Fine Editor · edit a C program</h3>

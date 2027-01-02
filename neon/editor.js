@@ -7,10 +7,18 @@ const code=instantiate.toString()+'\n'+typesetter.toString()+'\n'+
 `let layout;onmessage=async({data:d})=>{
  try{
   if(d.font)layout=await typesetter(d.font,d.binary,d.px,d.width);
+  const start=performance.now();
   const m=layout(d.text,d.caret);
-  m.data=m.data.slice();postMessage(m,[m.data.buffer]);
+  m.layoutMs=performance.now()-start;
+  // Recycle one dirty rectangle. WASM memory itself is never detached.
+  if(d.buffer && d.buffer.byteLength===m.data.byteLength){
+   const pixels=new Uint8ClampedArray(d.buffer);
+   pixels.set(m.data);m.data=pixels
+  }else m.data=m.data.slice();
+  postMessage(m,[m.data.buffer]);
  }catch(e){postMessage({error:e.message})}
 }`;
+let spare,lastRender;
 let active,version=0,finished=-1,dirty=false,previous='',queue=[],running=false;
 let cursor=0,which=-1,zoom=100,timer,recall=-1,priorDraft='',fileName='Prompts.txt';
 const sep=config.separator,firstChar=config.prefix.length;
@@ -19,7 +27,9 @@ function body(){return edit.value.slice(firstChar,position())}
 function start(){return sep?firstChar+body().lastIndexOf(sep)+sep.length:firstChar}
 function draft(){return edit.value.slice(start(),position())}
 function historyList(){return sep?body().split(sep).slice(0,-1):[]}
-function locate(){edit.setSelectionRange(cursor,cursor)}
+function locate(){
+ if(edit.selectionStart!==cursor||edit.selectionEnd!==cursor)edit.setSelectionRange(cursor,cursor)
+}
 function focus(){if(!el('source').hidden)toggleSource();edit.focus({preventScroll:true});locate()}
 function note(s){statusLine.textContent=s}
 function usage(text){
@@ -38,7 +48,7 @@ function paint({w,h,y,rows,cx,cy,lh,data},reset){
  const first=y/lh,end=first+rows/lh;
  let change=h/lh-lines.childElementCount;
  while(change<0){lines.children[first].remove();change++}
- const fragment=document.createDocumentFragment();
+ const fragment=change?document.createDocumentFragment():null;
  for(let i=0;i<change;i++){
   const c=document.createElement('canvas');c.width=w;c.height=lh;fragment.append(c)
  }
@@ -59,7 +69,6 @@ function paint({w,h,y,rows,cx,cy,lh,data},reset){
  Object.assign(el('caret').style,{left:100*cx/w+'%',top:100*cy/h+'%',height:100*lh/h+'%'});
  if(reset)el('view').scrollTop=0;
  paper.classList.toggle('mid',cursor<position());
- if(document.activeElement===edit)reveal();
 }
 function reveal(){
  const view=el('view'),c=el('caret'),left=c.offsetLeft,top=c.offsetTop;
@@ -87,10 +96,14 @@ function next(){
  active.onmessage=async({data:m})=>{
   if(m.error)return fail(m.error);
   clearTimeout(timer);
+  const received=performance.now();
   paint(m,reset);
+  if(m.rows<=m.lh*4)spare=m.data.buffer;
+  const large=reset||m.rows>m.lh*8;
+  if(large&&document.activeElement===edit)reveal();
   // Include full-page repaints after opening or pasting before signalling
   // readiness. A background tab may have its animation frames suspended.
-  if((reset||m.rows>m.lh*8)&&!document.hidden){
+  if(large&&!document.hidden){
    await new Promise(resolve=>{
     const fallback=setTimeout(resolve,150);
     requestAnimationFrame(()=>requestAnimationFrame(()=>{clearTimeout(fallback);resolve()}))
@@ -104,9 +117,16 @@ function next(){
   if(el('stats').textContent!==stats)el('stats').textContent=stats;
   note('Ready · '+(elapsed>1000?(elapsed/1000).toFixed(2)+' s':elapsed.toFixed(1)+' ms'));
   el('save').disabled=queue.length>0;
+  // Read geometry once, after all DOM writes for an ordinary edit.
+  if(!large&&document.activeElement===edit)reveal();
+  lastRender={sent,received,layout:m.layoutMs,rows:m.rows/m.lh};
   document.dispatchEvent(new CustomEvent('rendered',{detail:id}));next()
  };
- active.postMessage(reset?{text,caret,font,binary,px:config.px,width:config.width}:{text,caret})
+ const buffer=reset?null:spare;
+ spare=null;
+ const sent=performance.now();
+ active.postMessage(reset?{text,caret,font,binary,px:config.px,width:config.width}:{text,caret,buffer},
+                    buffer?[buffer]:[])
 }
 function openText(text,title='Prompts.txt',index=-1){
  if(text.length>16384||/[\r\n]/.test(text)||!text.startsWith(config.prefix)||!text.endsWith(config.suffix)){
@@ -127,7 +147,7 @@ function update(){
   usage(s)
  }catch(e){edit.value=previous;cursor=Math.min(position(),cursor);locate();note(e.message);return}
  cursor=Math.min(position(),Math.max(edit.selectionEnd,start()));locate();
- dirty=true;el('dot').hidden=false;
+ if(!dirty){dirty=true;el('dot').hidden=false}
  enqueue()
 }
 function replace(a,b,s){
@@ -192,7 +212,7 @@ el('save').onclick=()=>{
  download(fileName==='Prompts.txt'?'Document.txt':fileName,edit.value);
  dirty=false;el('dot').hidden=true;if(el('source').hidden)focus()
 };
-el('getfont').onclick=()=>download('RISCFont-v1.50.ttf',font,'font/ttf');
+el('getfont').onclick=()=>download('RISCFont-v1.50.1.ttf',font,'font/ttf');
 el('blank').onclick=()=>download('Prompts.txt',config.blank);
 function toggleSource(){
  const show=el('source').hidden;
@@ -232,8 +252,8 @@ window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.return
 const icons=['term','folder','chip','pipe','term','folder','chip','chip','pipe','chip','disk','pipe','disk','disk'],tones=['#5efada','#ff7cc9','#afa1ff','#66c8ff','#5efada','#ff7cc9','#afa1ff','#afa1ff','#66c8ff','#afa1ff','#5efada','#66c8ff','#5efada','#ffb478'];
 function openDemo(i){const d=config.demos[i];openText(d.text,d.name.replaceAll(' ','-')+'.txt',i)}
 config.demos.forEach((d,i)=>{
- const b=document.createElement('button');b.className='item';b.style.setProperty('--tone',tones[i]);
- b.innerHTML='<svg><use href="#'+icons[i]+'"/></svg><span>'+d.name+'<small>'+d.desc+'</small></span><b>›</b>';
+ const b=document.createElement('button');b.className='item';b.style.setProperty('--tone',tones[i%tones.length]);
+ b.innerHTML='<svg><use href="#'+icons[i%icons.length]+'"/></svg><span>'+d.name+'<small>'+d.desc+'</small></span><b>›</b>';
  b.onclick=()=>{openDemo(i);el('view').scrollIntoView({block:'nearest'})};
  if(d.text===config.example)b.id='example';el('list').append(b)
 });

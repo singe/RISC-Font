@@ -67,10 +67,17 @@ def drive(engine, case, phase, source, target, run, report):
             page=browser.new_page(permissions=['clipboard-read','clipboard-write'])
             page.on('dialog',lambda d:d.accept())
             page.add_init_script("""let began;
+                window.keyStages=[];
                 addEventListener('keydown',()=>began=performance.now(),true);
                 document.addEventListener('rendered',()=>{
                     document.getElementById('caret').getBoundingClientRect();
-                    window.elapsed=performance.now()-began
+                    const end=performance.now();
+                    window.elapsed=end-began;
+                    if(Number.isFinite(began)){
+                        const {sent,received,layout,rows}=lastRender;
+                        keyStages.push([sent-began,layout,received-sent-layout,end-received,rows]);
+                        began=undefined;
+                    }
                 });""")
             page.goto((root/'neon/Carbon-Copy-Neon.html').as_uri())
             checks.ready(page)
@@ -99,6 +106,8 @@ def drive(engine, case, phase, source, target, run, report):
                     if c!=';': report['keys_ms'].append(round(ms,3))
                 return round(ms,3)
             run(screen,paste,save,type_command)
+            if case=='hair-trigger':
+                report['stages']=page.evaluate('keyStages')
             browser.close()
     else:
         raise ValueError(engine)
