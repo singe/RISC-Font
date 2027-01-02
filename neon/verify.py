@@ -10,10 +10,11 @@ page=Path('Carbon-Copy-Neon.html').read_text()
 assert 'href="https://singe.github.io/RISC-Font/docs/"' in page
 config=json.loads(page.split('<script type="application/json" id="assets">')[1].split('</script>')[0])
 font=base64.b64decode(config['font'])
-assert font==Path('../copy/RISCFont-v1.50.1.ttf').read_bytes()
-assert sha(font)=='8a0205385715ae18e346ebb9c932cf503fe2175f07011f96abbcc9c9c1d489fd'
+assert font==Path('../copy/RISCFont-v1.51.ttf').read_bytes()
+assert sha(font)=='7be4954dfc2349ec17e33ba1651e5af71644b7497ecf188f70622d35e72c7fbf'
 assert base64.b64decode(config['module'])==Path('../layout/layout.wasm').read_bytes()
 assert next(d['text'] for d in config['demos'] if d['name']=='Hair Trigger')==Path('../examples/hair-trigger/Typing.txt').read_text()
+assert next(d['text'] for d in config['demos'] if d['name']=='Scriptorium')==Path('../examples/scriptorium/Scriptorium.txt').read_text()
 for name,key in [('Prompts','blank'),('Pipeline','example')]:
     assert Path('../copy/'+name+'.txt').read_bytes()==config[key].encode()
 assert next(d["text"] for d in config["demos"] if d["name"]=="Compile C")==Path("../examples/compiler/fixtures/Compiler.txt").read_text()
@@ -25,7 +26,7 @@ assert next(d["text"] for d in config["demos"] if d["name"]=="Kindling")==Path("
 assert next(d["text"] for d in config["demos"] if d["name"]=="Fine Editor")==Path("../examples/fine/Fine.txt").read_text()
 assert next(d["text"] for d in config["demos"] if d["name"]=="Awaiting Input")==Path("../examples/input/Awaiting.txt").read_text()
 print('Carbon-Copy-Neon.html',sha(page.encode()))
-print('RISCFont-v1.50.1.ttf',sha(font))
+print('RISCFont-v1.51.ttf',sha(font))
 print('layout.wasm',sha(Path('../layout/layout.wasm').read_bytes()))
 assert json.loads((data/'control.json').read_text())['scripts_identical']
 print('Measurements from',data)

@@ -6,6 +6,7 @@
 
 | Question | Check | What it proves |
 |---|---|---|
+| Can a script resume after process exit? | [Scriptorium](../examples/scriptorium/README.md) | Compare report bytes and statuses, batch replay, bounds and interruption |
 | How often does typing exceed the budget? | [Hair Trigger](../examples/hair-trigger/README.md) | 10,000 ordinary keys each in Qt and Neon, including first keys after process exit |
 | Does the manual match the interface? | `python3 tools/check_docs.py` | Local links, help signatures, syscall numbers and worked examples |
 | Do saved artefacts agree? | [examples/multi-stage/verify.py](../examples/multi-stage/verify.py), [neon/verify.py](../neon/verify.py) | Stored payloads, journals, hashes and reports. No fresh browser launch |

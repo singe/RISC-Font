@@ -4,6 +4,10 @@ RISC Font runs a RISC-V shell inside a TrueType font. Type a command ending in `
 
 [Open Neon](https://singe.github.io/RISC-Font/) · [Offline HTML](neon/Carbon-Copy-Neon.html) · [First session](docs/getting-started.md) · [System manual](https://singe.github.io/RISC-Font/docs/) · [Markdown](docs/README.md) · [Command reference](docs/commands.md) · [Blog](https://singe.github.io/RISC-Font/blog/)
 
+## v1.51 · Scriptorium
+
+Choose **Scriptorium** in Neon or open [Scriptorium.txt](examples/scriptorium/Scriptorium.txt) in Qt. Type `source -s report /data/big out;`, then `resume;` at each of three pauses. Type `status;cat out;` for 0 and `matches 64`. The [report](docs/shell.md) runs inside the font. Save and reopen at a pause, or use `cancel;` to keep earlier writes and recover the prompt.
+
 ## v1.50.1 · Hair Trigger
 
 Choose **Hair Trigger** in Neon or open [Typing.txt](examples/hair-trigger/Typing.txt) in Qt. Type `cat f | lower;`, save and reopen. Expect `hair trigger`. The font now groups screen and writer lookups, counts draft length in binary and assigns columns before expanding bytes. The [10,000-key restart benchmark](examples/hair-trigger/README.md) measures ordinary typing separately from command execution.
@@ -51,7 +55,7 @@ Press End and then Left once to position the caret. Use trusted sheets because o
 
 | Area | Start here |
 |---|---|
-| Editor and [current font](copy/RISCFont-v1.50.1.ttf) | [Font build](font/build.py), [commands](font/guide.py), [compiler](compiler/tinycc.py) |
+| Editor and [current font](copy/RISCFont-v1.51.ttf) | [Font build](font/build.py), [commands](font/guide.py), [compiler](compiler/tinycc.py) |
 | CPU and firmware | [CPU](cpu/), [TrueType generator](font/build_font.py), [firmware linker](kernel/firmware.py), [utilities](userland/tasks/) |
 | Browser | [Neon](neon/README.md), [WebAssembly renderer](layout/README.md) |
 | Guest programs | [Examples and saved sessions](examples/README.md), [C programming guide](docs/programming.md) |

@@ -6,8 +6,8 @@ from catalog import catalog
 import base64,hashlib,os,json,html
 from city import skyline
 os.chdir(Path(__file__).resolve().parent)
-font=Path('../copy/RISCFont-v1.50.1.ttf').read_bytes()
-assert hashlib.sha256(font).hexdigest()=='8a0205385715ae18e346ebb9c932cf503fe2175f07011f96abbcc9c9c1d489fd'
+font=Path('../copy/RISCFont-v1.51.ttf').read_bytes()
+assert hashlib.sha256(font).hexdigest()=='7be4954dfc2349ec17e33ba1651e5af71644b7497ecf188f70622d35e72c7fbf'
 module=Path('../layout/layout.wasm').read_bytes()
 assert hashlib.sha256(module).hexdigest()=='2006844946dd612f8d8a58512807a52cd7d97ccfe7deaa0d0a27f6c7d3a39bc5'
 def enc(b):return base64.b64encode(b).decode()
@@ -27,6 +27,7 @@ def build(path,font,blank,example,cursor,width,px):
       ['C pipeline stage','Run an uploaded RV32I filter',Path('../examples/pipeline-stage/fixtures/Pipeline.txt').read_text()[1:].split(chr(0xe001))[0],'stat /tmp/result','The compiled ./lower read 8,192 bytes. grep kept 3,584. Type dd /tmp/result p 0 448; then cat p; to see the first block.'],
       ['8 KiB C copy','Copy a full file through descriptors',Path('../examples/stream-copy/fixtures/Relay.txt').read_text()[1:].split(chr(0xe001))[0],'./relay big','Relay copies /data/big to /tmp/big in 32-byte chunks. Try cmp /data/big /tmp/big; to verify all 8,192 bytes.'],
       ['Cross-directory pipeline','Read /data and write /tmp',Path('../examples/directory-pipeline/Pipeline.txt').read_text()[1:].split(chr(0xe001))[0],'stat /tmp/result','Check the 3,584-byte output. Try ls -l /data or run cat /data/big | lower | grep hello > /tmp/result again. End with a semicolon.'],
+      ["Scriptorium","Run a saved report",Path("../examples/scriptorium/Scriptorium.txt").read_text()[1:].split(chr(0xe001))[0],"source -s report /data/big out","At each PAUSED type resume; (three times in total). Then type status;cat out; Expect 0 and matches 64. Try source -s report none out;status;cat out;"],
       ["Hair Trigger","Type on a busy sheet",Path("../examples/hair-trigger/Typing.txt").read_text()[1:].split(chr(0xe001))[0],"cat f | lower","Type cat f | lower; then save, reopen and try uname -a;"],
       ["Kindling","Compile an 8 KiB lowercase filter",Path("../examples/kindling/Kindling.txt").read_text()[1:].split(chr(0xe001))[0],"cc l.c -o lower","Run cc l.c -o lower; then cat /data/big | ./lower | grep hello > /tmp/result; and stat /tmp/result; Expect result 3584 19. Inspect the source with cat l.c;"],
       ["Fine Editor","Edit and compile a C file",Path("../examples/fine/Fine.txt").read_text()[1:].split(chr(0xe001))[0],"p",'At > print with p; then type c 2; followed by :puts("Hello@@Neon")@; and w;q; At $ type cc hi.c;./a.out;'],

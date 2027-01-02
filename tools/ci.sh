@@ -19,7 +19,7 @@ case "$1" in
     python3 neon/verify.py
     python3 tests/journal/report.py
     (cd carbon && python3 page.py && sha256sum -c evidence/SHA256SUMS)
-    git diff --exit-code -- copy/RISCFont-v1.50.1.ttf copy/Prompts.txt copy/Import.txt copy/Pipeline.txt copy/banks.json copy/pool.json neon/Carbon-Copy-Neon.html
+    git diff --exit-code -- copy/RISCFont-v1.51.ttf copy/Prompts.txt copy/Import.txt copy/Pipeline.txt copy/banks.json copy/pool.json neon/Carbon-Copy-Neon.html
     for test in examples/*/verify.py; do python3 "$test"; done
     ;;
   legacy)
@@ -42,6 +42,7 @@ case "$1" in
     sh examples/multi-stage/check.sh
     ;;
   compiler)
+    sh examples/scriptorium/check.sh
     # An empty run must never borrow the released sheet.
     empty=$(python3 carbon/run_results.py compiler)
     if RISC_RESULTS="$empty" copy/with-font /usr/bin/python3 examples/compiler/test_restart.py qt read >"$empty/read.log" 2>&1; then

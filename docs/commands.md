@@ -26,8 +26,8 @@ For text filters, a final file generally supplies the first stage. Later stages 
 | `status` | `status` | Print the previous status and preserve it. | [shell.c](../kernel/shell.c) |
 | `true` | `true` | Succeed with status 0. | [shell.c](../kernel/shell.c) |
 | `false` | `false` | Set status 1. | [shell.c](../kernel/shell.c) |
-| `source` | `source FILE` | Interpret a small ASCII file directly. Nested sourcing is disabled. | [shell.c](../kernel/shell.c) |
-| `batch` | `batch FILE or batch -` | Snapshot a script for later execution or reuse the saved snapshot. | [shell.c](../kernel/shell.c) |
+| `source` | `source [-s] FILE [A B]` | Use -s for [Scriptorium](shell.md) with up to two arguments. Nested sourcing is disabled. | [shell.c](../kernel/shell.c) |
+| `batch` | `batch [-s] FILE or - [A B]` | Snapshot a script or reuse the snapshot for this mode with -. | [shell.c](../kernel/shell.c) |
 | `resume` | `resume` | Advance an active job by one parser or stage boundary. | [shell.c](../kernel/shell.c) |
 | `cancel` | `cancel` | Cancel a waiting foreground reader or batch job with status 130. Completed effects remain. | [shell.c](../kernel/shell.c) |
 | `eof` | `eof (at INPUT)` | Supply end of input to a waiting foreground program. | [foreground.py](../kernel/foreground.py) |
