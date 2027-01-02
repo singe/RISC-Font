@@ -1,5 +1,9 @@
 # Development history
 
+## v1.51 · Scriptorium
+
+Added opt-in argument passing, a checked counter, branching, record loops and resumable script snapshots. [The exercise](shell.md) streams 8 KiB through the ordinary shell. The original roadmap listed this milestone as v1.40. Directory and compiler work shipped first.
+
 ## v1.50.1 · Hair Trigger
 
 The font reduces the work needed to shape drafts and replay completed commands on a busy sheet. Neon reuses small pixel buffers and batches geometry reads. Its WebAssembly renderer is unchanged. The [typing benchmark](../examples/hair-trigger/README.md) records every ordinary key through ten independent processes per interface.

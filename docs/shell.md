@@ -26,6 +26,51 @@ true && echo ready;
 
 There are two ordinary variable slots. Names fit seven bytes and values fit 23 plus a NUL. The script lexer supports `$name` and `${name}`. Expansion protects spaces and metacharacters from another split. For the directory state use the exact forms `pwd;`, `echo $PWD;`, `echo $PATH;` and `export PATH=/bin:/tools;`. PATH is a separate 64-byte search string. Do not assume general environment-variable export, globbing, command substitution, background processes or a host shell.
 
+## Scriptorium · a saved report
+
+Choose **Scriptorium** in Neon or open [Scriptorium.txt](../examples/scriptorium/Scriptorium.txt) with the matching font in Qt. Inspect the file with `cat report;`. The sheet has 8,192 bytes in `/data/big`. Run the following at `$`, waiting for PAUSED before each resume. You can save and reopen at any pause.
+
+```text
+source -s report /data/big out;
+resume;
+resume;
+resume;
+status;
+cat out;
+```
+
+Expect status 0 and `matches 64`. The pipeline streams the entire input through the ordinary shell and writes 3,584 bytes to `hits`. The loop counts records in that file. Use disposable names for `hits` and the report destination. Both are overwritten.
+
+To write it yourself on a fresh sheet, type `ed report;a;`. At `>`, enter each of the following lines followed by a semicolon. Finish with `.;w;q;`.
+
+```text
+cat $1 | lower | grep hello > hits
+if fail
+echo missing > $2
+exit 7
+fi
+let n 0
+while read hits
+add n 1
+done
+echo matches $n > $2
+```
+
+Try `echo HELLO > x;source -s report x out;status;cat out;` for 0 and `matches 1`. Try `source -s report none out;status;cat out;` for 7 and `missing`. The script uses that message for any pipeline failure.
+
+### Language and limits
+
+- `source -s FILE [A B]` starts a fresh copy. `batch -s FILE [A B]` saves the program and returns JOB READY. Type `resume;` to begin. `batch -s - [A B]` reuses the saved text with fresh arguments, even after a file edit. Data files are read when the command runs. The two legacy forms without `-s` keep their own rules and snapshot.
+- Use one space between arguments. Paths and arguments accept ASCII letters, digits, dot, slash, hyphen and underscore. Use `$1` and `$2` in commands. A missing argument used on an executed line is an error. Single quotes and backslash protect literal dollars. Double quotes permit expansion. The ordinary shell parses the resulting command, including its own variables and quoting.
+- Save one statement per line. The interpreter accepts 384 bytes of printable ASCII and LF. Fine Editor can author 256 bytes. Each source line and its expansion must fit 128 characters. Use exact lowercase control words at column one. Use separate blocks, with no nesting.
+- `let n 0`, `add n 1` and `sub n 1` operate on a single counter that starts at zero. Operands have one to four decimal digits. Results outside 0–9999 stop with SCRIPT ERR and status 2. Read the counter as `$n`.
+- `if ok` tests for zero and `if fail` tests for nonzero. End with `fi`, optionally placing `else` between the branches. `$?` gives the preceding status. Control statements and arithmetic preserve it. `exit N` returns 0–255. Falling off the end returns the latest status. Only the first three screen rows of the last command are shown. Redirect larger output.
+- End `while n`, `while true` or `while read FILE` with `done`. The first repeats while the counter is nonzero. The file loop advances over one LF-delimited record per iteration, including an unterminated final record. Keep the input stable. The loop exposes no record variable.
+- Each submission runs at most 64 steps. Skipped lines, loop tests and additional 128-byte scans of long records consume steps. The font can pause earlier to reserve space for streaming. After 512 steps unfinished work stops with STEP LIMIT and status 124. The same error applies if a command exhausts the available continuation glyphs.
+- At PAUSED or JOB READY use `resume;` or `cancel;`. Cancellation returns 130. Completed writes survive cancellation, a later failure or a limit. Save the whole document to preserve a job. Leave room in the sheet for these commands. Finish or cancel before `roll;`. Avoid interactive programs, editor commands, checkpoints and nested jobs in scripts.
+
+To test interruption, type `ed spin;a;echo kept > mark;while true;done;.;w;q;source -s spin;`. At PAUSED save and reopen, then type `cancel;status;cat mark;`. Expect CANCELLED, 130 and `kept`.
+
 ## Which program am I calling?
 
 | Spelling | Meaning |

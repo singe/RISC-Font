@@ -79,3 +79,7 @@ Keep temporary glyphs after the permanent glyph IDs. Check the glyph count again
 Keep the source bound in [tinycc.py](../compiler/tinycc.py) aligned with Fine Editor and use [isa.py](../cpu/isa.py) for payload limits. The compiler, standalone loader and pipeline loader share the RFX4 header check. Decoded files and compiled files share the allocation and write path. Only successful compilation grants execute permission automatically.
 
 The current editor has its own continuation count in layout.py. Preserve the historical Carbon glyph geometry when changing it. Rebuild both the font and Neon, then run the [compiler restart suite](../examples/kindling/README.md). The mixed-case fixture is shared with the single-stage and multi-stage upload suites.
+
+### Scriptorium
+
+[script.py](../kernel/script.py) emits TrueType instructions. It uses the old inline file gap between the session header and unnamed program image. Keep the layout assertion when changing checkpoints. Each continuation runs either a statement or a suspended guest slice. Only the outer submission publishes a journal entry. Both paths use the same guest reset and ordinary command dispatch in [build.py](../font/build.py). Keep the original saved-job parser for unflagged calls, which have different pipeline and stepping rules. Run [the restart checks](../examples/scriptorium/README.md) when changing either path.

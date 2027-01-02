@@ -12,7 +12,7 @@
 ./copy/with-font /usr/bin/python3 copy/editor.py copy/Prompts.txt
 ```
 
-The launcher supplies a temporary Fontconfig setup. The viewer loads the font into a plain text widget and offers Save As with Ctrl+S. For an independent editor, use [RISCFont-v1.50.1.ttf](../copy/RISCFont-v1.50.1.ttf). Use only one version of the family **RISC Font** at a time. Select 40 **pixels**, full native hinting, wrap anywhere and 1× scale. The reference widget is 884 pixels wide. Native support depends on glyph ordering, caching, shaping and hinting. A font picker alone cannot guarantee compatibility.
+The launcher supplies a temporary Fontconfig setup. The viewer loads the font into a plain text widget and offers Save As with Ctrl+S. For an independent editor, use [RISCFont-v1.51.ttf](../copy/RISCFont-v1.51.ttf). Use only one version of the family **RISC Font** at a time. Select 40 **pixels**, full native hinting, wrap anywhere and 1× scale. The reference widget is 884 pixels wide. Native support depends on glyph ordering, caching, shaping and hinting. A font picker alone cannot guarantee compatibility.
 
 Open [Prompts.txt](../copy/Prompts.txt) as plain UTF-8. Move to the start with Ctrl+Home, then press End and Left once in the tested Qt widget. You should be beside the top prompt. The paragraph contains invisible characters. Clicking on the visible prompt can land before your history.
 

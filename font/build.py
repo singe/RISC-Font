@@ -1,4 +1,4 @@
-"""Hair Trigger. Input glyphs, shell checkpoint, and output journal all inside one TTF."""
+"""Scriptorium. Input glyphs, shell checkpoint, and output journal all inside one TTF."""
 from pathlib import Path
 import sys,copy,json
 from repo_paths import COPY as here
@@ -276,7 +276,6 @@ def schedule():
             g.call(200)
             tty_done()
             checkpoint(True)
-            g.call(bridge.PUBLISH)
             trace()
             write(PENDING,0)
             write(PENDING+4+read(S),read(PART)+1)
@@ -284,6 +283,7 @@ def schedule():
             write(FULL+read(S),read(MEM+0x4664)+read(MEM+0x4a24).mul(256))
             write(EMPTY+read(S),read(MEM+0x4668)+read(MEM+0x4a28).mul(256))
             write(DRAINS+read(S),read(MEM+0x44d8)+read(MEM+0x4564))
+            script_done()
         g.iff(read(66).eq(1).and_(read(120).gt(0)),commit,bad)
     def suspend():
         checkpoint(True)
@@ -292,7 +292,7 @@ def schedule():
         write(PENDING+1,read(PART)+1)
         write(PENDING+2,read(L))
         write(PENDING+3,read(TOTAL))
-        g.iff(read(PART).eq(EXTRA),bad)
+        g.iff(read(PART).eq(EXTRA),lambda:g.iff(pt(script_inner),lambda:g.call(script.LIMIT_HIT),bad))
     g.iff(read(65).eq(0),suspend,lambda:tty_halted(finish))
 def resume():
     g.code.append(0);g.put(0,'SZP2')
@@ -308,11 +308,11 @@ def resume():
         g.call(195)
         def waitbank():
             write(PENDING+1,read(PART)+1)
-            g.iff(read(PART).eq(EXTRA),bad)
+            g.iff(read(PART).eq(EXTRA),lambda:g.iff(pt(script_inner),lambda:g.call(script.LIMIT_HIT),bad))
         g.iff(read(65423),waitbank,lambda:g.call(149))
     def pending():
         ok=pt(PENDING).eq(read(S)+1).and_(pt(PENDING+1).eq(read(PART)))
-        g.iff(ok,lambda:bridge_resume(execute),lambda:g.iff(pt(PENDING+1).lt(read(PART)),bad))
+        g.iff(ok,lambda:script_resume(lambda:bridge_resume(execute)),lambda:g.iff(pt(PENDING+1).lt(read(PART)),bad))
     g.iff(pt(0).eq(read(S)),pending,lambda:g.iff(pt(0).lt(read(S)),bad))
     # Expose the actual number of slices on the invisible second point.
     g.ws(X,pt(PENDING+4+read(S)))
@@ -321,6 +321,25 @@ def resume():
     g.put(1,'SZP2',0,read(LO),'SCFS',1,read(X),'SCFS',2,read(Y),'SCFS',3,read(J).mod(256),'SCFS',4,read(HI).mod(256),'SCFS',5,read(J).q(256),'SCFS',6,read(HI).q(256),'SCFS')
     for k in range(6):g.put(0,'SZP2',7+k,pt(LOG+read(S).mul(6)+k),1,'SZP2','SCFS')
     for k,idx in enumerate([FAULTLOG,HITLOG,EVICTLOG],13):g.put(0,'SZP2',k,pt(idx+read(S)),1,'SZP2','SCFS')
+def reset_guest():
+    g.ws(100,UART);g.loop(24,3)
+    g.ws(100,MEM+0x2800);g.loop(160,3)
+    g.ws(100,PAYLOAD);g.loop(17,3)
+    g.ws(115,44400);g.loop(16,11)
+    g.ws(FLAG,pt(START).ne(0))
+    g.iff(read(S).gt(0),lambda:checkpoint(False))
+def ordinary():
+    tty_begin()
+    install()
+    for index in [HITS,VICTIMS,HEADKEY,HEADKEY+1,HEADKEY+2,FAULTS,ACTIVE,CHANGES,MISS,WANT,WANT+1,WANT+2]:write(index,0)
+    for i in range(3):g.ws(65414+i,0);g.ws(65427+i,0)
+    g.call(192)
+    g.call(194)
+    disk.hook(g,dirs)
+    g.call(229)
+    g.call(219)
+    g.iff(pt(script_inner).not_(),tty_bind)
+    g.call(149)
 def launch():
     g.code.append(0)
     g.put(0,'SZP2')
@@ -378,29 +397,13 @@ def launch():
             run()
         g.iff(read(TOTAL).lt(LIMIT+1),gather,bad)
     def run():
-        g.ws(100,UART);g.loop(24,3)
-        g.ws(100,MEM+0x2800);g.loop(160,3)
-        g.ws(100,PAYLOAD);g.loop(17,3)
-        g.ws(115,44400);g.loop(16,11)
-        g.ws(FLAG,pt(START).ne(0))
-        g.iff(read(S).gt(0),lambda:checkpoint(False))
+        g.ws(PART,0)
+        g.call(script.RESET)
         # Capture the owner before the submission can suspend or exit.
         write(foreground.PROMPT,prompt_code(foreground.WAIT))
         def dispatch_owner():
-            g.iff(pt(foreground.WAIT),tty_submit,lambda:bridge_dispatch(lambda:ed_dispatch(ordinary)))
+            g.iff(pt(foreground.WAIT),tty_submit,lambda:script_dispatch(lambda:bridge_dispatch(lambda:ed_dispatch(script_start))))
         g.iff(pt(fine.ACTIVE),lambda:g.call(fine.REPLY),dispatch_owner)
-    def ordinary():
-        tty_begin()
-        install()
-        for index in [HITS,VICTIMS,HEADKEY,HEADKEY+1,HEADKEY+2,FAULTS,ACTIVE,CHANGES,MISS,WANT,WANT+1,WANT+2]:write(index,0)
-        for i in range(3):g.ws(65414+i,0);g.ws(65427+i,0)
-        g.call(192)
-        g.call(194)
-        disk.hook(g,dirs)
-        g.call(229)
-        g.call(219)
-        tty_bind()
-        g.ws(PART,0);g.call(149)
     # Repainting a committed command never appends or runs the guest again.
     g.ws(LO,1)
     def advance():
@@ -433,7 +436,7 @@ def occupied():
         v=read(UART+read(OFFSET)+i)
         g.iff(v.ne(0).and_(v.ne(32)),lambda:g.ws(HI,read(OFFSET).q(32)+1))
     g.ws(OFFSET,read(OFFSET)+32)
-from kernel import disk,dirs,paths,pathport,fine
+from kernel import disk,dirs,paths,pathport,fine,script
 disk.emit(g,dirs,aout.permission)
 disk.commands(g,aout.permission,dirs)
 dirs.emit(g,aout.permission)
@@ -448,6 +451,10 @@ bridge_dispatch,bridge_resume=bridge.emit(g,FRAME,START+SIZE,STRIDE,S,TOTAL,L,PA
 tty_begin,tty_bind,tty_halted,tty_done,tty_submit=foreground.emit(
     g,TOTAL,S,PART,context,checkpoint,transfer,firmware.labels['terminal_resume'])
 ed_dispatch=fine.emit(g,FRAME,TOTAL,S)
+script_inner,script_dispatch,script_start,script_resume,script_done=script.emit(
+    g,START,S,TOTAL,L,PART,PENDING,transfer)
+g.fdef(script.ORDINARY,ordinary)
+g.fdef(script.RESET,reset_guest)
 g.fdef(149,schedule)
 g.fdef(150,resume)
 g.fdef(151,relocate)
@@ -666,7 +673,7 @@ for glyph in glyphs.values():
 fb.setupHorizontalMetrics(metrics)
 fb.setupHorizontalHeader(ascent=800,descent=-200)
 fb.setupNameTable(dict(familyName='RISC Font',styleName='Regular',fullName='RISC Font Regular',
-    uniqueFontIdentifier='RISCFont-v1.50.1',psName='RISCFont-Regular',version='Version 1.50.1 Hair Trigger'))
+    uniqueFontIdentifier='RISCFont-v1.51',psName='RISCFont-Regular',version='Version 1.51 Scriptorium'))
 fb.setupOS2(sTypoAscender=800,sTypoDescender=-200,usWinAscent=800,usWinDescent=200)
 fb.setupPost(keepGlyphNames=False);fb.setupMaxp()
 f=fb.font
@@ -680,7 +687,7 @@ f['prep']=newTable('prep')
 f['prep'].program=prep.program()
 f['fpgm']=newTable('fpgm');f['fpgm'].program=g.program()
 m=f['maxp'];m.maxStorage=65534;m.maxStackElements=4608;m.maxZones=2
-m.maxFunctionDefs=max(fine.LAST,aout.tinycc.SCAN)+1;m.maxTwilightPoints=aout.LIMIT
+m.maxFunctionDefs=max(fine.LAST,aout.tinycc.SCAN,script.LAST)+1;m.maxTwilightPoints=aout.LIMIT
 m.maxSizeOfInstructions=max(len(x.program.getBytecode()) for x in glyphs.values() if hasattr(x,'program'))
 
 # Repeat the same cached tiles on each intersecting physical line.
@@ -859,9 +866,9 @@ lookups[active[-1]].LookupFlag=4
 for start in range(0,N,64):
     lookup([otb.buildMultipleSubstSubtable({readers[i][0]:[readers[i][0]]+trains[i]
             for i in range(start,min(start+64,N))})],True)
-f.recalcTimestamp=False;f['head'].fontRevision=1.501
+f.recalcTimestamp=False;f['head'].fontRevision=1.510
 f['head'].created=f['head'].modified=base['head'].created
-path=here/'RISCFont-v1.50.1.ttf'
+path=here/'RISCFont-v1.51.ttf'
 f['maxp'].recalc(f)
 f.recalcBBoxes=False
 fb.save(path.with_suffix(".tmp"))
