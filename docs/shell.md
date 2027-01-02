@@ -39,11 +39,12 @@ status;
 cat out;
 ```
 
-Expect status 0 and `matches 64`. The pipeline streams the entire input through the ordinary shell and writes 3,584 bytes to `hits`. The loop counts records in that file. Use disposable names for `hits` and the report destination. Both are overwritten.
+Expect status 0 and `matches 64`. The pipeline streams the entire input through the ordinary shell and writes 3,584 bytes to `hits`. The loop counts records in that file. Use disposable names for `hits` and the report destination. The script clears `hits` before the pipeline because a short redirect cannot replace an existing file larger than 1,524 bytes. On the first run the scratch file may be absent. The pipeline sets the status tested by the branch.
 
 To write it yourself on a fresh sheet, type `ed report;a;`. At `>`, enter each of the following lines followed by a semicolon. Finish with `.;w;q;`.
 
 ```text
+truncate hits 0
 cat $1 | lower | grep hello > hits
 if fail
 echo missing > $2

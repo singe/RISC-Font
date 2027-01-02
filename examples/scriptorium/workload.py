@@ -5,7 +5,8 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
 from font.layout import sheet, slots, ORDINARY
 from tests.carbon.mixed import setup, data
 
-program = """cat $1 | lower | grep hello > hits
+program = """truncate hits 0
+cat $1 | lower | grep hello > hits
 if fail
 echo missing > $2
 exit 7
