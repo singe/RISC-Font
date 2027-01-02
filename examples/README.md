@@ -6,6 +6,7 @@ Each example includes its guide, inputs, regression scripts and recorded results
 
 | Task | Guide | Sample |
 |---|---|---|
+| Measure 10,000 ordinary keys | [Hair Trigger](hair-trigger/README.md) | [Busy sheet](hair-trigger/Typing.txt) |
 | Compile C in the font | [Compiler](compiler/README.md) | [Compiler sheet](compiler/fixtures/Compiler.txt) |
 | Install a program from text | [Upload](upload/README.md) | [Installer](upload/Paste.txt) |
 | Run files and scripts | [Executables](executables/README.md) | [Word counter](executables/words.c) |

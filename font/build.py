@@ -1,4 +1,4 @@
-"""Kindling. Input glyphs, shell checkpoint, and output journal all inside one TTF."""
+"""Hair Trigger. Input glyphs, shell checkpoint, and output journal all inside one TTF."""
 from pathlib import Path
 import sys,copy,json
 from repo_paths import COPY as here
@@ -572,7 +572,8 @@ def reader(slot,length):
     return put('r%d_%d'%(slot,length),command,e)
 # Distinct intermediate IDs number positions before five lanes collapse
 # to the same writer set in each column. Every ID occurs once per byte.
-digits=[[put(f'd{i}_{k}') for k in range(5)] for i in range(5)]
+# Keep legacy glyph IDs stable across the column lookup change.
+_reserved_digits=[[put(f'd{i}_{k}') for k in range(5)] for i in range(5)]
 cols=[[put(f'c{j}_{k}') for k in range(5)] for j in range(5*W)]
 dead=put('discard')
 sep=put('continue')
@@ -638,6 +639,17 @@ for i in range(2799):pen.lineTo((0,20 if i==2798 else 0))
 pen.closePath();put("buffer",pen.glyph())
 pen=TTGlyphPen(glyphs);pen.addComponent("buffer",(1,0,0,1,0,0))
 checkpoint.attach(g,put,cmap,command,pen.glyph())
+# Reserve intermediate row IDs after all permanent glyphs. Each group
+# selects a dozen screens before the exact bank lookup runs.
+GROUP=12
+groups=[list(range(i,min(i+GROUP,N))) for i in range(0,N,GROUP)]
+rows_by_group=[[put(f'group{k}_{j}',TTGlyphPen(None).glyph()) for j in range(H)]
+               for k in range(len(groups))]
+complete={c:put(f'complete{c}',TTGlyphPen(None).glyph()) for c in BOOK}
+tags=[put(f'tag{i}',TTGlyphPen(None).glyph()) for i in range(N)]
+lanes=[[put(f'lane{k}_{j}',TTGlyphPen(None).glyph()) for j in range(5*(W+1))]
+       for k in range(len(groups))]
+positioned=[[put(f'pos{j}_{c}',TTGlyphPen(None).glyph()) for c in BOOK] for j in range(W)]
 assert len(glyphs)<65536
 fb=FontBuilder(1000,isTTF=True)
 fb.setupGlyphOrder(list(glyphs));fb.setupCharacterMap(cmap)
@@ -654,7 +666,7 @@ for glyph in glyphs.values():
 fb.setupHorizontalMetrics(metrics)
 fb.setupHorizontalHeader(ascent=800,descent=-200)
 fb.setupNameTable(dict(familyName='RISC Font',styleName='Regular',fullName='RISC Font Regular',
-    uniqueFontIdentifier='RISCFont-v1.50',psName='RISCFont-Regular',version='Version 1.50 Kindling'))
+    uniqueFontIdentifier='RISCFont-v1.50.1',psName='RISCFont-Regular',version='Version 1.50.1 Hair Trigger'))
 fb.setupOS2(sTypoAscender=800,sTypoDescender=-200,usWinAscent=800,usWinDescent=200)
 fb.setupPost(keepGlyphNames=False);fb.setupMaxp()
 f=fb.font
@@ -729,9 +741,6 @@ prior.LookAheadCoverage=[cover([draft,hidden])]
 prior.Substitute=[hidden]*len(terminators)
 lookup([prior],True)
 lookups[active[-1]].LookupFlag=4
-chain([rule([[prev]],hidden,[],single([hidden],[archived[i]]))
-       for i,prev in enumerate([prefix,*archived[:-1]])])
-lookups[active[-1]].LookupFlag=4
 # Remove archived text from the glyph buffer only. The document is intact.
 # One backward pass marks the bodies of archived chunks. Each glyph
 # needs only its immediate successor. Delete the marked glyphs in one pass.
@@ -739,28 +748,65 @@ reverse=ot.ReverseChainSingleSubst()
 reverse.Format=1
 reverse.Coverage=cover(raw)
 reverse.BacktrackCoverage=[]
-reverse.LookAheadCoverage=[cover([dead]+archived)]
+reverse.LookAheadCoverage=[cover([dead,hidden])]
 reverse.Substitute=[dead]*len(raw)
 lookup([reverse],True)
 erase=lookup([otb.buildMultipleSubstSubtable({dead:[]})])
 chain([rule([],dead,[],erase)])
+# Number only the surviving separators. Numbering before deletion
+# repeatedly searched through a whole chunk for each candidate slot.
+chain([rule([[prev]],hidden,[],single([hidden],[archived[i]]))
+       for i,prev in enumerate([prefix,*archived[:-1]])])
 erase_old=lookup([otb.buildMultipleSubstSubtable({c:[] for c in archived})])
 chain([rule([],archived,[archived],erase_old)])
+# Mark the slot of each submitted chunk before writer expansion.
+# IgnoreLigatures steps over the raw text. Temporary tags delimit
+# groups of slots so the hot writer lookup stays small.
+def tag(i):
+    sub=lookup([otb.buildMultipleSubstSubtable({c:[c,tags[i]] for c in terminators})])
+    return rule([[tags[i-1]] if i else [prefix,bulk]],terminators,[],sub)
+chain([tag(i) for i in range(N)])
+lookups[active[-1]].LookupFlag=4
 # Only completed input expands into writers. Incomplete text keeps its
 # normal advances so the editor's own insertion point follows the draft.
-expand=lookup([otb.buildMultipleSubstSubtable({cmap[c]:[digits[i][v] for i,v in enumerate(order)] for c,order in BOOK.items()})])
-chain([rule([],raw,[raw]*n+[terminators],expand) for n in range(W)])
-chain([rule([cols[j-1] if j else [prefix,bulk,end,sep]+archived],digits[j%5],[],single(digits[j%5],col)) for j,col in enumerate(cols)])
+# Propagate completion backwards in one pass. A draft character
+# no longer tries every distance to a possible chunk terminator.
+marked=ot.ReverseChainSingleSubst()
+marked.Format=1
+chars=sorted(BOOK,key=lambda c:order[cmap[c]])
+marked.Coverage=cover([cmap[c] for c in chars])
+marked.BacktrackCoverage=[]
+marked.LookAheadCoverage=[cover(terminators+list(complete.values()))]
+marked.Substitute=[complete[c] for c in chars]
+lookup([marked],True)
+# Assign the column once per source byte, then expand directly
+# into the appropriate five lanes instead of numbering each lane.
+chain([rule([positioned[j-1] if j else [prefix,bulk]+tags+archived],
+            list(complete.values()),[],single(list(complete.values()),row))
+       for j,row in enumerate(positioned)])
+lookup([otb.buildMultipleSubstSubtable({
+    gid:[cols[j*5+i][k] for i,k in enumerate(seq)]
+    for j,row in enumerate(positioned) for gid,seq in zip(row,BOOK.values())})],True)
 # Encode final chunk lengths as orders for A through ]. A split
 # inside a long command still costs only one continuation marker.
 chain([rule([cols[5*i+4]],end,[],lookup([otb.buildMultipleSubstSubtable(
     {end:[lengths[k] for k in BOOK[65+i]]+[ends[0]]})])) for i in range(W)])
 allcols=sum(cols,[])+lengths
-def number(i):
-    previous=[prefix,bulk] if i==0 else readers[i-1]+[archived[i-1]]
-    targets=[writers[i][j//5*5+k] for j in range(5*W) for k in range(5)]+writers[i][-5:]
-    return rule([previous+writers[i]],allcols+ends,[],single(allcols+ends,targets+readers[i]))
-chain([number(i) for i in range(N)])
+# Collapse five order-specific alphabets per byte to the five
+# per-column writer identities. Propagate the group from the last tag.
+def assign_group(ids,lane):
+    previous=[prefix,bulk] if ids[0]==0 else [tags[ids[0]-1]]
+    previous+=tags[ids[0]:ids[-1]]
+    targets=[lane[j//5*5+k] for j in range(5*W) for k in range(5)]+lane[-5:]
+    return rule([previous+lane],allcols,[],single(allcols,targets))
+chain([assign_group(ids,lane) for ids,lane in zip(groups,lanes)])
+def number(i,lane):
+    previous=[prefix,bulk] if i==0 else [tags[i-1]]
+    return rule([previous+writers[i]],lane,[],single(lane,writers[i]))
+for ids,lane in zip(groups,lanes):
+    chain([number(i,lane) for i in ids])
+chain([rule([],ends,[tags[i]],single(ends,readers[i])) for i in range(N)])
+lookup([otb.buildMultipleSubstSubtable({c:[] for c in tags})],True)
 # Ignore draft glyphs only while locating the last completed command.
 # The context lookup skips the draft class. Its inner substitution still targets stop.
 gdef=newTable('GDEF');gdef.table=ot.GDEF();gdef.table.Version=0x10000
@@ -772,17 +818,34 @@ chain([rule([],draft,[],single([draft],[stop]))])
 def emit(n):return lookup([otb.buildMultipleSubstSubtable({stop:[pads[0],signals[n]]})])
 chain([rule([prev],stop,[],emit(i)) for i,prev in enumerate([[prefix,bulk],*[group+[archived[i]] for i,group in enumerate(readers)]])])
 lookups[active[-1]].LookupFlag=4
-chain([rule([raw]*n,pads[0],[],single([pads[0]],[pads[n]])) for n in reversed(range(1,LIMIT+1))])
+# Count draft length a bit at a time. The partial count selects
+# the next threshold, so only one backtrack per bit can match.
+for bit in reversed(range(LIMIT.bit_length())):
+    step=1<<bit
+    chain([rule([raw]*(base+step),pads[base],[],single([pads[base]],[pads[base+step]]))
+           for base in range(0,LIMIT-step+1,2*step)])
 # Allow up to 48 output rows and five heading rows. Leave all later
 # placeholders unhinted until they can possibly contain output.
 def spread(mapping):
     return rule([],list(mapping),[],lookup([otb.buildMultipleSubstSubtable(mapping)]))
-def publish(i,bank):
+# Propagate a group through adjacent row markers, preserving their
+# individual clusters. Then expand only that group's rows. Each final
+# row still names its exact screen via the previous row's last tile.
+def select_group(ids,rows):
+    convert=single(empty,rows)
+    return [rule([[signals[i+1] for i in ids]],empty[0],[],convert),
+            rule([rows],empty[1:],[],convert)]
+chain([r for ids,rows in zip(groups,rows_by_group) for r in select_group(ids,rows)])
+def publish(i,rows):
+    bank=banks[i]
     n=min(((i+1)*53+BAND-1)//BAND*BAND,H)
-    mapping={c:[anchors[j%BAND]]+bank[j//BAND*TILES:(j//BAND+1)*TILES]+[gap] for j,c in enumerate(empty[:n])}
+    mapping={c:[anchors[j%BAND]]+bank[j//BAND*TILES:(j//BAND+1)*TILES]+[gap] for j,c in enumerate(rows[:n])}
     sub=lookup([otb.buildMultipleSubstSubtable(mapping)])
-    return [rule([[signals[i+1]]],empty[:1],[],sub),rule([gap,bank[TILES-1::TILES]],empty[1:n],[],sub)]
-chain([r for i,bank in enumerate(banks) for r in publish(i,bank)])
+    return [rule([signals[i+1]],rows[0],[],sub),rule([gap,bank[TILES-1::TILES]],rows[1:n],[],sub)]
+for ids,rows in zip(groups,rows_by_group):
+    chain([r for i in ids for r in publish(i,rows)])
+# Only the first screens may have unused placeholders.
+single(rows_by_group[0],empty,True)
 chain([spread({c:[anchors[j%BAND]]+[space]*TILES+[gap] for j,c in enumerate(empty)})])
 # Move the two-cell advance from the prefix to the last execution
 # boundary. During drafting the archived marker carries the same prompt.
@@ -793,10 +856,12 @@ chain([rule([], [gid], [pads], lookup([otb.buildMultipleSubstSubtable(
 lookups[active[-1]].LookupFlag=4
 # Expand after numbering and screen selection. Input continuation
 # markers (reader length W+1) do not execute a command.
-chain([spread({gid:[gid]+trains[i] for gid in group[:1]}) for i,group in enumerate(readers)])
-f.recalcTimestamp=False;f['head'].fontRevision=1.500
+for start in range(0,N,64):
+    lookup([otb.buildMultipleSubstSubtable({readers[i][0]:[readers[i][0]]+trains[i]
+            for i in range(start,min(start+64,N))})],True)
+f.recalcTimestamp=False;f['head'].fontRevision=1.501
 f['head'].created=f['head'].modified=base['head'].created
-path=here/'RISCFont-v1.50.ttf'
+path=here/'RISCFont-v1.50.1.ttf'
 f['maxp'].recalc(f)
 f.recalcBBoxes=False
 fb.save(path.with_suffix(".tmp"))

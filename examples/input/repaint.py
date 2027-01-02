@@ -8,7 +8,7 @@ from fontTools.ttLib import TTFont
 here = Path(__file__).resolve().parent
 root = here.parents[1]
 sys.path[:0] = [str(root/'tests/carbon'), str(root)]
-os.environ.update(COMMON_FONT=str(root/'copy/RISCFont-v1.50.ttf'), TEST_FAMILY='RISC Font')
+os.environ.update(COMMON_FONT=str(root/'copy/RISCFont-v1.50.1.ttf'), TEST_FAMILY='RISC Font')
 from native import Session, parts, run, outline, display, test_font
 from font.ttasm import Emitter
 from kernel.disk import pt

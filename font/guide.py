@@ -3,9 +3,9 @@ from textwrap import wrap
 from font.ttasm import read, ex
 from kernel import disk
 
-VERSION = '1.50'
+VERSION = '1.50.1'
 SYSTEM = 'RISC Font'
-RELEASE = 'Kindling'
+RELEASE = 'Hair Trigger'
 # Each synopsis must fit the 32-column guest display after wrapping.
 GROUPS = {
 'Shell': {

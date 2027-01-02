@@ -6,6 +6,7 @@
 
 | Question | Check | What it proves |
 |---|---|---|
+| How often does typing exceed the budget? | [Hair Trigger](../examples/hair-trigger/README.md) | 10,000 ordinary keys each in Qt and Neon, including first keys after process exit |
 | Does the manual match the interface? | `python3 tools/check_docs.py` | Local links, help signatures, syscall numbers and worked examples |
 | Do saved artefacts agree? | [examples/multi-stage/verify.py](../examples/multi-stage/verify.py), [neon/verify.py](../neon/verify.py) | Stored payloads, journals, hashes and reports. No fresh browser launch |
 | What did the renderer actually draw? | [Qt pixel harness](../tests/journal/test_restart.py) | The widget's visible dots match expected rows |
@@ -69,6 +70,8 @@ Expect 8192 bytes and 43 blocks at input, status 0, 3584 bytes and 19 blocks at 
 For the compiler, [the restart test](../examples/compiler/test_restart.py) removes the inputs and old output after reopening and runs the generated programs again. This catches a loader that relies on the source files still existing.
 
 ## Interpret timing reports
+
+Hair Trigger targets 99.99% strictly below 20 ms per renderer. Count every sample at or above 20 ms. Two such samples in 10,000 miss the target. Use summary.json for exact counts and phase files for individual keys and submissions. The timing boundaries and browser stages are described in the [benchmark guide](../examples/hair-trigger/README.md).
 
 Separate ordinary typing from paste, the terminating semicolon, repaint and cold replay. Report sample count, median, p95, maximum and number at or above 20 ms. Include engine version, machine, scale and document. Never infer worst-case latency from p95.
 

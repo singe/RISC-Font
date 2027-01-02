@@ -1,10 +1,12 @@
-# RISC Font v1.50 · *Kindling* · Neon
+# RISC Font v1.50.1 · *Hair Trigger* · Neon
 
 The top prompt shows who receives your line. At `>` reply to the running program. At `$` enter a shell command. The font draws both symbols.
 
+[Hair Trigger](../examples/hair-trigger/README.md) · Open [Typing.txt](../examples/hair-trigger/Typing.txt), type `cat f | lower;` and expect `hair trigger`. Save and reopen to replay the journal.
+
 [Fine Editor](../examples/fine/README.md) · Open [Fine.txt](../examples/fine/Fine.txt). Type `p;` to print hi.c, `c 2;` to change line 2, then `:puts("Hello@@Neon")@;`. Save with `w;q;` and run `cc hi.c;./a.out;`.
 
-[Awaiting Input](../examples/input/README.md) · Open [Awaiting.txt](../examples/input/Awaiting.txt) with RISCFont-v1.50.ttf. Answer the first prompt with `one | two;`, save and reopen in a fresh process. Type `hello;status;` for hello, done and 0.
+[Awaiting Input](../examples/input/README.md) · Open [Awaiting.txt](../examples/input/Awaiting.txt) with RISCFont-v1.50.1.ttf. Answer the first prompt with `one | two;`, save and reopen in a fresh process. Type `hello;status;` for hello, done and 0.
 
 [Groundhog Day](../docs/bridge.md) · Save a completed sheet, type `roll;` and transfer the displayed rows to a fresh process. Keep the old file until its replacement reopens and verifies. Slot 102 is reserved for this command.
 
@@ -50,7 +52,7 @@ The expand icon hides the guide, and Escape closes focus mode. The plus and minu
 
 ## Boundary between editor and font
 
-The demo embeds RISC Font v1.50 and the unchanged Proof layout.wasm. The worker shapes the document, hints glyphs and rasterises them with HarfBuzz and FreeType. The browser receives complete line bitmaps. CSS colours the image. The page does not decode terminal dots, read guest state, emulate the processor, parse commands or calculate answers.
+The demo embeds RISC Font v1.50.1 and the unchanged Proof layout.wasm. The worker shapes the document, hints glyphs and rasterises them with HarfBuzz and FreeType. The browser receives complete line bitmaps. CSS colours the image. The page does not decode terminal dots, read guest state, emulate the processor, parse commands or calculate answers.
 
 This is a guided, append-oriented single-paragraph editor. The host protects the prompt and display markers, tracks the editable range and history using a configurable separator, estimates slots from the text, and guards input limits. It offers static examples, documents, zoom, download and open controls. These are interface conveniences beyond a stock editor. Text in completed entries is locked, as changing history can invalidate state. Dynamic command completion and direct manipulation of guest files are deliberately absent.
 

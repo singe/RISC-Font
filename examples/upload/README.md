@@ -4,7 +4,7 @@ Run a separately compiled RISC-V C program in an existing prompt. The program tr
 
 ## Try it
 
-1. Open Neon and choose **New**. In Linux Qt, use the [Qt setup](../../copy/README.md) with RISCFont-v1.50.ttf and Prompts.txt. Keep at least 18 of the 101 slots free.
+1. Open Neon and choose **New**. In Linux Qt, use the [Qt setup](../../copy/README.md) with RISCFont-v1.50.1.ttf and Prompts.txt. Keep at least 18 of the 101 slots free.
 2. Type `echo live;`. The semicolon submits a command. Leave the next prompt empty.
 3. Copy the entirety of [Paste.txt](Paste.txt) and paste **once**, without a trailing newline. In Neon the same text is under **Help → Paste a compiled C program**. Wait for `LOADED`.
 4. Type `vowels Sneakernet;` to see `Vowels: 4`. The program counts ASCII vowels irrespective of case. `programs;` includes the new name on the first line.
