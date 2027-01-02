@@ -6,7 +6,7 @@
 
 | Goal | Starting point | Build |
 |---|---|---|
-| Learn at the prompt | [Kindling](compiler.md) | `cc h.c;` on the preview |
+| Learn at the prompt | [Kindling](compiler.md) | `cc h.c;` in the shell |
 | Ship a standalone program or pipeline stage | [lower.c](../examples/pipeline-stage/lower.c) | Cross-compile to RFX4 and paste |
 | Use argc and argv standalone | [crt0.c](../libc/crt0.c) | Add `--crt` and implement `risc_main` |
 | Add a permanent paged utility | [stage.h](../userland/tasks/stage.h) | Rebuild the catalogue and font |

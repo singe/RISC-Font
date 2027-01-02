@@ -26,6 +26,7 @@ function get(id){if(!elements.has(id))elements.set(id,new Element);return elemen
 const document={getElementById:get,createElement:()=>new Element,createDocumentFragment:()=>new Element,
   addEventListener(){},hidden:true,dispatchEvent(){done()}};
 get('assets').textContent=html.split('<script type="application/json" id="assets">')[1].split('</script>')[0];
+const workers=new Set();
 class WebWorker {
   constructor(url){
     this.ready=urls.get(url).text().then(code=>{
@@ -33,6 +34,8 @@ class WebWorker {
         const postMessage=(m,t)=>parentPort.postMessage(m,t);let onmessage;
         ${code}
         parentPort.on('message',data=>onmessage({data}));`,{eval:true});
+      workers.add(worker);
+      worker.once('exit',()=>workers.delete(worker));
       worker.on('message',data=>{if(data.error)throw Error(data.error);this.onmessage({data})});
       worker.on('error',err=>{throw err});return worker
     })
@@ -75,5 +78,6 @@ async function command({open,insert,rows,save,start=1}){
   for await(const line of require('node:readline').createInterface({input:process.stdin})){
     console.log(JSON.stringify(await command(JSON.parse(line))))
   }
-  process.exit(0)
+  // Close the active WASM renderer before tearing down the Node runtime.
+  await Promise.all([...workers].map(worker=>worker.terminate()))
 })().catch(err=>{console.error(err);process.exit(1)})

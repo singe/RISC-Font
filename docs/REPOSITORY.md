@@ -24,7 +24,7 @@ Run commands from the repository root. The original terminal launchers and the c
 |---|---|
 | `cpu/` | RV32I decode, execution and ROM instruction records |
 | `kernel/` | Guest firmware, scheduler, paging, filesystem and journal devices |
-| `compiler/`, `userland/tasks/` | Preview compiler and bundled pipeline tasks |
+| `compiler/`, `userland/tasks/` | Kindling compiler and bundled pipeline tasks |
 | `font/build.py`, `font/guide.py`, `copy/` | Current font generator, command help and Qt distribution |
 | `experiments/editor/` | Standalone editor probes and generator |
 | `font/build_font.py`, `font/ttasm.py`, `font/bits.py` | TrueType VM generator, instruction emitter and bitmap characters |

@@ -1,5 +1,9 @@
 # Development history
 
+## v1.50 · Kindling
+
+[Kindling](compiler.md) graduates the compiler preview with signed comparisons, a short-circuit condition and buffered guest streams. [The example](../examples/kindling/README.md) lowers 8 KiB and pipes the result to grep. The disk loader and compiler share image checks and publication. The 8 KiB tests now share one mixed-case fixture. Earlier journals should be reopened with their matching release.
+
 ## v1.49 · Fine Editor
 
 [Fine Editor](../examples/fine/README.md) adds a foreground line editor. The journal can replay an unsaved draft, a pending change or a failed write. The original remains readable until the write succeeds. The compiler preview and older csrc journals still work.

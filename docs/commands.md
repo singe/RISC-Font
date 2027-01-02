@@ -44,8 +44,8 @@ For text filters, a final file generally supplies the first stage. Later stages 
 | `snap` | `snap` | Display a bounded [disk image](bridge.md). | [bridge.py](../kernel/bridge.py) |
 | `restore` | `restore` | Validate preceding transfer rows on a fresh sheet and load the disk. | [bridge.py](../kernel/bridge.py) |
 | `ed` | `ed FILE` | Edit a text file at the foreground prompt. | [fine.py](../kernel/fine.py) |
-| `cc` | `cc FILE.c [-o OUT]` | Compile a C subset into an executable file. Default output is a.out. Preview only. | [tinycc.py](../compiler/tinycc.py) |
-| `csrc` | `csrc FILE C-TEXT (@ means ;)` | Write one source fragment with @ standing for semicolon. Preview only. | [aout.py](../kernel/aout.py) |
+| `cc` | `cc FILE.c [-o OUT]` | Compile a C subset into an executable file. Default output is a.out. See [Kindling](compiler.md). | [tinycc.py](../compiler/tinycc.py) |
+| `csrc` | `csrc FILE C-TEXT (@ means ;)` | Write one source fragment with @ standing for semicolon. See [Kindling](compiler.md). | [aout.py](../kernel/aout.py) |
 | `mkdir` | `mkdir DIR` | Create a directory entry. | [dirs.py](../kernel/dirs.py) |
 | `rmdir` | `rmdir DIR` | Remove an eligible empty directory. | [dirs.py](../kernel/dirs.py) |
 | `pwd` | `pwd` | Print the current directory. Echo $PWD also reads this value. | [dirs.py](../kernel/dirs.py) |

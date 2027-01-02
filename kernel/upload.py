@@ -1,12 +1,13 @@
 """Journal transport for a named RFX4 image. All state lives in the face."""
 from kernel import disk
+from cpu.isa import PAYLOAD_MAX
 from kernel.disk import pt, UART, STATUS
 from font.ttasm import read, ex
 
 # Twilight points after the disk and command guide. Name is NUL padded.
 MODE, ACTIVE, SIZE, CHECK, FIRST, NAME = range(disk.LIMIT+8,disk.LIMIT+14)
 DATA=NAME+8
-LIMIT=DATA+1040
+LIMIT=DATA+PAYLOAD_MAX
 assert LIMIT<65531
 BEGIN,CHUNK,COMMIT,ERROR,CANCEL=range(1,6)
 
@@ -51,7 +52,7 @@ def emit(g, line, total, payload, x, y, tmp):
         put(CHECK,read(y)-read(y).q(65536).mul(256).mul(256))
     def chunk():
         n=read(total)-5
-        ok=pt(ACTIVE).and_(n.gt(0)).and_(n.mod(2).eq(0)).and_((pt(SIZE)+n.q(2)).lt(1041))
+        ok=pt(ACTIVE).and_(n.gt(0)).and_(n.mod(2).eq(0)).and_((pt(SIZE)+n.q(2)).lt(PAYLOAD_MAX+1))
         def decode():
             put(MODE,CHUNK)
             g.ws(x,line+5)

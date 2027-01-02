@@ -12,7 +12,7 @@
 ./copy/with-font /usr/bin/python3 copy/editor.py copy/Prompts.txt
 ```
 
-The launcher supplies a temporary Fontconfig setup. The viewer loads the font into a plain text widget and offers Save As with Ctrl+S. For an independent editor, use [RISCFont-v1.49.ttf](../copy/RISCFont-v1.49.ttf). Use only one version of the family **RISC Font** at a time. Select 40 **pixels**, full native hinting, wrap anywhere and 1× scale. The reference widget is 884 pixels wide. Native support depends on glyph ordering, caching, shaping and hinting. A font picker alone cannot guarantee compatibility.
+The launcher supplies a temporary Fontconfig setup. The viewer loads the font into a plain text widget and offers Save As with Ctrl+S. For an independent editor, use [RISCFont-v1.50.ttf](../copy/RISCFont-v1.50.ttf). Use only one version of the family **RISC Font** at a time. Select 40 **pixels**, full native hinting, wrap anywhere and 1× scale. The reference widget is 884 pixels wide. Native support depends on glyph ordering, caching, shaping and hinting. A font picker alone cannot guarantee compatibility.
 
 Open [Prompts.txt](../copy/Prompts.txt) as plain UTF-8. Move to the start with Ctrl+Home, then press End and Left once in the tested Qt widget. You should be beside the top prompt. The paragraph contains invisible characters. Clicking on the visible prompt can land before your history.
 
@@ -47,7 +47,8 @@ The persistent object is a **command journal**. It includes data that was typed 
 | [Crossroads](../examples/directory-pipeline/Pipeline.txt) | `stat /data/big;` | 8,192 bytes |
 | [Aqueduct](../examples/stream-copy/fixtures/Relay.txt) | `./relay big;` | A descriptor-based copy |
 | [Tandem](../examples/multi-stage/fixtures/Pipeline.txt) | `stat /tmp/result;` | `result 3584 19` |
-| [Kindling preview](../examples/compiler/fixtures/Compiler.txt) | `./a.out \| ./up;` | `HELLO` |
+| [Kindling](../examples/kindling/Kindling.txt) | `cc l.c -o lower;` then `stat lower;` | `lower 584 4` |
+| [Compile C](../examples/compiler/fixtures/Compiler.txt) | `./a.out \| ./up;` | `HELLO` |
 
 A sheet has **101 ordinary input slots** plus one reserved for [rollover](bridge.md). A nonempty command costs one slot per 29 characters, rounded up, excluding its terminator. Disk free space and remaining input slots are independent. Deleting a file cannot recover used input slots. See [capacity and recovery](limits.md).
 
