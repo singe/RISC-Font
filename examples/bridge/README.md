@@ -10,6 +10,10 @@ The imported disk contains two files named a, C source, an executable and empty 
 
 [Release measurements](RESULTS.md)
 
+## Two compiler generations
+
+The original Bridge.txt remains the Neon demo and the legacy read/reopen fixture. It contains an earlier compiler’s hello executable. The current tree write test compares its visible output with [Tree.txt](fixtures/Tree.txt). Kindling emits a shorter return sequence, so the binary length, data and transfer checksum change. Both snapshots must round-trip exactly and run the same program. When code generation changes, review the tree write diff and refresh Tree.txt from that test. Preserve Bridge.txt for compatibility.
+
 ## Reproduce
 
 ```sh

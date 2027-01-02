@@ -3,9 +3,10 @@ set -eu
 cd "$(dirname "$0")/../.."
 RISC_RESULTS=$(python3 carbon/run_results.py bridge)
 export RISC_RESULTS
-if [ "$#" = 0 ]; then set -- tree mixed empty full nonzero corrupt truncated live overflow guards boundary large; fi
+if [ "$#" = 0 ]; then set -- tree legacy mixed empty full nonzero corrupt truncated live overflow guards boundary large; fi
 for scenario do
     for phase in write read reopen; do
+        if [ "$scenario" = legacy ] && [ "$phase" = write ]; then continue; fi
         copy/with-font "${QT_PYTHON:-/usr/bin/python3}" examples/bridge/restart.py qt "$scenario" "$phase"
         python3 examples/bridge/restart.py "${NEON_ENGINE:-chromium}" "$scenario" "$phase"
         cmp "$RISC_RESULTS/qt/$scenario-$phase.txt" "$RISC_RESULTS/${NEON_ENGINE:-chromium}/$scenario-$phase.txt"

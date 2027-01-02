@@ -43,7 +43,7 @@ Tag each release so older journals can be opened with the corresponding font. Re
 
 ## Maintaining disk transfers
 
-Keep the [format](bridge.md), [emitter](../kernel/bridge.py) and [checkpoint tests](../examples/bridge/README.md) together. The first three words identify the format and check its contents. Bump the version on an incompatible change and retain a reader or document the migration. Recreate Bridge.txt from the tree write test only after reviewing its diff. The compiler CI job also exercises the bridge in Qt and Chromium. Run `sh examples/bridge/regressions.sh` to check current-font compatibility.
+Keep the [format](bridge.md), [emitter](../kernel/bridge.py) and [checkpoint tests](../examples/bridge/README.md) together. The first three words identify the format and check its contents. Bump the version on an incompatible change and retain a reader or document the migration. Preserve Bridge.txt for compatibility. Refresh Tree.txt from the tree write test only after reviewing its diff. The compiler CI job also exercises the bridge in Qt and Chromium. Run `sh examples/bridge/regressions.sh` to check current-font compatibility.
 
 ## Publish the manual
 
